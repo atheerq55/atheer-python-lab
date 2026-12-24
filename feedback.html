@@ -6,44 +6,44 @@
 <title>التصحيح الفوري — معمل أثير Python</title>
 <style>
   :root{
-    --burgundy:#6d1220; --burgundy-2:#8a1c2e; --gold:#b8862b; --gold-soft:#f3e5c3;
-    --bg:#faf6ef; --card:#ffffff; --ink:#2b2118; --muted:#7a6a58; --line:#e7dcc8;
-    --ok:#1e7a3c; --ok-bg:#e7f4ea; --near:#9a6a00; --near-bg:#fdf3d7; --bad:#a11c2e; --bad-bg:#fbe9ec;
+    --purple:#4c2a85; --purple-2:#6d3fc0; --gold:#b8862b; --gold-soft:#ede4f7;
+    --bg:#f5f1fb; --card:#ffffff; --ink:#2a1e3f; --muted:#6f6390; --line:#ddd0f2;
+    --ok:#1e7a3c; --ok-bg:#e7f4ea; --near:#9a6a00; --near-bg:#fdf3d7; --bad:#86198f; --bad-bg:#fae8fb;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:19px;line-height:1.75}
-  header{background:linear-gradient(135deg,var(--burgundy),var(--burgundy-2));color:#fff;
+  header{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;
     padding:28px 20px 22px;text-align:center;border-bottom:4px solid var(--gold)}
   header .brand{letter-spacing:3px;color:var(--gold-soft);font-size:15px}
   header h1{margin:6px 0 4px;font-size:30px}
-  header p{margin:0;color:#f0dcc8;font-size:17px}
+  header p{margin:0;color:#e6dbf7;font-size:17px}
   main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
   .progress{background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:16px 18px;margin-bottom:22px;position:sticky;top:10px;z-index:5;
-    box-shadow:0 4px 14px rgba(109,18,32,.08)}
+    box-shadow:0 4px 14px rgba(76,42,133,.08)}
   .progress .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
   .bar{height:14px;background:var(--gold-soft);border-radius:99px;margin-top:10px;overflow:hidden}
-  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--burgundy-2));
+  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--purple-2));
     border-radius:99px;transition:width .4s}
-  h2.section{color:var(--burgundy);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 16px}
+  h2.section{color:var(--purple);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 16px}
   .ex{background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:20px;margin-bottom:20px;box-shadow:0 3px 10px rgba(109,18,32,.05)}
+    padding:20px;margin-bottom:20px;box-shadow:0 3px 10px rgba(76,42,133,.05)}
   .ex.solved{border-color:var(--ok)}
-  .ex h3{margin:0 0 8px;font-size:22px;color:var(--burgundy)}
+  .ex h3{margin:0 0 8px;font-size:22px;color:var(--purple)}
   .ex h3 .tick{display:none;color:var(--ok)}
   .ex.solved h3 .tick{display:inline}
   .ex p{margin:6px 0 12px}
   code{background:var(--gold-soft);padding:1px 7px;border-radius:6px;font-size:17px;direction:ltr;unicode-bidi:embed}
   textarea{width:100%;min-height:130px;direction:ltr;text-align:left;
     font-family:Consolas,"Courier New",monospace;font-size:17px;line-height:1.6;
-    border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fffdf8;color:var(--ink)}
+    border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fcfaff;color:var(--ink)}
   textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-  button{font:inherit;font-weight:700;border-radius:11px;padding:9px 26px;cursor:pointer;border:1.5px solid var(--burgundy)}
-  .check{background:var(--burgundy);color:#fff}
-  .check:hover{background:var(--burgundy-2)}
-  .hintb{background:#fff;color:var(--burgundy)}
+  button{font:inherit;font-weight:700;border-radius:11px;padding:9px 26px;cursor:pointer;border:1.5px solid var(--purple)}
+  .check{background:var(--purple);color:#fff}
+  .check:hover{background:var(--purple-2)}
+  .hintb{background:#fff;color:var(--purple)}
   .hintb:hover{background:var(--gold-soft)}
   .feedback{display:none;margin-top:14px;border-radius:12px;padding:13px 16px;font-size:18px}
   .feedback.ok{display:block;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
@@ -59,7 +59,7 @@
 <header>
   <div class="brand">ATHEER LABS</div>
   <h1>معمل أثير Python: التصحيح الفوري للتمارين</h1>
-  <p>اكتبي الحل واضغطي «تحقق» لتصلك تغذية راجعة فورية دون إظهار الحل كاملًا</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#f3e5c3;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
+  <p>اكتبي الحل واضغطي «تحقق» لتصلك تغذية راجعة فورية دون إظهار الحل كاملًا</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#ede4f7;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
 </header>
 <main>
   <div class="progress">
