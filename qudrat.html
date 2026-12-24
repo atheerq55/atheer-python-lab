@@ -26,90 +26,331 @@ button.chip.on{background:#1e3a5f;color:#fff}
 #timer{font-weight:800;color:#6d1220;font-size:1.15rem}
 .topicbar{margin:8px 0}.topicbar .bar{margin-top:2px}
 footer{text-align:center;color:#5b6b82;padding:18px;font-size:.95rem}
-.hidden{display:none}.note{color:#5b6b82;font-size:.92rem}
+.hidden{display:none}.skillbtn{border:none;padding:2px 4px;font-weight:700;text-decoration:underline}.note{color:#5b6b82;font-size:.92rem}
 </style></head><body>
 <header><img src="data:image/jpeg;base64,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" alt="شعار ATHEER LABS"><h1>معمل القدرات الكمي</h1><p>ATHEER LABS — تدريب واختبار محاكاة بشرح خطوة بخطوة</p></header>
 <main>
 <section class="card"><div class="stats">
 <div class="stat"><b id="stars">0 ★</b>نجوم الإنجاز</div>
-<div class="stat"><b id="solved">0 / 40</b>أسئلة أتقنتها</div>
+<div class="stat"><b id="solved">0 / 1002</b>أسئلة أتقنتها</div>
 <div class="stat"><b id="best">—</b>أفضل نتيجة محاكاة</div>
+<div class="stat"><b id="levelStat">لم يُحدد</b>مستواك</div>
 </div>
-<div class="row" style="margin-top:12px"><span class="note">تقدمك محفوظ في متصفحك.</span><button id="reset" type="button">إعادة التقدم</button></div>
+<div class="row" style="margin-top:12px"><span class="note">بنك أصلي من 1002 سؤال بقوالب مهارية متنوعة، وتقدمك محفوظ في متصفحك.</span><button id="reset" type="button">إعادة التقدم</button></div>
 </section>
 
 <section class="card" id="home">
-<h2>اختر وضع التدريب</h2>
-<p>تدرّب حسب الموضوع مع تصحيح وشرح فوري، أو ادخل اختبار محاكاة مؤقتًا من 20 سؤالًا في 20 دقيقة.</p>
+<h2>ابدئي من مستواك</h2>
+<p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات، يعطيك مستواك وخطة بداية مبنية على مهاراتك.</p>
+<button class="gold" id="startLevel" type="button">اختبار تحديد المستوى</button>
+<button class="primary" id="adaptive" type="button">سؤال يناسب مستواي</button>
+
+<h2 style="margin-top:24px">دروس شرح قصيرة</h2>
+<p class="note">فكرة المهارة ومثال محلول وحيلة سريعة، ثم تدربي فورًا.</p>
+<select id="lessonSkill" style="font:inherit;padding:9px;border-radius:12px;border:1px solid #1e3a5f"></select>
+<div id="lessonBox" class="feedback no hidden"></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="lessonTrain" type="button">تدربي الآن على هذه المهارة</button></div>
+
+<h2 style="margin-top:24px">تمارين وتدريبات متنوعة</h2>
 <h3>التدريب حسب الموضوع</h3><div class="chips" id="topics"></div>
 <button class="primary" id="startTrain" type="button">ابدأ التدريب</button>
+<div class="chips" style="margin-top:16px">
+<button id="daily" type="button">تحدي اليوم (10 أسئلة)</button>
+<button id="speed" type="button">سباق سرعة مؤقت (10 في 5 دقائق)</button>
+<button id="weekly" type="button">واجب أسبوعي مختلط (30 سؤالًا)</button>
+<button id="reviewWrong" type="button">مراجعة أخطائي</button>
+</div>
 <h3 style="margin-top:22px">اختبار المحاكاة</h3>
-<p class="note">20 سؤالًا من كل الموضوعات، دون شرح أثناء الاختبار، ثم نتيجة وتحليل أداء حسب الموضوع ومراجعة كاملة.</p>
+<p class="note">20 سؤالًا من كل الموضوعات في 20 دقيقة، دون شرح أثناء الاختبار، ثم نتيجة وتحليل وتشخيص مهارات ومراجعة كاملة.</p>
 <button class="gold" id="startExam" type="button">ابدأ اختبار المحاكاة</button>
+
+<h2 style="margin-top:24px">خريطة مهاراتي</h2>
+<p class="note">إتقانك ودقتك في كل مهارة فرعية. اضغطي أي مهارة للتدرب عليها مباشرة.</p>
+<div id="diagnosis" class="feedback no" style="display:block"></div>
+<div id="skillMap"></div>
 </section>
 
 <section class="card hidden" id="quiz">
 <div class="row"><span class="qmeta" id="qmeta"></span><span id="timer"></span></div>
 <div class="bar"><i id="prog"></i></div>
 <p class="qtext" id="qtext"></p><div id="opts"></div>
+<div class="feedback" id="hintBox"></div>
 <div class="feedback" id="feedback"></div>
-<div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
+<div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button id="hintBtn" type="button">تلميح</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
 </section>
 
 <section class="card hidden" id="result"></section>
 </main>
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
 <script>
-const QUESTIONS=[{"id": 1, "topic": "حساب ونسب", "q": "ما قيمة 15% من 240؟", "options": ["24", "30", "36", "42"], "answer": 2, "explain": "نحوّل النسبة إلى كسر: 15% = 15/100. ثم 240 × 15/100 = 36."}, {"id": 2, "topic": "حساب ونسب", "q": "نسبة الأولاد إلى البنات في فصل 3 : 5، وعدد الطلاب 40. كم عدد البنات؟", "options": ["15", "20", "25", "30"], "answer": 2, "explain": "مجموع الأجزاء 3+5=8. قيمة الجزء 40÷8=5. عدد البنات 5×5=25."}, {"id": 3, "topic": "حساب ونسب", "q": "سعر سلعة 200 ريال وخُصم منه 25%. كم السعر بعد الخصم؟", "options": ["125 ريالًا", "150 ريالًا", "160 ريالًا", "175 ريالًا"], "answer": 1, "explain": "قيمة الخصم 200×25/100=50. السعر بعد الخصم 200−50=150 ريالًا."}, {"id": 4, "topic": "حساب ونسب", "q": "ما ناتج 3/4 + 1/6؟", "options": ["4/10", "9/12", "11/12", "5/6"], "answer": 2, "explain": "نوحد المقامات إلى 12: 3/4=9/12 و1/6=2/12. المجموع 11/12."}, {"id": 5, "topic": "حساب ونسب", "q": "قطعت سيارة 180 كم في 3 ساعات بسرعة ثابتة. كم سرعتها؟", "options": ["45 كم/س", "50 كم/س", "60 كم/س", "90 كم/س"], "answer": 2, "explain": "السرعة = المسافة ÷ الزمن = 180÷3=60 كم/س."}, {"id": 6, "topic": "حساب ونسب", "q": "زاد سعر من 80 إلى 100 ريال. ما نسبة الزيادة؟", "options": ["20%", "25%", "30%", "40%"], "answer": 1, "explain": "مقدار الزيادة 20. النسبة = 20÷80×100=25%."}, {"id": 7, "topic": "حساب ونسب", "q": "ما قيمة 2⁵ + 3²؟", "options": ["25", "36", "41", "64"], "answer": 2, "explain": "2⁵=32 و3²=9. المجموع 32+9=41."}, {"id": 8, "topic": "حساب ونسب", "q": "ينجز عامل عملًا في 6 أيام، وينجزه آخر في 3 أيام. كم يومًا يحتاجان معًا؟", "options": ["يوم واحد", "يومان", "3 أيام", "4 أيام ونصف"], "answer": 1, "explain": "معدلاهما 1/6 و1/3=2/6. المجموع 3/6=1/2 عمل في اليوم، فيحتاجان يومين."}, {"id": 9, "topic": "جبر ومعادلات", "q": "إذا كان 3س + 7 = 25، فما قيمة س؟", "options": ["4", "5", "6", "7"], "answer": 2, "explain": "نطرح 7 من الطرفين: 3س=18. نقسم على 3: س=6."}, {"id": 10, "topic": "جبر ومعادلات", "q": "ما القيمة الموجبة لـ س إذا كان س² − 9 = 0؟", "options": ["3", "6", "9", "81"], "answer": 0, "explain": "س²=9، فتكون س=3 أو س=−3. القيمة الموجبة 3."}, {"id": 11, "topic": "جبر ومعادلات", "q": "إذا كان س + ص = 10 و س − ص = 4، فما قيمة س؟", "options": ["3", "6", "7", "14"], "answer": 2, "explain": "بجمع المعادلتين: 2س=14، إذن س=7."}, {"id": 12, "topic": "جبر ومعادلات", "q": "ما ميل المستقيم المار بالنقطتين (2،3) و(6،11)؟", "options": ["1", "2", "3", "4"], "answer": 1, "explain": "الميل = فرق الصادات ÷ فرق السينات = (11−3)÷(6−2)=8÷4=2."}, {"id": 13, "topic": "جبر ومعادلات", "q": "حل المتباينة 2س − 5 > 9 هو:", "options": ["س > 2", "س > 7", "س < 7", "س > 14"], "answer": 1, "explain": "نضيف 5 للطرفين: 2س>14. نقسم على 2: س>7."}, {"id": 14, "topic": "جبر ومعادلات", "q": "ما ناتج فك (س + 3)(س − 2)؟", "options": ["س² + س − 6", "س² − س − 6", "س² + 5س − 6", "س² − 6"], "answer": 0, "explain": "نضرب حدًا بحد: س²−2س+3س−6 = س²+س−6."}, {"id": 15, "topic": "جبر ومعادلات", "q": "إذا كانت س = −2، فما قيمة س² − 3س؟", "options": ["−2", "2", "10", "−10"], "answer": 2, "explain": "س²=4 و−3س=−3×(−2)=+6. المجموع 4+6=10."}, {"id": 16, "topic": "جبر ومعادلات", "q": "إذا كانت د(س) = 2س² − 1، فما قيمة د(3)؟", "options": ["11", "17", "35", "5"], "answer": 1, "explain": "نعوض س=3: 2×9−1=18−1=17."}, {"id": 17, "topic": "هندسة", "q": "قياسا زاويتين في مثلث 50° و60°. ما قياس الزاوية الثالثة؟", "options": ["60°", "70°", "80°", "110°"], "answer": 1, "explain": "مجموع زوايا المثلث 180°. الثالثة 180−50−60=70°."}, {"id": 18, "topic": "هندسة", "q": "محيط مربع 36 سم. ما مساحته؟", "options": ["36 سم²", "72 سم²", "81 سم²", "144 سم²"], "answer": 2, "explain": "طول الضلع 36÷4=9 سم. المساحة 9×9=81 سم²."}, {"id": 19, "topic": "هندسة", "q": "دائرة نصف قطرها 7 سم. ما مساحتها تقريبًا؟ (ط ≈ 22/7)", "options": ["44 سم²", "77 سم²", "154 سم²", "308 سم²"], "answer": 2, "explain": "المساحة = ط نق² = 22/7×49=154 سم²."}, {"id": 20, "topic": "هندسة", "q": "مستطيل طوله 8 سم وعرضه 5 سم. ما محيطه؟", "options": ["13 سم", "26 سم", "40 سم", "80 سم"], "answer": 1, "explain": "المحيط = 2×(الطول+العرض)=2×13=26 سم."}, {"id": 21, "topic": "هندسة", "q": "مثلث قائم الزاوية طولا ضلعي القائمة 6 و8 سم. ما طول الوتر؟", "options": ["10 سم", "12 سم", "14 سم", "48 سم"], "answer": 0, "explain": "بنظرية فيثاغورس: الوتر²=36+64=100، فالوتر=10 سم."}, {"id": 22, "topic": "هندسة", "q": "زاويتان متكاملتان، قياس إحداهما 125°. ما قياس الأخرى؟", "options": ["35°", "45°", "55°", "65°"], "answer": 2, "explain": "المتكاملتان مجموعهما 180°. الأخرى 180−125=55°."}, {"id": 23, "topic": "هندسة", "q": "مكعب طول حرفه 3 سم. ما حجمه؟", "options": ["9 سم³", "18 سم³", "27 سم³", "54 سم³"], "answer": 2, "explain": "حجم المكعب = الحرف³ = 3³=27 سم³."}, {"id": 24, "topic": "هندسة", "q": "شبه منحرف قاعدتاه 6 و10 سم وارتفاعه 4 سم. ما مساحته؟", "options": ["24 سم²", "32 سم²", "40 سم²", "64 سم²"], "answer": 1, "explain": "المساحة = نصف مجموع القاعدتين × الارتفاع = 16/2×4=32 سم²."}, {"id": 25, "topic": "إحصاء واحتمال", "q": "ما المتوسط الحسابي للأعداد 4، 6، 8، 10، 12؟", "options": ["6", "7", "8", "9"], "answer": 2, "explain": "المجموع 40 وعدد القيم 5. المتوسط 40÷5=8."}, {"id": 26, "topic": "إحصاء واحتمال", "q": "ما وسيط الأعداد 3، 7، 5، 9، 11؟", "options": ["5", "7", "9", "11"], "answer": 1, "explain": "نرتبها: 3،5،7،9،11. القيمة الوسطى 7."}, {"id": 27, "topic": "إحصاء واحتمال", "q": "كيس فيه 3 كرات حمراء و5 زرقاء. ما احتمال سحب كرة حمراء؟", "options": ["3/5", "5/8", "3/8", "1/3"], "answer": 2, "explain": "الاحتمال = عدد الحمراء ÷ العدد الكلي = 3÷8=3/8."}, {"id": 28, "topic": "إحصاء واحتمال", "q": "ما منوال الأعداد 2، 3، 3، 5، 3، 7؟", "options": ["2", "3", "5", "7"], "answer": 1, "explain": "المنوال هو الأكثر تكرارًا، والعدد 3 تكرر ثلاث مرات."}, {"id": 29, "topic": "إحصاء واحتمال", "q": "عند رمي حجر نرد مرة واحدة، ما احتمال ظهور عدد زوجي؟", "options": ["1/6", "1/3", "1/2", "2/3"], "answer": 2, "explain": "الأعداد الزوجية 2،4،6 أي 3 من 6. الاحتمال 3/6=1/2."}, {"id": 30, "topic": "إحصاء واحتمال", "q": "ما مدى الأعداد 14، 9، 20، 7؟", "options": ["7", "11", "13", "20"], "answer": 2, "explain": "المدى = أكبر قيمة − أصغر قيمة = 20−7=13."}, {"id": 31, "topic": "مقارنة كميات", "q": "قارن: القيمة الأولى 3/5، والقيمة الثانية 5/8.", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "لا يمكن التحديد"], "answer": 1, "explain": "3/5=0.600 و5/8=0.625، فالقيمة الثانية أكبر."}, {"id": 32, "topic": "مقارنة كميات", "q": "قارن: القيمة الأولى √50، والقيمة الثانية 7.", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "لا يمكن التحديد"], "answer": 0, "explain": "7²=49 وهو أقل من 50، إذن √50 أكبر من 7."}, {"id": 33, "topic": "مقارنة كميات", "q": "قارن: القيمة الأولى 15% من 200، والقيمة الثانية 20% من 140.", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "لا يمكن التحديد"], "answer": 0, "explain": "الأولى 30 والثانية 28، فالقيمة الأولى أكبر."}, {"id": 34, "topic": "مقارنة كميات", "q": "إذا كانت س > 0، قارن: القيمة الأولى س²، والقيمة الثانية س.", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "لا يمكن التحديد"], "answer": 3, "explain": "إذا س=2 فالأولى أكبر، وإذا س=1/2 فالثانية أكبر. لا يمكن التحديد."}, {"id": 35, "topic": "مقارنة كميات", "q": "قارن: القيمة الأولى 2⁴، والقيمة الثانية 4².", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "لا يمكن التحديد"], "answer": 2, "explain": "2⁴=16 و4²=16، فالقيمتان متساويتان."}, {"id": 36, "topic": "متتابعات وأنماط", "q": "ما الحد التالي في المتتابعة: 3، 7، 11، 15، ...؟", "options": ["17", "18", "19", "20"], "answer": 2, "explain": "الفرق ثابت وهو 4. الحد التالي 15+4=19."}, {"id": 37, "topic": "متتابعات وأنماط", "q": "ما الحد التالي في المتتابعة: 2، 6، 18، 54، ...؟", "options": ["108", "162", "216", "72"], "answer": 1, "explain": "كل حد يُضرب في 3. الحد التالي 54×3=162."}, {"id": 38, "topic": "متتابعات وأنماط", "q": "ما الحد التالي في المتتابعة: 1، 4، 9، 16، 25، ...؟", "options": ["30", "32", "36", "49"], "answer": 2, "explain": "هذه مربعات الأعداد 1²،2²،3²... الحد التالي 6²=36."}, {"id": 39, "topic": "متتابعات وأنماط", "q": "ما الحد التالي في المتتابعة: 20، 17، 14، 11، ...؟", "options": ["9", "8", "7", "6"], "answer": 1, "explain": "ينقص كل حد 3 عن سابقه. الحد التالي 11−3=8."}, {"id": 40, "topic": "متتابعات وأنماط", "q": "ما الحد التالي في المتتابعة: 1، 1، 2، 3، 5، 8، ...؟", "options": ["10", "11", "13", "16"], "answer": 2, "explain": "كل حد مجموع الحدين قبله: 5+8=13."}];
+/*GEN*/
+function fmt(n){if(typeof n==='string')return n;let r=Math.round(n*100)/100;return String(r)}
+function mk(topic,skill,level,q,correct,distractors,explain,hint,suffix){
+ suffix=suffix||'';let opts=[fmt(correct)+suffix,...distractors.map(d=>fmt(d)+suffix)];
+ // ensure uniqueness
+ let seen=new Set();opts=opts.map((o,i)=>{let v=o,k=1;while(seen.has(v)){v=fmt(parseFloat(o)+k)+suffix;k++}seen.add(v);return v});
+ let pos=(q.length+skill.length)%4;let c=opts.shift();opts.splice(pos,0,c);
+ return{topic,skill,level,q,options:opts,answer:pos,explain,hint}}
+const LEVELS=['سهل','متوسط','صعب'];
+function buildBank(){
+ const bank=[];const T={};
+ const add=(topic,fn)=>{(T[topic]=T[topic]||[]).push(fn)};
+ // حساب ونسب
+ add('حساب ونسب',i=>{let p=[10,15,20,25,30,35,40,45,50,60,75,80][i],n=120+40*i,a=p*n/100;return mk('حساب ونسب','النسب المئوية',LEVELS[i%3],`ما قيمة ${p}% من ${n}؟`,a,[a*0.8,a*1.2,a+10],`نحوّل النسبة: ${n} × ${p}/100 = ${fmt(a)}.`,`احسب 10% من ${n} أولًا ثم ابنِ عليها.`)});
+ add('حساب ونسب',i=>{let price=200+50*i,d=[10,20,25,30,40,50,15,35,45,60,5,55][i],a=price*(100-d)/100;return mk('حساب ونسب','الخصم',LEVELS[i%3],`سعر سلعة ${price} ريال وخُصم منه ${d}%. كم السعر بعد الخصم؟`,a,[price*d/100,a+20,a-20],`ندفع ${100-d}% من السعر: ${price} × ${100-d}/100 = ${fmt(a)} ريالًا.`,`السعر بعد الخصم = السعر × (100 − نسبة الخصم)%.`,' ريالًا')});
+ add('حساب ونسب',i=>{let x=2+i%5,y=3+i%4,unit=6+i,total=(x+y)*unit,a=x*unit;return mk('حساب ونسب','النسبة والتناسب',LEVELS[i%3],`قُسّم مبلغ ${total} ريالًا بين شخصين بنسبة ${x} : ${y}. كم نصيب الأول؟`,a,[y*unit,total/2,a+unit],`مجموع الأجزاء ${x+y}، وقيمة الجزء ${total}÷${x+y}=${unit}. نصيب الأول ${x}×${unit}=${a} ريالًا.`,`اجمع أجزاء النسبة أولًا.`,' ريالًا')});
+ add('حساب ونسب',i=>{let d1=3+i%4,d2=4+i%5,n1=1+i%2,n2=1+(i+1)%2;let num=n1*d2+n2*d1,den=d1*d2;let g=(a,b)=>b?g(b,a%b):a;let gg=g(num,den);let ans=`${num/gg}/${den/gg}`;return mk('حساب ونسب','الكسور',LEVELS[i%3],`ما ناتج ${n1}/${d1} + ${n2}/${d2}؟`,ans,[`${n1+n2}/${d1+d2}`,`${num}/${den+1}`,`${num+1}/${den}`],`نوحد المقامات إلى ${den}: ${n1*d2}/${den} + ${n2*d1}/${den} = ${num}/${den} = ${ans}.`,`المقام المشترك ${den}.`)});
+ add('حساب ونسب',i=>{let v=40+10*i,t=2+(i%4),d=v*t;return mk('حساب ونسب','السرعة والمسافة',LEVELS[i%3],`قطعت سيارة ${d} كم في ${t} ساعات بسرعة ثابتة. كم سرعتها؟`,v,[v-10,v+10,d/2],`السرعة = المسافة ÷ الزمن = ${d} ÷ ${t} = ${v} كم/س.`,`السرعة = المسافة ÷ الزمن.`,' كم/س')});
+ add('حساب ونسب',i=>{let old=80+20*i,p=[10,20,25,50,5,15,30,40,60,75,12.5,37.5][i],nw=old*(100+p)/100;return mk('حساب ونسب','نسبة الزيادة والانخفاض',LEVELS[i%3],`زاد سعر من ${old} إلى ${fmt(nw)} ريال. ما نسبة الزيادة؟`,p+'%',[(p+5)+'%',(p-5>0?p-5:p+10)+'%',(p*2)+'%'],`الزيادة ${fmt(nw-old)}، ونسبتها من الأصلي ${fmt(nw-old)}÷${old}×100=${fmt(p)}%.`,`النسبة تُحسب من القيمة الأصلية ${old}.`)});
+ add('حساب ونسب',i=>{let a=2+i%3,e=3+i%3,b=2+(i+1)%4;let val=Math.pow(a,e)+b*b;return mk('حساب ونسب','الأسس والجذور',LEVELS[i%3],`ما قيمة ${a}^${e} + ${b}²؟`,val,[val-8,val+10,a*e+b*2],`${a}^${e}=${Math.pow(a,e)} و${b}²=${b*b}. المجموع ${val}.`,`احسب كل قوة على حدة.`)});
+ add('حساب ونسب',i=>{let pairs=[[6,3],[4,12],[8,8],[5,20],[10,15],[12,4],[9,18],[7,7],[6,12],[20,5],[15,10],[8,24]][i];let a=pairs[0]*pairs[1]/(pairs[0]+pairs[1]);return mk('حساب ونسب','معدلات العمل',LEVELS[(i+1)%3],`ينجز عامل عملًا في ${pairs[0]} أيام وآخر في ${pairs[1]} أيام. كم يومًا يحتاجان معًا؟`,fmt(a),[fmt(a+1),fmt(Math.min(...pairs)),fmt(a+2)],`مجموع المعدلين 1/${pairs[0]}+1/${pairs[1]}، والزمن معًا = (${pairs[0]}×${pairs[1]})÷(${pairs[0]}+${pairs[1]})=${fmt(a)} يوم.`,`اجمع المعدلات لا الأزمنة.`,' يوم')});
+ add('حساب ونسب',i=>{let w1=4+i,d1=12,w2=6+i;let a=w1*d1/w2;return mk('حساب ونسب','التناسب العكسي',LEVELS[i%3],`إذا كان ${w1} عمال ينجزون عملًا في ${d1} يومًا، فكم يومًا يحتاج ${w2} عمال بالمعدل نفسه؟`,fmt(a),[fmt(a+2),fmt(d1+2),fmt(a-1)],`حاصل العمال×الأيام ثابت: ${w1}×${d1}=${w1*d1}. الأيام=${w1*d1}÷${w2}=${fmt(a)}.`,`عمال أكثر يعني أيامًا أقل.`,' يومًا')});
+ add('حساب ونسب',i=>{let unit=3+i,n1=3+i%4,n2=7+i%5;return mk('حساب ونسب','التناسب الطردي',LEVELS[i%3],`اشترت طالبة ${n1} دفاتر بـ${unit*n1} ريالًا. كم تدفع مقابل ${n2} دفاتر بالسعر نفسه؟`,unit*n2,[unit*n2-6,unit*n2+6,unit*(n2+2)],`سعر الدفتر ${unit*n1}÷${n1}=${unit} ريالات. سعر ${n2} دفاتر=${n2}×${unit}=${unit*n2} ريالًا.`,`أوجد سعر الواحد أولًا.`,' ريالًا')});
+ add('حساب ونسب',i=>{let d=7+i%5,n=d*(20+i)+(i% d);let r=n%d;return mk('حساب ونسب','باقي القسمة',LEVELS[i%3],`باقي قسمة ${n} على ${d} هو:`,r,[(r+1)%d,(r+2)%d,(r+3)%d],`${d}×${Math.floor(n/d)}=${d*Math.floor(n/d)}، والباقي ${n}−${d*Math.floor(n/d)}=${r}.`,`ابحث عن أكبر مضاعف للعدد ${d} لا يتجاوز ${n}.`)});
+ add('حساب ونسب',i=>{let price=400+100*i,d1=10+5*(i%4),d2=10;let a=price*(100-d1)/100*0.9;return mk('حساب ونسب','الخصم المتتابع',LEVELS[2],`خُصم ${d1}% من سعر ${price} ريال ثم خُصم 10% إضافية على السعر الجديد. كم السعر النهائي؟`,fmt(a),[fmt(price*(100-d1-10)/100),fmt(a+40),fmt(a-40)],`بعد الأول: ${price}×${100-d1}/100=${fmt(price*(100-d1)/100)}. بعد الثاني ×0.9 = ${fmt(a)} ريالًا.`,`الخصمان لا يُجمعان؛ طبّقهما بالترتيب.`,' ريالًا')});
+ add('حساب ونسب',i=>{let a=2+i,b=3+i,c=4+i;let x=b*c/a;return mk('حساب ونسب','النسبة والتناسب',LEVELS[i%3],`إذا كانت س/${a} = ${c}/${b}، فما قيمة س؟`,fmt(x),[fmt(x+2),fmt(a*c/b-2),fmt(c)],`بالضرب التبادلي: س×${b}=${a}×${c}، فتكون س=${a*c}÷${b}=${fmt(x)}.`,`استخدم الضرب التبادلي.`)});
+ add('حساب ونسب',i=>{let principal=1000*(i+1),rate=2+i%5,years=2+i%3;let a=principal*rate*years/100;return mk('حساب ونسب','النسب المئوية',LEVELS[i%3],`ربح بسيط نسبته ${rate}% سنويًا على مبلغ ${principal} ريال لمدة ${years} سنوات. كم الربح؟`,a,[a/years,a+principal/10,a*2],`الربح=المبلغ×النسبة×السنوات÷100=${principal}×${rate}×${years}÷100=${a} ريالًا.`,`اضرب المبلغ في النسبة في عدد السنوات.`,' ريالًا')});
+ // جبر
+ add('جبر ومعادلات',i=>{let x=3+i,a=2+i%4,b=5+i;return mk('جبر ومعادلات','المعادلات الخطية',LEVELS[i%3],`إذا كان ${a}س + ${b} = ${a*x+b}، فما قيمة س؟`,x,[x-1,x+1,x+2],`نطرح ${b}: ${a}س=${a*x}. نقسم على ${a}: س=${x}.`,`اعزل حد س أولًا.`)});
+ add('جبر ومعادلات',i=>{let r1=2+i,r2=4+i;if(r1===r2)r2++;return mk('جبر ومعادلات','المعادلات التربيعية',LEVELS[i%3],`حلّا المعادلة س² − ${r1+r2}س + ${r1*r2} = 0 هما:`,`${r1} و${r2}`,[`1 و${r1*r2}`,`−${r1} و−${r2}`,`${r1+r2} و${r1*r2}`],`نحلل: (س−${r1})(س−${r2})=0، فالحلان ${r1} و${r2}.`,`عددان حاصل ضربهما ${r1*r2} ومجموعهما ${r1+r2}.`)});
+ add('جبر ومعادلات',i=>{let x=5+i,y=2+i%4;return mk('جبر ومعادلات','أنظمة المعادلات',LEVELS[i%3],`إذا كان س + ص = ${x+y} و س − ص = ${x-y}، فما قيمة س؟`,x,[y,x+2,x-2],`بجمع المعادلتين: 2س=${2*x}، إذن س=${x}.`,`اجمع المعادلتين لحذف ص.`)});
+ add('جبر ومعادلات',i=>{let m=2+i%5,x1=1+i%3,y1=2+i;let x2=x1+2,y2=y1+2*m;return mk('جبر ومعادلات','الميل ومعادلة المستقيم',LEVELS[i%3],`ما ميل المستقيم المار بالنقطتين (${x1}،${y1}) و(${x2}،${y2})؟`,m,[m+1,m-1,2*m],`الميل=فرق الصادات÷فرق السينات=(${y2}−${y1})÷(${x2}−${x1})=${2*m}÷2=${m}.`,`الميل = التغير الرأسي ÷ التغير الأفقي.`)});
+ add('جبر ومعادلات',i=>{let a=2+i%3,b=3+i,c=a*(4+i)+b;let x=(c-b)/a;return mk('جبر ومعادلات','المتباينات',LEVELS[i%3],`حل المتباينة ${a}س + ${b} > ${c} هو:`,`س > ${x}`,[`س < ${x}`,`س > ${x+2}`,`س > ${c}`],`نطرح ${b}: ${a}س>${c-b}. نقسم على ${a}: س>${x}.`,`عاملها كمعادلة مع بقاء الاتجاه.`)});
+ add('جبر ومعادلات',i=>{let k=2+i;return mk('جبر ومعادلات','المتطابقات وفك الأقواس',LEVELS[i%3],`ما ناتج (س + ${k})²؟`,`س² + ${2*k}س + ${k*k}`,[`س² + ${k*k}`,`س² + ${k}س + ${k*k}`,`س² − ${2*k}س + ${k*k}`],`مربع المجموع: س²+2×س×${k}+${k}²=س²+${2*k}س+${k*k}.`,`لا تنسَ الحد الأوسط.`)});
+ add('جبر ومعادلات',i=>{let x=-(2+i%4),a=2+i%3;let v=a*x*x-x;return mk('جبر ومعادلات','التعويض والدوال',LEVELS[i%3],`إذا كانت س = ${x}، فما قيمة ${a}س² − س؟`,v,[v-4,v+6,a*x-x],`س²=${x*x}، فيكون ${a}×${x*x}−(${x})=${a*x*x}+${-x}=${v}.`,`انتبه لإشارة س السالبة.`)});
+ add('جبر ومعادلات',i=>{let a=2+i%4,b=1+i,x=2+i%5;let v=a*x*x-b;return mk('جبر ومعادلات','التعويض والدوال',LEVELS[i%3],`إذا كانت د(س) = ${a}س² − ${b}، فما قيمة د(${x})؟`,v,[v+4,v-4,a*x-b],`نعوض س=${x}: ${a}×${x*x}−${b}=${v}.`,`عوّض ${x} مكان كل س.`)});
+ add('جبر ومعادلات',i=>{let k=3+i;return mk('جبر ومعادلات','التحليل',LEVELS[i%3],`تحليل س² − ${k*k} هو:`,`(س − ${k})(س + ${k})`,[`(س − ${k})²`,`س(س − ${k*k})`,`(س − ${k*k})(س + 1)`],`فرق بين مربعين: س²−${k}²=(س−${k})(س+${k}).`,`${k*k} هي مربع ${k}.`)});
+ add('جبر ومعادلات',i=>{let base=2+i%3,e1=3+i,e2=2+(i+1)%3,e3=2;let exp=e1+e2-e3;return mk('جبر ومعادلات','الأسس والجذور',LEVELS[i%3],`ما قيمة ${base}^${e1} × ${base}^${e2} ÷ ${base}^${e3}؟`,Math.pow(base,exp),[Math.pow(base,exp+1),Math.pow(base,exp-1),base*exp],`نجمع الأسس ونطرح: ${e1}+${e2}−${e3}=${exp}، و${base}^${exp}=${Math.pow(base,exp)}.`,`الأساسات متساوية فتعامل مع الأسس.`)});
+ add('جبر ومعادلات',i=>{let a=3+i,d=2+i%5,n=8+i%5;let v=a+(n-1)*d;return mk('جبر ومعادلات','المتتابعات الحسابية',LEVELS[i%3],`الحد رقم ${n} في متتابعة حسابية حدها الأول ${a} وفرقها ${d} هو:`,v,[v+d,v-d,a+n*d],`الحد النوني=${a}+(${n}−1)×${d}=${a}+${(n-1)*d}=${v}.`,`عدد الخطوات ${n-1} لا ${n}.`)});
+ add('جبر ومعادلات',i=>{let c=2+i,k=3+i;return mk('جبر ومعادلات','القيمة المطلقة',LEVELS[i%3],`حل المعادلة |س − ${c}| = ${k} هو:`,`${c+k} أو ${c-k}`,[`${c+k} فقط`,`${k-c} أو ${c+k}`,`${c-k} فقط`],`إما س−${c}=${k} فيكون س=${c+k}، أو س−${c}=−${k} فيكون س=${c-k}.`,`للقيمة المطلقة حالتان.`)});
+ add('جبر ومعادلات',i=>{let x1=2*i,y1=3+i,x2=2*i+6,y2=3+i+8;return mk('جبر ومعادلات','الميل ومعادلة المستقيم',LEVELS[i%3],`ما نقطة منتصف القطعة بين (${x1}،${y1}) و(${x2}،${y2})؟`,`(${(x1+x2)/2}،${(y1+y2)/2})`,[`(${x1+x2}،${y1+y2})`,`(${(x2-x1)/2}،${(y2-y1)/2})`,`(${x2}،${y2})`],`المنتصف متوسط الإحداثيات: ((${x1}+${x2})/2،(${y1}+${y2})/2)=(${(x1+x2)/2}،${(y1+y2)/2}).`,`خذ متوسط السينات ومتوسط الصادات.`)});
+ add('جبر ومعادلات',i=>{let m=2+i%4,x=1+i%3,y=m*x+2;return mk('جبر ومعادلات','الميل ومعادلة المستقيم',LEVELS[i%3],`معادلة مستقيم ميله ${m} ويمر بالنقطة (${x}،${y}) هي:`,`ص = ${m}س + 2`,[`ص = ${m}س + ${y}`,`ص = ${m}س − 2`,`ص = س + ${m}`],`ص=${m}س+ب، وبالتعويض ${y}=${m}×${x}+ب فيكون ب=2.`,`عوّض بالنقطة لإيجاد ب.`)});
+ // هندسة
+ add('هندسة',i=>{let a=30+5*i,b=40+3*i;let c=180-a-b;return mk('هندسة','الزوايا والمثلثات',LEVELS[i%3],`قياسا زاويتين في مثلث ${a}° و${b}°. ما قياس الزاوية الثالثة؟`,c+'°',[(c+10)+'°',(c-10)+'°',(a+b)+'°'],`مجموع زوايا المثلث 180°: 180−${a}−${b}=${c}°.`,`اطرح من 180.`)});
+ add('هندسة',i=>{let s=4+i;return mk('هندسة','المساحات والمحيطات',LEVELS[i%3],`محيط مربع ${4*s} سم. ما مساحته؟`,(s*s)+' سم²',[(4*s)+' سم²',(s*s+10)+' سم²',(2*s*s)+' سم²'],`الضلع=${4*s}÷4=${s} سم. المساحة=${s}×${s}=${s*s} سم².`,`أوجد الضلع من المحيط أولًا.`)});
+ add('هندسة',i=>{let r=3+i;let a=Math.round(3.14*r*r*100)/100;return mk('هندسة','الدوائر',LEVELS[i%3],`دائرة نصف قطرها ${r} سم. ما مساحتها تقريبًا؟ (ط≈3.14)`,fmt(a)+' سم²',[fmt(2*3.14*r)+' سم²',fmt(a+20)+' سم²',fmt(3.14*r)+' سم²'],`المساحة=ط نق²=3.14×${r*r}=${fmt(a)} سم².`,`المساحة تستخدم نق².`)});
+ add('هندسة',i=>{let l=6+i,w=3+i%5;return mk('هندسة','المساحات والمحيطات',LEVELS[i%3],`مستطيل طوله ${l} سم وعرضه ${w} سم. ما محيطه؟`,(2*(l+w))+' سم',[(l+w)+' سم',(l*w)+' سم',(2*l+w)+' سم'],`المحيط=2×(${l}+${w})=${2*(l+w)} سم.`,`المحيط ضعف مجموع الطول والعرض.`)});
+ add('هندسة',i=>{let triples=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[7,24,25],[12,16,20],[10,24,26],[15,20,25],[9,40,41],[12,35,37],[20,21,29]][i];return mk('هندسة','الزوايا والمثلثات',LEVELS[i%3],`مثلث قائم طولا ضلعي القائمة ${triples[0]} و${triples[1]} سم. ما طول الوتر؟`,triples[2]+' سم',[(triples[0]+triples[1])+' سم',(triples[2]+2)+' سم',(triples[2]-2)+' سم'],`بنظرية فيثاغورس: الوتر²=${triples[0]}²+${triples[1]}²=${triples[0]**2+triples[1]**2}، فالوتر=${triples[2]} سم.`,`اجمع مربعي الضلعين ثم خذ الجذر.`)});
+ add('هندسة',i=>{let a=15+4*i;let total=i%2?90:180;let name=i%2?'متتامتان':'متكاملتان';let b=total-a;if(b<=0){a=30;b=total-a}return mk('هندسة','الزوايا والمثلثات',LEVELS[i%3],`زاويتان ${name}، قياس إحداهما ${a}°. ما قياس الأخرى؟`,b+'°',[(b+10)+'°',(b-10>0?b-10:b+20)+'°',(180-a)+'°'],`${name} مجموعهما ${total}°: ${total}−${a}=${b}°.`,`${name} يعني المجموع ${total}.`)});
+ add('هندسة',i=>{let s=2+i;return mk('هندسة','الحجوم',LEVELS[i%3],`مكعب طول حرفه ${s} سم. ما حجمه؟`,(s**3)+' سم³',[(s*s)+' سم³',(6*s*s)+' سم³',(s**3+10)+' سم³'],`حجم المكعب=الحرف³=${s}³=${s**3} سم³.`,`الحجم مكعب الحرف.`)});
+ add('هندسة',i=>{let b1=5+i,b2=9+i,h=4+2*(i%4);let a=(b1+b2)/2*h;return mk('هندسة','المساحات والمحيطات',LEVELS[i%3],`شبه منحرف قاعدتاه ${b1} و${b2} سم وارتفاعه ${h} سم. ما مساحته؟`,fmt(a)+' سم²',[fmt(a*2)+' سم²',fmt(a+8)+' سم²',fmt(b1*h)+' سم²'],`المساحة=½×(${b1}+${b2})×${h}=${fmt(a)} سم².`,`نصف مجموع القاعدتين × الارتفاع.`)});
+ add('هندسة',i=>{let n=5+i;let sum=(n-2)*180;return mk('هندسة','الزوايا والمثلثات',LEVELS[i%3],`مجموع الزوايا الداخلية لمضلع عدد أضلاعه ${n} هو:`,sum+'°',[(sum+180)+'°',(sum-180)+'°',(n*180)+'°'],`المجموع=(${n}−2)×180=${sum}°.`,`استخدم (ن−2)×180.`)});
+ add('هندسة',i=>{let p=15+5*i;let a=p*3/2;return mk('هندسة','التشابه',LEVELS[i%3],`مثلثان متشابهان بنسبة تشابه 2:3، ومحيط الأصغر ${p} سم. ما محيط الأكبر؟`,fmt(a)+' سم',[fmt(p*2)+' سم',fmt(p*2/3)+' سم',fmt(a+10)+' سم'],`المحيط يتبع نسبة التشابه: ${p}×3/2=${fmt(a)} سم.`,`المحيط طول فيتبع النسبة لا مربعها.`)});
+ add('هندسة',i=>{let r=4+i,ang=[90,180,60,120][i%4];let a=Math.round(3.14*r*r*ang/360*100)/100;return mk('هندسة','الدوائر',LEVELS[i%3],`قطاع دائري نصف قطره ${r} سم وزاويته ${ang}°. ما مساحته تقريبًا؟ (ط≈3.14)`,fmt(a)+' سم²',[fmt(3.14*r*r)+' سم²',fmt(a*2)+' سم²',fmt(2*3.14*r)+' سم²'],`مساحة القطاع=(${ang}/360)×ط×${r}²=${fmt(a)} سم².`,`نسبة الزاوية إلى 360 من مساحة الدائرة.`)});
+ add('هندسة',i=>{let b=6+i,h=4+i%5;return mk('هندسة','المساحات والمحيطات',LEVELS[i%3],`متوازي أضلاع قاعدته ${b} سم وارتفاعه ${h} سم. ما مساحته؟`,(b*h)+' سم²',[(b*h/2)+' سم²',(2*(b+h))+' سم²',(b+h)+' سم²'],`مساحة متوازي الأضلاع=القاعدة×الارتفاع=${b}×${h}=${b*h} سم².`,`لا تقسم على 2 كما في المثلث.`)});
+ add('هندسة',i=>{let d1=6+2*i,d2=8+2*(i%4);return mk('هندسة','المساحات والمحيطات',LEVELS[i%3],`معين قطراه ${d1} و${d2} سم. ما مساحته؟`,fmt(d1*d2/2)+' سم²',[fmt(d1*d2)+' سم²',fmt(d1+d2)+' سم²',fmt(d1*d2/2+6)+' سم²'],`مساحة المعين=½×حاصل ضرب القطرين=½×${d1}×${d2}=${fmt(d1*d2/2)} سم².`,`نصف حاصل ضرب القطرين.`)});
+ add('هندسة',i=>{let r=2+i%5,h=5+i;let v=Math.round(3.14*r*r*h*100)/100;return mk('هندسة','الحجوم',LEVELS[i%3],`أسطوانة نصف قطر قاعدتها ${r} سم وارتفاعها ${h} سم. ما حجمها تقريبًا؟ (ط≈3.14)`,fmt(v)+' سم³',[fmt(3.14*r*h)+' سم³',fmt(v/2)+' سم³',fmt(v+50)+' سم³'],`الحجم=ط نق² ع=3.14×${r*r}×${h}=${fmt(v)} سم³.`,`مساحة القاعدة × الارتفاع.`)});
+ // إحصاء
+ add('إحصاء واحتمال',i=>{let vals=[4+i,6+i,8+i,10+i,12+i];let mean=8+i;return mk('إحصاء واحتمال','المتوسطات',LEVELS[i%3],`ما المتوسط الحسابي للأعداد ${vals.join('، ')}؟`,mean,[mean-1,mean+1,vals.reduce((a,b)=>a+b,0)],`المجموع ${vals.reduce((a,b)=>a+b,0)} على 5 أعداد = ${mean}.`,`اجمع ثم اقسم على العدد.`)});
+ add('إحصاء واحتمال',i=>{let vals=[3+i,9+i,5+i,7+i,11+i];return mk('إحصاء واحتمال','الوسيط والمنوال',LEVELS[i%3],`ما وسيط الأعداد ${vals.join('، ')}؟`,7+i,[5+i,9+i,11+i],`بعد الترتيب تكون القيمة الوسطى ${7+i}.`,`رتّب الأعداد أولًا.`)});
+ add('إحصاء واحتمال',i=>{let r=2+i,b=3+i;let g=(a,c)=>c?g(c,a%c):a;let gg=g(r,r+b);return mk('إحصاء واحتمال','الاحتمال',LEVELS[i%3],`كيس فيه ${r} كرات حمراء و${b} زرقاء. ما احتمال سحب حمراء؟`,`${r/gg}/${(r+b)/gg}`,[`${b}/${r+b}`,`${r}/${b}`,`1/${r}`],`الاحتمال=عدد الحمراء÷المجموع=${r}/${r+b}=${r/gg}/${(r+b)/gg}.`,`المقام هو العدد الكلي.`)});
+ add('إحصاء واحتمال',i=>{let n=6+i;return mk('إحصاء واحتمال','الاحتمال',LEVELS[i%3],`قرص دوّار مقسم إلى ${n} قطاعات متساوية مرقمة من 1 إلى ${n}. ما احتمال ألا يقف المؤشر على الرقم 1؟`,`${n-1}/${n}`,[`1/${n}`,`1/2`,`${n-1}/${n+1}`],`القطاعات غير 1 عددها ${n-1} من ${n}، فالاحتمال ${n-1}/${n}.`,`استخدم الاحتمال المكمل.`)});
+ add('إحصاء واحتمال',i=>{let scores=[70+i,80+i,60+i];let target=75+i;let need=target*4-scores.reduce((a,b)=>a+b,0);return mk('إحصاء واحتمال','المتوسطات',LEVELS[i%3],`درجات طالبة ${scores.join('، ')} وتريد متوسط ${target} في 4 اختبارات. كم تحتاج في الرابع؟`,need,[need-5,need+5,target],`المجموع المطلوب ${target}×4=${target*4}. الحالي ${scores.reduce((a,b)=>a+b,0)}، فتحتاج ${need}.`,`احسب المجموع الكلي المطلوب.`)});
+ add('إحصاء واحتمال',i=>{let t=4+i;let cnt=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b>t)cnt++;let g=(a,c)=>c?g(c,a%c):a;let gg=g(cnt,36);return mk('إحصاء واحتمال','الاحتمال',LEVELS[i%3],`عند رمي حجري نرد، ما احتمال أن يكون مجموع العددين أكبر من ${t}؟`,`${cnt/gg}/${36/gg}`,[`1/6`,`${t}/36`,`1/2`],`عدد النواتج التي مجموعها أكبر من ${t} هو ${cnt} من 36، فالاحتمال ${cnt}/36=${cnt/gg}/${36/gg}.`,`عدّ أزواج النواتج المناسبة من 36.`)});
+ add('إحصاء واحتمال',i=>{let n=3+i;let f=1;for(let k=2;k<=n;k++)f*=k;return mk('إحصاء واحتمال','التباديل والتوافيق',LEVELS[i%3],`كم عدد طرق ترتيب ${n} كتب مختلفة على رف؟`,f,[n*n,f/2,n*2],`عدد الترتيبات=${n}! = ${f}.`,`اضرب الأعداد من ${n} نزولًا إلى 1.`)});
+ add('إحصاء واحتمال',i=>{let n=5+i;let c=n*(n-1)/2;return mk('إحصاء واحتمال','التباديل والتوافيق',LEVELS[i%3],`كم عدد طرق اختيار طالبتين من ${n} طالبات دون اعتبار الترتيب؟`,c,[n*(n-1),n*2,c+5],`الاختيارات=(${n}×${n-1})÷2=${c} لأن الترتيب لا يهم.`,`اقسم على 2.`)});
+ add('إحصاء واحتمال',i=>{let r=3+i%4,b=2+i%3;let num=r*(r-1),den=(r+b)*(r+b-1);let g=(a,c)=>c?g(c,a%c):a;let gg=g(num,den);return mk('إحصاء واحتمال','الاحتمال',LEVELS[2],`سُحبت كرتان دون إرجاع من كيس فيه ${r} حمراء و${b} زرقاء. احتمال أن تكونا حمراوين هو:`,`${num/gg}/${den/gg}`,[`${r}/${r+b}`,`${num}/${den+2}`,`1/${r}`],`الأولى ${r}/${r+b} والثانية ${r-1}/${r+b-1}. حاصل ضربهما ${num}/${den}=${num/gg}/${den/gg}.`,`دون إرجاع يتغير العدد.`)});
+ add('إحصاء واحتمال',i=>{let m=3+i;let vals=[m,7+i,m,9+i,7+i,m];return mk('إحصاء واحتمال','الوسيط والمنوال',LEVELS[i%3],`ما منوال الأعداد ${vals.join('، ')}؟`,m,[7+i,9+i,m+2],`العدد ${m} تكرر ثلاث مرات وهو الأكثر تكرارًا.`,`المنوال الأكثر تكرارًا.`)});
+ add('إحصاء واحتمال',i=>{let vals=[14+i,9+i,20+i,7+i];return mk('إحصاء واحتمال','المدى والانحراف',LEVELS[i%3],`ما مدى الأعداد ${vals.join('، ')}؟`,13,[7,20,11],`المدى=أكبر قيمة−أصغر قيمة=${20+i}−${7+i}=13.`,`اطرح الأصغر من الأكبر.`)});
+ add('إحصاء واحتمال',i=>{let a=60+5*i,b=80+2*i;let mean=(2*a+3*b)/5;return mk('إحصاء واحتمال','المتوسطات',LEVELS[i%3],`طالبة درجتها ${a} في اختبارين و${b} في ثلاثة اختبارات. ما متوسط درجاتها الخمس؟`,fmt(mean),[fmt((a+b)/2),fmt(mean+4),fmt(mean-4)],`المجموع=2×${a}+3×${b}=${2*a+3*b}. المتوسط=${2*a+3*b}÷5=${fmt(mean)}.`,`راعِ تكرار كل درجة.`)});
+ add('إحصاء واحتمال',i=>{let p=(5+i)/10;return mk('إحصاء واحتمال','الاحتمال',LEVELS[i%3],`إذا كان احتمال نجاح طالبة ${fmt(p)}، فاحتمال عدم نجاحها هو:`,fmt(1-p),[fmt(p),fmt(1-p+0.1),fmt(p+0.5)],`احتمال الحدث ومكمله مجموعهما 1: 1−${fmt(p)}=${fmt(1-p)}.`,`المكمل = 1 − الاحتمال.`)});
+ add('إحصاء واحتمال',i=>{let vals=[4+i,8+i,6+i,10+i];return mk('إحصاء واحتمال','الوسيط والمنوال',LEVELS[i%3],`ما وسيط الأعداد ${vals.join('، ')}؟`,7+i,[6+i,8+i,14+2*i],`بعد الترتيب: ${4+i}،${6+i}،${8+i}،${10+i}. الوسيط متوسط الوسطيين=(${6+i}+${8+i})÷2=${7+i}.`,`عدد القيم زوجي.`)});
+ // مقارنة
+ const compOpts=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','لا يمكن التحديد'];
+ const addComp=(skill,fn)=>add('مقارنة كميات',i=>{let r=fn(i);return{topic:'مقارنة كميات',skill,level:LEVELS[i%3],q:r.q,options:compOpts.slice(),answer:r.a,explain:r.e,hint:r.h}});
+ addComp('مقارنة الكسور',i=>{let a=3+i,b=a+2,c=4+i,d=c+3;let v1=a/b,v2=c/d;return{q:`قارن: القيمة الأولى ${a}/${b}، والقيمة الثانية ${c}/${d}.`,a:v1>v2?0:v1<v2?1:2,e:`${a}/${b}≈${v1.toFixed(3)} و${c}/${d}≈${v2.toFixed(3)}، ف${v1>v2?'الأولى':'الثانية'} أكبر.`,h:'حوّل الكسرين إلى عشري.'}});
+ addComp('مقارنة الجذور',i=>{let n=20+7*i;let k=Math.floor(Math.sqrt(n));return{q:`قارن: القيمة الأولى √${n}، والقيمة الثانية ${k}.`,a:0,e:`${k}²=${k*k} وهو أقل من ${n}، إذن √${n} أكبر من ${k}.`,h:`ربّع ${k} وقارن.`}});
+ addComp('مقارنة النسب المئوية',i=>{let p=20+5*i,n=100+20*i;let v=p*n/100;return{q:`قارن: القيمة الأولى ${p}% من ${n}، والقيمة الثانية ${fmt(v)}.`,a:2,e:`${p}% من ${n} تساوي ${fmt(v)}، فالقيمتان متساويتان.`,h:'احسب القيمة الأولى.'}});
+ addComp('الأعداد السالبة',i=>{let a=-(2+i),b=-(7+i);return{q:`قارن: القيمة الأولى ${a}، والقيمة الثانية ${b}.`,a:0,e:`على خط الأعداد ${a} أقرب إلى الصفر وأكبر من ${b}.`,h:'الأقرب إلى الصفر من السالب أكبر.'}});
+ addComp('القيمة المطلقة',i=>{let a=8+i,b=5+i;return{q:`قارن: القيمة الأولى |−${a}|، والقيمة الثانية ${b}.`,a:0,e:`|−${a}|=${a} وهو أكبر من ${b}.`,h:'القيمة المطلقة مسافة عن الصفر.'}});
+ addComp('مقارنة الكسور والعشري',i=>{let d=3+i;let v=1/d;let dec=Math.floor(v*100)/100;return{q:`قارن: القيمة الأولى 1/${d}، والقيمة الثانية ${fmt(dec)}.`,a:0,e:`1/${d}≈${v.toFixed(3)} وهو أكبر من ${fmt(dec)}.`,h:'اكتب الكسر عشريًا بدقة أكبر.'}});
+ addComp('مقارنة الأسس',i=>{let a=2+i,e=3+i%3;let v1=Math.pow(a,e),v2=Math.pow(a+1,2);return{q:`قارن: القيمة الأولى ${a}^${e}، والقيمة الثانية ${a+1}².`,a:v1>v2?0:v1<v2?1:2,e:`الأولى ${v1} والثانية ${v2}، ف${v1>v2?'الأولى':v1<v2?'الثانية':'القيمتان متساويتان'}.`,h:'احسب القوتين.'}});
+ addComp('المقارنة بالمتغيرات',i=>{let k=i+1;return{q:`إذا كانت س عددًا حقيقيًا، قارن: القيمة الأولى س² + ${k}، والقيمة الثانية ${k}.`,a:3,e:`إذا س=0 تساوتا، وإذا س≠0 فالأولى أكبر. لا يمكن التحديد دون معرفة س.`,h:'جرّب س=0 وس=1.'}});
+ addComp('مقارنة المساحات',i=>{let s=4+i;return{q:`قارن: القيمة الأولى مساحة مربع ضلعه ${s}، والقيمة الثانية ${s*s}.`,a:2,e:`مساحة المربع ${s}×${s}=${s*s}، فالقيمتان متساويتان.`,h:'احسب مساحة المربع.'}});
+ addComp('مقارنة الأسس',i=>{let e=2+i;return{q:`قارن: القيمة الأولى 2^(−${e})، والقيمة الثانية 1/${Math.pow(2,e)}.`,a:2,e:`2^(−${e})=1/2^${e}=1/${Math.pow(2,e)}، فهما متساويتان.`,h:'الأس السالب يعني مقلوبًا.'}});
+ addComp('مقارنة النسب المئوية',i=>{let n=80+20*i,p=25+5*(i%4);let v=n*(100+p)/100;return{q:`قارن: القيمة الأولى زيادة ${p}% على ${n}، والقيمة الثانية ${fmt(v)}.`,a:2,e:`${n}×${(100+p)/100}=${fmt(v)}، فالقيمتان متساويتان.`,h:'حوّل الزيادة إلى معامل ضرب.'}});
+ addComp('المقارنة بالمتغيرات',i=>{let k=2+i;return{q:`إذا كانت س>1، قارن: القيمة الأولى س^${k+1}، والقيمة الثانية س^${k}.`,a:0,e:`بما أن س>1 فالضرب في س يكبّر القيمة، فالأولى أكبر.`,h:'اقسم الطرفين على س^'+k+'.'}});
+ addComp('مقارنة الكسور',i=>{let a=2+i;return{q:`قارن: القيمة الأولى ${a*3}/${a*4}، والقيمة الثانية 3/4.`,a:2,e:`${a*3}/${a*4} يبسط إلى 3/4، فالقيمتان متساويتان.`,h:'بسّط الكسر الأول.'}});
+ addComp('مقارنة الجذور',i=>{let k=4+i;return{q:`قارن: القيمة الأولى √${k*k}، والقيمة الثانية ${k}.`,a:2,e:`√${k*k}=${k}، فالقيمتان متساويتان.`,h:`ما العدد الذي مربعه ${k*k}؟`}});
+ // متتابعات
+ add('متتابعات وأنماط',i=>{let a=3+i,d=3+i%5;let seq=[a,a+d,a+2*d,a+3*d];return mk('متتابعات وأنماط','المتتابعات الحسابية',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,a+4*d,[a+4*d-1,a+4*d+1,a+5*d],`الفرق ثابت ${d}، فالتالي ${a+3*d}+${d}=${a+4*d}.`,`ابحث عن الفرق الثابت.`)});
+ add('متتابعات وأنماط',i=>{let a=2+i%4,r=2+i%3;let seq=[a,a*r,a*r*r,a*r*r*r];return mk('متتابعات وأنماط','المتتابعات الهندسية',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,a*r**4,[a*r**4/2,a*r**4+r,a*r**5],`كل حد يضرب في ${r}: ${seq[3]}×${r}=${a*r**4}.`,`ابحث عن نسبة ثابتة.`)});
+ add('متتابعات وأنماط',i=>{let s=1+i;let seq=[s*s,(s+1)**2,(s+2)**2,(s+3)**2];return mk('متتابعات وأنماط','المربعات والمكعبات',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,(s+4)**2,[(s+4)**2-5,(s+5)**2,seq[3]+10],`هذه مربعات ${s}²،${s+1}²... فالتالي ${s+4}²=${(s+4)**2}.`,`تعرّف على المربعات.`)});
+ add('متتابعات وأنماط',i=>{let s=1+i;let seq=[s**3,(s+1)**3,(s+2)**3];return mk('متتابعات وأنماط','المربعات والمكعبات',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,(s+3)**3,[(s+3)**3-20,(s+4)**3,seq[2]+50],`هذه مكعبات ${s}³،${s+1}³،${s+2}³، فالتالي ${s+3}³=${(s+3)**3}.`,`تعرّف على المكعبات.`)});
+ add('متتابعات وأنماط',i=>{let a=5+i;let seq=[a,a+2,a+5,a+9];return mk('متتابعات وأنماط','فروق متغيرة',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,a+14,[a+13,a+15,a+18],`الفروق 2،3،4 فيكون التالي +5: ${a+9}+5=${a+14}.`,`راقب تغير الفروق.`)});
+ add('متتابعات وأنماط',i=>{let a=1+i,b=2+i;let seq=[a,b,a+b,a+2*b,2*a+3*b];let nxt=3*a+5*b;return mk('متتابعات وأنماط','فيبوناتشي والأنماط المركبة',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,nxt,[nxt-2,nxt+3,seq[4]+seq[2]],`كل حد مجموع الحدين قبله: ${seq[3]}+${seq[4]}=${nxt}.`,`اجمع آخر حدين.`)});
+ add('متتابعات وأنماط',i=>{let a=2+i;let seq=[a,2*a+1,4*a+3,8*a+7];let nxt=16*a+15;return mk('متتابعات وأنماط','فيبوناتشي والأنماط المركبة',LEVELS[2],`ما الحد التالي: ${seq.join('، ')}، ...؟`,nxt,[nxt-4,nxt+5,seq[3]*2],`النمط ×2+1: ${seq[3]}×2+1=${nxt}.`,`جرّب الضرب ثم الجمع.`)});
+ add('متتابعات وأنماط',i=>{let s=2+i;let tri=n=>n*(n+1)/2;let seq=[tri(s),tri(s+1),tri(s+2),tri(s+3)];return mk('متتابعات وأنماط','فروق متغيرة',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,tri(s+4),[tri(s+4)-3,tri(s+5),seq[3]+5],`الفروق تزيد واحدًا كل مرة، والحد التالي ${tri(s+4)}.`,`الفروق: ${s+1}،${s+2}،${s+3}...`)});
+ add('متتابعات وأنماط',i=>{let d=2+i;let seq=[`1/${d}`,`1/${d*2}`,`1/${d*4}`,`1/${d*8}`];return mk('متتابعات وأنماط','المتتابعات الهندسية',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,`1/${d*16}`,[`1/${d*10}`,`1/${d*12}`,`1/${d*32}`],`المقام يتضاعف كل مرة، فالتالي 1/${d*16}.`,`راقب المقامات.`)});
+ add('متتابعات وأنماط',i=>{let a=50+10*i,d=3+i%5;let seq=[a,a-d,a-2*d,a-3*d];return mk('متتابعات وأنماط','المتتابعات الحسابية',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,a-4*d,[a-4*d+1,a-4*d-1,a-5*d],`ينقص كل حد ${d} عن سابقه، فالتالي ${a-3*d}−${d}=${a-4*d}.`,`الفرق ثابت وسالب.`)});
+ add('متتابعات وأنماط',i=>{let a=2+i,b=5+i;let seq=[a,b,a+3,b+3,a+6];return mk('متتابعات وأنماط','أنماط متناوبة',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,b+6,[b+3,a+9,b+9],`متتابعتان متداخلتان تزيد كل منهما 3، فالتالي ${b+3}+3=${b+6}.`,`افصل الحدود الفردية والزوجية.`)});
+ add('متتابعات وأنماط',i=>{let primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53];let seq=primes.slice(i,i+4);return mk('متتابعات وأنماط','الأعداد الأولية',LEVELS[i%3],`ما الحد التالي في متتابعة الأعداد الأولية: ${seq.join('، ')}، ...؟`,primes[i+4],[primes[i+4]+2,primes[i+4]-2,primes[i+4]+4],`العدد الأولي التالي بعد ${seq[3]} هو ${primes[i+4]}.`,`ابحث عن أول عدد لا يقبل القسمة إلا على نفسه والواحد.`)});
+ add('متتابعات وأنماط',i=>{let a=3+i;let seq=[a,a+5,a+3,a+8,a+6];return mk('متتابعات وأنماط','أنماط متناوبة',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,a+11,[a+9,a+13,a+8],`النمط +5 ثم −2 بالتناوب، فالتالي ${a+6}+5=${a+11}.`,`راقب تناوب العمليتين.`)});
+ add('متتابعات وأنماط',i=>{let a=2+i;let seq=[a,a*a,a*a*a];let nxt=a**4;return mk('متتابعات وأنماط','المتتابعات الهندسية',LEVELS[i%3],`ما الحد التالي: ${seq.join('، ')}، ...؟`,nxt,[nxt/2,nxt+a,a**5],`كل حد يضرب في ${a}: ${seq[2]}×${a}=${nxt}.`,`النسبة ثابتة ${a}.`)});
+
+ let id=1;
+ for(const topic of Object.keys(T)){
+   const fns=T[topic];let count=0;
+   for(let v=0;count<167;v++){
+     for(const fn of fns){
+       if(count>=167)break;
+       const q=fn(v);q.id=id++;bank.push(q);count++;
+     }
+   }
+ }
+ return bank;
+}
+const QUESTIONS=buildBank();
+const LESSONS={
+'النسب المئوية':['النسبة المئوية جزء من 100؛ حوّلها إلى كسر أو عدد عشري قبل الضرب.','35% من 160: ‏10% تساوي 16، و5% تساوي 8، فالمجموع 3×16+8=56.','احسب 10% أولًا واشتق الباقي منها ذهنيًا.'],
+'النسبة والتناسب':['النسبة أجزاء؛ اجمع الأجزاء لتجد قيمة الجزء الواحد.','قسمة 72 بنسبة 5:4: الأجزاء 9، قيمة الجزء 8، فالنصيبان 40 و32.','مجموع الأجزاء هو مفتاح كل مسائل التقسيم.'],
+'المعادلات الخطية':['اعزل المجهول بعكس العمليات مع الحفاظ على توازن الطرفين.','3س+7=25 ← 3س=18 ← س=6.','انقل الحدود بإشارة معكوسة.'],
+'الأسس والجذور':['عند تساوي الأساسات: اجمع الأسس في الضرب واطرحها في القسمة.','2³×2⁴÷2⁵=2^(3+4−5)=2²=4.','لا تجمع الأساسات أبدًا.'],
+'الزوايا والمثلثات':['مجموع زوايا المثلث 180°، والخارجية تساوي مجموع البعيدتين.','زاويتان 50 و60 فالثالثة 180−110=70°.','ابحث عن 180 في كل مثلث.'],
+'الدوائر':['المساحة ط نق² والمحيط 2ط نق؛ انتبه لنصف القطر مقابل القطر.','نق=7: المساحة 22/7×49=154.','إذا أُعطي القطر اقسمه على 2 أولًا.'],
+'المساحات والمحيطات':['المحيط مجموع الأطوال حول الشكل، والمساحة ما بداخله.','مربع محيطه 36: ضلعه 9 ومساحته 81.','وحدات المساحة مربعة دائمًا.'],
+'الاحتمال':['الاحتمال = النواتج المناسبة ÷ كل النواتج الممكنة.','3 حمراء من 8 كرات: الاحتمال 3/8.','المقام دائمًا هو الكل.'],
+'المتوسطات':['المتوسط = المجموع ÷ العدد، والمجموع = المتوسط × العدد.','متوسط 5 أعداد 12 يعني مجموعها 60.','مسائل «كم يحتاج» تُحل بالمجموع المطلوب.'],
+'الوسيط والمنوال':['الوسيط الأوسط بعد الترتيب، والمنوال الأكثر تكرارًا.','3،5،7،9،11 وسيطها 7.','رتّب قبل أي شيء.'],
+'مقارنة الكسور':['وحّد المقامات أو حوّل إلى عشري أو قارن بالضرب التبادلي.','3/5=0.6 و5/8=0.625 فالثانية أكبر.','الضرب التبادلي أسرع من التوحيد.'],
+'المتتابعات الحسابية':['فرق ثابت بين الحدود؛ الحد النوني = الأول + (ن−1)×الفرق.','3،7،11،15 الفرق 4 فالتالي 19.','عدد الخطوات أقل من رقم الحد بواحد.'],
+'المتتابعات الهندسية':['نسبة ثابتة؛ كل حد = السابق × النسبة.','2،6،18،54 النسبة 3 فالتالي 162.','اقسم حدًا على سابقه لتجد النسبة.'],
+'الخصم':['السعر بعد الخصم = السعر × (100−نسبة الخصم)%.','خصم 25% من 200: ندفع 75% أي 150.','احسب ما تدفعه لا ما يُخصم.'],
+'السرعة والمسافة':['السرعة=المسافة÷الزمن، والمسافة=السرعة×الزمن.','180 كم في 3 ساعات: السرعة 60 كم/س.','وحّد وحدات الزمن أولًا.'],
+'فيثاغورس':['مربع الوتر = مجموع مربعي ضلعي القائمة.','6 و8: الوتر √(36+64)=10.','احفظ الثلاثيات الشهيرة 3-4-5 و5-12-13.']};
+function lessonFor(q){return LESSONS[q.skill]||LESSONS[q.topic]||['ركّز على فكرة المهارة: '+q.skill+'، وحدّد المعطيات والمطلوب قبل الحساب.','مثال: '+q.q+' الحل: '+q.explain,'تلميح سريع: '+q.hint]}
+/*ENDGEN*/
+
 const KEY='atheer-qudrat-progress-v1';
 let progress=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{mastered:[],best:null}}catch(e){return{mastered:[],best:null}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderStats()}
+function load(){try{let p=JSON.parse(localStorage.getItem(KEY))||{};return{mastered:p.mastered||[],best:p.best??null,attempts:p.attempts||{},wrong:p.wrong||[],level:p.level||null}}catch(e){return{mastered:[],best:null,attempts:{},wrong:[],level:null}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderStats();renderSkillMap();renderDiagnosis()}
 function renderStats(){document.getElementById('stars').textContent=progress.mastered.length+' ★';
 document.getElementById('solved').textContent=progress.mastered.length+' / '+QUESTIONS.length;
-document.getElementById('best').textContent=progress.best==null?'—':progress.best+'%';}
+document.getElementById('best').textContent=progress.best==null?'—':progress.best+'%';
+document.getElementById('levelStat').textContent=progress.level||'لم يُحدد';}
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function seededShuffle(a,seed){a=[...a];let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const topics=['الكل',...new Set(QUESTIONS.map(q=>q.topic))];let chosenTopic='الكل';
-const topicsEl=document.getElementById('topics');
+const topicsEl=$('topics');
 topics.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip'+(t===chosenTopic?' on':'');b.textContent=t;
 b.onclick=()=>{chosenTopic=t;[...topicsEl.children].forEach(c=>c.classList.toggle('on',c.textContent===t))};topicsEl.appendChild(b)});
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let mode=null,queue=[],idx=0,examAnswers=[],timerId=null,secondsLeft=0;
-const $=id=>document.getElementById(id);
+// lessons
+const lessonSel=$('lessonSkill');
+Object.keys(LESSONS).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;lessonSel.appendChild(o)});
+function showLesson(skill){const L=LESSONS[skill]||lessonFor({skill,topic:'',q:'',explain:'',hint:''});
+$('lessonBox').innerHTML='<h3>درس: '+skill+'</h3><p><b>الفكرة:</b> '+L[0]+'</p><p><b>مثال محلول:</b> '+L[1]+'</p><p><b>حيلة سريعة:</b> '+L[2]+'</p>';
+$('lessonBox').classList.remove('hidden');
+$('lessonTrain').onclick=()=>startQueue(shuffle(QUESTIONS.filter(q=>q.skill===skill)).slice(0,10),'train','تدريب مهارة: '+skill);}
+lessonSel.onchange=()=>showLesson(lessonSel.value);showLesson(lessonSel.value);
+// skill map + diagnosis
+function skillStats(){const map={};
+QUESTIONS.forEach(q=>{map[q.skill]=map[q.skill]||{topic:q.topic,total:0,att:0,ok:0,mastered:0};map[q.skill].total++;
+if(progress.mastered.includes(q.id))map[q.skill].mastered++});
+Object.entries(progress.attempts).forEach(([s,v])=>{if(map[s]){map[s].att=v.total;map[s].ok=v.correct}});
+return map}
+function weakness(){return Object.entries(skillStats()).filter(([,v])=>v.att>=2)
+.map(([s,v])=>({skill:s,topic:v.topic,acc:v.ok/v.att,att:v.att})).sort((a,b)=>a.acc-b.acc)}
+function renderSkillMap(){const map=skillStats();let h='';
+Object.entries(map).sort((a,b)=>a[1].topic.localeCompare(b[1].topic,'ar')).forEach(([s,v])=>{
+const acc=v.att?Math.round(v.ok/v.att*100):null;const pct=acc==null?0:acc;
+h+='<div class="topicbar"><button type="button" class="skillbtn" data-skill="'+s+'">'+s+'</button> <span class="note">'+v.topic+' • أتقنتِ '+v.mastered+'/'+v.total+(acc==null?' • لم تُختبر بعد':' • دقة '+acc+'% ('+v.att+' محاولة)')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>'});
+$('skillMap').innerHTML=h;
+[...$('skillMap').querySelectorAll('.skillbtn')].forEach(b=>b.onclick=()=>{if(LESSONS[b.dataset.skill]){lessonSel.value=b.dataset.skill;showLesson(b.dataset.skill)}
+startQueue(shuffle(QUESTIONS.filter(q=>q.skill===b.dataset.skill)).slice(0,10),'train','تدريب مهارة: '+b.dataset.skill)});}
+function studyPlan(){const w=weakness().slice(0,3);
+if(!w.length)return'ابدئي باختبار تحديد المستوى أو تدريب قصير، وستظهر هنا خطة مبنية على إجاباتك.';
+return w.map((x,i)=>{const L=LESSONS[x.skill];return (i+1)+'. '+x.skill+' ('+x.topic+') — دقتك '+Math.round(x.acc*100)+'%: '+(L?L[2]:'راجعي الدرس ثم تدربي 10 أسئلة.')+' تدربي عليها اليوم 10 أسئلة.'}).join('<br>')}
+function renderDiagnosis(){const w=weakness();
+$('diagnosis').innerHTML=(w.length?'<b>أضعف مهاراتك حاليًا:</b> '+w.slice(0,3).map(x=>x.skill+' ('+Math.round(x.acc*100)+'%)').join('، ')+'<br>':'')+
+'<b>خطة مذاكرة قصيرة:</b><br>'+studyPlan();}
+function adaptiveQueue(n){const w=weakness();let pool;
+if(w.length){const target=w[0];const lvl=target.acc<0.5?'سهل':target.acc<0.8?'متوسط':'صعب';
+pool=QUESTIONS.filter(q=>q.skill===target.skill&&q.level===lvl&&!progress.mastered.includes(q.id));
+if(pool.length<n)pool=pool.concat(QUESTIONS.filter(q=>q.skill===target.skill&&!progress.mastered.includes(q.id)));
+if(pool.length<n)pool=pool.concat(QUESTIONS.filter(q=>q.topic===target.topic&&!progress.mastered.includes(q.id)));}
+else pool=QUESTIONS.filter(q=>q.level==='متوسط'&&!progress.mastered.includes(q.id));
+const rank={'سهل':0,'متوسط':1,'صعب':2};const targetLvl=w.length?(w[0].acc<0.5?'سهل':w[0].acc<0.8?'متوسط':'صعب'):'متوسط';
+return shuffle([...new Map(pool.map(q=>[q.id,q])).values()]).sort((a,b)=>Math.abs(rank[a.level]-rank[targetLvl])-Math.abs(rank[b.level]-rank[targetLvl])).slice(0,n)}
+// quiz engine
+let mode=null,queue=[],idx=0,examAnswers=[],timerId=null,secondsLeft=0,queueLabel='',hintStage=0;
 function show(id){['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-$('startTrain').onclick=()=>{mode='train';queue=shuffle(QUESTIONS.filter(q=>chosenTopic==='الكل'||q.topic===chosenTopic));idx=0;show('quiz');renderQ()};
-$('startExam').onclick=()=>{mode='exam';queue=shuffle(QUESTIONS).slice(0,20);idx=0;examAnswers=[];secondsLeft=20*60;show('quiz');startTimer();renderQ()};
-function startTimer(){clearInterval(timerId);tick();timerId=setInterval(()=>{secondsLeft--;tick();if(secondsLeft<=0)finishExam()},1000)}
-function tick(){const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent=mode==='exam'?'⏱ '+m+':'+s:''}
-function renderQ(){const q=queue[idx];$('qmeta').textContent=(mode==='exam'?'اختبار محاكاة':'تدريب')+' — السؤال '+(idx+1)+' من '+queue.length+' • '+q.topic;
-$('prog').style.width=(idx/queue.length*100)+'%';$('qtext').textContent=q.q;$('feedback').className='feedback';$('feedback').innerHTML='';
+function startQueue(qs,m,label,minutes){if(!qs.length){alert('لا توجد أسئلة متاحة لهذا الاختيار بعد.');return}
+mode=m;queue=qs;idx=0;examAnswers=[];queueLabel=label;show('quiz');
+clearInterval(timerId);$('timer').textContent='';
+if(minutes){secondsLeft=minutes*60;tick();timerId=setInterval(()=>{secondsLeft--;tick();if(secondsLeft<=0)finishExam()},1000)}
+renderQ()}
+function tick(){const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent='⏱ '+m+':'+s}
+$('startTrain').onclick=()=>startQueue(shuffle(QUESTIONS.filter(q=>chosenTopic==='الكل'||q.topic===chosenTopic)).slice(0,20),'train','تدريب '+(chosenTopic==='الكل'?'مختلط':chosenTopic));
+$('startExam').onclick=()=>startQueue(shuffle(QUESTIONS).slice(0,20),'exam','اختبار محاكاة',20);
+$('startLevel').onclick=()=>{const per=[...new Set(QUESTIONS.map(q=>q.topic))].flatMap(t=>shuffle(QUESTIONS.filter(q=>q.topic===t&&q.level==='متوسط')).slice(0,2));
+per.push(shuffle(QUESTIONS.filter(q=>q.level==='صعب'))[0],shuffle(QUESTIONS.filter(q=>q.level==='سهل'))[0],shuffle(QUESTIONS)[0]);
+startQueue(shuffle(per).slice(0,15),'level','اختبار تحديد المستوى',15)};
+$('adaptive').onclick=()=>startQueue(adaptiveQueue(10),'train','سؤال يناسب مستواي');
+$('daily').onclick=()=>{const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+startQueue(seededShuffle(QUESTIONS,seed).slice(0,10),'train','تحدي اليوم')};
+$('speed').onclick=()=>startQueue(shuffle(QUESTIONS).slice(0,10),'exam','سباق سرعة',5);
+$('weekly').onclick=()=>startQueue(shuffle(QUESTIONS).slice(0,30),'train','واجب أسبوعي مختلط');
+$('reviewWrong').onclick=()=>{const qs=QUESTIONS.filter(q=>progress.wrong.includes(q.id));
+if(!qs.length){alert('لا توجد أخطاء مسجلة بعد. أحسنتِ!');return}
+startQueue(shuffle(qs).slice(0,20),'train','مراجعة أخطائي')};
+function renderQ(){const q=queue[idx];hintStage=0;
+$('qmeta').textContent=queueLabel+' — السؤال '+(idx+1)+' من '+queue.length+' • '+q.topic+' • '+q.skill+' • '+q.level;
+$('prog').style.width=(idx/queue.length*100)+'%';$('qtext').textContent=q.q;
+$('feedback').className='feedback';$('feedback').innerHTML='';
+$('hintBox').className='feedback';$('hintBox').innerHTML='';
+$('hintBtn').classList.toggle('hidden',mode!=='train');
 $('next').classList.add('hidden');const opts=$('opts');opts.innerHTML='';
 q.options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=['أ','ب','ج','د'][i]+') '+o;
-b.onclick=()=>answer(i,b);opts.appendChild(b)});tick()}
+b.onclick=()=>answer(i,b);opts.appendChild(b)})}
+$('hintBtn').onclick=()=>{const q=queue[idx];hintStage++;
+const L=lessonFor(q);const h=$('hintBox');h.className='feedback no';
+h.innerHTML=hintStage===1?'<b>تلميح:</b> '+q.hint:'<b>تلميح أقوى — فكرة المهارة:</b> '+L[0]+'<br><b>حيلة سريعة:</b> '+L[2];};
+function recordAttempt(q,ok){const a=progress.attempts[q.skill]=progress.attempts[q.skill]||{total:0,correct:0};
+a.total++;if(ok)a.correct++;
+if(ok){if(!progress.mastered.includes(q.id))progress.mastered.push(q.id);
+progress.wrong=progress.wrong.filter(id=>id!==q.id)}
+else if(!progress.wrong.includes(q.id))progress.wrong.push(q.id);}
+function wrongWhy(q,chosen){const c=parseFloat(q.options[chosen]),a=parseFloat(q.options[q.answer]);
+let extra='';
+if(!isNaN(c)&&!isNaN(a)){extra=c>a?' إجابتك أكبر من الصحيحة، فراجعي خطوة الزيادة أو الضرب.':' إجابتك أصغر من الصحيحة، فراجعي خطوة النقص أو القسمة.'}
+const traps={'النسب المئوية':'غالبًا حُسبت النسبة من عدد غير الكل الصحيح.','الخصم':'انتبهي: المطلوب ما تدفعينه بعد الخصم لا قيمة الخصم.','المساحات والمحيطات':'تأكدي أنك لم تخلطي بين المحيط والمساحة.','الاحتمال':'المقام هو كل النواتج الممكنة.','المتتابعات الحسابية':'تحققي من الفرق الثابت بين الحدود.','المتتابعات الهندسية':'تحققي من النسبة الثابتة لا الفرق.','الوسيط والمنوال':'رتّبي البيانات قبل تحديد الوسيط.','مقارنة الكسور':'لا تقارني البسطين فقط؛ وحّدي المقامات أو حوّلي لعشري.'};
+return (traps[q.skill]||'راجعي فكرة مهارة '+q.skill+' في الدرس قبل المحاولة التالية.')+extra}
 function answer(i,btn){const q=queue[idx];
-if(mode==='exam'){examAnswers[idx]=i;idx++;if(idx>=queue.length)finishExam();else renderQ();return}
+if(mode!=='train'){examAnswers[idx]=i;idx++;if(idx>=queue.length)finishExam();else renderQ();return}
 [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add('right')});
 const ok=i===q.answer;if(!ok)btn.classList.add('wrong');
-if(ok&&!progress.mastered.includes(q.id)){progress.mastered.push(q.id);save()}
+recordAttempt(q,ok);save();
 const f=$('feedback');f.className='feedback '+(ok?'ok':'no');
-f.innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة ★':'ليست الإجابة الصحيحة')+'</b><br>شرح الحل: '+q.explain;
-$('next').textContent=idx+1>=queue.length?'إنهاء التدريب':'السؤال التالي';$('next').classList.remove('hidden')}
+f.innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة ★':'ليست الإجابة الصحيحة')+'</b>'+
+(ok?'':'<br><b>لماذا اختيارك غير صحيح؟</b> '+wrongWhy(q,i))+
+'<br>شرح الحل: '+q.explain;
+$('next').textContent=idx+1>=queue.length?'إنهاء':'السؤال التالي';$('next').classList.remove('hidden')}
 $('next').onclick=()=>{idx++;if(idx>=queue.length){show('home')}else renderQ()};
 $('quit').onclick=()=>{clearInterval(timerId);show('home')};
-$('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وأفضل نتيجة. متأكدة؟')){progress={mastered:[],best:null};save()}};
+$('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وخريطة مهاراتك. متأكدة؟')){progress={mastered:[],best:null,attempts:{},wrong:[],level:null};save()}};
 function scoreExam(qs,ans){let correct=0;const byTopic={};
 qs.forEach((q,i)=>{byTopic[q.topic]=byTopic[q.topic]||{total:0,correct:0};byTopic[q.topic].total++;
 if(ans[i]===q.answer){correct++;byTopic[q.topic].correct++}});
 return{correct,percent:Math.round(correct/qs.length*100),byTopic}}
 function finishExam(){clearInterval(timerId);const r=scoreExam(queue,examAnswers);
-queue.forEach((q,i)=>{if(examAnswers[i]===q.answer&&!progress.mastered.includes(q.id))progress.mastered.push(q.id)});
-if(progress.best==null||r.percent>progress.best)progress.best=r.percent;save();
-let h='<h2>نتيجتك: '+r.correct+' من '+queue.length+' ('+r.percent+'%)</h2><h3>تحليل الأداء حسب الموضوع</h3>';
+queue.forEach((q,i)=>recordAttempt(q,examAnswers[i]===q.answer));
+let title='نتيجتك';
+if(mode==='level'){progress.level=r.percent>=80?'متقدم':r.percent>=55?'متوسط':'مبتدئ — بداية موفقة';
+title='مستواك: '+progress.level}
+else if(queueLabel.includes('محاكاة')||queueLabel.includes('سرعة')){if(progress.best==null||r.percent>progress.best)progress.best=r.percent}
+save();
+let h='<h2>'+title+': '+r.correct+' من '+queue.length+' ('+r.percent+'%)</h2><h3>تحليل الأداء حسب الموضوع</h3>';
 Object.entries(r.byTopic).forEach(([t,v])=>{const p=Math.round(v.correct/v.total*100);
 h+='<div class="topicbar">'+t+': '+v.correct+'/'+v.total+' ('+p+'%)<div class="bar"><i style="width:'+p+'%"></i></div></div>'});
+h+='<h3>تشخيصك وخطة البداية</h3><p>'+studyPlan()+'</p>';
 h+='<h3>مراجعة الإجابات والشرح</h3>';
 queue.forEach((q,i)=>{const ok=examAnswers[i]===q.answer;
-h+='<p><b>'+(i+1)+'. '+q.q+'</b><br>'+(ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+(examAnswers[i]==null?'لم تُجب':q.options[examAnswers[i]])+' — الصحيحة: '+q.options[q.answer])+'<br><span class="note">شرح الحل: '+q.explain+'</span></p>'});
+h+='<p><b>'+(i+1)+'. '+q.q+'</b> <span class="note">('+q.skill+')</span><br>'+(ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+(examAnswers[i]==null?'لم تُجب':q.options[examAnswers[i]])+' — الصحيحة: '+q.options[q.answer]+'<br>'+wrongWhy(q,examAnswers[i]??-1))+'<br><span class="note">شرح الحل: '+q.explain+'</span></p>'});
 h+='<button class="primary" onclick="document.getElementById(\'result\').classList.add(\'hidden\');document.getElementById(\'home\').classList.remove(\'hidden\')">عودة للبداية</button>';
 $('result').innerHTML=h;show('result')}
-renderStats();
+renderStats();renderSkillMap();renderDiagnosis();
+
 </script></body></html>

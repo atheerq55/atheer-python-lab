@@ -23,11 +23,31 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 .badge.demo{background:#fdf3e3;color:#8a5a12}
 .msg{background:#f4f7fb;border:1px solid #c9d6e8;border-radius:12px;padding:10px 14px;margin:8px 0}
 .ex{border:1px solid #c9d6e8;border-radius:12px;padding:12px 14px;margin:8px 0}
-.hidden{display:none}footer{text-align:center;color:#5b6b82;padding:18px;font-size:.95rem}
+.hidden{display:none}.code{font-size:1.6rem;font-weight:800;letter-spacing:2px;color:#1e3a5f;background:#e8eff7;border:2px dashed #b8862b;border-radius:12px;padding:10px 16px;text-align:center;direction:ltr}.ok{background:#eaf6ee;border:1px solid #2e7d4f;border-radius:12px;padding:10px 14px}.err{background:#fdecec;border:1px solid #b03a3a;border-radius:12px;padding:10px 14px}footer{text-align:center;color:#5b6b82;padding:18px;font-size:.95rem}
 </style></head><body>
 <header><img src="data:image/jpeg;base64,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" alt="شعار ATHEER LABS"><h1>فصلي</h1><p>متابعة تقدم الطالبات في معمل القدرات الكمي — ATHEER LABS</p></header>
 <main>
 <section class="card warn"><strong>ملاحظة مهمة:</strong> الحفظ حاليًا على نفس الجهاز والمتصفح فقط (localStorage). مزامنة تقدم الطالبات من أجهزتهن تحتاج حسابات تسجيل دخول لاحقًا؛ حتى ذلك الحين يمكن نقل الفصل بين الأجهزة بتصدير واستيراد ملف JSON من أسفل الصفحة.</section>
+
+
+<section class="card"><h2>تسجيل الطالبات برمز فصل</h2>
+<p class="note">تنشئ المعلمة فصلًا فيتولد رمز مثل <span dir="ltr">ATH-XXXX</span> تشاركه مع طالباتها. تنضم الطالبة بالرمز واسمها وكلمة مرور تختارها، وتسجل دخولها لاحقًا بالبيانات نفسها.</p>
+<div class="warn"><strong>تنبيه:</strong> التسجيل حاليًا تجريبي ويُحفظ على نفس الجهاز والمتصفح فقط؛ المزامنة الحقيقية بين أجهزة الطالبات تنتظر ربط قاعدة البيانات. كلمة المرور لا تُحفظ نصًا صريحًا، بل بصمة بسيطة للتجربة فقط وليست حماية إنتاجية، فلا تستخدمي كلمة مرور مهمة هنا.</div>
+<div class="grid" style="margin-top:12px">
+<div><h3>للمعلمة: إنشاء فصل</h3>
+<label>اسم الفصل</label><input id="className" placeholder="مثال: قدرات كمي — ثالث ثانوي">
+<button type="button" class="primary" id="createClass">أنشئي الفصل وولّدي الرمز</button>
+<div id="classResult" style="margin-top:10px"></div>
+<div id="classList"></div></div>
+<div><h3>للطالبة: الانضمام أو تسجيل الدخول</h3>
+<label>رمز الفصل</label><input id="regCode" dir="ltr" placeholder="ATH-XXXX" autocomplete="off">
+<label>اسمك</label><input id="regName" placeholder="مثال: سارة محمد" autocomplete="name">
+<label>كلمة المرور</label><input id="regPass" type="password" placeholder="اختاري كلمة مرور للمعمل فقط" autocomplete="current-password">
+<div class="row" style="justify-content:flex-start">
+<button type="button" class="gold" id="registerBtn">انضمي للفصل</button>
+<button type="button" class="primary" id="loginBtn">سجّلي الدخول</button></div>
+<div id="regResult" style="margin-top:10px"></div></div>
+</div></section>
 
 <section class="card"><div class="row"><h2 style="margin:0">اختر الوضع</h2>
 <div><button type="button" class="chip on" id="modeTeacher">وضع المعلمة</button>
@@ -104,9 +124,82 @@ function toggleCompletion(student,exerciseId,date){student.completions=student.c
  else{student.completions[exerciseId]={done:true,date};student.stars=(student.stars||0)+1}
  student.lastActivity=date;return student}
 function messagesFor(studentId,messages){return messages.filter(m=>m.to==='all'||m.to===studentId)}
+
+/* ===== تسجيل الطالبات برمز فصل (منطق نقي قابل للاختبار) ===== */
+function normalizeCode(code){return String(code||'').trim().toUpperCase().replace(/\s+/g,'')}
+function normalizeName(name){return String(name||'').trim().replace(/\s+/g,' ')}
+function generateClassCode(existingCodes,rng){
+  rng=rng||Math.random;
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // بلا أحرف ملتبسة مثل I وO و0 و1
+  const taken=new Set((existingCodes||[]).map(normalizeCode));
+  for(let attempt=0;attempt<200;attempt++){
+    let tail='';for(let i=0;i<4;i++)tail+=chars[Math.floor(rng()*chars.length)%chars.length];
+    const code='ATH-'+tail;
+    if(!taken.has(code))return code;
+  }
+  throw new Error('تعذر توليد رمز فصل فريد');
+}
+/* بصمة بسيطة للتجربة المحلية فقط — ليست حماية إنتاجية ولا بديلًا عن تجزئة خادمية آمنة */
+function hashPassword(password,salt){
+  const str=String(salt||'')+'::'+String(password||'');
+  let h1=0x811c9dc5,h2=5381;
+  for(let round=0;round<500;round++){
+    for(let i=0;i<str.length;i++){
+      const c=str.charCodeAt(i);
+      h1^=c;h1=Math.imul(h1,0x01000193)>>>0;
+      h2=((h2*33)^c)>>>0;
+    }
+  }
+  return 'demo$'+h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
+}
+function ensureRegistration(state){
+  if(!Array.isArray(state.classes))state.classes=[];
+  if(!Array.isArray(state.students))state.students=[];
+  return state;
+}
+function createClass(state,name,date,idFn){
+  ensureRegistration(state);
+  name=normalizeName(name);
+  if(!name)return{ok:false,error:'اكتبي اسم الفصل أولًا'};
+  const code=generateClassCode(state.classes.map(c=>c.code));
+  const cls={id:(idFn||uid)(),name,code,createdAt:date||''};
+  state.classes.push(cls);
+  return{ok:true,class:cls};
+}
+function findClassByCode(state,code){
+  ensureRegistration(state);
+  const c=normalizeCode(code);
+  return state.classes.find(x=>normalizeCode(x.code)===c)||null;
+}
+function registerStudent(state,code,name,password,date,idFn){
+  ensureRegistration(state);
+  const cls=findClassByCode(state,code);
+  if(!cls)return{ok:false,error:'رمز الفصل غير صحيح؛ تأكدي من الرمز الذي أعطتك إياه معلمتك'};
+  name=normalizeName(name);
+  if(name.length<2)return{ok:false,error:'اكتبي اسمك كاملًا'};
+  if(String(password||'').length<4)return{ok:false,error:'كلمة المرور قصيرة؛ اختاري 4 أحرف أو أكثر للمعمل فقط'};
+  const exists=state.students.some(s=>s.classId===cls.id&&normalizeName(s.name)===name);
+  if(exists)return{ok:false,error:'هذا الاسم مسجل في الفصل من قبل؛ سجّلي الدخول بدل الانضمام'};
+  const student={id:(idFn||uid)(),name,classId:cls.id,registered:true,
+    passHash:hashPassword(password,cls.code+'|'+name),
+    stars:0,best:null,lastActivity:date||'',completions:{}};
+  state.students.push(student);
+  return{ok:true,student,class:cls};
+}
+function loginStudent(state,code,name,password){
+  ensureRegistration(state);
+  const cls=findClassByCode(state,code);
+  if(!cls)return{ok:false,error:'رمز الفصل غير صحيح'};
+  name=normalizeName(name);
+  const student=state.students.find(s=>s.classId===cls.id&&normalizeName(s.name)===name);
+  if(!student)return{ok:false,error:'لا يوجد حساب بهذا الاسم في هذا الفصل؛ انضمي أولًا'};
+  if(student.passHash!==hashPassword(password,cls.code+'|'+name))
+    return{ok:false,error:'كلمة المرور غير صحيحة'};
+  return{ok:true,student,class:cls};
+}
 if(typeof document!=='undefined'){
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.students)return s}catch(e){}const s=seed();localStorage.setItem(KEY,JSON.stringify(s));return s}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.students)return ensureRegistration(s)}catch(e){}const s=ensureRegistration(seed());localStorage.setItem(KEY,JSON.stringify(s));return s}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,10 +225,36 @@ $('exportBtn').onclick=()=>{const a=document.createElement('a');
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const s=JSON.parse(r.result);if(!s.students||!s.exercises)throw 0;state=s;save();alert('تم استيراد الفصل')}
  catch(_){alert('الملف غير صالح')}};r.readAsText(f)};
+
+function showReg(html,ok){$('regResult').innerHTML=html?`<div class="${ok?'ok':'err'}">${html}</div>`:''}
+function enterAsStudent(student,cls,verb){
+  save();setMode(false);
+  $('studentPick').value=student.id;render();
+  showReg(`${verb} يا ${esc(student.name)} في فصل «${esc(cls.name)}» (${esc(cls.code)}). تقدمك يظهر في وضع الطالبة أسفل الصفحة.`,true);
+}
+$('createClass').onclick=()=>{
+  const r=createClass(state,$('className').value,today());
+  if(!r.ok){$('classResult').innerHTML=`<div class="err">${esc(r.error)}</div>`;return}
+  $('className').value='';save();
+  $('classResult').innerHTML=`<p>أُنشئ فصل «${esc(r.class.name)}». شاركي هذا الرمز مع طالباتك:</p><div class="code">${esc(r.class.code)}</div>`;
+};
+$('registerBtn').onclick=()=>{
+  const r=registerStudent(state,$('regCode').value,$('regName').value,$('regPass').value,today());
+  if(!r.ok)return showReg(esc(r.error),false);
+  $('regPass').value='';enterAsStudent(r.student,r.class,'أهلًا بك، انضممتِ');
+};
+$('loginBtn').onclick=()=>{
+  const r=loginStudent(state,$('regCode').value,$('regName').value,$('regPass').value);
+  if(!r.ok)return showReg(esc(r.error),false);
+  $('regPass').value='';enterAsStudent(r.student,r.class,'مرحبًا بعودتك، سجلتِ الدخول');
+};
 function currentStudent(){return state.students.find(s=>s.id===$('studentPick').value)}
 function render(){
  const hasDemo=state.students.some(s=>s.demo)||state.exercises.some(e=>e.demo);
  $('demoNote').textContent=hasDemo?'توجد بيانات تجريبية موسومة بـ«تجريبي» لعرض الشكل، ويمكن حذفها من أسفل الصفحة.':'';
+ $('classList').innerHTML=state.classes.length?'<h4>فصولي</h4>'+state.classes.map(c=>{
+   const n=state.students.filter(x=>x.classId===c.id).length;
+   return `<div class="ex"><strong>${esc(c.name)}</strong> — <span dir="ltr"><strong>${esc(c.code)}</strong></span><br><span class="note">${n} طالبة مسجلة${c.createdAt?' — أُنشئ: '+esc(c.createdAt):''}</span></div>`}).join(''):'';
  $('msgTo').innerHTML='<option value="all">كل الطالبات</option>'+state.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
  const pick=$('studentPick').value;
  $('studentPick').innerHTML=state.students.map(s=>`<option value="${s.id}">${esc(s.name)}${s.demo?' (تجريبي)':''}</option>`).join('');
