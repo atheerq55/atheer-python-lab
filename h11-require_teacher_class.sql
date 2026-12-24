@@ -30,7 +30,7 @@ revoke all on function private.hash_password(text) from public, anon, authentica
 revoke all on function private.password_matches(text, text) from public, anon, authenticated;
 revoke all on function private.token_hash(text) from public, anon, authenticated;
 revoke all on function private.generate_class_code() from public, anon, authenticated;
-revoke all on function private.create_session(uuid, uuid, text, interval) from public, anon, authenticated;
+revoke all on function private.create_session(text, uuid, uuid) from public, anon, authenticated;
 revoke all on function private.require_session(text, text) from public, anon, authenticated;
 revoke all on function private.require_active_student(text) from public, anon, authenticated;
 revoke all on function private.require_teacher_class(text) from public, anon, authenticated;
