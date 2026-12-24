@@ -125,15 +125,15 @@
     var style = document.createElement("style");
     style.textContent =
       "#atheerLabToolbar{position:sticky;top:0;z-index:999;display:flex;gap:8px;flex-wrap:wrap;" +
-      "direction:rtl;padding:10px 12px;background:#ffffff;border-bottom:2px solid #006c6c;" +
-      "box-shadow:0 2px 10px rgba(0,60,60,.12);" +
+      "direction:rtl;padding:10px 12px;background:#ffffff !important;border-bottom:2px solid #4c2a85 !important;" +
+      "box-shadow:0 2px 10px rgba(76,42,133,.16);" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
       "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 30%;min-width:100px;min-height:46px;display:inline-flex;" +
-      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #006c6c;" +
-      "background:#e6f4f4;color:#004d4d;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
+      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #4c2a85 !important;" +
+      "background:#f0e8fa !important;color:#4c2a85 !important;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
       "font-family:inherit;text-align:center}" +
-      "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#006c6c;color:#fff}" +
-      "#atheerLabToolbar .alt-feedback{background:#006c6c;color:#fff}" +
+      "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#6d3fc0 !important;color:#fff !important}" +
+      "#atheerLabToolbar .alt-feedback{background:#4c2a85 !important;color:#fff !important;border-color:#4c2a85 !important}" +
       "#atheerLabToolbar .alt-brand{flex:1 1 100%;display:flex;align-items:center;gap:10px;direction:rtl}" +
       "#atheerLabToolbar .alt-brand img{height:46px;width:auto;border-radius:10px;display:block}" +
       "#atheerLabToolbar .alt-brand .alt-name{font-size:19px;font-weight:800;letter-spacing:.04em;color:#2a1e3f;direction:ltr}" +
