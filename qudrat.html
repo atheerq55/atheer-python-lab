@@ -40,10 +40,12 @@ footer{text-align:center;color:#5b6b82;padding:18px;font-size:.95rem}
 </section>
 
 <section class="card" id="home">
-<h2>ابدئي من مستواك</h2>
-<p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات، يعطيك مستواك وخطة بداية مبنية على مهاراتك.</p>
+<h2>⭐ ابدئي هنا: تحديد المستوى</h2>
+<p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات الستة، يعطيك مستواك وخطة بداية مرتبطة بدروس التأسيس ومهاراتك الضعيفة.</p>
 <button class="gold" id="startLevel" type="button">اختبار تحديد المستوى</button>
+<button id="retakeLevel" type="button">إعادة تحديد المستوى</button>
 <button class="primary" id="adaptive" type="button">سؤال يناسب مستواي</button>
+<div id="levelPlan" class="feedback no" style="display:block;margin-top:12px"></div>
 
 <h2 style="margin-top:24px">دروس شرح قصيرة</h2>
 <p class="note">فكرة المهارة ومثال محلول وحيلة سريعة، ثم تدربي فورًا.</p>
@@ -60,12 +62,17 @@ footer{text-align:center;color:#5b6b82;padding:18px;font-size:.95rem}
 <button id="weekly" type="button">واجب أسبوعي مختلط (30 سؤالًا)</button>
 <button id="reviewWrong" type="button">مراجعة أخطائي</button>
 </div>
+<h3 style="margin-top:22px">🔥 التدريب الأصعب</h3>
+<p class="note">15 سؤالًا من المستوى الصعب فقط، في 10 دقائق (أسرع من المحاكاة)، دون شرح أثناء التدريب، ثم تشخيص بأضعف مهاراتك وروابط دروسها.</p>
+<select id="hardSkill" style="font:inherit;padding:9px;border-radius:12px;border:1px solid #1e3a5f"></select>
+<button class="gold" id="startHard" type="button">ابدأ التدريب الأصعب</button>
+
 <h3 style="margin-top:22px">اختبار المحاكاة</h3>
 <p class="note">20 سؤالًا من كل الموضوعات في 20 دقيقة، دون شرح أثناء الاختبار، ثم نتيجة وتحليل وتشخيص مهارات ومراجعة كاملة.</p>
 <button class="gold" id="startExam" type="button">ابدأ اختبار المحاكاة</button>
 
 <h2 style="margin-top:24px">خريطة مهاراتي</h2>
-<p class="note">إتقانك ودقتك في كل مهارة فرعية. اضغطي أي مهارة للتدرب عليها مباشرة.</p>
+<p class="note">كل مهارات الكمي الـ46 مرتبة بموضوعاتها الستة، مع دقتك وزر درس تأسيس وزر تدريب لكل مهارة.</p>
 <div id="diagnosis" class="feedback no" style="display:block"></div>
 <div id="skillMap"></div>
 </section>
@@ -217,6 +224,37 @@ const LESSONS={
 'المتتابعات الهندسية':['نسبة ثابتة؛ كل حد = السابق × النسبة.','2،6،18،54 النسبة 3 فالتالي 162.','اقسم حدًا على سابقه لتجد النسبة.'],
 'الخصم':['السعر بعد الخصم = السعر × (100−نسبة الخصم)%.','خصم 25% من 200: ندفع 75% أي 150.','احسب ما تدفعه لا ما يُخصم.'],
 'السرعة والمسافة':['السرعة=المسافة÷الزمن، والمسافة=السرعة×الزمن.','180 كم في 3 ساعات: السرعة 60 كم/س.','وحّد وحدات الزمن أولًا.'],
+'الكسور':["وحّد المقامات عند الجمع والطرح، واضرب البسط في البسط والمقام في المقام عند الضرب.", "1/2+1/3=3/6+2/6=5/6.", "المقام المشترك الأصغر يختصر الحساب."],
+'نسبة الزيادة والانخفاض':["نسبة التغير = مقدار التغير ÷ القيمة الأصلية × 100.", "زاد سعر من 80 إلى 100: الزيادة 20، ونسبتها 20÷80=25%.", "المقام دائمًا القيمة الأصلية قبل التغير."],
+'معدلات العمل':["اجمع معدلات الإنجاز (العمل في اليوم) لا الأزمنة.", "عامل ينجز في 6 أيام وآخر في 3: المعدل 1/6+1/3=1/2، فيحتاجان يومين معًا.", "الزمن معًا = حاصل ضرب الزمنين ÷ مجموعهما لعاملين."],
+'التناسب العكسي':["إذا زاد أحد الطرفين نقص الآخر وحاصل ضربهما ثابت.", "4 عمال في 12 يومًا: الثابت 48، فـ6 عمال يحتاجون 48÷6=8 أيام.", "عمال × أيام = ثابت."],
+'التناسب الطردي':["إذا زاد أحد الطرفين زاد الآخر بنفس النسبة، وسعر الوحدة ثابت.", "3 دفاتر بـ12 ريالًا: الدفتر 4، فـ7 دفاتر بـ28 ريالًا.", "أوجد قيمة الواحد أولًا."],
+'باقي القسمة':["الباقي هو ما يتبقى بعد طرح أكبر مضاعف للمقسوم عليه.", "باقي قسمة 47 على 6: ‏6×7=42 والباقي 5.", "الباقي دائمًا أصغر من المقسوم عليه."],
+'الخصم المتتابع':["طبّق كل خصم على السعر الجديد، ولا تجمع النسبتين.", "خصم 20% ثم 10% على 100: ‏80 ثم 72، وليس 70.", "اضرب في (1−النسبة) لكل خصم بالترتيب."],
+'المعادلات التربيعية':["حلّل الطرف إلى عاملين واجعل كل عامل يساوي صفرًا.", "س²−7س+12=(س−3)(س−4) فالحلان 3 و4.", "ابحث عن عددين حاصل ضربهما الحد الثابت ومجموعهما معامل س."],
+'أنظمة المعادلات':["اجمع المعادلتين أو اطرحهما لحذف أحد المجهولين.", "س+ص=10 وس−ص=4: بالجمع 2س=14 فس=7 وص=3.", "اختر العملية التي تحذف متغيرًا."],
+'الميل ومعادلة المستقيم':["الميل = فرق الصادات ÷ فرق السينات، والمعادلة ص=م س+ب.", "نقطتان (1،3) و(3،9): الميل 6÷2=3.", "ب هي قيمة ص عندما س=0."],
+'المتباينات':["عاملها كمعادلة، واعكس الاتجاه فقط عند الضرب أو القسمة على سالب.", "2س+4>12 ← 2س>8 ← س>4.", "القسمة على سالب تقلب العلامة."],
+'المتطابقات وفك الأقواس':["(أ+ب)²=أ²+2أب+ب²، و(أ−ب)²=أ²−2أب+ب².", "(س+5)²=س²+10س+25.", "لا تنسَ الحد الأوسط 2أب."],
+'التعويض والدوال':["عوّض قيمة س في كل موضع تظهر فيه ثم احسب بترتيب العمليات.", "د(س)=2س²−3، د(4)=2×16−3=29.", "الأس قبل الضرب، وانتبه للإشارات."],
+'التحليل':["أخرج العامل المشترك أولًا، ثم ابحث عن فرق مربعين أو ثلاثية.", "س²−25=(س−5)(س+5).", "تحقق بفك القوسين ذهنيًا."],
+'القيمة المطلقة':["القيمة المطلقة مسافة عن الصفر، وللمعادلة حلان غالبًا.", "|س−3|=5 يعني س=8 أو س=−2.", "اكتب حالتين: موجب وسالب."],
+'الحجوم':["الحجم = مساحة القاعدة × الارتفاع في المنشور والأسطوانة.", "مكعب حرفه 4: حجمه 64. أسطوانة نق=3 وع=5: ‏3.14×9×5=141.3.", "وحدات الحجم مكعبة."],
+'التشابه':["الأطوال والمحيطات تتبع نسبة التشابه، والمساحات تتبع مربعها.", "نسبة 2:3 ومحيط الأصغر 20: محيط الأكبر 30، ونسبة المساحتين 4:9.", "المساحة نسبة مربعة، والحجم نسبة مكعبة."],
+'التباديل والتوافيق':["إذا كان الترتيب مهمًا فتباديل، وإن لم يهم فتوافيق.", "ترتيب 4 كتب: 4!=24. اختيار طالبتين من 5 دون ترتيب: 10.", "اسأل: هل يغيّر الترتيب النتيجة؟"],
+'المدى والانحراف':["المدى = أكبر قيمة − أصغر قيمة، ويقيس انتشار البيانات.", "قيم 7 و9 و20: المدى 13.", "قيمة شاذة واحدة تكبّر المدى."],
+'مقارنة الجذور':["ربّع الطرفين أو قارن ما تحت الجذر بعد توحيد الصورة.", "√50 مقابل 7: ‏7²=49<50 فالجذر أكبر.", "التربيع يلغي الجذر."],
+'مقارنة النسب المئوية':["احسب القيمة الفعلية لكل نسبة قبل المقارنة.", "25% من 80 تساوي 20، و20% من 90 تساوي 18، فالأولى أكبر.", "النسبة الأكبر لا تعني قيمة أكبر دائمًا."],
+'الأعداد السالبة':["على خط الأعداد، الأقرب إلى الصفر من السالب هو الأكبر.", "−3 أكبر من −8 لأنها أقرب إلى الصفر.", "فكّر في درجات الحرارة تحت الصفر."],
+'مقارنة الكسور والعشري':["حوّل الكسر إلى عشري بدقة كافية أو العشري إلى كسر.", "1/3≈0.333 أكبر من 0.33.", "لا تقرّب مبكرًا عند تقارب القيم."],
+'مقارنة الأسس':["احسب القوة أو وحّد الأساس أو الأس للمقارنة.", "2^5=32 و3^3=27 فالأولى أكبر.", "الأس السالب يعني مقلوب القوة."],
+'المقارنة بالمتغيرات':["جرّب قيمًا مختلفة للمتغير؛ إن تغيرت النتيجة فلا يمكن التحديد.", "س²+1 مقابل 1: عند س=0 تتساويان وعند س=1 الأولى أكبر، فلا يمكن التحديد.", "جرّب الصفر والواحد والسالب."],
+'مقارنة المساحات':["احسب مساحة كل شكل بقانونه ثم قارن، وانتبه للوحدات.", "مربع ضلعه 5 مساحته 25، ومستطيل 4×6 مساحته 24، فالمربع أكبر.", "المحيط المتساوي لا يعني مساحة متساوية."],
+'المربعات والمكعبات':["تعرّف على مربعات الأعداد ومكعباتها الشهيرة.", "1،4،9،16،25 مربعات، فالتالي 36. و1،8،27 مكعبات فالتالي 64.", "احفظ المربعات حتى 15 والمكعبات حتى 10."],
+'فروق متغيرة':["احسب الفروق بين الحدود؛ غالبًا تزيد أو تنقص بنمط ثابت.", "2،5،9،14 الفروق 3،4،5 فالتالي +6 أي 20.", "إذا لم يظهر نمط الحدود فانظر للفروق."],
+'فيبوناتشي والأنماط المركبة':["كل حد مجموع الحدين قبله، أو نمط مركب مثل ×2+1.", "3،5،8،13،21 فالتالي 34.", "جرّب جمع آخر حدين."],
+'أنماط متناوبة':["افصل الحدود الفردية والزوجية؛ غالبًا متتابعتان متداخلتان.", "2،7،5،10،8: الفردية +3 والزوجية +3 فالتالي 13.", "أو عمليتان تتناوبان مثل +5 ثم −2."],
+'الأعداد الأولية':["العدد الأولي يقبل القسمة على نفسه والواحد فقط.", "بعد 2،3،5،7 يأتي 11 ثم 13.", "الواحد ليس أوليًا، و2 هو الأولي الزوجي الوحيد."],
 'فيثاغورس':['مربع الوتر = مجموع مربعي ضلعي القائمة.','6 و8: الوتر √(36+64)=10.','احفظ الثلاثيات الشهيرة 3-4-5 و5-12-13.']};
 function lessonFor(q){return LESSONS[q.skill]||LESSONS[q.topic]||['ركّز على فكرة المهارة: '+q.skill+'، وحدّد المعطيات والمطلوب قبل الحساب.','مثال: '+q.q+' الحل: '+q.explain,'تلميح سريع: '+q.hint]}
 /*ENDGEN*/
@@ -224,7 +262,7 @@ function lessonFor(q){return LESSONS[q.skill]||LESSONS[q.topic]||['ركّز عل
 const KEY='atheer-qudrat-progress-v1';
 let progress=load();
 function load(){try{let p=JSON.parse(localStorage.getItem(KEY))||{};return{mastered:p.mastered||[],best:p.best??null,attempts:p.attempts||{},wrong:p.wrong||[],level:p.level||null}}catch(e){return{mastered:[],best:null,attempts:{},wrong:[],level:null}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderStats();renderSkillMap();renderDiagnosis()}
+function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan()}
 function renderStats(){document.getElementById('stars').textContent=progress.mastered.length+' ★';
 document.getElementById('solved').textContent=progress.mastered.length+' / '+QUESTIONS.length;
 document.getElementById('best').textContent=progress.best==null?'—':progress.best+'%';
@@ -239,7 +277,11 @@ topics.forEach(t=>{const b=document.createElement('button');b.type='button';b.cl
 b.onclick=()=>{chosenTopic=t;[...topicsEl.children].forEach(c=>c.classList.toggle('on',c.textContent===t))};topicsEl.appendChild(b)});
 // lessons
 const lessonSel=$('lessonSkill');
-Object.keys(LESSONS).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;lessonSel.appendChild(o)});
+['حساب ونسب','جبر ومعادلات','هندسة','إحصاء واحتمال','مقارنة كميات','متتابعات وأنماط'].forEach(topic=>{
+const g=document.createElement('optgroup');g.label=topic;
+[...new Set(QUESTIONS.map(q=>q.skill))].filter(s=>LESSONS[s]&&( {'الأسس والجذور':'جبر ومعادلات','القيمة المطلقة':'جبر ومعادلات','المتتابعات الحسابية':'متتابعات وأنماط'}[s]||QUESTIONS.find(q=>q.skill===s).topic)===topic)
+.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;g.appendChild(o)});
+lessonSel.appendChild(g)});
 function showLesson(skill){const L=LESSONS[skill]||lessonFor({skill,topic:'',q:'',explain:'',hint:''});
 $('lessonBox').innerHTML='<h3>درس: '+skill+'</h3><p><b>الفكرة:</b> '+L[0]+'</p><p><b>مثال محلول:</b> '+L[1]+'</p><p><b>حيلة سريعة:</b> '+L[2]+'</p>';
 $('lessonBox').classList.remove('hidden');
@@ -253,16 +295,36 @@ Object.entries(progress.attempts).forEach(([s,v])=>{if(map[s]){map[s].att=v.tota
 return map}
 function weakness(){return Object.entries(skillStats()).filter(([,v])=>v.att>=2)
 .map(([s,v])=>({skill:s,topic:v.topic,acc:v.ok/v.att,att:v.att})).sort((a,b)=>a.acc-b.acc)}
+const TOPIC_ORDER=['حساب ونسب','جبر ومعادلات','هندسة','إحصاء واحتمال','مقارنة كميات','متتابعات وأنماط'];
+const SKILL_TOPIC_OVERRIDE={'الأسس والجذور':'جبر ومعادلات','القيمة المطلقة':'جبر ومعادلات','المتتابعات الحسابية':'متتابعات وأنماط'};
+function skillTopic(skill){if(SKILL_TOPIC_OVERRIDE[skill])return SKILL_TOPIC_OVERRIDE[skill];
+const counts={};QUESTIONS.forEach(q=>{if(q.skill===skill)counts[q.topic]=(counts[q.topic]||0)+1});
+return TOPIC_ORDER.slice().sort((a,b)=>(counts[b]||0)-(counts[a]||0))[0]}
+function allSkills(){return [...new Set(QUESTIONS.map(q=>q.skill))]}
+function openLesson(skill){lessonSel.value=skill;showLesson(skill);show('home');
+document.getElementById('lessonBox').scrollIntoView({behavior:'smooth',block:'center'})}
 function renderSkillMap(){const map=skillStats();let h='';
-Object.entries(map).sort((a,b)=>a[1].topic.localeCompare(b[1].topic,'ar')).forEach(([s,v])=>{
+TOPIC_ORDER.forEach(topic=>{
+h+='<h3 style="margin:16px 0 6px;color:#1e3a5f">'+topic+'</h3>';
+allSkills().filter(s=>skillTopic(s)===topic).forEach(s=>{const v=map[s];
 const acc=v.att?Math.round(v.ok/v.att*100):null;const pct=acc==null?0:acc;
-h+='<div class="topicbar"><button type="button" class="skillbtn" data-skill="'+s+'">'+s+'</button> <span class="note">'+v.topic+' • أتقنتِ '+v.mastered+'/'+v.total+(acc==null?' • لم تُختبر بعد':' • دقة '+acc+'% ('+v.att+' محاولة)')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>'});
+h+='<div class="topicbar"><b>'+s+'</b> <span class="note">أتقنتِ '+v.mastered+'/'+v.total+(acc==null?' • لم تُختبر بعد':' • دقة '+acc+'% ('+v.att+' محاولة)')+'</span> '
++'<button type="button" data-lesson="'+s+'">درس التأسيس</button> '
++'<button type="button" data-train="'+s+'">تدريب</button>'
++'<div class="bar"><i style="width:'+pct+'%"></i></div></div>'})});
 $('skillMap').innerHTML=h;
-[...$('skillMap').querySelectorAll('.skillbtn')].forEach(b=>b.onclick=()=>{if(LESSONS[b.dataset.skill]){lessonSel.value=b.dataset.skill;showLesson(b.dataset.skill)}
-startQueue(shuffle(QUESTIONS.filter(q=>q.skill===b.dataset.skill)).slice(0,10),'train','تدريب مهارة: '+b.dataset.skill)});}
+[...$('skillMap').querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));
+[...$('skillMap').querySelectorAll('[data-train]')].forEach(b=>b.onclick=()=>startQueue(shuffle(QUESTIONS.filter(q=>q.skill===b.dataset.train)).slice(0,10),'train','تدريب مهارة: '+b.dataset.train));}
 function studyPlan(){const w=weakness().slice(0,3);
 if(!w.length)return'ابدئي باختبار تحديد المستوى أو تدريب قصير، وستظهر هنا خطة مبنية على إجاباتك.';
 return w.map((x,i)=>{const L=LESSONS[x.skill];return (i+1)+'. '+x.skill+' ('+x.topic+') — دقتك '+Math.round(x.acc*100)+'%: '+(L?L[2]:'راجعي الدرس ثم تدربي 10 أسئلة.')+' تدربي عليها اليوم 10 أسئلة.'}).join('<br>')}
+function renderLevelPlan(){const el=document.getElementById('levelPlan');if(!el)return;
+const w=weakness().slice(0,3);
+if(!progress.level){el.innerHTML='<b>لم تحددي مستواك بعد.</b> ابدئي باختبار تحديد المستوى بالأعلى، وستظهر هنا خطتك مرتبطة بدروس التأسيس.';return}
+el.innerHTML='<b>مستواك الحالي: '+progress.level+'</b>'+(w.length?'<br>خطة بدايتك: راجعي دروس أضعف مهاراتك ثم تدربي عليها: '
++w.map(x=>x.skill+' ('+Math.round(x.acc*100)+'%) <button type="button" data-lesson="'+x.skill+'">درس التأسيس</button>').join(' • ')
+:'<br>أكملي تدريبًا قصيرًا لتظهر مهاراتك الضعيفة وخطتك هنا.');
+[...el.querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));}
 function renderDiagnosis(){const w=weakness();
 $('diagnosis').innerHTML=(w.length?'<b>أضعف مهاراتك حاليًا:</b> '+w.slice(0,3).map(x=>x.skill+' ('+Math.round(x.acc*100)+'%)').join('، ')+'<br>':'')+
 '<b>خطة مذاكرة قصيرة:</b><br>'+studyPlan();}
@@ -285,9 +347,21 @@ renderQ()}
 function tick(){const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');$('timer').textContent='⏱ '+m+':'+s}
 $('startTrain').onclick=()=>startQueue(shuffle(QUESTIONS.filter(q=>chosenTopic==='الكل'||q.topic===chosenTopic)).slice(0,20),'train','تدريب '+(chosenTopic==='الكل'?'مختلط':chosenTopic));
 $('startExam').onclick=()=>startQueue(shuffle(QUESTIONS).slice(0,20),'exam','اختبار محاكاة',20);
-$('startLevel').onclick=()=>{const per=[...new Set(QUESTIONS.map(q=>q.topic))].flatMap(t=>shuffle(QUESTIONS.filter(q=>q.topic===t&&q.level==='متوسط')).slice(0,2));
-per.push(shuffle(QUESTIONS.filter(q=>q.level==='صعب'))[0],shuffle(QUESTIONS.filter(q=>q.level==='سهل'))[0],shuffle(QUESTIONS)[0]);
-startQueue(shuffle(per).slice(0,15),'level','اختبار تحديد المستوى',15)};
+function placementQueue(){const picked=[];const seen=new Set();
+const take=qs=>{for(const q of qs){if(!seen.has(q.id)){seen.add(q.id);picked.push(q);return}}};
+[...new Set(QUESTIONS.map(q=>q.topic))].forEach(t=>{take(shuffle(QUESTIONS.filter(q=>q.topic===t&&q.level==='متوسط')));
+take(shuffle(QUESTIONS.filter(q=>q.topic===t&&q.level==='متوسط')))});
+take(shuffle(QUESTIONS.filter(q=>q.level==='صعب')));
+take(shuffle(QUESTIONS.filter(q=>q.level==='سهل')));
+take(shuffle(QUESTIONS));
+return shuffle(picked).slice(0,15)}
+function startPlacement(){startQueue(placementQueue(),'level','اختبار تحديد المستوى',15)}
+$('startLevel').onclick=startPlacement;
+$('retakeLevel').onclick=startPlacement;
+function hardQueue(skill,n){return shuffle(QUESTIONS.filter(q=>q.level==='صعب'&&(!skill||skill==='الكل'||q.skill===skill))).slice(0,n||15)}
+const hardSel=$('hardSkill');
+['الكل',...allSkills()].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s==='الكل'?'كل المهارات':s;hardSel.appendChild(o)});
+$('startHard').onclick=()=>startQueue(hardQueue(hardSel.value,15),'hard','التدريب الأصعب'+(hardSel.value==='الكل'?' — كل المهارات':' — '+hardSel.value),10);
 $('adaptive').onclick=()=>startQueue(adaptiveQueue(10),'train','سؤال يناسب مستواي');
 $('daily').onclick=()=>{const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 startQueue(seededShuffle(QUESTIONS,seed).slice(0,10),'train','تحدي اليوم')};
@@ -340,17 +414,24 @@ queue.forEach((q,i)=>recordAttempt(q,examAnswers[i]===q.answer));
 let title='نتيجتك';
 if(mode==='level'){progress.level=r.percent>=80?'متقدم':r.percent>=55?'متوسط':'مبتدئ — بداية موفقة';
 title='مستواك: '+progress.level}
+else if(mode==='hard'){title='نتيجة التدريب الأصعب'}
 else if(queueLabel.includes('محاكاة')||queueLabel.includes('سرعة')){if(progress.best==null||r.percent>progress.best)progress.best=r.percent}
 save();
 let h='<h2>'+title+': '+r.correct+' من '+queue.length+' ('+r.percent+'%)</h2><h3>تحليل الأداء حسب الموضوع</h3>';
 Object.entries(r.byTopic).forEach(([t,v])=>{const p=Math.round(v.correct/v.total*100);
 h+='<div class="topicbar">'+t+': '+v.correct+'/'+v.total+' ('+p+'%)<div class="bar"><i style="width:'+p+'%"></i></div></div>'});
-h+='<h3>تشخيصك وخطة البداية</h3><p>'+studyPlan()+'</p>';
+const runWeak={};queue.forEach((q,i)=>{runWeak[q.skill]=runWeak[q.skill]||{total:0,correct:0};runWeak[q.skill].total++;
+if(examAnswers[i]===q.answer)runWeak[q.skill].correct++});
+const weakestRun=Object.entries(runWeak).map(([s,v])=>({skill:s,acc:v.correct/v.total,total:v.total}))
+.sort((a,b)=>a.acc-b.acc).slice(0,3);
+h+='<h3>'+(mode==='hard'?'تشخيص التدريب الأصعب':mode==='level'?'تشخيصك وخطة البداية المرتبطة بدروس التأسيس':'تشخيصك وخطة البداية')+'</h3><p>'+studyPlan()+'</p>';
+if(weakestRun.length)h+='<p><b>أضعف مهاراتك في هذه الجولة:</b> '+weakestRun.map(x=>x.skill+' ('+Math.round(x.acc*100)+'%) <button type="button" data-lesson="'+x.skill+'">درس التأسيس</button>').join(' • ')+'</p>';
 h+='<h3>مراجعة الإجابات والشرح</h3>';
 queue.forEach((q,i)=>{const ok=examAnswers[i]===q.answer;
 h+='<p><b>'+(i+1)+'. '+q.q+'</b> <span class="note">('+q.skill+')</span><br>'+(ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+(examAnswers[i]==null?'لم تُجب':q.options[examAnswers[i]])+' — الصحيحة: '+q.options[q.answer]+'<br>'+wrongWhy(q,examAnswers[i]??-1))+'<br><span class="note">شرح الحل: '+q.explain+'</span></p>'});
 h+='<button class="primary" onclick="document.getElementById(\'result\').classList.add(\'hidden\');document.getElementById(\'home\').classList.remove(\'hidden\')">عودة للبداية</button>';
-$('result').innerHTML=h;show('result')}
-renderStats();renderSkillMap();renderDiagnosis();
+$('result').innerHTML=h;show('result');
+[...$('result').querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));}
+renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();
 
 </script></body></html>
