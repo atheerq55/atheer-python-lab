@@ -4,6 +4,8 @@
 
 **[▶ جرّب المعمل مباشرة](https://atheerq55.github.io/atheer-python-lab/)**
 
+![واجهة معمل أثير لتعليم Python وتحليل البيانات](docs/screenshot.svg)
+
 معمل تعليمي يعمل بالكامل داخل المتصفح، صُمم ليتيح لطلاب البرمجة وتحليل البيانات كتابة كود Python وتشغيله فورًا دون تثبيت أي برامج أو إنشاء حساب، وبواجهة وإرشادات باللغة العربية.
 
 An Arabic, browser-based Python and data-analytics lab for students: write and run Python instantly, with no installation and no account.
