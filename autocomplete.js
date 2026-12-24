@@ -119,7 +119,64 @@
   /* ===== الالتصاق بالمحرر ===== */
   if (typeof document === "undefined") return;
 
+  /* ===== شريط أزرار ظاهر أعلى الصفحة ===== */
+  function addToolbar() {
+    if (document.getElementById("atheerLabToolbar")) return;
+    var style = document.createElement("style");
+    style.textContent =
+      "#atheerLabToolbar{position:sticky;top:0;z-index:999;display:flex;gap:8px;flex-wrap:wrap;" +
+      "direction:rtl;padding:10px 12px;background:#ffffff;border-bottom:2px solid #006c6c;" +
+      "box-shadow:0 2px 10px rgba(0,60,60,.12);" +
+      "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
+      "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 100px;min-height:46px;display:inline-flex;" +
+      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #006c6c;" +
+      "background:#e6f4f4;color:#004d4d;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
+      "font-family:inherit;text-align:center}" +
+      "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#006c6c;color:#fff}" +
+      "#atheerLabToolbar .alt-feedback{background:#006c6c;color:#fff}";
+    document.head.appendChild(style);
+
+    var bar = document.createElement("nav");
+    bar.id = "atheerLabToolbar";
+    bar.setAttribute("aria-label", "روابط المعمل");
+
+    var howto = document.createElement("button");
+    howto.type = "button";
+    howto.textContent = "طريقة الاستخدام";
+    howto.addEventListener("click", function () {
+      var summaries = document.querySelectorAll("summary");
+      for (var i = 0; i < summaries.length; i++) {
+        if (summaries[i].textContent.indexOf("طريقة استخدام المعمل") !== -1) {
+          var section = summaries[i].closest("details") || summaries[i];
+          if (section.tagName === "DETAILS") section.open = true;
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    var exercises = document.createElement("a");
+    exercises.href = "https://github.com/atheerq55/atheer-python-lab/blob/main/EXERCISES.md";
+    exercises.target = "_blank";
+    exercises.rel = "noopener";
+    exercises.textContent = "التمارين";
+
+    var feedback = document.createElement("a");
+    feedback.href = "feedback.html";
+    feedback.target = "_blank";
+    feedback.rel = "noopener";
+    feedback.className = "alt-feedback";
+    feedback.textContent = "التصحيح الفوري";
+
+    bar.appendChild(howto);
+    bar.appendChild(exercises);
+    bar.appendChild(feedback);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   function attach() {
+    addToolbar();
     var editor = document.querySelector("textarea#code");
     if (!editor || editor.dataset.atheerAutocomplete) return;
     editor.dataset.atheerAutocomplete = "1";
