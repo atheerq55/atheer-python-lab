@@ -1,6 +1,3 @@
-create schema if not exists private;
-create schema if not exists extensions;
-create extension if not exists pgcrypto with schema extensions;
 create or replace function private.create_session(
   p_class_id uuid,
   p_student_id uuid,
@@ -23,3 +20,4 @@ end;
 $$;
 
 -- التحقق من جلسة صالحة لدور محدد
+create or replace function private.require_session(p_token text, p_role text)
