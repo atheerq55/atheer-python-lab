@@ -55,3 +55,7 @@ An Arabic, browser-based Python and data-analytics lab for students: write and r
 **أثير محمد عبدالله قاسم** — ماجستير تحليل بيانات الأعمال، جامعة الملك خالد (2025). رئيسة قسم الرياضيات وعضو هيئة تدريس لبرامج دبلوم جامعية في قواعد البيانات وPython والبرمجة. هذا المعمل جزء من مشروع **ATHEER LABS** للمعامل التعليمية التفاعلية، ويقابله [معمل SQL التفاعلي](https://github.com/atheerq55/atheer-sql-lab).
 
 © 2026 Atheer Mohammed Abdullah Qassim
+
+## الترخيص
+
+MIT — انظر ملف [LICENSE](LICENSE).
