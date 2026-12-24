@@ -18,6 +18,3 @@ begin
   return jsonb_build_object('session_token', v_token, 'expires_at', v_expires);
 end;
 $$;
-
--- التحقق من جلسة صالحة لدور محدد
-create or replace function private.require_session(p_token text, p_role text)
