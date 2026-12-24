@@ -122,7 +122,7 @@ create table if not exists public.completions (
 );
 
 -- رسائل التشجيع: student_id فارغ يعني كل طالبات الفصل
-create table if not exists public.messages (
+create table if not exists public.class_messages (
   id uuid primary key default gen_random_uuid(),
   class_id uuid not null references public.classes (id) on delete cascade,
   student_id uuid,
@@ -160,8 +160,8 @@ create index if not exists assignments_class_due_idx
   on public.assignments (class_id, due_date);
 create index if not exists completions_assignment_idx
   on public.completions (assignment_id);
-create index if not exists messages_class_created_idx
-  on public.messages (class_id, created_at desc);
+create index if not exists class_messages_class_created_idx
+  on public.class_messages (class_id, created_at desc);
 create index if not exists sessions_expires_idx
   on public.sessions (expires_at);
 
@@ -170,7 +170,7 @@ comment on table public.students is 'طالبات باسم عرض وبصمة ك�
 comment on table public.progress is 'تقدم الطالبة: نجوم وأفضل نتيجة وملخص مهارات';
 comment on table public.assignments is 'تمارين تنزّلها المعلمة لفصلها';
 comment on table public.completions is 'إنجاز الطالبات للتمارين';
-comment on table public.messages is 'رسائل تشجيع للفصل كله أو لطالبة محددة';
+comment on table public.class_messages is 'رسائل تشجيع للفصل كله أو لطالبة محددة';
 comment on table public.sessions is 'جلسات مؤقتة ببصمة رمز فقط';
 
 -- تحديث updated_at تلقائيًا
@@ -209,12 +209,12 @@ alter table public.students enable row level security;
 alter table public.progress enable row level security;
 alter table public.assignments enable row level security;
 alter table public.completions enable row level security;
-alter table public.messages enable row level security;
+alter table public.class_messages enable row level security;
 alter table public.sessions enable row level security;
 
 revoke all privileges on table
   public.classes, public.students, public.progress, public.assignments,
-  public.completions, public.messages, public.sessions
+  public.completions, public.class_messages, public.sessions
 from public, anon, authenticated;
 
 -- سياسة تقييدية: تمنع أي وصول مباشر حتى لو مُنحت صلاحية جدول بالخطأ لاحقًا.
@@ -244,8 +244,8 @@ create policy deny_direct_access on public.completions
   as restrictive for all to anon, authenticated
   using (false) with check (false);
 
-drop policy if exists deny_direct_access on public.messages;
-create policy deny_direct_access on public.messages
+drop policy if exists deny_direct_access on public.class_messages;
+create policy deny_direct_access on public.class_messages
   as restrictive for all to anon, authenticated
   using (false) with check (false);
 
@@ -745,7 +745,7 @@ begin
         'to_all', m.student_id is null
       ) order by m.created_at desc)
       from (
-        select * from public.messages
+        select * from public.class_messages
         where class_id = v_class.id
           and (student_id is null or student_id = v_student.id)
         order by created_at desc
@@ -958,7 +958,7 @@ begin
         'created_at', m.created_at
       ) order by m.created_at desc)
       from (
-        select * from public.messages
+        select * from public.class_messages
         where class_id = v_class.id
         order by created_at desc
         limit 200
@@ -1040,7 +1040,7 @@ set search_path = public, extensions
 as $$
 declare
   v_class public.classes := private.require_teacher_class(p_session_token);
-  v_message public.messages;
+  v_message public.class_messages;
 begin
   if p_student_id is not null and not exists (
     select 1 from public.students st
@@ -1048,11 +1048,11 @@ begin
   ) then
     raise exception 'الطالبة غير موجودة في فصلك' using errcode = '22023';
   end if;
-  if (select count(*) from public.messages m where m.class_id = v_class.id) >= 2000 then
+  if (select count(*) from public.class_messages m where m.class_id = v_class.id) >= 2000 then
     raise exception 'بلغتِ حد رسائل هذا الفصل' using errcode = '22023';
   end if;
 
-  insert into public.messages (class_id, student_id, body)
+  insert into public.class_messages (class_id, student_id, body)
   values (v_class.id, p_student_id, btrim(coalesce(p_body, '')))
   returning * into v_message;
 
