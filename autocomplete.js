@@ -128,7 +128,7 @@
       "direction:rtl;padding:10px 12px;background:#ffffff;border-bottom:2px solid #006c6c;" +
       "box-shadow:0 2px 10px rgba(0,60,60,.12);" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
-      "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 100px;min-height:46px;display:inline-flex;" +
+      "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 30%;min-width:100px;min-height:46px;display:inline-flex;" +
       "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #006c6c;" +
       "background:#e6f4f4;color:#004d4d;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
       "font-family:inherit;text-align:center}" +
@@ -169,9 +169,20 @@
     feedback.className = "alt-feedback";
     feedback.textContent = "التصحيح الفوري";
 
+    function navLink(href, text) {
+      var a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = text;
+      return a;
+    }
     bar.appendChild(howto);
     bar.appendChild(exercises);
     bar.appendChild(feedback);
+    bar.appendChild(navLink("errors.html", "شرح الأخطاء"));
+    bar.appendChild(navLink("levels.html", "التمارين المتدرجة"));
+    bar.appendChild(navLink("datasets/", "بيانات التدريب"));
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
