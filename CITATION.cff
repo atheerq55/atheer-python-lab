@@ -6,6 +6,7 @@ type: software
 authors:
   - family-names: "Qassim"
     given-names: "Atheer Mohammed Abdullah"
+    orcid: "https://orcid.org/0000-0003-4777-6546"
 repository-code: "https://github.com/atheerq55/atheer-python-lab"
 url: "https://atheerq55.github.io/atheer-python-lab/"
 identifiers:
