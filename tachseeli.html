@@ -545,6 +545,7 @@ function speakable(t){
  sym.forEach(function(s){t=t.replace(s[0],s[1]);});
  t=t.replace(/\s*-\s*/g,' ناقص ');
  t=t.replace(/[|_#*`~]/g,' ');
+ t=t.replace(/إنهاء والعودة|إنهاء والرجوع|اسمع الشرح|إيقاف الصوت|اشرح لي ببساطة|تمرين بملء الشاشة|السؤال التالي/g,' ');
  t=t.replace(/\s+/g,' ').trim();
  return t;
 }
@@ -557,7 +558,7 @@ function pickVoice(){
  if(!ar.length)return null;
  var female=/female|woman|ليلى|laila|layla|سلمى|salma|هدى|hoda|أميرة|amira|زينة|zeina|مريم|maryam|فاطمة|fatima|عائشة|aisha|نور|nour|سارة|sara|هالة|hala|ريم|reem|دانة|dana/i;
  var male=/male|man|ماجد|majed|طارق|tariq|خالد|khalid|عمر|omar|يوسف|youssef|حسن|hassan|كريم|karim/i;
- function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(female.test(v.name))s+=6;if(male.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
+ function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(male.test(v.name))s+=6;if(female.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
  return ar.slice().sort(function(a,b){return score(b)-score(a);})[0];
 }
 function speak(text){
@@ -572,7 +573,7 @@ function speak(text){
    var u=new SpeechSynthesisUtterance(c);
    u.lang=(voice&&voice.lang)||'ar-SA';
    if(voice)u.voice=voice;
-   u.rate=0.82;u.pitch=1.05;
+   u.rate=0.68;u.pitch=0.95;
    u.onend=function(){if(!speechSynthesis.speaking&&!speechSynthesis.pending)stopBtn.style.display='none';};
    u.onerror=function(){stopBtn.style.display='none';};
    speechSynthesis.speak(u);
@@ -584,18 +585,32 @@ if('speechSynthesis' in window&&speechSynthesis.onvoiceschanged!==undefined){
 }
 function visibleText(el){return el?el.innerText||el.textContent||'':'';}
 function questionText(){
- var parts=[];
- var q=document.getElementById('qText')||document.getElementById('qtext')||document.querySelector('.q-text,#questionText');
- if(q)parts.push(visibleText(q));
- var opts=document.querySelectorAll('#opts button,#qOpts button,#options button,.opts button,.options button');
- opts.forEach(function(o,i){parts.push('الخيار '+['أ','ب','ج','د','هـ'][i]+': '+visibleText(o));});
+ // شرح طبيعي كإنسان يشرح خطوة بخطوة، لا قراءة لعناصر الواجهة
+ try{
+  var q=(typeof S!=='undefined'&&S&&S.questions)?S.questions[S.idx]:null;
+  if(q&&q.text){
+   var parts=[];
+   parts.push('طيب، خلّنا نحلّها معًا على مهل، خطوة خطوة.');
+   parts.push('أول شيء، وش يقول السؤال؟ '+q.text);
+   if(S.mode==='exam'){
+    parts.push('هذا وضع محاكاة، فما أعطيك الإجابة جاهزة. حدّد القانون المناسب لموضوع '+(q.topic||'السؤال')+'، وعوّض على مهل، وبعدها اختر إجابتك.');
+    return parts.join(' ');
+   }
+   if(q.steps&&q.steps.length){
+    parts.push('الآن نمشي في الحل خطوة خطوة.');
+    q.steps.forEach(function(step,i){parts.push('الخطوة '+(i+1)+': '+step);});
+   }
+   if(q.answer!=null)parts.push('وبكذا نوصل للإجابة الصحيحة، وهي: '+q.answer+'.');
+   parts.push('واضحة الفكرة؟ جرّب السؤال اللي بعده بنفس الطريقة، وحدة وحدة.');
+   return parts.join(' ');
+  }
+ }catch(e){}
  var simple=document.getElementById('simpleBox');
- if(simple&&visibleText(simple).trim()&&simple.offsetParent!==null)parts.push(visibleText(simple));
- else{
-   var fb=document.getElementById('feedback');
-   if(fb&&visibleText(fb).trim())parts.push(visibleText(fb));
- }
- return parts.join('. ');
+ if(simple&&visibleText(simple).trim()&&simple.offsetParent!==null)return visibleText(simple);
+ var fb=document.getElementById('feedback');
+ if(fb&&visibleText(fb).trim())return visibleText(fb);
+ var qEl=document.getElementById('qText');
+ return qEl?('خلّنا نقرأ السؤال على مهل: '+visibleText(qEl)):'';
 }
 function addBtn(anchor,label,getText){
  if(!anchor||anchor.dataset.atheerTts)return;
