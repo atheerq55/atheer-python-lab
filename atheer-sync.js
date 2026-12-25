@@ -101,35 +101,18 @@
     return isSql?'اسأل عن أمر مثل SELECT أو WHERE أو JOIN، أو حدّد نصًا من الصفحة ثم اضغط اشرح لي. تذكّر ترتيب الاستعلام: SELECT ثم FROM ثم WHERE ثم GROUP BY ثم ORDER BY.'
                 :'اسأل عن أمر مثل print أو for أو if أو الدوال، أو حدّد نصًا من الصفحة ثم اضغط اشرح لي. جرّب الكود خطوة خطوة ولاحظ النتيجة بعد كل تعديل.';
   }
-  function speak(text){
-    try{
-      speechSynthesis.cancel();
-      var clean=String(text||'').replace(/اسمع الشرح|إيقاف الصوت|اشرح لي مكتوبًا|اسأل واشرح لي/g,' ').replace(/\s+/g,' ').trim();
-      var vs=speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)});
-      var male=vs.filter(function(v){return /male|رجل|طارق|ماجد|حامد|نايف|tariq|majed|hamed/i.test(v.name)})[0];
-      var chunks=clean.match(/[^.!؟?؛\n]+[.!؟?؛]?/g)||[clean];
-      chunks.forEach(function(c){
-        c=c.trim(); if(!c) return;
-        var u=new SpeechSynthesisUtterance(c); u.lang='ar-SA'; u.rate=0.68; u.pitch=0.95;
-        if(male||vs[0]) u.voice=male||vs[0];
-        speechSynthesis.speak(u);
-      });
-    }catch(e){}
-  }
   function build(){
     if(!document.body||document.getElementById('atheer-explain-btn')) return;
     var style=document.createElement('style');
     style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:#12355b;border:2px solid #d9a441;border-radius:16px;padding:14px;font:16px/1.7 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:#fdf6e3;border-radius:10px;padding:10px;min-height:52px}';
     document.head.appendChild(style);
-    var btn=document.createElement('button'); btn.id='atheer-explain-btn'; btn.textContent='🔊 اسمع الشرح';
+    var btn=document.createElement('button'); btn.id='atheer-explain-btn'; btn.textContent='💬 اسأل واشرح لي';
     var panel=document.createElement('div'); panel.id='atheer-explain-panel';
-    panel.innerHTML='<strong>اسأل واشرح لي</strong><textarea id="atheer-explain-q" rows="2" placeholder="اكتب سؤالك هنا"></textarea><div><button id="atheer-explain-go">✍️ اشرح لي مكتوبًا</button><button id="atheer-explain-voice">🔊 اسمع الشرح</button><button id="atheer-explain-stop">⏹️ إيقاف</button></div><div id="atheer-explain-out">اكتب سؤالك أو حدّد نصًا من الصفحة.</div>';
+    panel.innerHTML='<strong>اسأل واشرح لي</strong><textarea id="atheer-explain-q" rows="2" placeholder="اكتب سؤالك هنا"></textarea><div><button id="atheer-explain-go">✍️ اشرح لي مكتوبًا</button></div><div id="atheer-explain-out">اكتب سؤالك أو حدّد نصًا من الصفحة.</div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
     var out=panel.querySelector('#atheer-explain-out'), q=panel.querySelector('#atheer-explain-q');
     btn.onclick=function(){panel.style.display=panel.style.display==='block'?'none':'block';};
     panel.querySelector('#atheer-explain-go').onclick=function(){out.textContent=explain(q.value);};
-    panel.querySelector('#atheer-explain-voice').onclick=function(){var t=explain(q.value);out.textContent=t;speak(t);};
-    panel.querySelector('#atheer-explain-stop').onclick=function(){try{speechSynthesis.cancel()}catch(e){}};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();

@@ -589,169 +589,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
-<!-- ATHEER LABS voice explanation -->
-<style>
-.atheer-tts-btn{cursor:pointer}
-.atheer-tts-stop{position:fixed;bottom:18px;inset-inline-start:18px;z-index:9999;background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer;display:none}
-</style>
-<script>
-(function(){
-'use strict';
-var ONES=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
-var TENS=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
-var HUND=['','مئة','مئتان','ثلاثمئة','أربعمئة','خمسمئة','ستمئة','سبعمئة','ثمانمئة','تسعمئة'];
-function under1000(n){var p=[];var h=Math.floor(n/100),r=n%100;if(h)p.push(HUND[h]);if(r){if(r<20)p.push(ONES[r]);else{var o=r%10,t=Math.floor(r/10);p.push(o?ONES[o]+' و'+TENS[t]:TENS[t]);}}return p.join(' و');}
-function numWords(n){
- n=Math.floor(Math.abs(n));if(n===0)return ONES[0];
- var scales=[[1000000000,'مليار','ملياران','مليارات'],[1000000,'مليون','مليونان','ملايين'],[1000,'ألف','ألفان','آلاف']];
- var p=[];
- for(var i=0;i<scales.length;i++){var v=scales[i][0];if(n>=v){var q=Math.floor(n/v);n%=v;
-   if(q===1)p.push(scales[i][1]);else if(q===2)p.push(scales[i][2]);
-   else if(q<=10)p.push(under1000(q)+' '+scales[i][3]);
-   else p.push(under1000(q)+' '+scales[i][1]);}}
- if(n)p.push(under1000(n));
- return p.join(' و');
-}
-function speakable(t){
- t=String(t||'');
- t=t.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
- t=t.replace(/(\d+)\s*\/\s*(\d+)/g,function(m,a,b){return numWords(+a)+' على '+numWords(+b);});
- t=t.replace(/(\d{1,3}(?:,\d{3})+)(?:\.(\d+))?/g,function(m,a,b){var w=numWords(+a.replace(/,/g,''));return b?w+' فاصلة '+b.split('').map(function(d){return ONES[+d];}).join(' '):w;});
- t=t.replace(/(\d+)\.(\d+)/g,function(m,a,b){return numWords(+a)+' فاصلة '+b.split('').map(function(d){return ONES[+d];}).join(' ');});
- t=t.replace(/\d+/g,function(m){return numWords(+m);});
- var sym=[[/%/g,' بالمئة '],[/×/g,' في '],[/÷/g,' تقسيم '],[/\+/g,' زائد '],[/=/g,' يساوي '],[/√/g,' الجذر التربيعي ل '],[/π/g,' باي '],[/²/g,' تربيع '],[/³/g,' تكعيب '],[/≤/g,' أصغر من أو يساوي '],[/≥/g,' أكبر من أو يساوي '],[/</g,' أصغر من '],[/>/g,' أكبر من '],[/−/g,' ناقص '],[/\^/g,' أس '],[/∠/g,' زاوية '],[/°/g,' درجة '],[/→/g,' يؤدي إلى '],[/[✅✔]/g,' '],[/[❌✕✖]/g,' '],[/[🧩🎯📚📖🚪🔔🎙️📝🔊⏹️⭐🏆💡⚠️📌]/g,' ']];
- sym.forEach(function(s){t=t.replace(s[0],s[1]);});
- t=t.replace(/\s*-\s*/g,' ناقص ');
- t=t.replace(/[|_#*`~]/g,' ');
- t=t.replace(/إنهاء والعودة|إنهاء والرجوع|اسمع الشرح|إيقاف الصوت|اشرح لي ببساطة|تمرين بملء الشاشة|السؤال التالي/g,' ');
- t=t.replace(/\s+/g,' ').trim();
- return t;
-}
-var stopBtn=document.createElement('button');
-stopBtn.type='button';stopBtn.className='atheer-tts-stop';stopBtn.textContent='⏹️ إيقاف الصوت';
-stopBtn.addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.cancel();stopBtn.style.display='none';});
-function pickVoice(){
- var vs=speechSynthesis.getVoices()||[];
- var ar=vs.filter(function(v){return /^ar[-_]/i.test(v.lang)||/arab/i.test(v.name);});
- if(!ar.length)return null;
- var female=/female|woman|ليلى|laila|layla|سلمى|salma|هدى|hoda|أميرة|amira|زينة|zeina|مريم|maryam|فاطمة|fatima|عائشة|aisha|نور|nour|سارة|sara|هالة|hala|ريم|reem|دانة|dana/i;
- var male=/male|man|ماجد|majed|طارق|tariq|خالد|khalid|عمر|omar|يوسف|youssef|حسن|hassan|كريم|karim/i;
- function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(male.test(v.name))s+=6;if(female.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
- return ar.slice().sort(function(a,b){return score(b)-score(a);})[0];
-}
-function speak(text){
- if(!('speechSynthesis' in window)){alert('المتصفح لا يدعم قراءة الشرح صوتيًا. جرّب متصفحًا حديثًا.');return;}
- var clean=speakable(text);
- if(!clean)return;
- speechSynthesis.cancel();
- var chunks=clean.match(/[^.!؟?؛\n]+[.!؟?؛]?/g)||[clean];
- var voice=pickVoice();
- chunks.forEach(function(c){
-   c=c.trim();if(!c)return;
-   var u=new SpeechSynthesisUtterance(c);
-   u.lang=(voice&&voice.lang)||'ar-SA';
-   if(voice)u.voice=voice;
-   u.rate=0.68;u.pitch=0.95;
-   u.onend=function(){if(!speechSynthesis.speaking&&!speechSynthesis.pending)stopBtn.style.display='none';};
-   u.onerror=function(){stopBtn.style.display='none';};
-   speechSynthesis.speak(u);
- });
- stopBtn.style.display='block';
-}
-if('speechSynthesis' in window&&speechSynthesis.onvoiceschanged!==undefined){
- speechSynthesis.onvoiceschanged=function(){pickVoice();};
-}
-function visibleText(el){return el?el.innerText||el.textContent||'':'';}
-function cleanExplain(t){
- return String(t||'').replace(/\(من كتاب أثير[^)]*\)/g,'').replace(/\s+/g,' ').trim();
-}
-function questionText(){
- // شرح طبيعي كإنسان يشرح خطوة بخطوة، لا قراءة لعناصر الواجهة
- try{
-  var q=(typeof queue!=='undefined'&&queue&&typeof idx!=='undefined')?queue[idx]:null;
-  if(q&&q.q){
-   var exam=(typeof mode!=='undefined'&&(mode==='sim'||mode==='exam'));
-   var parts=[];
-   parts.push('طيب، خلّنا نحلّها معًا على مهل، خطوة خطوة.');
-   parts.push('أول شيء، وش يقول السؤال؟ '+q.q);
-   if(q.hint)parts.push('الفكرة هنا بسيطة: '+cleanExplain(q.hint));
-   if(exam){
-    parts.push('هذا وضع اختبار، فما أعطيك الإجابة جاهزة. طبّق الفكرة اللي قلتها لك، واحسب على مهل، وبعدها اختر إجابتك.');
-    return parts.join(' ');
-   }
-   var ex=cleanExplain(q.explain);
-   if(ex){
-    parts.push('الآن نمشي في الحل خطوة خطوة.');
-    ex.split(/(?<=[.。])\s+/).filter(Boolean).forEach(function(step,i){
-     parts.push('الخطوة '+(i+1)+': '+step);
-    });
-   }
-   if(q.options&&q.options[q.answer]!=null){
-    parts.push('وبكذا نوصل للإجابة الصحيحة، وهي: '+q.options[q.answer]+'.');
-   }
-   parts.push('واضحة الفكرة؟ جرّب السؤال اللي بعده بنفس الطريقة، وحدة وحدة.');
-   return parts.join(' ');
-  }
- }catch(e){}
- var simple=document.getElementById('simpleBox');
- if(simple&&visibleText(simple).trim()&&simple.offsetParent!==null)return visibleText(simple);
- var fb=document.getElementById('feedback');
- if(fb&&visibleText(fb).trim())return visibleText(fb);
- var qEl=document.getElementById('qtext')||document.getElementById('qText');
- return qEl?('خلّنا نقرأ السؤال على مهل: '+visibleText(qEl)):'';
-}
-function addBtn(anchor,label,getText){
- if(!anchor||anchor.dataset.atheerTts)return;
- anchor.dataset.atheerTts='1';
- var b=document.createElement('button');
- b.type='button';b.className='atheer-tts-btn';b.textContent=label;
- b.setAttribute('aria-label',label);
- b.addEventListener('click',function(){speak(getText());});
- anchor.insertAdjacentElement('afterend',b);
-}
-function enhance(){
- if(!document.body.contains(stopBtn))document.body.appendChild(stopBtn);
- addBtn(document.getElementById('simpleBtn'),'🔊 اسمع الشرح',questionText);
- var lesson=document.getElementById('lessonView');
- if(lesson&&visibleText(lesson).trim()){
-   var bar=lesson.querySelector('.focus-bar')||lesson.firstElementChild;
-   if(bar&&!lesson.querySelector('.atheer-tts-btn')){
-     var b=document.createElement('button');
-     b.type='button';b.className='atheer-tts-btn';b.textContent='🔊 اسمع الشرح';
-     b.addEventListener('click',function(){
-       var full=lesson.querySelector('.lesson-full')||lesson;
-       speak(visibleText(full));
-     });
-     bar.appendChild(b);
-   }
- }
- document.querySelectorAll('details').forEach(function(d){
-   if(d.querySelector('.atheer-tts-btn'))return;
-   var sum=d.querySelector('summary');
-   if(!sum||!/درس|شرح|قوانين/.test(sum.textContent))return;
-   var b=document.createElement('button');
-   b.type='button';b.className='atheer-tts-btn';b.textContent='🔊 اسمع الشرح';
-   b.addEventListener('click',function(){d.open=true;speak(visibleText(d));});
-   sum.insertAdjacentElement('afterend',b);
- });
- document.querySelectorAll('.lesson-full').forEach(function(full){
-   var host=full.closest('section,div');
-   if(host&&!host.querySelector('.atheer-tts-btn')){
-     var b=document.createElement('button');
-     b.type='button';b.className='atheer-tts-btn';b.textContent='🔊 اسمع الشرح';
-     b.addEventListener('click',function(){speak(visibleText(full));});
-     full.insertAdjacentElement('beforebegin',b);
-   }
- });
-}
-var pending=false;
-function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;enhance();},150);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
-new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
-window.ATHEER_TTS={speak:speak,speakable:speakable,numWords:numWords};
-})();
-</script>
-
 </main>
 
 <!-- ATHEER ASK-EXPLAIN -->
@@ -769,13 +606,11 @@ window.ATHEER_TTS={speak:speak,speakable:speakable,numWords:numWords};
 </style>
 <section id="askExplain" aria-label="اسأل واشرح لي">
 <h2>💬 اسأل واشرح لي</h2>
-<p class="note">اكتب سؤالك أو تكلّم بالميكروفون، وستحصل على شرح مبسط مكتوب وصوتي من دروس هذا المعمل وقوانينه.</p>
+<p class="note">اكتب سؤالك أو تكلّم بالميكروفون، وستحصل على شرح مبسط مكتوب من دروس هذا المعمل وقوانينه.</p>
 <textarea id="askQ" placeholder="مثال: اشرح لي النسبة المئوية؟ أو: كيف أحل معادلة؟" aria-label="اكتب سؤالك"></textarea>
 <div class="ask-row">
 <button type="button" class="gold" id="askGo">🧩 اشرح لي</button>
 <button type="button" id="askMic">🎙️ تكلّم</button>
-<button type="button" class="ghost" id="askListen">🔊 اسمع الشرح</button>
-<button type="button" class="ghost" id="askStop">⏹️ إيقاف</button>
 </div>
 <div id="askMsg" role="status"></div>
 <div id="askAns" aria-live="polite"></div>
@@ -837,11 +672,6 @@ function explain(){
 }
 document.getElementById('askGo').addEventListener('click',explain);
 document.getElementById('askQ').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))explain();});
-document.getElementById('askListen').addEventListener('click',function(){
- if(!lastAnswer)explain();
- if(window.ATHEER_TTS&&lastAnswer)window.ATHEER_TTS.speak(lastAnswer);
-});
-document.getElementById('askStop').addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.cancel();});
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var mic=document.getElementById('askMic');
 if(!SR){mic.disabled=true;mic.textContent='🎙️ الميكروفون غير متاح في هذا المتصفح';}
@@ -967,8 +797,7 @@ function explainOcr(speak){
   var text=($('sugOcrText').value||'').trim();
   if(!text){ocrMsg('اكتب نص السؤال أو اقرأه من الصورة أولًا.');return;}
   var q=$('askQ'), go=$('askGo');
-  if(q&&go){q.value=text;go.click();$('askExplain').scrollIntoView({behavior:'smooth'});
-    if(speak){var l=$('askListen');if(l)setTimeout(function(){l.click();},400);}return;}
+  if(q&&go){q.value=text;go.click();$('askExplain').scrollIntoView({behavior:'smooth'});return;}
   var eq=$('atheer-explain-q'), ego=$('atheer-explain-go'), ev=$('atheer-explain-voice');
   if(eq&&(ego||ev)){eq.value=text;var p=$('atheer-explain-panel');if(p)p.style.display='block';(speak&&ev?ev:ego).click();return;}
   ocrMsg('نص سؤالك جاهز في الخانة؛ انسخه إلى «اسأل واشرح لي».');
@@ -1023,14 +852,14 @@ function build(){
   if(!host||host.dataset.built)return; host.dataset.built='1';
   host.innerHTML=
   '<h2>📷 صوّر السؤال واشرحه</h2>'
-  +'<p class="note">صوّر سؤالًا أو ارفع صورته، وسأقرأ نصه على جهازك ثم أشرحه مكتوبًا وصوتيًا. الصورة لا تُرفع لأي خادم؛ أول قراءة تحتاج إنترنت لتحميل أداة القراءة.</p>'
+  +'<p class="note">صوّر سؤالًا أو ارفع صورته، وسأقرأ نصه على جهازك ثم أشرحه مكتوبًا. الصورة لا تُرفع لأي خادم؛ أول قراءة تحتاج إنترنت لتحميل أداة القراءة.</p>'
   +'<div class="sug-row"><label class="sug-file">📷 تصوير / رفع صورة<input type="file" id="sugOcrFile" accept="image/*" capture="environment" hidden></label>'
   +'<button type="button" class="gold" id="sugOcrGo">🔍 اقرأ الصورة</button></div>'
   +'<img id="sugOcrImg" alt="معاينة صورة السؤال" style="display:none;max-width:100%;border-radius:14px;margin-top:12px">'
   +'<div id="sugOcrMsg" role="status" style="margin-top:8px;color:#555"></div>'
   +'<textarea id="sugOcrText" placeholder="نص السؤال سيظهر هنا بعد القراءة، أو اكتبه بنفسك" aria-label="نص السؤال" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px;border-radius:12px;border:1.5px solid '+CFG.accent+';min-height:64px;margin-top:10px"></textarea>'
   +'<div class="sug-row"><button type="button" class="gold" id="sugOcrExplain">🧩 اشرح لي مكتوبًا</button>'
-  +'<button type="button" id="sugOcrSpeak">🔊 اشرح لي صوتيًا</button></div>'
+  +'</div>'
   +'<hr style="border:none;border-top:2px dashed '+CFG.accent+';margin:22px 0">'
   +'<h2>🤖 مساعد أخطائي</h2><div id="sugAssistant"></div>'
   +'<div class="sug-row"><button type="button" class="ghost" id="sugRefresh">🔄 حدّث مراجعة أخطائي</button></div>'
@@ -1049,7 +878,6 @@ function build(){
   });
   $('sugOcrGo').onclick=runOcr;
   $('sugOcrExplain').onclick=function(){explainOcr(false);};
-  $('sugOcrSpeak').onclick=function(){explainOcr(true);};
   $('sugRefresh').onclick=renderAssistant;
   $('sugCertDownload').onclick=downloadCert;
   $('sugCertShare').onclick=shareCert;
