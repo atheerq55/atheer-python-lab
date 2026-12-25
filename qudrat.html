@@ -339,7 +339,7 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
@@ -635,7 +635,7 @@ $('simSubmit').onclick=()=>{if(mode!=='sim')return;
   advanceSection(false)};
 const _startSimulation=startSimulation;
 startSimulation=function(){simFlags=new Set();
- alert('محاكاة بأسلوب قياس الحقيقي:\n• 3 أقسام مؤقتة، كل قسم 10 أسئلة في 10 دقائق\n• تنقّل وراجع وعلّم داخل القسم\n• تسليم القسم نهائي بلا رجوع\n• نتيجتك ودرجتك التقديرية فورًا بعد القسم الثالث\n\nمحاكاة بأسلوب قياس، أسئلة أصلية.');
+ alert('محاكاة بأسلوب قياس الحقيقي:\n• ٣ أقسام مؤقتة، كل قسم ١٠ أسئلة في ١٠ دقائق\n• تنقّل وراجع وعلّم داخل القسم\n• تسليم القسم نهائي بلا رجوع\n• نتيجتك ودرجتك التقديرية فورًا بعد القسم الثالث\n\nمحاكاة بأسلوب قياس، أسئلة أصلية.');
  _startSimulation()};
 
 /* سؤال اليوم + سلسلة الحماس + خريطة الكنز + تحدي 5 دقائق */
@@ -1359,6 +1359,40 @@ if(location.hash==='#classroom'){document.getElementById('classroom').scrollInto
       }).catch(function(){/* الصفحة تعمل طبيعيًا دون وضع دون إنترنت */});
     });
   }
+})();
+</script>
+<script>
+/* أرقام القدرات عربية مشرقية في العرض فقط: الحسابات والتخزين والروابط وDOI والردمك لا تتغير */
+(function(){
+ var MAP={'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+ function conv(t){return t.replace(/[0-9]/g,function(d){return MAP[d]})}
+ window.__arDigits=conv;window.__arDigitsHtml=function(h){return h.split(/(<[^>]*>)/g).map(function(part){return part.charAt(0)==='<'?part:conv(part)}).join('')};
+ function skip(node){
+   var el=node.nodeType===1?node:node.parentElement;
+   if(!el)return true;
+   if(el.closest('script,style,textarea,[data-keep-digits],a[href*="doi.org"],span[dir="ltr"]'))return true;
+   return false;
+ }
+ function convertNode(root){
+   if(!root||skip(root))return;
+   if(root.nodeType===3){var v=conv(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v;return}
+   if(root.nodeType!==1&&root.nodeType!==9)return;
+   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(function(n){if(!skip(n)){var v=conv(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}});
+   var els=root.querySelectorAll?root.querySelectorAll('[placeholder],[title],[aria-label]'):[];
+   els.forEach(function(el){if(skip(el))return;['placeholder','title','aria-label'].forEach(function(a){var v=el.getAttribute(a);if(v){var c=conv(v);if(c!==v)el.setAttribute(a,c)}})});
+ }
+ function run(){convertNode(document.body);document.title=conv(document.title)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ var busy=false;
+ new MutationObserver(function(muts){
+   if(busy)return;busy=true;
+   try{muts.forEach(function(m){
+     if(m.type==='characterData')convertNode(m.target);
+     m.addedNodes&&m.addedNodes.forEach(function(n){convertNode(n)});
+   })}finally{busy=false}
+ }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body></html>
