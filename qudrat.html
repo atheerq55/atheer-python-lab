@@ -339,7 +339,250 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>
+/* ===== 🔥 تحدي حي — ATHEER LABS: تدريب حماسي مؤقت بسلسلة ونقاط سرعة ===== */
+(function(){
+"use strict";
+var LAB="qudrat";
+var NAVY="#162c48",GOLD="#c98f04",GOLD2="#f2b705",CREAM="#fff8e1";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(n){return String(n)}
+var CHEER=["رائع! واصل بنفس القوة 💪","إجابة موفقة! الحماس يرتفع 🔥","أحسنت! خطوة أقرب للإتقان ⭐","ممتاز! السرعة والدقة معًا ⚡","برافو! سلسلة جميلة، لا تتوقف 🚀","صح! هذا هو التركيز الحقيقي 🎯","إجابة ذكية! استمر 🌟","تمام! كل إجابة تبني ثقتك 🏆"];
+var TRYAGAIN=["لا بأس، الخطأ جزء من التعلم 🌱 راجع الحل ثم واصل.","قريب! ركّز في السؤال التالي وستعوّض 💪","محاولة جيدة، السلسلة تبدأ من جديد الآن 🔥"];
+var LEVELS=[[0,"🌱 بداية الحماس"],[2,"🔥 مشتعل"],[4,"🚀 ناري"],[6,"💎 أسطوري"],[8,"👑 بطل التحدي"]];
+function levelFor(streak){var l=LEVELS[0][1];LEVELS.forEach(function(x){if(streak>=x[0])l=x[1]});return l}
+var soundOn=false;try{soundOn=localStorage.getItem("atheer-live-sound")==="1"}catch(e){}
+var actx=null;
+function beep(freq,dur,delay){if(!soundOn)return;try{
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+ var t=actx.currentTime+(delay||0),o=actx.createOscillator(),g=actx.createGain();
+ o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.12,t);
+ g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(actx.destination);
+ o.start(t);o.stop(t+dur+.02);}catch(e){}}
+function sndOk(){beep(660,.12,0);beep(880,.16,.1)}
+function sndBad(){beep(220,.2,0)}
+function sndWin(){[523,659,784,1046].forEach(function(f,i){beep(f,.22,i*.13)})}
+function bestKey(){return "atheer-live-best-"+LAB}
+function getBest(){try{return JSON.parse(localStorage.getItem(bestKey())||"null")}catch(e){return null}}
+function setBest(v){try{localStorage.setItem(bestKey(),JSON.stringify(v))}catch(e){}}
+
+var css=""
++".live-banner{margin:16px auto;max-width:980px;background:linear-gradient(135deg,"+NAVY+",#1e3a5f 60%,#7a5200);color:#fff;border:3px solid "+GOLD2+";border-radius:20px;padding:20px;text-align:center;box-shadow:0 10px 28px rgba(22,44,72,.25)}"
++".live-banner h2{margin:0 0 6px;font-size:clamp(24px,5vw,34px);color:#ffe9a8}"
++".live-banner p{margin:4px auto 12px;max-width:720px;line-height:1.9;color:#fff7e0}"
++".live-banner .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}"
++".live-btn{font:inherit;font-weight:900;cursor:pointer;border-radius:14px;border:2px solid "+GOLD2+";background:"+GOLD2+";color:"+NAVY+";padding:13px 24px;font-size:19px;animation:livePulse 1.6s ease-in-out infinite}"
++".live-btn.ghost{background:transparent;color:#ffe9a8;animation:none}"
++".live-btn.small{font-size:16px;padding:10px 18px;animation:none}"
++"@keyframes livePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,183,5,.55)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(242,183,5,0)}}"
++".live-best{margin-top:10px;font-weight:800;color:#ffe9a8}"
++".live-overlay{position:fixed;inset:0;z-index:400;background:linear-gradient(180deg,#fffaf0,#fff3cf);overflow:auto;padding:14px}"
++".live-card{max-width:820px;margin:8px auto;background:#fffdf6;border:3px solid "+GOLD+";border-radius:22px;padding:20px;box-shadow:0 14px 36px rgba(22,44,72,.18)}"
++".live-hud{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-weight:900;color:"+NAVY+"}"
++".live-hud .pill{background:"+CREAM+";border:2px solid #f0dfae;border-radius:999px;padding:6px 14px}"
++".live-hud .pill.hot{background:#ffe9a8;border-color:"+GOLD+";animation:livePulse 1s ease-in-out infinite}"
++".live-hud .pill.warn{background:#fdecec;border-color:#e5a3a3;color:#8c1d1d}"
++".live-bar{height:16px;background:#f7ead0;border-radius:999px;overflow:hidden;margin:14px 0 4px;border:1px solid #f0dfae}"
++".live-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,"+GOLD2+" 0 14px,"+GOLD+" 14px 28px);background-size:40px 40px;animation:liveStripes .7s linear infinite;transition:width .35s ease}"
++"@keyframes liveStripes{from{background-position:0 0}to{background-position:40px 0}}"
++".live-q{font-size:clamp(21px,4.6vw,28px);font-weight:800;line-height:2;color:"+NAVY+";margin:14px 0 6px;white-space:pre-line}"
++".live-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}"
++".live-opt{font:inherit;font-weight:800;cursor:pointer;background:#fff;color:"+NAVY+";border:2px solid #e8cf8a;border-radius:14px;padding:15px 16px;text-align:right;font-size:20px;transition:transform .12s ease,background .12s ease}"
++".live-opt:hover:not(:disabled){background:"+CREAM+";transform:translateY(-2px)}"
++".live-opt.right{border-color:#1e7d46;background:#e6f5ec;color:#14532d;animation:livePop .35s ease}"
++".live-opt.wrong{border-color:#b3261e;background:#fdecec;color:#7a1610;animation:liveShake .35s ease}"
++"@keyframes livePop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}"
++"@keyframes liveShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}"
++".live-fb{display:none;margin-top:16px;border-radius:14px;padding:14px 18px;line-height:2;font-size:18px}"
++".live-fb.ok{display:block;background:#e6f5ec;border:1px solid #9fd3b2}"
++".live-fb.no{display:block;background:#fdf3e3;border:1px solid #f0dfae}"
++".live-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}"
++".live-actions button{flex:1;min-height:54px}"
++".live-confetti{position:fixed;inset:0;pointer-events:none;z-index:410;overflow:hidden}"
++".live-confetti i{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;animation:liveFall linear forwards}"
++"@keyframes liveFall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}"
++".live-big{font-size:clamp(38px,9vw,64px);font-weight:900;color:"+NAVY+";text-align:center;margin:8px 0}"
++"@media(max-width:560px){.live-opts{grid-template-columns:1fr}.live-btn{width:100%}.live-banner .row button{flex:1}}"
++"@media(prefers-reduced-motion:reduce){.live-btn,.live-bar i,.live-hud .pill.hot,.live-opt.right,.live-opt.wrong{animation:none!important}.live-confetti{display:none}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+function confetti(n){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var box=document.createElement("div");box.className="live-confetti";box.setAttribute("aria-hidden","true");
+ var colors=[GOLD2,GOLD,"#1e7d46","#1e3a5f","#ffe9a8"];
+ for(var i=0;i<(n||60);i++){var p=document.createElement("i");
+  p.style.right=(Math.random()*100)+"%";p.style.background=colors[i%colors.length];
+  p.style.animationDuration=(1.6+Math.random()*1.6)+"s";p.style.animationDelay=(Math.random()*.5)+"s";
+  p.style.transform="rotate("+(Math.random()*360)+"deg)";box.appendChild(p)}
+ document.body.appendChild(box);setTimeout(function(){box.remove()},4200);
+}
+
+function getQuestions(n){
+ var raw=[];
+ if(LAB==="qudrat"&&typeof sampleQuestions==="function"){
+  raw=sampleQuestions({n:n}).map(function(q){return{text:q.q,options:q.options,answer:q.answer,explain:q.explain||"",meta:(q.topic||"")+" • "+(q.skill||"")}});
+ }else if(LAB==="tachseeli"&&typeof mixedQuestions==="function"){
+  var grade=0;try{grade=Number(localStorage.getItem("atheer-tachseeli-grade")||0)||0}catch(e){}
+  raw=mixedQuestions(n,grade).map(function(q){return{text:q.text,options:q.options,answer:q.correctIndex,explain:(q.steps||[]).join(" ← "),meta:q.topic||""}});
+ }
+ return raw.filter(function(q){return q&&q.options&&q.options.length>=2&&q.answer>=0&&q.answer<q.options.length});
+}
+
+var S=null;
+function fmtClock(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")}
+function startLive(count,minutes,label){
+ var qs=getQuestions(count);
+ if(!qs.length){alert("لا توجد أسئلة متاحة الآن، حاول مرة أخرى.");return}
+ closeLive();
+ S={qs:qs,idx:0,points:0,streak:0,bestStreak:0,correct:0,answered:0,
+    deadline:Date.now()+minutes*60000,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
+ var ov=document.createElement("div");ov.className="live-overlay";ov.id="liveOverlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","تحدي حي");
+ ov.innerHTML='<div class="live-card">'
+  +'<div class="live-hud"><span class="pill" id="liveTimer">⏱️ '+fmtClock(minutes*60)+'</span>'
+  +'<span class="pill" id="liveStreak">🔥 السلسلة: 0</span>'
+  +'<span class="pill" id="liveLevel">'+levelFor(0)+'</span>'
+  +'<span class="pill" id="livePoints">⭐ النقاط: 0</span>'
+  +'<button type="button" class="live-btn ghost small" id="liveSound" style="color:'+NAVY+';border-color:'+GOLD+'"></button>'
+  +'<button type="button" class="live-btn ghost small" id="liveClose" style="color:'+NAVY+';border-color:'+GOLD+'">✕ إنهاء</button></div>'
+  +'<div class="live-bar" aria-hidden="true"><i id="liveProg"></i></div>'
+  +'<p style="margin:4px 0 0;font-weight:800;color:#5b6b80" id="liveMeta"></p>'
+  +'<div class="live-q" id="liveQ"></div><div class="live-opts" id="liveOpts"></div>'
+  +'<div class="live-fb" id="liveFb" aria-live="polite"></div>'
+  +'<div class="live-actions"><button type="button" class="live-btn" id="liveNext" style="display:none">السؤال التالي ➡</button></div>'
+  +'</div>';
+ document.body.appendChild(ov);document.body.style.overflow="hidden";
+ ov.querySelector("#liveClose").onclick=function(){finishLive(false)};
+ var sb=ov.querySelector("#liveSound");
+ function paintSound(){sb.textContent=soundOn?"🔊 الصوت يعمل":"🔇 الصوت صامت"}
+ paintSound();
+ sb.onclick=function(){soundOn=!soundOn;try{localStorage.setItem("atheer-live-sound",soundOn?"1":"0")}catch(e){}paintSound();if(soundOn)sndOk()};
+ ov.querySelector("#liveNext").onclick=nextQ;
+ S.timer=setInterval(tickLive,250);renderLive();tickLive();
+}
+function tickLive(){
+ if(!S||S.done)return;
+ var left=(S.deadline-Date.now())/1000,el=document.getElementById("liveTimer");
+ if(el){el.textContent="⏱️ "+fmtClock(left);el.className="pill"+(left<=30?" warn":"")}
+ if(left<=0)finishLive(true);
+}
+function paintHud(){
+ var s=document.getElementById("liveStreak"),l=document.getElementById("liveLevel"),p=document.getElementById("livePoints"),bar=document.getElementById("liveProg");
+ if(s){s.textContent="🔥 السلسلة: "+num(S.streak);s.className="pill"+(S.streak>=3?" hot":"")}
+ if(l)l.textContent=levelFor(S.streak);
+ if(p)p.textContent="⭐ النقاط: "+num(S.points);
+ if(bar)bar.style.width=Math.round(S.answered/S.qs.length*100)+"%";
+}
+function renderLive(){
+ var q=S.qs[S.idx];S.locked=false;S.qStart=Date.now();
+ document.getElementById("liveMeta").textContent=S.label+" — السؤال "+num(S.idx+1)+" من "+num(S.qs.length)+(q.meta?" • "+q.meta:"");
+ document.getElementById("liveQ").textContent=q.text;
+ var fb=document.getElementById("liveFb");fb.className="live-fb";fb.innerHTML="";
+ document.getElementById("liveNext").style.display="none";
+ var box=document.getElementById("liveOpts");box.innerHTML="";
+ q.options.forEach(function(opt,i){
+  var b=document.createElement("button");b.type="button";b.className="live-opt";
+  b.textContent=["أ","ب","ج","د","هـ"][i]+") "+opt;
+  b.onclick=function(){answerLive(i,b)};box.appendChild(b);
+ });
+ paintHud();
+}
+function answerLive(i,btn){
+ if(!S||S.locked||S.done)return;S.locked=true;
+ var q=S.qs[S.idx],sec=(Date.now()-S.qStart)/1000,ok=i===q.answer;
+ S.answered++;
+ var opts=document.getElementById("liveOpts").children;
+ for(var j=0;j<opts.length;j++){opts[j].disabled=true;if(j===q.answer)opts[j].classList.add("right")}
+ var fb=document.getElementById("liveFb"),gain=0;
+ if(ok){
+  S.correct++;S.streak++;if(S.streak>S.bestStreak)S.bestStreak=S.streak;
+  var speed=Math.max(0,Math.round(100-sec*5));
+  gain=100+speed+Math.min(S.streak,10)*10;S.points+=gain;
+  sndOk();
+  fb.className="live-fb ok";
+  fb.innerHTML="<b>"+esc(CHEER[Math.floor(Math.random()*CHEER.length)])+"</b> +"+num(gain)+" نقطة"
+   +(speed>=50?" (مكافأة سرعة ⚡ "+num(speed)+")":"")
+   +(S.streak>=3?"<br>🔥 سلسلة "+num(S.streak)+" إجابات صحيحة متتالية — "+esc(levelFor(S.streak)):"")
+   +(q.explain?"<br><span>الحل: "+esc(q.explain)+"</span>":"");
+  if(S.streak===3||S.streak===5||S.streak===8)confetti(50);
+ }else{
+  btn.classList.add("wrong");S.streak=0;sndBad();
+  fb.className="live-fb no";
+  fb.innerHTML="<b>"+esc(TRYAGAIN[Math.floor(Math.random()*TRYAGAIN.length)])+"</b>"
+   +"<br>الإجابة الصحيحة: <b>"+esc(q.options[q.answer])+"</b>"
+   +(q.explain?"<br><span>الحل: "+esc(q.explain)+"</span>":"");
+ }
+ paintHud();
+ var nx=document.getElementById("liveNext");
+ nx.textContent=S.idx+1>=S.qs.length?"عرض النتيجة 🏁":"السؤال التالي ➡";
+ nx.style.display="";
+ if(ok)setTimeout(function(){if(S&&!S.done&&S.locked)nextQ()},1400);
+}
+function nextQ(){
+ if(!S||S.done)return;
+ if(S.idx+1>=S.qs.length){finishLive(false);return}
+ S.idx++;renderLive();
+}
+function finishLive(timedOut){
+ if(!S||S.done)return;S.done=true;clearInterval(S.timer);
+ var ov=document.getElementById("liveOverlay");if(!ov)return;
+ var pct=S.qs.length?Math.round(S.correct/S.qs.length*100):0;
+ var prev=getBest(),isBest=!prev||S.points>prev.points;
+ if(isBest&&S.answered>0)setBest({points:S.points,correct:S.correct,total:S.qs.length,date:new Date().toISOString().slice(0,10)});
+ var verdict=pct>=90?"🏆 أداء أسطوري!":pct>=70?"🔥 حماس عالٍ ومستوى قوي!":pct>=50?"💪 بداية قوية، واصل وسترتفع!":"🌱 كل بداية خطوة، أعد التحدي وستتحسن!";
+ ov.innerHTML='<div class="live-card" style="text-align:center">'
+  +'<h2 style="color:'+NAVY+';margin:4px 0">🏁 انتهى التحدي الحي'+(timedOut?" — انتهى الوقت":"")+'</h2>'
+  +'<div class="live-big">'+num(S.points)+' ⭐</div>'
+  +'<p style="font-size:20px;font-weight:800;color:'+NAVY+'">'+verdict+'</p>'
+  +'<p style="line-height:2;font-size:18px">إجابات صحيحة: <b>'+num(S.correct)+' من '+num(S.qs.length)+' ('+num(pct)+'٪)</b>'
+  +'<br>أطول سلسلة: 🔥 <b>'+num(S.bestStreak)+'</b> — مستوى الحماس: <b>'+esc(levelFor(S.bestStreak))+'</b>'
+  +(isBest&&S.answered>0?'<br>🎉 رقم قياسي جديد لك على هذا الجهاز!':'')
+  +(!isBest&&prev?'<br>أفضل نقاطك سابقًا: <b>'+num(prev.points)+' ⭐</b>':'')
+  +'</p>'
+  +'<div class="live-actions"><button type="button" class="live-btn" id="liveAgain">🔁 إعادة التحدي</button>'
+  +'<button type="button" class="live-btn ghost" id="liveExit" style="color:'+NAVY+'">العودة للمعمل</button></div>'
+  +'<p style="color:#5b6b80;font-weight:700">© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p></div>';
+ if(pct>=70){confetti(90);sndWin()}
+ var count=S.qs.length,minutes=S.minutes,label=S.label;
+ ov.querySelector("#liveAgain").onclick=function(){startLive(count,minutes,label)};
+ ov.querySelector("#liveExit").onclick=function(){closeLive();paintBannerBest()};
+}
+function closeLive(){
+ if(S&&S.timer)clearInterval(S.timer);S=null;
+ var ov=document.getElementById("liveOverlay");if(ov)ov.remove();
+ document.body.style.overflow="";
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("liveOverlay"))closeLive()});
+
+/* بانر بارز أعلى المعمل */
+var banner=document.createElement("section");banner.className="live-banner";banner.id="liveBanner";
+banner.innerHTML='<h2>🔥 تحدي حي — تدريب صاحي وحماسي</h2>'
+ +'<p>10 أسئلة في 3 دقائق: سلسلة إجابات صحيحة، نقاط سرعة، مستويات حماس واحتفال عند الإنجاز. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
+ +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التحدي الحي</button>'
+ +'<button type="button" class="live-btn ghost" id="liveDaily">❓ سؤال اليوم</button>'
+ +'<button type="button" class="live-btn ghost" id="liveFive">⏱️ تحدي 5 دقائق</button></div>'
+ +'<div class="live-best" id="liveBest"></div>';
+function paintBannerBest(){
+ var el=document.getElementById("liveBest"),b=getBest();
+ if(el)el.textContent=b?("⭐ أفضل نقاطك في التحدي الحي: "+num(b.points)+" ("+num(b.correct)+" من "+num(b.total)+")"):"";
+}
+function mountBanner(){
+ var main=document.querySelector("main");
+ if(main){main.insertBefore(banner,main.firstChild)}
+ else{var home=document.getElementById("home");if(home&&home.parentNode)home.parentNode.insertBefore(banner,home);else document.body.insertBefore(banner,document.body.firstChild)}
+ banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🔥 التحدي الحي")};
+ banner.querySelector("#liveFive").onclick=function(){startLive(10,5,"⏱️ تحدي 5 دقائق")};
+ banner.querySelector("#liveDaily").onclick=function(){
+  var existing=document.getElementById("dailyQBtn");
+  if(LAB==="qudrat"&&existing){existing.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){existing.click()},450)}
+  else startLive(1,1,"❓ سؤال اليوم");
+ };
+ paintBannerBest();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountBanner);else mountBanner();
+})();
+</script>
+
+</body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
