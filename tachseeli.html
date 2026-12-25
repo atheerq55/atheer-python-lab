@@ -641,6 +641,265 @@ new MutationObserver(schedule).observe(document.documentElement,{childList:true,
 window.ATHEER_TTS={speak:speak,speakable:speakable,numWords:numWords};
 })();
 </script>
+<!-- ATHEER FRIENDS + PROGRESS MAP + DAILY REMINDER -->
+<style>
+#atheerFriends{border:3px solid #c98f04;border-radius:20px;padding:20px;margin:24px auto;max-width:980px;background:linear-gradient(180deg,#fffdf6,#fff8e1);text-align:right;color:#162c48}
+#atheerFriends h2{margin:0 0 6px;color:#162c48}
+#atheerFriends h3{margin:18px 0 8px;color:#162c48}
+.fr-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.fr-row button,.fr-btn{font:inherit;font-weight:900;padding:12px 20px;border-radius:13px;border:2px solid #c98f04;background:#f2b705;color:#162c48;cursor:pointer}
+.fr-row button.ghost{background:#fff;color:#162c48}
+.fr-row input{font:inherit;font-weight:800;padding:11px 14px;border-radius:12px;border:2px solid #c98f04;text-align:center;min-width:150px}
+.fr-code{font-size:26px;font-weight:900;letter-spacing:3px;background:#162c48;color:#ffe9a8;border-radius:12px;padding:8px 18px;display:inline-block}
+.fr-msg{margin-top:10px;line-height:1.9;font-weight:700}
+.fr-q{font-size:clamp(20px,4.5vw,27px);font-weight:800;line-height:2;margin:14px 0;white-space:pre-line}
+.fr-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fr-opt{font:inherit;font-weight:800;cursor:pointer;background:#fff;color:#162c48;border:2px solid #e8cf8a;border-radius:14px;padding:14px;text-align:right;font-size:19px}
+.fr-opt.right{border-color:#1e7d46;background:#e6f5ec}
+.fr-opt.wrong{border-color:#b3261e;background:#fdecec}
+.fr-fb{margin-top:14px;border-radius:14px;padding:14px 18px;line-height:2;background:#fff;border:1px dashed #c98f04;display:none}
+.fr-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.fr-skill{background:#fff;border:2px solid #f0dfae;border-radius:14px;padding:12px 14px}
+.fr-skill.weak{border-color:#b3261e;background:#fff5f5}
+.fr-skill b{display:block;margin-bottom:6px}
+.fr-bar{height:14px;background:#f7ead0;border-radius:999px;overflow:hidden}
+.fr-bar i{display:block;height:100%;border-radius:999px}
+.fr-skill small{color:#5b6b80;font-weight:700}
+@media(max-width:560px){.fr-opts{grid-template-columns:1fr}.fr-row button{flex:1}}
+</style>
+<section id="atheerFriends" aria-label="تحدي الأصدقاء وخريطة التقدم وتذكير المذاكرة">
+<h2>👥 تحدي الأصدقاء + 🗺️ خريطة تقدمي + 🔔 تذكير يومي</h2>
+<p class="note">أنشئ رمز تحدي وشاركه: من يدخل بالرمز نفسه يحل الأسئلة نفسها تمامًا (10 أسئلة)، ثم قارنا النقاط والوقت. دون تسجيل، وكل شيء على الجهاز.</p>
+<div class="fr-row">
+<button type="button" id="frCreate">🎲 أنشئ رمز تحدي جديد</button>
+<input id="frCode" placeholder="رمز التحدي" aria-label="رمز التحدي" maxlength="12" dir="ltr">
+<button type="button" id="frStart">🚀 ابدأ التحدي بالرمز</button>
+<button type="button" class="ghost" id="frShare" style="display:none">🔗 نسخ رابط التحدي</button>
+</div>
+<div class="fr-msg" id="frMsg" role="status"></div>
+<div id="frPlay"></div>
+<h3>🗺️ خريطة تقدمي البصرية</h3>
+<p class="note">دقتك في كل مهارة من تدريبك على هذا الجهاز؛ الأضعف مظللة بالأحمر لتبدأ بها.</p>
+<div class="fr-row"><button type="button" class="ghost" id="frMapRefresh">🔄 حدّث الخريطة</button></div>
+<div class="fr-msg" id="frMapSummary"></div>
+<div class="fr-map" id="frMap"></div>
+<h3>🔔 تذكير مذاكرة يومي (اختياري)</h3>
+<p class="note">اختر وقتًا: فعّل إشعارات المتصفح ليصلك تنبيه عند فتح المنصة، أو نزّل ملف تقويم يذكّرك كل يوم حتى والمنصة مغلقة.</p>
+<div class="fr-row">
+<input type="time" id="frTime" value="17:00" aria-label="وقت التذكير اليومي">
+<button type="button" id="frNotify">🔔 فعّل إشعارات المتصفح</button>
+<button type="button" class="ghost" id="frIcs">📅 نزّل تذكير التقويم اليومي</button>
+</div>
+<div class="fr-msg" id="frRemindMsg" role="status"></div>
+</section>
+<script>
+(function(){
+"use strict";
+var LAB="__LAB__";
+var LABNAME=LAB==="qudrat"?"معمل القدرات":"معمل التحصيلي رياضيات";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hashCode(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cleanCode(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12)}
+function seededQuestions(code){
+ var seed=hashCode(LAB+"|"+code),raw=[];
+ if(LAB==="qudrat"&&typeof sampleQuestions==="function"){
+  raw=sampleQuestions({n:10,seed:seed}).map(function(q){return{text:q.q,options:q.options,answer:q.answer,explain:q.explain||"",meta:(q.topic||"")+" • "+(q.skill||"")}});
+ }else if(LAB==="tachseeli"&&typeof mixedQuestions==="function"){
+  var orig=Math.random;Math.random=mulberry(seed);
+  try{raw=mixedQuestions(10,0).map(function(q){return{text:q.text,options:q.options,answer:q.correctIndex,explain:(q.steps||[]).join(" ← "),meta:q.topic||""}})}
+  finally{Math.random=orig}
+ }
+ return raw.filter(function(q){return q&&q.options&&q.options.length>=2&&q.answer>=0&&q.answer<q.options.length});
+}
+var S=null,challenger=null;
+function challengeLink(code,result){
+ var u=location.origin+location.pathname+"?challenge="+encodeURIComponent(code)+(result?"&result="+encodeURIComponent(result):"")+"#atheerFriends";
+ return u;
+}
+function resultToken(code,points,correct,secs){
+ var body=points+"-"+correct+"-"+secs;
+ return body+"-"+(hashCode(LAB+"|"+code+"|"+body)%9973);
+}
+function parseResult(code,tok){
+ var m=/^(\d+)-(\d+)-(\d+)-(\d+)$/.exec(String(tok||""));if(!m)return null;
+ if(resultToken(code,+m[1],+m[2],+m[3])!==tok)return null;
+ return{points:+m[1],correct:+m[2],secs:+m[3]};
+}
+function showCode(code){
+ $("frCode").value=code;$("frShare").style.display="";
+ $("frMsg").innerHTML="رمز التحدي: <span class=\"fr-code\" dir=\"ltr\">"+esc(code)+"</span> — شارك الرابط أو الرمز، وكل من يدخل به يحل الأسئلة نفسها.";
+}
+$("frCreate").onclick=function(){
+ var letters="ABCDEFGHJKMNPQRSTUVWXYZ",code="",r=mulberry((Date.now()%2147483647)^hashCode(LAB));
+ for(var i=0;i<6;i++)code+=letters[Math.floor(r()*letters.length)];
+ challenger=null;showCode(code);
+};
+$("frShare").onclick=function(){
+ var code=cleanCode($("frCode").value);if(!code)return;
+ var link=challengeLink(code);
+ function done(){$("frMsg").innerHTML="تم نسخ رابط التحدي ✅ أرسله لمن تريد تحديه: <span dir=\"ltr\">"+esc(link)+"</span>"}
+ if(navigator.share){navigator.share({title:"تحدي أصدقاء — ATHEER LABS",text:"تحدَّني في "+LABNAME+"! نفس الأسئلة بالرمز "+code,url:link}).catch(function(){})}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){done()})}
+ else done();
+};
+$("frStart").onclick=function(){
+ var code=cleanCode($("frCode").value);
+ if(code.length<4){$("frMsg").textContent="أدخل رمز تحدي من 4 أحرف فأكثر، أو أنشئ رمزًا جديدًا.";return}
+ var qs=seededQuestions(code);
+ if(qs.length<5){$("frMsg").textContent="تعذر توليد أسئلة التحدي الآن، حاول مرة أخرى.";return}
+ S={code:code,qs:qs,idx:0,correct:0,points:0,start:Date.now(),locked:false};
+ renderQ();
+};
+function renderQ(){
+ var q=S.qs[S.idx];S.locked=false;
+ var html="<p style=\"font-weight:900\">👥 تحدي الأصدقاء — الرمز <span dir=\"ltr\">"+esc(S.code)+"</span> • السؤال "+(S.idx+1)+" من "+S.qs.length+(q.meta?" • "+esc(q.meta):"")+" • ⭐ "+S.points+"</p>"
+ +"<div class=\"fr-q\">"+esc(q.text)+"</div><div class=\"fr-opts\">"
+ +q.options.map(function(o,i){return "<button type=\"button\" class=\"fr-opt\" data-i=\""+i+"\">"+["أ","ب","ج","د","هـ"][i]+") "+esc(o)+"</button>"}).join("")
+ +"</div><div class=\"fr-fb\" id=\"frFb\" aria-live=\"polite\"></div>";
+ $("frPlay").innerHTML=html;
+ $("frPlay").querySelectorAll(".fr-opt").forEach(function(b){b.onclick=function(){answer(+b.getAttribute("data-i"),b)}});
+ $("frPlay").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function answer(i,btn){
+ if(!S||S.locked)return;S.locked=true;
+ var q=S.qs[S.idx],ok=i===q.answer;
+ if(ok){S.correct++;S.points+=100}
+ var opts=$("frPlay").querySelectorAll(".fr-opt");
+ opts.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add("right")});
+ if(!ok)btn.classList.add("wrong");
+ var fb=$("frFb");fb.style.display="block";
+ fb.innerHTML=(ok?"✅ إجابة صحيحة! +100 نقطة":"❌ الصحيحة: <b>"+esc(q.options[q.answer])+"</b>")
+  +(q.explain?"<br>الحل: "+esc(q.explain):"")
+  +"<div class=\"fr-row\"><button type=\"button\" id=\"frNext\">"+(S.idx+1>=S.qs.length?"🏁 عرض النتيجة":"السؤال التالي ➡")+"</button></div>";
+ $("frNext").onclick=function(){if(S.idx+1>=S.qs.length)finish();else{S.idx++;renderQ()}};
+}
+function finish(){
+ var secs=Math.max(1,Math.round((Date.now()-S.start)/1000));
+ var speedBonus=Math.max(0,300-secs);
+ var total=S.points+speedBonus;
+ var tok=resultToken(S.code,total,S.correct,secs);
+ var link=challengeLink(S.code,tok);
+ var cmp="";
+ if(challenger){
+  cmp=total>challenger.points?"🏆 فزت على صاحب التحدي!":total<challenger.points?"💪 صاحب التحدي متفوق هذه المرة — أعد المحاولة برمز جديد!":"🤝 تعادل تام!";
+  cmp+="<br>نتيجة صاحب التحدي: <b>"+challenger.points+" نقطة</b> ("+challenger.correct+" صحيحة في "+challenger.secs+" ثانية) — نتيجتك: <b>"+total+" نقطة</b>.";
+ }
+ $("frPlay").innerHTML="<div style=\"text-align:center\"><h3>🏁 نتيجتك في تحدي الأصدقاء</h3>"
+ +"<div style=\"font-size:52px;font-weight:900\">"+total+" ⭐</div>"
+ +"<p style=\"line-height:2;font-size:18px\">إجابات صحيحة: <b>"+S.correct+" من "+S.qs.length+"</b> • الوقت: <b>"+secs+" ثانية</b> • مكافأة سرعة: <b>+"+speedBonus+"</b>"
+ +(cmp?"<br>"+cmp:"")
+ +"<br>أرسل رابط نتيجتك ليتحداك غيرك على الأسئلة نفسها ويقارن نتيجته بنتيجتك:</p>"
+ +"<div class=\"fr-row\" style=\"justify-content:center\"><button type=\"button\" id=\"frShareResult\">🔗 نسخ رابط النتيجة والتحدي</button>"
+ +"<button type=\"button\" class=\"ghost\" id=\"frAgain\">🔁 رمز جديد</button></div>"
+ +"<p class=\"fr-msg\"><span dir=\"ltr\">"+esc(link)+"</span></p></div>";
+ try{
+  var key="atheer-friends-best-"+LAB,prev=JSON.parse(localStorage.getItem(key)||"null");
+  if(!prev||total>prev.points)localStorage.setItem(key,JSON.stringify({code:S.code,points:total,correct:S.correct,secs:secs,date:new Date().toISOString().slice(0,10)}));
+ }catch(e){}
+ $("frShareResult").onclick=function(){
+  var text="نتيجتي في تحدي "+LABNAME+": "+total+" نقطة ("+S.correct+" من "+S.qs.length+"). تحدَّني على الأسئلة نفسها: "+link;
+  if(navigator.share){navigator.share({title:"تحدي أصدقاء — ATHEER LABS",text:text,url:link}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){$("frMsg").textContent="تم نسخ رابط النتيجة ✅"})}
+ };
+ $("frAgain").onclick=function(){$("frPlay").innerHTML="";$("frCreate").click()};
+ S=null;
+}
+/* خريطة التقدم */
+function progressRows(){
+ var rows=[];
+ try{
+  if(LAB==="qudrat"){
+   var p=JSON.parse(localStorage.getItem("atheer-qudrat-progress-v2")||localStorage.getItem("atheer-qudrat-progress-v1")||"{}");
+   var at=p.attempts||{};
+   var skills=(typeof allSkills==="function")?allSkills():Object.keys(at);
+   skills.forEach(function(s){var v=at[s]||{total:0,correct:0};rows.push({name:s,total:v.total||0,correct:v.correct||0})});
+  }else{
+   var p2=JSON.parse(localStorage.getItem("atheer-tachseeli-progress-v1")||"{}");
+   var at2=p2.attempts||{};
+   var names=(typeof SECTIONS!=="undefined")?SECTIONS.map(function(s){return s.name}):Object.keys(at2);
+   names.forEach(function(s){var v=at2[s]||{total:0,correct:0};rows.push({name:s,total:v.total||0,correct:v.correct||0})});
+   Object.keys(at2).forEach(function(s){if(names.indexOf(s)<0)rows.push({name:s,total:at2[s].total||0,correct:at2[s].correct||0})});
+  }
+ }catch(e){}
+ return rows;
+}
+function renderMap(){
+ var rows=progressRows();
+ var tried=rows.filter(function(r){return r.total>0});
+ var tot=tried.reduce(function(a,r){return a+r.total},0),ok=tried.reduce(function(a,r){return a+r.correct},0);
+ var weak=null;
+ tried.forEach(function(r){r.pct=Math.round(r.correct/r.total*100);if(r.total>=3&&(!weak||r.pct<weak.pct))weak=r});
+ if(!weak&&tried.length)weak=tried.slice().sort(function(a,b){return a.pct-b.pct})[0];
+ $("frMapSummary").innerHTML=tot?("أجبت عن <b>"+tot+"</b> سؤالًا بدقة عامة <b>"+Math.round(ok/tot*100)+"%</b>"+(weak?" — أضعف مهارة الآن: <b>"+esc(weak.name)+"</b> ("+weak.pct+"%)، ابدأ بها اليوم.":"")):"لا توجد بيانات تدريب بعد على هذا الجهاز؛ تدرّب قليلًا وستتلون خريطتك هنا.";
+ $("frMap").innerHTML=rows.map(function(r){
+  var pct=r.total?Math.round(r.correct/r.total*100):0;
+  var color=!r.total?"#d8c690":pct>=85?"#1e7d46":pct>=60?"#c98f04":"#b3261e";
+  var badge=!r.total?"🌱 لم تبدأ بعد":pct>=85?"💎 إتقان":pct>=60?"🥈 في الطريق":"🔥 تحتاج تدريبًا";
+  return "<div class=\"fr-skill"+(weak&&r.name===weak.name&&r.total?" weak":"")+"\"><b>"+esc(r.name)+"</b>"
+   +"<div class=\"fr-bar\"><i style=\"width:"+pct+"%;background:"+color+"\"></i></div>"
+   +"<small>"+badge+" • الدقة "+pct+"% • "+r.correct+" صحيحة من "+r.total+"</small></div>";
+ }).join("");
+}
+$("frMapRefresh").onclick=renderMap;
+/* تذكير يومي */
+function remindKey(){return "atheer-daily-reminder-"+LAB}
+function saveReminder(){
+ try{localStorage.setItem(remindKey(),JSON.stringify({time:$("frTime").value||"17:00"}))}catch(e){}
+}
+function checkReminder(){
+ try{
+  var cfg=JSON.parse(localStorage.getItem(remindKey())||"null");if(!cfg||!cfg.time)return;
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  var now=new Date(),hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0");
+  var today=now.toISOString().slice(0,10);
+  if(hh+":"+mm>=cfg.time&&cfg.last!==today){
+   cfg.last=today;localStorage.setItem(remindKey(),JSON.stringify(cfg));
+   new Notification("🔔 وقت المذاكرة — ATHEER LABS",{body:"تدرّب اليوم في "+LABNAME+": تحدي حي أو 10 أسئلة تصنع فرقًا.",tag:"atheer-reminder-"+LAB});
+  }
+ }catch(e){}
+}
+$("frNotify").onclick=function(){
+ saveReminder();
+ if(!("Notification" in window)){$("frRemindMsg").textContent="متصفحك لا يدعم الإشعارات؛ نزّل ملف التقويم بدلًا من ذلك.";return}
+ Notification.requestPermission().then(function(p){
+  $("frRemindMsg").textContent=p==="granted"?("تم تفعيل إشعارات المتصفح ✅ سنذكّرك عند فتح المنصة بعد الساعة "+$("frTime").value+". ولتذكير يعمل والمنصة مغلقة، نزّل ملف التقويم أيضًا."):"لم يُسمح بالإشعارات؛ يمكنك تنزيل ملف التقويم اليومي بدلًا من ذلك.";
+  checkReminder();
+ });
+};
+$("frIcs").onclick=function(){
+ saveReminder();
+ var t=($("frTime").value||"17:00").split(":"),hh=(t[0]||"17").padStart(2,"0"),mm=(t[1]||"00").padStart(2,"0");
+ var d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"T"+hh+mm+"00";
+ var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ATHEER LABS//Reminder//AR","BEGIN:VEVENT",
+  "UID:atheer-reminder-"+LAB+"@atheer-labs.com","DTSTAMP:"+stamp,"DTSTART:"+stamp,"RRULE:FREQ=DAILY",
+  "SUMMARY:🔔 مذاكرة "+LABNAME+" — ATHEER LABS",
+  "DESCRIPTION:وقت التدريب اليومي في منصة أثير التعليمية: https://atheer-labs.com/"+(LAB==="qudrat"?"qudrat.html":"tachseeli.html"),
+  "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:وقت المذاكرة — ATHEER LABS","END:VALARM",
+  "END:VEVENT","END:VCALENDAR"].join("\r\n");
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+ a.download="atheer-daily-reminder.ics";document.body.appendChild(a);a.click();a.remove();
+ $("frRemindMsg").textContent="تم تنزيل ملف التقويم ✅ افتحه ليُضاف تذكير يومي الساعة "+hh+":"+mm+" إلى تقويم جهازك.";
+};
+/* تهيئة من الرابط والتخزين */
+try{
+ var cfg=JSON.parse(localStorage.getItem(remindKey())||"null");
+ if(cfg&&cfg.time)$("frTime").value=cfg.time;
+ var params=new URLSearchParams(location.search);
+ var code=cleanCode(params.get("challenge"));
+ if(code){
+  showCode(code);
+  challenger=parseResult(code,params.get("result"));
+  if(challenger)$("frMsg").innerHTML+=" <br>🏆 صاحب التحدي حقق <b>"+challenger.points+" نقطة</b> ("+challenger.correct+" صحيحة في "+challenger.secs+" ثانية). اضغط «ابدأ التحدي بالرمز» لحل الأسئلة نفسها ومقارنة نتيجتك.";
+ }
+}catch(e){}
+renderMap();
+checkReminder();setInterval(checkReminder,30000);
+window.__atheerFriends={seededQuestions:seededQuestions,hashCode:hashCode,resultToken:resultToken,parseResult:parseResult,progressRows:progressRows};
+})();
+</script>
 </body></html>');
  w.document.close();w.focus();
 };
