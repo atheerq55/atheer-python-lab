@@ -297,9 +297,9 @@ const KEY='atheer-classroom-v1';
 function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function seed(){const t=new Date().toISOString().slice(0,10);return{
  students:[
-  {id:'demo1',name:'طالبة تجريبية ١',stars:12,best:80,lastActivity:t,completions:{demoex1:{done:true,date:t}},demo:true},
-  {id:'demo2',name:'طالبة تجريبية ٢',stars:7,best:65,lastActivity:t,completions:{},demo:true},
-  {id:'demo3',name:'طالبة تجريبية ٣',stars:18,best:92,lastActivity:t,completions:{demoex1:{done:true,date:t},demoex2:{done:true,date:t}},demo:true}],
+  {id:'demo1',name:'طالبة تجريبية 1',stars:12,best:80,lastActivity:t,completions:{demoex1:{done:true,date:t}},demo:true},
+  {id:'demo2',name:'طالبة تجريبية 2',stars:7,best:65,lastActivity:t,completions:{},demo:true},
+  {id:'demo3',name:'طالبة تجريبية 3',stars:18,best:92,lastActivity:t,completions:{demoex1:{done:true,date:t},demoex2:{done:true,date:t}},demo:true}],
  exercises:[
   {id:'demoex1',title:'تمرين تجريبي: النسب المئوية',topic:'حساب ونسب',count:10,due:t,demo:true},
   {id:'demoex2',title:'تمرين تجريبي: المعادلات',topic:'جبر ومعادلات',count:8,due:t,demo:true}],
@@ -1372,7 +1372,7 @@ renderActivityBuilder();renderActivities();
 let liveMeetings=loadMeetings(localStorage),liveEditingId=null;
 function fmtLiveWhen(when){
   const d=new Date(when);
-  return isNaN(d)?esc(when):esc(d.toLocaleString('ar-SA',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}));
+  return isNaN(d)?esc(when):esc(d.toLocaleString('ar-SA-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}));
 }
 function renderMeetings(){
   const sorted=liveMeetings.slice().sort((a,b)=>String(a.when).localeCompare(String(b.when)));
