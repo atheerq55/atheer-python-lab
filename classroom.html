@@ -64,6 +64,17 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 <div id="cloudTeacherInfo"></div><div id="cloudTeacherResult" style="margin:10px 0"></div>
 <h3>طالبات بانتظار الموافقة</h3><div id="cloudPending"></div>
 <h3>تقدم الطالبات</h3><div id="cloudStudents"></div>
+<h3>تقرير ولي الأمر</h3>
+<p class="note">تقرير عربي واضح لكل طالبة معتمدة، يُبنى من بيانات لوحة المعلمة السحابية المعروضة هنا فقط، ولا يظهر للعامة ولا في لوحة الطالبة. ما لم يتوفر من البيانات يظهر في التقرير: «لا توجد بيانات بعد».</p>
+<div class="grid"><div><label>الطالبة</label><select id="cloudParentStudent"></select></div></div>
+<label>رسالة تشجيع من المعلمة (قابلة للتحرير قبل إنشاء التقرير)</label>
+<textarea id="cloudParentMsg" rows="2">أحسنتِ، واصلي التدريب خطوة بخطوة، ونحن فخورون بتقدمك.</textarea>
+<div class="row" style="justify-content:flex-start">
+<button type="button" class="primary" id="cloudParentGen">أنشئي التقرير</button>
+<button type="button" id="cloudParentCopy">نسخ التقرير</button>
+<button type="button" id="cloudParentPrint">طباعة</button></div>
+<div id="cloudParentResult" style="margin:10px 0"></div>
+<textarea id="cloudParentText" rows="14" readonly placeholder="سيظهر تقرير ولي الأمر هنا بعد اختيار الطالبة وإنشائه"></textarea>
 <h3>تنزيل تمرين جديد</h3><div class="grid">
 <div><label>عنوان التمرين</label><input id="cloudExTitle"></div>
 <div><label>الموضوع</label><select id="cloudExTopic"><option>حساب ونسب</option><option>جبر ومعادلات</option><option>هندسة</option><option>إحصاء واحتمال</option><option>مقارنة كميات</option><option>متتابعات وأنماط</option><option>محاكاة شاملة</option></select></div>
@@ -379,6 +390,44 @@ function skillSummaryFromProgress(progress){
     skills[String(skill).slice(0,80)]={total,correct,accuracy:total?Math.round(correct/total*100):null};
   });
   return {skills,best:(progress&&progress.best)!=null?progress.best:null,level:(progress&&progress.level)||null,updated_at:new Date().toISOString()};
+}
+/* تقرير ولي الأمر من بيانات لوحة المعلمة السحابية فقط؛ أي بيان غائب يظهر «لا توجد بيانات بعد» دون اختراع */
+function buildCloudParentReport(student,classInfo,assignments,message,date){
+  if(!student||!String(student.display_name||'').trim())return'';
+  const NO='لا توجد بيانات بعد';
+  const score=v=>{const n=Number(v);return v!=null&&v!==''&&Number.isFinite(n)&&n>=0&&n<=100?Math.round(n)+'%':NO};
+  const summary=(student.skill_summary&&typeof student.skill_summary==='object')?student.skill_summary:{};
+  const total=Array.isArray(assignments)?assignments.length:0;
+  const doneRaw=Number(student.completed_assignments);
+  const done=Number.isFinite(doneRaw)?Math.max(0,Math.min(total,Math.round(doneRaw))):null;
+  const skillsObj=(summary.skills&&typeof summary.skills==='object'&&!Array.isArray(summary.skills))?summary.skills:{};
+  const skills=Object.entries(skillsObj).map(([name,v])=>{
+    const t=Math.max(0,Number(v&&v.total)||0),c=Math.max(0,Math.min(t,Number(v&&v.correct)||0));
+    let acc=(v&&v.accuracy!=null&&Number.isFinite(Number(v.accuracy)))?Math.round(Number(v.accuracy)):(t?Math.round(c/t*100):null);
+    if(acc!=null)acc=Math.max(0,Math.min(100,acc));
+    return{name:String(name).trim(),total:t,correct:c,accuracy:acc};
+  }).filter(s=>s.name&&s.accuracy!=null)
+    .sort((a,b)=>b.accuracy-a.accuracy||a.name.localeCompare(b.name,'ar'));
+  const lines=[
+    'تقرير ولي الأمر — متابعة الطالبة في معمل القدرات الكمي',
+    'ATHEER LABS',
+    'الطالبة: '+String(student.display_name).trim(),
+    'الفصل: '+((classInfo&&String(classInfo.name||'').trim())||NO),
+    'التاريخ: '+(date||new Date().toISOString().slice(0,10)),
+    'أفضل نتيجة محاكاة: '+score(student.best_score),
+    'آخر نتيجة محاكاة: '+score(student.last_score),
+    'النجوم: '+(student.stars!=null&&Number.isFinite(Number(student.stars))?Math.max(0,Math.round(Number(student.stars)))+' ★':NO),
+    'آخر نشاط: '+(student.last_activity_at?String(student.last_activity_at).slice(0,10):NO),
+    'الواجبات المنجزة: '+((total>0&&done!=null)?done+' من '+total+' ('+Math.round(done/total*100)+'%)':NO),
+    'إتقان المهارات:'
+  ];
+  if(skills.length)skills.forEach(s=>lines.push('- '+s.name+': '+s.accuracy+'%'+(s.total?' ('+s.correct+' من '+s.total+')':'')));
+  else lines.push(NO);
+  const msg=String(message||'').trim();
+  if(msg)lines.push('رسالة تشجيع من المعلمة: '+msg);
+  lines.push('شكرًا لمتابعتكم، ونتطلع لمزيد من التقدم بإذن الله.');
+  lines.push('توقيع المعلمة: أثير محمد عبدالله قاسم — ATHEER LABS');
+  return lines.join('\n');
 }
 
 /* ===== بنك الأسئلة: استيراد Excel (قالب أثير) وMoodle XML دون مكتبات خارجية ===== */
@@ -828,6 +877,9 @@ function renderCloudTeacher(){
    return `<tr><td>${esc(x.display_name)}</td><td>${x.stars||0} ★</td><td>${x.best_score==null?'—':x.best_score+'%'}</td><td><div class="bar"><i style="width:${pct}%"></i></div>${pct}%</td><td>${fmtDate(x.last_activity_at)}</td><td><button type="button" data-cloud-action="reset-pass" data-id="${x.id}">إعادة كلمة المرور</button> <button type="button" data-cloud-action="delete-student" data-id="${x.id}">حذف</button></td></tr>`}).join('')}</table>`:'<p class="note">لا طالبات معتمدات بعد.</p>';
  $('cloudAssignments').innerHTML=d.assignments.map(a=>`<div class="ex"><div class="row"><span><strong>${esc(a.title)}</strong><br><span class="note">${esc(a.topic)} — ${a.question_count} أسئلة — التسليم: ${fmtDate(a.due_date)}</span></span><button type="button" data-cloud-action="delete-assignment" data-id="${a.id}">حذف التمرين</button></div></div>`).join('')||'<p class="note">لا تمارين بعد.</p>';
  $('cloudMsgTo').innerHTML='<option value="">كل الطالبات المعتمدات</option>'+active.map(x=>`<option value="${x.id}">${esc(x.display_name)}</option>`).join('');
+ const parentPick=$('cloudParentStudent').value;
+ $('cloudParentStudent').innerHTML=active.length?active.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join(''):'<option value="">لا طالبات معتمدات بعد</option>';
+ if(active.some(x=>String(x.id)===parentPick))$('cloudParentStudent').value=parentPick;else $('cloudParentText').value='';
  $('cloudMessages').innerHTML=d.messages.map(m=>`<div class="msg">${esc(m.body)}<br><span class="note">${m.student_id?'إلى '+esc((d.students.find(x=>x.id===m.student_id)||{}).display_name||'طالبة'):'إلى كل الطالبات'} — ${fmtDate(m.created_at)}</span></div>`).join('');
 }
 function renderCloudStudent(){
@@ -857,6 +909,28 @@ document.addEventListener('click',e=>{
 });
 $('cloudAddExercise').onclick=()=>cloudAction(()=>cloudApi.createAssignment(cloudSession.token,$('cloudExTitle').value.trim(),$('cloudExTopic').value,Number($('cloudExCount').value)||10,$('cloudExDue').value||null),refreshTeacherDashboard,'cloudTeacherResult','نُزل التمرين للفصل.');
 $('cloudSendMsg').onclick=()=>cloudAction(()=>cloudApi.sendMessage(cloudSession.token,$('cloudMsgText').value.trim(),$('cloudMsgTo').value||null),refreshTeacherDashboard,'cloudTeacherResult','أُرسلت رسالة التشجيع.');
+function generateCloudParentReport(){
+ if(!cloudTeacherData||!cloudSession||cloudSession.role!=='teacher')return false;
+ const st=(cloudTeacherData.students||[]).find(x=>String(x.id)===$('cloudParentStudent').value&&x.status==='active');
+ if(!st){$('cloudParentText').value='';showBox('cloudParentResult','اختاري طالبة معتمدة أولًا؛ لا طالبات معتمدات بعد أو لم تُختر طالبة.',false);return false}
+ $('cloudParentText').value=buildCloudParentReport(st,cloudTeacherData.class,cloudTeacherData.assignments,$('cloudParentMsg').value,today());
+ showBox('cloudParentResult',esc('أُنشئ تقرير ولي أمر '+st.display_name+'؛ انسخيه أو اطبعيه.'),true);return true;
+}
+$('cloudParentStudent').onchange=()=>{$('cloudParentText').value='';showBox('cloudParentResult','',true)};
+$('cloudParentGen').onclick=generateCloudParentReport;
+$('cloudParentCopy').onclick=async()=>{
+ if(!generateCloudParentReport())return;
+ try{await navigator.clipboard.writeText($('cloudParentText').value);showBox('cloudParentResult','نُسخ تقرير ولي الأمر.',true)}
+ catch(e){$('cloudParentText').select();showBox('cloudParentResult','حددي النص وانسخيه يدويًا.',false)}
+};
+$('cloudParentPrint').onclick=()=>{
+ if(!generateCloudParentReport())return;
+ const w=window.open('','_blank');
+ if(!w)return showBox('cloudParentResult','تعذرت نافذة الطباعة؛ انسخي التقرير بدلًا من ذلك.',false);
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير ولي الأمر</title><style>body{font-family:sans-serif;padding:24px;line-height:1.9}pre{white-space:pre-wrap;font-family:inherit;font-size:1.05rem}</style></head><body><pre></pre></body></html>');
+ w.document.querySelector('pre').textContent=$('cloudParentText').value;
+ w.document.close();w.focus();w.print();
+};
 $('cloudRotate').onclick=()=>{if(confirm('تغيير رمز الفصل؟ الرمز القديم لن يعمل للانضمام أو الدخول.'))
  cloudAction(async()=>{const d=requireOk(await cloudApi.rotateClassCode(cloudSession.token));cloudSession.class.code=d.code;return d},refreshTeacherDashboard,'cloudTeacherResult','غُير رمز الفصل؛ شاركي الرمز الجديد الظاهر أعلى اللوحة.')};
 $('cloudChangeTeacherPass').onclick=()=>cloudAction(()=>cloudApi.changeTeacherPassword(cloudSession.token,$('cloudTeacherCurrent').value,$('cloudTeacherNew').value),refreshTeacherDashboard,'cloudTeacherResult','غُيرت كلمة مرور المعلمة.');
@@ -869,6 +943,7 @@ $('cloudSaveSkills').onclick=()=>{
 $('cloudChangeStudentPass').onclick=()=>cloudAction(()=>cloudApi.changeStudentPassword(cloudSession.token,$('cloudStudentCurrent').value,$('cloudStudentNew').value),refreshStudentDashboard,'cloudStudentResult','غُيرت كلمة مرورك.');
 async function cloudLogout(){try{if(cloudSession)await cloudApi.logout(cloudSession.token)}catch(e){}
  cloudSession=null;cloudTeacherData=null;cloudStudentData=null;saveCloudSession();
+ $('cloudParentText').value='';$('cloudParentStudent').innerHTML='';showBox('cloudParentResult','',true);
  $('cloudTeacher').classList.add('hidden');$('cloudStudent').classList.add('hidden');setDemoVisible(false);$('toggleDemo').classList.add('hidden');
  setCloudStatus('سُجل الخروج سحابيًا.')}
 $('cloudTeacherLogout').onclick=cloudLogout;$('cloudStudentLogout').onclick=cloudLogout;
