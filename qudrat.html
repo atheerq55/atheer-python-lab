@@ -347,7 +347,7 @@ window.__ideas2={genShape:genShape,topics:TOPICS};
 </script>
 
 <script>
-/* ===== 🔥 تحدي حي — ATHEER LABS: تدريب بسلسلة ونقاط ===== */
+/* ===== 🔥 تدريب سريع — ATHEER LABS: تدريب بسلسلة ونقاط ===== */
 (function(){
 "use strict";
 var LAB="qudrat";
@@ -443,7 +443,7 @@ function startLive(count,minutes,label){
  closeLive();
  S={qs:qs,idx:0,points:0,streak:0,bestStreak:0,correct:0,answered:0,
     deadline:Date.now()+minutes*60000,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
- var ov=document.createElement("div");ov.className="live-overlay";ov.id="liveOverlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","تحدي حي");
+ var ov=document.createElement("div");ov.className="live-overlay";ov.id="liveOverlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","تدريب سريع");
  ov.innerHTML='<div class="live-card">'
   +'<div class="live-hud"><span class="pill" id="liveTimer">⏱️ '+fmtClock(minutes*60)+'</span>'
   +'<span class="pill" id="liveStreak">🔥 السلسلة: 0</span>'
@@ -537,7 +537,7 @@ function finishLive(timedOut){
  if(isBest&&S.answered>0)setBest({points:S.points,correct:S.correct,total:S.qs.length,date:new Date().toISOString().slice(0,10)});
  var verdict=pct>=90?"🏆 أداء أسطوري!":pct>=70?"🔥 حماس عالٍ ومستوى قوي!":pct>=50?"💪 بداية قوية، واصل وسترتفع!":"🌱 كل بداية خطوة، أعد التحدي وستتحسن!";
  ov.innerHTML='<div class="live-card" style="text-align:center">'
-  +'<h2 style="color:'+NAVY+';margin:4px 0">🏁 انتهى التحدي الحي'+(timedOut?" — انتهى الوقت":"")+'</h2>'
+  +'<h2 style="color:'+NAVY+';margin:4px 0">🏁 انتهى التدريب السريع'+(timedOut?" — انتهى الوقت":"")+'</h2>'
   +'<div class="live-big">'+num(S.points)+' ⭐</div>'
   +'<p style="font-size:20px;font-weight:800;color:'+NAVY+'">'+verdict+'</p>'
   +'<p style="line-height:2;font-size:18px">إجابات صحيحة: <b>'+num(S.correct)+' من '+num(S.qs.length)+' ('+num(pct)+'٪)</b>'
@@ -562,21 +562,21 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.ge
 
 /* بانر بارز أعلى المعمل */
 var banner=document.createElement("section");banner.className="live-banner";banner.id="liveBanner";
-banner.innerHTML='<h2>🔥 تحدي حي — تدريب صاحي</h2>'
+banner.innerHTML='<h2>🎯 تدريب سريع بمؤقّت</h2>'
  +'<p>10 أسئلة في 3 دقائق: سلسلة إجابات صحيحة، نقاط سرعة، مستويات حماس واحتفال عند الإنجاز. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
- +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التحدي الحي</button>'
+ +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التدريب السريع</button>'
  +'<button type="button" class="live-btn ghost" id="liveDaily">❓ سؤال اليوم</button>'
  +'<button type="button" class="live-btn ghost" id="liveFive">⏱️ تحدي 5 دقائق</button></div>'
  +'<div class="live-best" id="liveBest"></div>';
 function paintBannerBest(){
  var el=document.getElementById("liveBest"),b=getBest();
- if(el)el.textContent=b?("⭐ أفضل نقاطك في التحدي الحي: "+num(b.points)+" ("+num(b.correct)+" من "+num(b.total)+")"):"";
+ if(el)el.textContent=b?("⭐ أفضل نقاطك في التدريب السريع: "+num(b.points)+" ("+num(b.correct)+" من "+num(b.total)+")"):"";
 }
 function mountBanner(){
  var main=document.querySelector("main");
  if(main){main.insertBefore(banner,main.firstChild)}
  else{var home=document.getElementById("home");if(home&&home.parentNode)home.parentNode.insertBefore(banner,home);else document.body.insertBefore(banner,document.body.firstChild)}
- banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🔥 التحدي الحي")};
+ banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🎯 تدريب سريع بمؤقّت")};
  banner.querySelector("#liveFive").onclick=function(){startLive(10,5,"⏱️ تحدي 5 دقائق")};
  banner.querySelector("#liveDaily").onclick=function(){
   var existing=document.getElementById("dailyQBtn");
@@ -2324,7 +2324,7 @@ function checkReminder(){
   var today=now.toISOString().slice(0,10);
   if(hh+":"+mm>=cfg.time&&cfg.last!==today){
    cfg.last=today;localStorage.setItem(remindKey(),JSON.stringify(cfg));
-   new Notification("🔔 وقت المذاكرة — ATHEER LABS",{body:"تدرّب اليوم في "+LABNAME+": تحدي حي أو 10 أسئلة تصنع فرقًا.",tag:"atheer-reminder-"+LAB});
+   new Notification("🔔 وقت المذاكرة — ATHEER LABS",{body:"تدرّب اليوم في "+LABNAME+": تدريب سريع أو 10 أسئلة تصنع فرقًا.",tag:"atheer-reminder-"+LAB});
   }
  }catch(e){}
 }
