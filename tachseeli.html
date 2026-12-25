@@ -7,41 +7,41 @@
 <meta name="description" content="معمل التحصيلي رياضيات من ATHEER LABS لأثير محمد عبدالله قاسم: تأسيس وتدريب أصلي مولّد في الجبر والهندسة وحساب المثلثات والتفاضل والتكامل والإحصاء والاحتمال، مع تحديد مستوى ومحاكاة وتحليل حسب القسم، دون تسجيل.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-size:18px;line-height:1.85;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6fa;color:#1d2a3d;direction:rtl}
-header{background:linear-gradient(135deg,#162c48,#1e3a5f 60%,#24466e);color:#fff;text-align:center;padding:30px 16px 26px}
-.logo{display:inline-block;border:2px solid #b8862b;color:#f3d98b;border-radius:14px;padding:6px 22px;font-weight:900;letter-spacing:3px;font-size:22px;background:rgba(255,255,255,.06)}
+body{margin:0;font-size:18px;line-height:1.85;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#fffaf0;color:#162c48;direction:rtl}
+header{background:linear-gradient(135deg,#6b4a00,#9a6b00 55%,#c98f04);color:#fff;text-align:center;padding:30px 16px 26px}
+.logo{display:inline-block;border:2px solid #ffd34d;color:#ffe9a8;border-radius:14px;padding:6px 22px;font-weight:900;letter-spacing:3px;font-size:22px;background:rgba(255,255,255,.06)}
 header h1{margin:14px 0 2px;font-size:clamp(28px,6vw,44px)}
-header .name{color:#f3d98b;font-weight:800;font-size:clamp(17px,4vw,22px)}
-header p{margin:8px auto 0;max-width:760px;color:#e8eff7;line-height:1.9}
+header .name{color:#ffe9a8;font-weight:800;font-size:clamp(17px,4vw,22px)}
+header p{margin:8px auto 0;max-width:760px;color:#fff7e0;line-height:1.9}
 nav.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-nav.top a{background:#fff;color:#1e3a5f;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:999px;border:2px solid #b8862b}
-nav.top a:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b8862b;outline-offset:2px}
+nav.top a{background:#fff3cf;color:#162c48;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:999px;border:2px solid #e3a008}
+nav.top a:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e3a008;outline-offset:2px}
 main{max-width:980px;margin:auto;padding:18px 14px 36px}
 h2.sec{margin:28px 0 4px;font-size:27px;color:#162c48}
 h2.sec small{display:block;font-size:15px;color:#5b6b80;font-weight:600;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px}
-.card{background:#fff;border:1px solid #dde5ef;border-top:8px solid #1e3a5f;border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(22,44,72,.07)}
-.card.gold{border-top-color:#b8862b}
+.card{background:#fffdf6;border:1px solid #f0dfae;border-top:8px solid #f2b705;border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(22,44,72,.07)}
+.card.gold{border-top-color:#c98f04}
 .card h3{margin:4px 0 6px;font-size:22px;color:#162c48}
 .card p{margin:4px 0;line-height:1.9}
 .card ul{margin:6px 0;padding-right:20px;line-height:1.95}
-button{font:inherit;font-weight:800;cursor:pointer;border-radius:12px;border:2px solid #1e3a5f;background:#1e3a5f;color:#fff;padding:11px 20px;margin-top:10px}
-button.gold{background:#b8862b;border-color:#b8862b}
-button.ghost{background:#fff;color:#1e3a5f}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:12px;border:2px solid #c98f04;background:#f2b705;color:#162c48;padding:11px 20px;margin-top:10px}
+button.gold{background:#162c48;border-color:#162c48;color:#ffd34d}
+button.ghost{background:#fff;color:#162c48;border-color:#e3a008}
 button:disabled{opacity:.45;cursor:not-allowed}
-details{background:#fdfaf3;border:1px solid #e8dcc0;border-radius:14px;padding:10px 16px;margin-top:12px}
-summary{cursor:pointer;font-weight:900;color:#8a6414;font-size:19px}
+details{background:#fff6da;border:1px solid #f0dfae;border-radius:14px;padding:10px 16px;margin-top:12px}
+summary{cursor:pointer;font-weight:900;color:#7a5200;font-size:19px}
 details p,details li{line-height:2}
-.formula{background:#eef3f9;border-right:5px solid #b8862b;border-radius:10px;padding:8px 14px;margin:10px 0;font-weight:700;direction:ltr;text-align:center;font-size:19px}
-#quizBox{display:none;background:#fff;border:2px solid #1e3a5f;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 26px rgba(22,44,72,.10)}
+.formula{background:#fff3cf;border-right:5px solid #f2b705;color:#162c48;border-radius:10px;padding:8px 14px;margin:10px 0;font-weight:700;direction:ltr;text-align:center;font-size:19px}
+#quizBox{display:none;background:#fffdf6;border:2px solid #e3a008;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 26px rgba(22,44,72,.10)}
 .meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-weight:800;color:#1e3a5f}
-.meta .pill{background:#eef3f9;border:1px solid #cfdcee;border-radius:999px;padding:4px 14px}
+.meta .pill{background:#fff3cf;border:1px solid #f0dfae;border-radius:999px;padding:4px 14px}
 .meta .pill.warn{background:#fdecec;border-color:#e5a3a3;color:#8c1d1d}
 #qText{font-size:clamp(20px,4.5vw,26px);font-weight:800;line-height:2;margin:16px 0 6px;color:#162c48;white-space:pre-line}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
-.opt{background:#fff;color:#1d2a3d;border:2px solid #b9c9dc;text-align:right;font-size:20px;padding:14px 16px;margin:0}
-.opt:hover{border-color:#b8862b}
-.opt.sel{border-color:#1e3a5f;background:#e8eff7}
+.opt{background:#fff;color:#162c48;border:2px solid #e8cf8a;text-align:right;font-size:20px;padding:14px 16px;margin:0}
+.opt:hover{border-color:#e3a008;background:#fffaf0}
+.opt.sel{border-color:#c98f04;background:#fff3cf}
 .opt.right{border-color:#1e7d46;background:#e6f5ec;color:#14532d}
 .opt.wrong{border-color:#b3261e;background:#fdecec;color:#7a1610}
 #feedback{display:none;margin-top:16px;border-radius:14px;padding:14px 18px;line-height:2}
@@ -50,36 +50,36 @@ details p,details li{line-height:2}
 #feedback ol{margin:6px 0;padding-right:22px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .controls button{margin-top:0}
-select{font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;border:2px solid #b9c9dc;background:#fff;color:#1d2a3d}
+select{font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;border:2px solid #e8cf8a;background:#fff;color:#162c48}
 label{font-weight:800}
-#resultBox{display:none;background:#fff;border:2px solid #b8862b;border-radius:20px;padding:22px;margin-top:16px}
+#resultBox{display:none;background:#fffdf6;border:2px solid #e3a008;border-radius:20px;padding:22px;margin-top:16px}
 #resultBox table{width:100%;border-collapse:collapse;margin-top:12px;font-size:18px}
 #resultBox th,#resultBox td{border:1px solid #dde5ef;padding:9px 12px;text-align:center}
-#resultBox th{background:#1e3a5f;color:#fff}
-.bar{height:14px;background:#e8eff7;border-radius:999px;overflow:hidden;min-width:90px}
-.bar i{display:block;height:100%;background:#b8862b}
+#resultBox th{background:#f2b705;color:#162c48}
+.bar{height:14px;background:#f7ead0;border-radius:999px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:#f2b705}
 .review{border-top:1px solid #dde5ef;padding:12px 0;line-height:2}
 .review ol{margin:4px 0;padding-right:22px}
 footer{text-align:center;padding:24px 14px;color:#5b6b80;font-weight:700;line-height:2}
 footer a{color:#1e3a5f}
 @media(max-width:560px){body{font-size:17px}.opts{grid-template-columns:1fr}button{width:100%}.controls button{width:auto;flex:1}}
 .levels{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
-.levels button{margin-top:0;background:#fff;color:#1e3a5f}
-.levels button.on{background:#1e3a5f;color:#fff;border-color:#b8862b;box-shadow:0 0 0 3px #f3d98b inset}
+.levels button{margin-top:0;background:#fff;color:#162c48;border-color:#e8cf8a}
+.levels button.on{background:#f2b705;color:#162c48;border-color:#c98f04;box-shadow:0 0 0 3px #ffe9a8 inset}
 .level-note{color:#5b6b80;font-weight:700;margin:6px 0 0}
-.badge{display:inline-block;background:#eef3f9;border:1px solid #cfdcee;color:#1e3a5f;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;margin:2px}
+.badge{display:inline-block;background:#fff3cf;border:1px solid #f0dfae;color:#7a5200;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;margin:2px}
 /* فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة */
 .hidden{display:none!important}
 body.focus-open{overflow:hidden}
-.gate{border:2px solid #b8862b;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fffaf0,#fff);margin-top:14px}
+.gate{border:2px solid #e3a008;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff3cf,#fffdf6);margin-top:14px}
 .gate label{font-weight:800;display:block;margin-top:10px}
-.gate input{font:inherit;width:100%;padding:11px 13px;border:1px solid #c9d6e8;border-radius:12px;background:#fff;margin-top:4px}
+.gate input{font:inherit;width:100%;padding:11px 13px;border:1px solid #e8cf8a;border-radius:12px;background:#fff;margin-top:4px}
 .gate .note{color:#5b6b80;font-size:16px}
 .gate .gate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .gate .gate-actions button{flex:1;min-height:52px;margin-top:0}
 #tGateMsg{display:none;margin-top:14px;border-radius:12px;padding:10px 14px;background:#fdecec;border:1px solid #e5a3a3;color:#7a1610;font-weight:700}
-.classroom-overlay{position:fixed;inset:0;z-index:210;background:#f4f6fa;display:flex;flex-direction:column}
-.classroom-overlay .focus-bar{background:rgba(244,246,250,.97);border-bottom:3px solid #b8862b;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.classroom-overlay{position:fixed;inset:0;z-index:210;background:#fffaf0;display:flex;flex-direction:column}
+.classroom-overlay .focus-bar{background:rgba(255,250,240,.97);border-bottom:3px solid #f2b705;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .classroom-overlay .focus-bar b{color:#1e3a5f;font-size:19px}
 .classroom-overlay .focus-close{margin-top:0}
 .classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
@@ -684,7 +684,7 @@ function renderSections(){
     const pts=lesson.points.filter(function(pt,idx){
       return !currentGrade||(LESSON_POINT_GRADES[sec.id][idx]||[]).indexOf(currentGrade)>=0;
     });
-    card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#b8862b'>"+sec.icon+"</div>"+
+    card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#c98f04'>"+sec.icon+"</div>"+
      "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
      "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
      "<span class='badge'>"+n+" قالب سؤال</span>"+
