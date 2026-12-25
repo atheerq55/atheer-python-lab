@@ -442,10 +442,10 @@ function startLive(count,minutes,label){
  if(!qs.length){alert("لا توجد أسئلة متاحة الآن، حاول مرة أخرى.");return}
  closeLive();
  S={qs:qs,idx:0,points:0,streak:0,bestStreak:0,correct:0,answered:0,
-    deadline:minutes?Date.now()+minutes*60000:null,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
+    deadline:Date.now()+minutes*60000,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
  var ov=document.createElement("div");ov.className="live-overlay";ov.id="liveOverlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","تحدي حي");
  ov.innerHTML='<div class="live-card">'
-  +'<div class="live-hud"><span class="pill" id="liveTimer">'+(minutes?'⏱️ '+fmtClock(minutes*60):'دون مؤقت')+'</span>'
+  +'<div class="live-hud"><span class="pill" id="liveTimer">⏱️ '+fmtClock(minutes*60)+'</span>'
   +'<span class="pill" id="liveStreak">🔥 السلسلة: 0</span>'
   +'<span class="pill" id="liveLevel">'+levelFor(0)+'</span>'
   +'<span class="pill" id="livePoints">⭐ النقاط: 0</span>'
@@ -464,11 +464,11 @@ function startLive(count,minutes,label){
  paintSound();
  sb.onclick=function(){soundOn=!soundOn;try{localStorage.setItem("atheer-live-sound",soundOn?"1":"0")}catch(e){}paintSound();if(soundOn)sndOk()};
  ov.querySelector("#liveNext").onclick=nextQ;
- if(minutes){S.timer=setInterval(tickLive,250);tickLive()}renderLive();
+ S.timer=setInterval(tickLive,250);renderLive();tickLive();
 }
 function tickLive(){
  if(!S||S.done)return;
- if(!S.deadline)return;var left=(S.deadline-Date.now())/1000,el=document.getElementById("liveTimer");
+ var left=(S.deadline-Date.now())/1000,el=document.getElementById("liveTimer");
  if(el){el.textContent="⏱️ "+fmtClock(left);el.className="pill"+(left<=30?" warn":"")}
  if(left<=0)finishLive(true);
 }
@@ -502,7 +502,7 @@ function answerLive(i,btn){
  var fb=document.getElementById("liveFb"),gain=0;
  if(ok){
   S.correct++;S.streak++;if(S.streak>S.bestStreak)S.bestStreak=S.streak;
-  var speed=S.minutes?Math.max(0,Math.round(100-sec*5)):0;
+  var speed=Math.max(0,Math.round(100-sec*5));
   gain=100+speed+Math.min(S.streak,10)*10;S.points+=gain;
   sndOk();
   fb.className="live-fb ok";
@@ -522,6 +522,7 @@ function answerLive(i,btn){
  var nx=document.getElementById("liveNext");
  nx.textContent=S.idx+1>=S.qs.length?"عرض النتيجة 🏁":"السؤال التالي ➡";
  nx.style.display="";
+ if(ok)setTimeout(function(){if(S&&!S.done&&S.locked)nextQ()},1400);
 }
 function nextQ(){
  if(!S||S.done)return;
@@ -562,11 +563,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.ge
 /* بانر بارز أعلى المعمل */
 var banner=document.createElement("section");banner.className="live-banner";banner.id="liveBanner";
 banner.innerHTML='<h2>🔥 تحدي حي — تدريب صاحي</h2>'
- +'<p>10 أسئلة دون مؤقت: سلسلة إجابات صحيحة ونقاط واحتفال عند الإنجاز، وحل على مهلك. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
- +'<label style="display:block;margin:8px auto;font-weight:800;color:#fff7e0"><input type="checkbox" id="liveTimerOpt"> أريد مؤقت 3 دقائق (اختياري)</label>'
+ +'<p>10 أسئلة في 3 دقائق: سلسلة إجابات صحيحة، نقاط سرعة، مستويات حماس واحتفال عند الإنجاز. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
  +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التحدي الحي</button>'
  +'<button type="button" class="live-btn ghost" id="liveDaily">❓ سؤال اليوم</button>'
- +'</div>'
+ +'<button type="button" class="live-btn ghost" id="liveFive">⏱️ تحدي 5 دقائق</button></div>'
  +'<div class="live-best" id="liveBest"></div>';
 function paintBannerBest(){
  var el=document.getElementById("liveBest"),b=getBest();
@@ -576,11 +576,12 @@ function mountBanner(){
  var main=document.querySelector("main");
  if(main){main.insertBefore(banner,main.firstChild)}
  else{var home=document.getElementById("home");if(home&&home.parentNode)home.parentNode.insertBefore(banner,home);else document.body.insertBefore(banner,document.body.firstChild)}
- banner.querySelector("#liveStart").onclick=function(){var t=banner.querySelector("#liveTimerOpt");startLive(10,t&&t.checked?3:null,"🔥 التحدي الحي")};
+ banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🔥 التحدي الحي")};
+ banner.querySelector("#liveFive").onclick=function(){startLive(10,5,"⏱️ تحدي 5 دقائق")};
  banner.querySelector("#liveDaily").onclick=function(){
   var existing=document.getElementById("dailyQBtn");
   if(LAB==="qudrat"&&existing){existing.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){existing.click()},450)}
-  else startLive(1,null,"❓ سؤال اليوم");
+  else startLive(1,1,"❓ سؤال اليوم");
  };
  paintBannerBest();
 }
