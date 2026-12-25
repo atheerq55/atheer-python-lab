@@ -51,11 +51,47 @@ section[id],h2[id],h3[id]{scroll-margin-top:64px}
 
 .classroom-frame{width:100%;height:80vh;min-height:560px;border:2px solid #1e3a5f;border-radius:16px;background:#fff}
 .classroom-fallback{border:1px dashed #b8862b;border-radius:12px;padding:14px;margin-top:10px;background:#fff}
+.next-step{padding:18px;border-radius:16px;border:2px solid #b8862b;border-inline-start:8px solid #1e3a5f;background:linear-gradient(180deg,#fffaf0,#fff)}
+.next-step h2{margin:0 0 6px;color:#1e3a5f;font-size:1.35rem}
+.next-step .next-skill{color:#8a6414;font-weight:800}
+.next-step p{margin:6px 0;font-size:1.05rem}
+.next-step .next-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.next-step .next-actions button{font-size:1.05rem;padding:12px 20px}
 @media(max-width:560px){.classroom-frame{height:75vh;min-height:520px}}
+
+/* وضع التركيز: درس/تمرين/فصلي يغطي الشاشة كاملة */
+body.focus-open{overflow:hidden}
+.focus-mode{position:fixed;inset:0;z-index:200;overflow-y:auto;background:#f4f7fb;margin:0;border-radius:0;border:none;box-shadow:none;padding:22px 16px 40px}
+.focus-mode>*{max-width:860px;margin-inline:auto}
+.focus-bar{position:sticky;top:0;z-index:5;background:rgba(244,247,251,.97);border-bottom:3px solid #b8862b;padding:10px 4px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.focus-bar b{color:#1e3a5f;font-size:1.15rem}
+.focus-close{background:#1e3a5f;color:#fff;border-color:#1e3a5f;font-size:1.02rem;padding:10px 20px}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
+.lesson-card{border:1px solid #c9d6e8;border-top:4px solid #1e3a5f;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.lesson-card h4{margin:0;color:#1e3a5f;font-size:1.08rem}
+.lesson-card p{margin:0;color:#3c4c63;font-size:.96rem;flex:1}
+.lesson-card .lc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lesson-card .lc-actions button{flex:1}
+.topic-head{margin:20px 0 4px;color:#1e3a5f;border-bottom:2px solid #b8862b;padding-bottom:4px}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.skill-grid button{text-align:right;padding:12px 14px;background:#fff}
+.skill-grid button b{display:block;color:#1e3a5f}
+.skill-grid button span{color:#5b6b82;font-size:.88rem;font-weight:400}
+.lesson-full{font-size:1.12rem;line-height:2}
+.lesson-full .lf-block{background:#fff;border:1px solid #c9d6e8;border-radius:14px;padding:16px 18px;margin:12px 0}
+.lesson-full .lf-block h3{margin:0 0 6px;color:#1e3a5f}
+.gate{border:2px solid #b8862b;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fffaf0,#fff)}
+.gate label{font-weight:700;display:block;margin-top:10px}
+.gate input{font:inherit;width:100%;padding:11px 13px;border:1px solid #c9d6e8;border-radius:12px;background:#fff;margin-top:4px}
+.gate .gate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.gate .gate-actions button{flex:1;min-height:52px;font-size:1.05rem}
+.classroom-overlay{position:fixed;inset:0;z-index:210;background:#f4f7fb;display:flex;flex-direction:column}
+.classroom-overlay .focus-bar{margin:0;padding:10px 14px}
+.classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
 </style></head><body>
 <header><img src="data:image/jpeg;base64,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" alt="شعار ATHEER LABS"><div class="brand">ATHEER LABS</div><h1>معمل القدرات الكمي</h1><p>مع <b>أثير محمد عبدالله قاسم</b> — مليون+ سؤال، دروس تأسيس، محاكاة قياس، وحل مميز خطوة بخطوة ✨</p></header>
 <nav class="secnav" aria-label="أقسام معمل القدرات">
-<a href="#level">⭐ تحديد المستوى</a><a href="#lessons">📚 دروس التأسيس</a><a href="#training">🎯 التدريب حسب المهارة</a><a href="#hardest">🔥 التدريب الأصعب</a><a href="#exam">📝 محاكاة قياس</a><a href="#plan">📅 خطة المذاكرة</a><a href="#skillmap">🗺️ خريطة المهارات</a><a class="gold-n" href="#classroom">👩‍🏫 فصلي</a><a class="gold-n" href="home.html">🏠 الصفحة الرئيسية</a>
+<a href="#plan">📅 خطتي اليومية</a><a href="#level">⭐ تحديد المستوى</a><a href="#lessons">📚 دروس التأسيس</a><a href="#training">🎯 التدريب العام</a><a href="#hardest">🔥 التدريب الأصعب</a><a href="#exam">📝 محاكاة قياس</a><a href="#skillmap">🗺️ خريطة المهارات</a><a class="gold-n" href="#classroom">👩‍🏫 فصلي</a><a class="gold-n" href="home.html">🏠 الصفحة الرئيسية</a>
 </nav>
 <main>
 <section class="card"><div class="stats">
@@ -74,13 +110,17 @@ section[id],h2[id],h3[id]{scroll-margin-top:64px}
 <a class="entry" href="#home" onclick="document.getElementById('startExam').click();return false"><b>📝 محاكاة قياس</b><span>3 أقسام مؤقتة كالاختبار الحقيقي</span></a>
 <a class="entry" href="#home" onclick="document.getElementById('startHard').click();return false"><b>🔥 التدريب الأصعب</b><span>أسئلة صعبة فقط وتشخيص فوري</span></a>
 </section>
-<section class="card" id="home">
+<div id="home">
+<section class="card next-step" id="nextStep" aria-live="polite"></section>
+<section class="card">
 <p class="steps"><b>طريقك في 3 خطوات:</b> ١ حدّدي مستواك ← ٢ راجعي درس التأسيس لمهارتك الضعيفة ← ٣ تدرّبي وراقبي زمنك ونجومك ⭐</p>
 <h2 id="plan">📅 خطتي اليومية الذكية</h2>
 <label>موعد اختبارك: <input type="date" id="examDate" style="font:inherit;padding:8px;border-radius:10px;border:1px solid #1e3a5f"></label>
 <div id="dailyPlan" class="feedback no" style="display:block;margin-top:10px"></div>
 <button class="primary" id="startDailyPlan" type="button" style="margin-top:10px">ابدئي خطة اليوم</button>
 
+</section>
+<section class="card">
 <h2 id="level">⭐ ابدئي هنا: تحديد المستوى</h2>
 <p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات الستة، يعطيك مستواك وخطة بداية مرتبطة بدروس التأسيس ومهاراتك الضعيفة.</p>
 <button class="gold" id="startLevel" type="button">اختبار تحديد المستوى</button>
@@ -88,15 +128,20 @@ section[id],h2[id],h3[id]{scroll-margin-top:64px}
 <button class="primary" id="adaptive" type="button">سؤال يناسب مستواي</button>
 <div id="levelPlan" class="feedback no" style="display:block;margin-top:12px"></div>
 
-<h2 id="lessons" style="margin-top:24px">📚 دروس التأسيس</h2>
-<p class="note">فكرة المهارة ومثال محلول وحيلة سريعة، ثم تدربي فورًا.</p>
-<select id="lessonSkill" style="font:inherit;padding:9px;border-radius:12px;border:1px solid #1e3a5f"></select>
-<div id="lessonBox" class="feedback no hidden"></div>
-<div class="row" style="margin-top:10px"><button class="primary" id="lessonTrain" type="button">تدربي الآن على هذه المهارة</button></div>
+</section>
+<section class="card">
+<h2 id="lessons" style="margin-top:24px">📚 دروس التأسيس — 46 درسًا</h2>
+<p>كل دروس مهارات القدرات الكمي الـ46 ظاهرة أمامك مرتبة بموضوعاتها الستة. اضغطي «افتحي الدرس» فيغطي الشاشة كاملة: فكرة المهارة ومثال محلول وحيلة سريعة، ثم تدربي فورًا.</p>
+<div id="lessonGrid"></div>
 
+</section>
+<section class="card">
 <h2 id="training" style="margin-top:24px">🎯 التدريب حسب المهارة والموضوع</h2>
 <h3>التدريب حسب الموضوع</h3><div class="chips" id="topics"></div>
 <button class="primary" id="startTrain" type="button">ابدأ التدريب</button>
+<h3 style="margin-top:20px">أو تدرّبي على مهارة بعينها — 46 مهارة</h3>
+<p class="note">اضغطي أي مهارة فيبدأ تمرينها بملء الشاشة فورًا (10 أسئلة مع شرح خطوة بخطوة)، دون تسجيل.</p>
+<div class="skill-grid" id="skillGrid"></div>
 <div class="chips" style="margin-top:16px">
 <button id="daily" type="button">تحدي اليوم (10 أسئلة)</button>
 <button id="speed" type="button">سباق سرعة مؤقت (10 في 5 دقائق)</button>
@@ -112,13 +157,17 @@ section[id],h2[id],h3[id]{scroll-margin-top:64px}
 <p class="note">محاكاة حقيقية ببنية قياس: 3 أقسام، كل قسم 10 أسئلة في 10 دقائق موزعة على الموضوعات، ولا رجوع للقسم السابق، ثم تقرير نتيجة ومتوسط زمن وتشخيص مهارات ومراجعة كاملة بالشرح.</p>
 <button class="gold" id="startExam" type="button">ابدأ اختبار المحاكاة</button>
 
+</section>
+<section class="card">
 <h2 id="skillmap" style="margin-top:24px">🗺️ خريطة المهارات</h2>
 <p class="note">كل مهارات الكمي الـ46 مرتبة بموضوعاتها الستة، مع دقتك وزر درس تأسيس وزر تدريب لكل مهارة.</p>
 <div id="diagnosis" class="feedback no" style="display:block"></div>
 <div id="skillMap"></div>
 </section>
 
+</div>
 <section class="card hidden" id="quiz">
+<div class="focus-bar"><b>🎯 تمرين بملء الشاشة</b><button class="focus-close" id="quizClose" type="button">✕ إنهاء والرجوع</button></div>
 <div class="row"><span class="qmeta" id="qmeta"></span><span id="timer"></span></div><div class="note" id="qtimer"></div>
 <div class="bar"><i id="prog"></i></div>
 <p class="qtext" id="qtext"></p><div id="opts"></div>
@@ -127,23 +176,34 @@ section[id],h2[id],h3[id]{scroll-margin-top:64px}
 <div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button id="hintBtn" type="button">تلميح</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
 </section>
 
+<section class="card hidden" id="lessonView"></section>
+
 <section class="card hidden" id="result"></section>
 
 <section class="card" id="classroom">
 <h2>👩‍🏫 فصلي — داخل معمل القدرات</h2>
-<p class="note">فصل أثير لطالباتها برمز الفصل: متابعة وتدريبات وتحديات وحصص مباشرة، هنا داخل المعمل دون مغادرة الصفحة.</p>
-<div class="row" style="margin:10px 0">
-<a class="entry" style="flex:1;text-align:center" href="classroom.html" target="_blank" rel="noopener"><b>↗ افتحي فصلي بملء الشاشة</b><span>في تبويب جديد</span></a>
-<button id="reloadClassroom" type="button">🔄 إعادة تحميل الفصل</button>
+<p>المعمل كله عام ومفتوح للجميع باسم أثير، والتدريب بالأقسام والدروس دون تسجيل. «فصلي» وحده لطالبات أثير المسجلات: بوابة الدخول والتسجيل هنا داخل هذا القسم، برمز الفصل الذي تعطيك إياه معلمتك.</p>
+<div class="gate" id="classGate">
+<h3 style="margin:0;color:#1e3a5f">🔑 بوابة فصلي — الدخول والتسجيل برمز الفصل</h3>
+<label>رمز الفصل</label>
+<input id="gateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
+<label>اسم الطالبة (لدخول الطالبة أو انضمامها)</label>
+<input id="gateName" placeholder="مثال: سارة محمد" autocomplete="name">
+<p class="note">كلمة المرور تُدخلينها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا. انضمام الطالبة الجديدة يبقى بانتظار موافقة المعلمة.</p>
+<div class="gate-actions">
+<button class="gold" id="gateStudentLogin" type="button">🎓 دخول الطالبة</button>
+<button class="primary" id="gateStudentJoin" type="button">✍️ انضمام طالبة جديدة</button>
+<button id="gateTeacherLogin" type="button">👩‍🏫 دخول المعلمة</button>
 </div>
-<iframe class="classroom-frame" id="classroomFrame" src="classroom.html" title="فصلي — فصل أثير لطالباتها" loading="lazy"></iframe>
-<div class="classroom-fallback hidden" id="classroomFallback" role="alert">
-<p><b>تعذّر تحميل فصلي داخل الصفحة.</b> لا مشكلة، افتحيه مباشرة:</p>
-<a class="entry" style="text-align:center" href="classroom.html" target="_blank" rel="noopener"><b>↗ افتحي فصلي في تبويب جديد</b></a>
+<div id="gateMsg" class="feedback no" role="alert"></div>
 </div>
 </section>
+<div class="classroom-overlay hidden" id="classroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة">
+<div class="focus-bar"><b>👩‍🏫 فصلي — لطالبات أثير برمز الفصل</b><button class="focus-close" id="classroomClose" type="button">✕ إغلاق والرجوع للمعمل</button></div>
+<iframe id="classroomFrame" title="فصلي — فصل أثير لطالباتها"></iframe>
+</div>
 </main>
-<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
+<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS · <a href="https://doi.org/10.5281/zenodo.25617623" style="color:inherit">DOI: 10.5281/zenodo.25617623</a></footer>
 <script>
 /*GEN*/
 function fmt(n){if(typeof n==='string')return n;let r=Math.round(n*100)/100;return String(r)}
@@ -329,7 +389,7 @@ let progress=load();
 function load(){try{let p=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem('atheer-qudrat-progress-v1'))||{};
 return{mastered:(p.mastered||[]).filter(x=>typeof x==='string'),best:p.best??null,attempts:p.attempts||{},wrong:(p.wrong||[]).filter(x=>typeof x==='string'),level:p.level||null,examDate:p.examDate||'',times:p.times||[]}}catch(e){return{mastered:[],best:null,attempts:{},wrong:[],level:null,examDate:'',times:[]}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(progress))}catch(e){}
-renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();renderDailyPlan()}
+renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();renderDailyPlan();renderNextStep()}
 const $=id=>document.getElementById(id);
 const TOPIC_ORDER=['حساب ونسب','جبر ومعادلات','هندسة','إحصاء واحتمال','مقارنة كميات','متتابعات وأنماط'];
 const SKILL_TOPIC_OVERRIDE={'الأسس والجذور':'جبر ومعادلات','القيمة المطلقة':'جبر ومعادلات','المتتابعات الحسابية':'متتابعات وأنماط'};
@@ -348,19 +408,39 @@ let chosenTopic='الكل';
 const topicsEl=$('topics');
 ['الكل',...TOPIC_ORDER].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip'+(t===chosenTopic?' on':'');b.textContent=t;
 b.onclick=()=>{chosenTopic=t;[...topicsEl.children].forEach(c=>c.classList.toggle('on',c.textContent===t))};topicsEl.appendChild(b)});
-// lessons
-const lessonSel=$('lessonSkill');
-TOPIC_ORDER.forEach(topic=>{const g=document.createElement('optgroup');g.label=topic;
-allSkills().filter(s=>LESSONS[s]&&skillTopic(s)===topic).forEach(s=>{
-const o=document.createElement('option');o.value=s;o.textContent=s;g.appendChild(o)});
-lessonSel.appendChild(g)});
-function showLesson(skill){const L=LESSONS[skill]||['ركّز على فكرة المهارة وحدّد المعطيات والمطلوب.','تدرّب على أسئلة المهارة واقرأ شرح كل حل.','ابدأ بالخطوة الأبسط.'];
-$('lessonBox').innerHTML='<h3>درس: '+skill+'</h3><p><b>الفكرة:</b> '+L[0]+'</p><p><b>مثال محلول:</b> '+L[1]+'</p><p><b>حيلة سريعة:</b> '+L[2]+'</p>';
-$('lessonBox').classList.remove('hidden');
-$('lessonTrain').onclick=()=>startQueue(sampleQuestions({skill,n:10}),'train','تدريب مهارة: '+skill);}
-lessonSel.onchange=()=>showLesson(lessonSel.value);showLesson(lessonSel.value);
-function openLesson(skill){if(LESSONS[skill])lessonSel.value=skill;showLesson(skill);show('home');
-$('lessonBox').scrollIntoView({behavior:'smooth',block:'center'})}
+// lessons: شبكة 46 درسًا ظاهرة، والدرس يفتح بملء الشاشة
+function escHtml(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderLessonGrid(){const el=$('lessonGrid');if(!el)return;let h='';
+TOPIC_ORDER.forEach(topic=>{const skills=allSkills().filter(sk=>LESSONS[sk]&&skillTopic(sk)===topic);
+if(!skills.length)return;
+h+='<h3 class="topic-head">'+escHtml(topic)+' — '+skills.length+' دروس</h3><div class="lesson-grid">';
+skills.forEach(sk=>{h+='<article class="lesson-card"><h4>📚 '+escHtml(sk)+'</h4><p>'+escHtml(LESSONS[sk][0])+'</p>'
++'<div class="lc-actions"><button type="button" class="primary" data-open-lesson="'+escHtml(sk)+'">افتحي الدرس</button>'
++'<button type="button" data-train-skill="'+escHtml(sk)+'">🎯 تدريب</button></div></article>'});
+h+='</div>'});
+el.innerHTML=h;
+[...el.querySelectorAll('[data-open-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.openLesson));
+[...el.querySelectorAll('[data-train-skill]')].forEach(b=>b.onclick=()=>startQueue(sampleQuestions({skill:b.dataset.trainSkill,n:10}),'train','تدريب مهارة: '+b.dataset.trainSkill));}
+function renderSkillGrid(){const el=$('skillGrid');if(!el)return;let h='';
+TOPIC_ORDER.forEach(topic=>{allSkills().filter(sk=>skillTopic(sk)===topic).forEach(sk=>{
+h+='<button type="button" data-train-skill="'+escHtml(sk)+'"><b>🎯 '+escHtml(sk)+'</b><span>'+escHtml(topic)+' — 10 أسئلة بشرح</span></button>'})});
+el.innerHTML=h;
+[...el.querySelectorAll('[data-train-skill]')].forEach(b=>b.onclick=()=>startQueue(sampleQuestions({skill:b.dataset.trainSkill,n:10}),'train','تدريب مهارة: '+b.dataset.trainSkill));}
+function showLesson(skill){openLesson(skill)}
+function openLesson(skill){const L=LESSONS[skill]||['ركّز على فكرة المهارة وحدّد المعطيات والمطلوب.','تدرّب على أسئلة المهارة واقرأ شرح كل حل.','ابدأ بالخطوة الأبسط.'];
+const v=$('lessonView');
+v.innerHTML='<div class="focus-bar"><b>📚 درس: '+escHtml(skill)+'</b><button class="focus-close" id="lessonClose" type="button">✕ إغلاق الدرس والرجوع</button></div>'
++'<div class="lesson-full"><p class="note">موضوع المهارة: '+escHtml(skillTopic(skill))+' — درس تأسيس من معمل القدرات الكمي مع أثير محمد عبدالله قاسم</p>'
++'<div class="lf-block"><h3>💡 فكرة المهارة</h3><p>'+escHtml(L[0])+'</p></div>'
++'<div class="lf-block"><h3>✏️ مثال محلول</h3><p>'+escHtml(L[1])+'</p></div>'
++'<div class="lf-block"><h3>⚡ حيلة سريعة</h3><p>'+escHtml(L[2])+'</p></div>'
++'<div class="row" style="justify-content:flex-start"><button class="gold" id="lessonTrainNow" type="button" style="font-size:1.1rem;padding:14px 26px">🎯 تدربي الآن على '+escHtml(skill)+' (10 أسئلة)</button>'
++'<button id="lessonBack" type="button">رجوع للدروس</button></div></div>';
+show('lessonView');
+$('lessonClose').onclick=()=>show('home');
+$('lessonBack').onclick=()=>show('home');
+$('lessonTrainNow').onclick=()=>startQueue(sampleQuestions({skill,n:10}),'train','تدريب مهارة: '+skill);}
+renderLessonGrid();renderSkillGrid();
 // skill stats
 function skillStats(){const map={};
 allSkills().forEach(s=>{map[s]={topic:skillTopic(s),total:SKILL_CAPACITY[s]||0,att:0,ok:0,mastered:0}});
@@ -370,6 +450,60 @@ Object.entries(progress.attempts).forEach(([s,v])=>{if(map[s]){map[s].att=v.tota
 return map}
 function weakness(){return Object.entries(skillStats()).filter(([,v])=>v.att>=2)
 .map(([s,v])=>({skill:s,topic:v.topic,acc:v.ok/v.att,att:v.att})).sort((a,b)=>a.acc-b.acc)}
+// «خطوتك التالية»: توصية تكيفية نقية قابلة للاختبار.
+// تأخذ إحصاءات المهارات (خريطة {مهارة:{att,ok}} أو {total,correct} أو مصفوفة)
+// وتعيد أضعف مهارة. تُفضَّل المهارات التي بلغت حدًّا أدنى من المحاولات
+// (minAttempts، افتراضيًا 3) لأن نسبتها أصدق؛ وإن لم تبلغه أي مهارة بعد
+// (كأول تحديد مستوى) تُعاد أضعف مهارة متاحة موسومة بأنها تقدير أولي.
+// التعادل: نسبة متساوية ← محاولات أكثر أولًا (دليل أقوى على الضعف)،
+// ثم ترتيب أبجدي ثابت حتى لا تتذبذب التوصية بين زيارتين.
+function recommendNextStep(stats,opts){
+ const minAttempts=Math.max(1,(opts&&opts.minAttempts)||3);
+ let rows=[];
+ if(Array.isArray(stats))rows=stats.map(r=>({skill:r&&(r.skill||r.name),topic:r&&r.topic,attempts:r&&(r.attempts!=null?r.attempts:(r.att!=null?r.att:r.total)),correct:r&&(r.correct!=null?r.correct:r.ok)}));
+ else if(stats&&typeof stats==='object')rows=Object.entries(stats).map(([skill,v])=>({skill,topic:v&&v.topic,attempts:v&&(v.attempts!=null?v.attempts:(v.att!=null?v.att:v.total)),correct:v&&(v.correct!=null?v.correct:v.ok)}));
+ rows=rows.filter(r=>r.skill&&isFinite(r.attempts)&&r.attempts>0).map(r=>{
+  const attempts=Math.floor(r.attempts);
+  const correct=Math.min(attempts,Math.max(0,Math.floor(isFinite(r.correct)?r.correct:0)));
+  return{skill:String(r.skill),topic:r.topic||null,attempts,correct,accuracy:correct/attempts,percent:Math.round(correct/attempts*100)}});
+ if(!rows.length)return{type:'placement',reason:'no-data',skill:null,topic:null,attempts:0,correct:0,accuracy:null,percent:null,reliable:false,tied:[],minAttempts};
+ const eligible=rows.filter(r=>r.attempts>=minAttempts);
+ const reliable=eligible.length>0;
+ const pool=(reliable?eligible:rows).slice().sort((a,b)=>a.accuracy-b.accuracy||b.attempts-a.attempts||a.skill.localeCompare(b.skill,'ar'));
+ const best=pool[0];
+ return{type:'skill',reason:reliable?'weakest':'weakest-provisional',skill:best.skill,topic:best.topic,attempts:best.attempts,correct:best.correct,accuracy:best.accuracy,percent:best.percent,reliable,tied:pool.filter(r=>r.accuracy===best.accuracy).map(r=>r.skill),minAttempts};
+}
+function nextStepEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nextStepLevel(rec){return rec.percent<50?'سهل':rec.percent<80?'متوسط':'صعب'}
+function nextStepHtml(){
+ const rec=recommendNextStep(skillStats());
+ if(rec.type==='placement')return '<h2>🧭 خطوتك التالية: ابدئي بتحديد المستوى</h2>'
+  +'<p>لا توجد نتائج محفوظة بعد، فلا نعرف أضعف مهاراتك. اختبار قصير من 15 سؤالًا يرسم مستواك، وبعده تظهر هنا توصية بمهارة محددة تتدربين عليها.</p>'
+  +'<div class="next-actions"><button type="button" class="gold" data-next-level="1">⭐ ابدئي تحديد المستوى</button></div>';
+ const skill=nextStepEsc(rec.skill),level=nextStepLevel(rec);
+ const strong=rec.percent>=90;
+ let why=strong
+  ?'إتقانك فيها '+rec.percent+'% ('+rec.correct+' صحيحة من '+rec.attempts+' محاولة)، وهو الأقل بين مهاراتك رغم قوته؛ حافظي عليه بتحدٍّ أصعب.'
+  :'لأن نسبة إتقانك فيها '+rec.percent+'% ('+rec.correct+' صحيحة من '+rec.attempts+' محاولة)، وهي الأضعف بين مهاراتك'+(rec.topic?' في موضوع '+nextStepEsc(rec.topic):'')+'.';
+ if(!rec.reliable)why+=' هذا تقدير أولي لأن محاولاتك ما زالت قليلة، وسيصبح أدق كلما تدربتِ.';
+ else if(rec.tied.length>1)why+=' تتساوى معها مهارات أخرى في النسبة، وبدأنا بهذه لأن محاولاتك فيها أكثر.';
+ return '<h2>🧭 خطوتك التالية: تدرّبي على مهارة <span class="next-skill">'+skill+'</span></h2>'
+  +'<p>'+why+'</p>'
+  +'<div class="next-actions"><button type="button" class="gold" data-next-train="'+skill+'">🎯 ابدئي تدريب '+skill+' (10 أسئلة، مستوى '+level+')</button>'
+  +(LESSONS[rec.skill]?'<button type="button" data-next-lesson="'+skill+'">📚 درس تأسيس المهارة أولًا</button>':'')
+  +'</div>';
+}
+function wireNextStep(root){
+ if(!root)return;
+ [...root.querySelectorAll('[data-next-level]')].forEach(b=>b.onclick=()=>startPlacement());
+ [...root.querySelectorAll('[data-next-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.nextLesson));
+ [...root.querySelectorAll('[data-next-train]')].forEach(b=>b.onclick=()=>{
+  const skill=b.dataset.nextTrain,rec=recommendNextStep(skillStats());
+  const level=rec.skill===skill?nextStepLevel(rec):'متوسط';
+  let qs=sampleQuestions({skill,level,n:10});
+  if(qs.length<10)qs=qs.concat(sampleQuestions({skill,n:10-qs.length}));
+  startQueue(qs.slice(0,10),'train','خطوتك التالية — تدريب مهارة: '+skill)});}
+function renderNextStep(){const el=$('nextStep');if(!el)return;el.innerHTML=nextStepHtml();wireNextStep(el)}
 function renderSkillMap(){const map=skillStats();let h='';
 TOPIC_ORDER.forEach(topic=>{
 h+='<h3 style="margin:16px 0 6px;color:#1e3a5f">'+topic+' <span class="note">('+fmtNum(TOPIC_CAPACITY[topic]||0)+' سؤال)</span></h3>';
@@ -421,8 +555,10 @@ if(dailyBtn)dailyBtn.onclick=()=>{const p=dailyPlanData();
 let mode=null,queue=[],idx=0,examAnswers=[],timerId=null,secondsLeft=0,queueLabel='',hintStage=0;
 let qStart=0,qTimes=[],qTimerId=null;
 let simSections=null,simSec=0;
-function show(id){['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
-if(id==='quiz')window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){['home','quiz','result','lessonView'].forEach(x=>{const el=$(x);if(el)el.classList.toggle('hidden',x!==id)});
+['quiz','result','lessonView'].forEach(x=>{const el=$(x);if(el)el.classList.toggle('focus-mode',x===id)});
+document.body.classList.toggle('focus-open',id!=='home'||!!document.querySelector('.card.focus-mode:not(.hidden)'));
+if(id!=='home'){const el=$(id);if(el)el.scrollTop=0;window.scrollTo(0,0)}}
 function startQueue(qs,m,label,minutes){if(!qs.length){alert('لا توجد أسئلة متاحة لهذا الاختيار بعد.');return}
 mode=m;queue=qs;idx=0;examAnswers=[];qTimes=[];queueLabel=label;show('quiz');
 clearInterval(timerId);$('timer').textContent='';
@@ -534,6 +670,7 @@ f.innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة ★':'ليست الإج
 $('next').textContent=idx+1>=queue.length?'إنهاء':'السؤال التالي';$('next').classList.remove('hidden')}
 $('next').onclick=()=>{idx++;if(idx>=queue.length){show('home')}else renderQ()};
 $('quit').onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
+const quizCloseBtn=$('quizClose');if(quizCloseBtn)quizCloseBtn.onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
 $('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وخريطة مهاراتك. متأكدة؟')){
 progress={mastered:[],best:null,attempts:{},wrong:[],level:null,examDate:'',times:[]};save()}};
 function scoreExam(qs,ans){let correct=0;const byTopic={};
@@ -555,6 +692,7 @@ const times=qTimes.filter(x=>x!=null);
 const avgT=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):0;
 const slow=times.filter(x=>x>60).length;
 let h='<h2>'+title+': '+r.correct+' من '+queue.length+' ('+r.percent+'%)</h2>'
++'<div class="next-step" style="margin:14px 0">'+nextStepHtml()+'</div>'
 +'<p><b>متوسط زمن الحل:</b> '+avgT+' ثانية للسؤال'+(avgT>60?' ⚠ أعلى من متوسط قياس التقريبي (دقيقة)':' ✓ ضمن متوسط قياس التقريبي')
 +' • أسئلة تجاوزت الدقيقة: '+slow+'</p>'
 +'<h3>تحليل الأداء حسب الموضوع</h3>';
@@ -573,20 +711,77 @@ h+='<p><b>'+(i+1)+'. '+q.q+'</b> <span class="note">('+q.skill+(qTimes[i]!=null?
 +(ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+(examAnswers[i]==null?'لم تُجب':q.options[examAnswers[i]])+' — الصحيحة: '+q.options[q.answer]
 +'<br>'+wrongWhy(q,examAnswers[i]==null?q.answer:examAnswers[i]))
 +solutionHtml(q)+'</p>'});
-h+='<button class="primary" onclick="document.getElementById(\'result\').classList.add(\'hidden\');document.getElementById(\'home\').classList.remove(\'hidden\')">عودة للبداية</button>';
+h+='<div class="focus-bar"><b>🏁 نتيجتك ومراجعة الحلول</b><button class="focus-close" onclick="show(\'home\')">✕ إغلاق والرجوع</button></div>'+h;
+h+='<button class="primary" onclick="show(\'home\')">عودة للبداية</button>';
 $('result').innerHTML=h;show('result');window.scrollTo({top:0,behavior:'smooth'});
-[...$('result').querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));}
-renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();renderDailyPlan();
+[...$('result').querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));wireNextStep($('result'))}
+renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();renderDailyPlan();renderNextStep();
 
+
+
+
+// أي قسم يُفتح يعرض بملء الشاشة مع زر رجوع واضح
+function openSection(id){
+ var target=document.getElementById(id);if(!target)return;
+ var card=target.closest?target.closest('section.card'):null;
+ if(!card)card=target;
+ document.querySelectorAll('section.card.focus-mode').forEach(function(c){if(c!==card)c.classList.remove('focus-mode')});
+ card.classList.add('focus-mode');card.classList.remove('hidden');
+ document.body.classList.add('focus-open');card.scrollTop=0;
+ if(!card.querySelector(':scope > .focus-bar')){
+  var bar=document.createElement('div');bar.className='focus-bar';
+  var head=target.querySelector('h2,h3')||card.querySelector('h2,h3');
+  bar.innerHTML='<b>'+(head?head.textContent:'معمل القدرات الكمي')+'</b>';
+  var close=document.createElement('button');close.type='button';close.className='focus-close';
+  close.textContent='✕ إغلاق والرجوع';
+  close.onclick=function(){card.classList.remove('focus-mode');
+   if(!document.querySelector('.card.focus-mode:not(.hidden)'))document.body.classList.remove('focus-open');
+   card.scrollIntoView({behavior:'smooth'})};
+  bar.appendChild(close);card.insertBefore(bar,card.firstChild);
+ }
+ var inner=card.querySelector('#'+CSS.escape(id));
+ if(inner&&inner!==card)inner.scrollIntoView();
+}
+document.querySelectorAll('.secnav a[href^="#"], .entries a[href^="#"]').forEach(function(a){
+ a.addEventListener('click',function(e){
+  var id=a.getAttribute('href').slice(1);
+  if(!id||id==='home')return;
+  if(a.getAttribute('onclick'))return; // بطاقات تبدأ تمرينًا بملء الشاشة أصلًا
+  e.preventDefault();openSection(id);
+ });
+});
 
 (function(){
-var frame=document.getElementById('classroomFrame'),fb=document.getElementById('classroomFallback'),btn=document.getElementById('reloadClassroom');
-if(!frame||!fb)return;
-var loaded=false,timer=null;
-function arm(){loaded=false;fb.classList.add('hidden');clearTimeout(timer);timer=setTimeout(function(){if(!loaded)fb.classList.remove('hidden')},8000)}
-frame.addEventListener('load',function(){loaded=true;clearTimeout(timer);fb.classList.add('hidden')});
-frame.addEventListener('error',function(){fb.classList.remove('hidden')});
-if(btn)btn.addEventListener('click',function(){arm();frame.src='classroom.html?r='+Date.now()});
-arm();
+var overlay=document.getElementById('classroomOverlay'),frame=document.getElementById('classroomFrame');
+var codeEl=document.getElementById('gateCode'),nameEl=document.getElementById('gateName'),msg=document.getElementById('gateMsg');
+if(!overlay||!frame)return;
+var pending=null;
+function openClassroom(mode){
+ var code=(codeEl.value||'').trim().toUpperCase(),name=(nameEl.value||'').trim();
+ if(!code){msg.textContent='أدخلي رمز الفصل أولًا — تعطيك إياه معلمتك أثير.';msg.classList.add('no');codeEl.focus();return}
+ if(mode!=='teacher'&&!name){msg.textContent='أدخلي اسم الطالبة كما سجلته معلمتك.';msg.classList.add('no');nameEl.focus();return}
+ msg.textContent='';pending={mode:mode,code:code,name:name};
+ overlay.classList.remove('hidden');document.body.classList.add('focus-open');
+ if(!frame.getAttribute('src'))frame.src='classroom.html#register';
+ else prefill();
+}
+function prefill(){
+ if(!pending)return;
+ try{var d=frame.contentDocument;if(!d)return;
+  var set=function(id,val){var el=d.getElementById(id);if(el&&val)el.value=val};
+  if(pending.mode==='teacher'){set('teacherCode',pending.code);var tp=d.getElementById('teacherLoginPass');if(tp)tp.focus()}
+  else{set('regCode',pending.code);set('regName',pending.name);var rp=d.getElementById('regPass');if(rp)rp.focus()}
+  var reg=d.getElementById('register');if(reg)reg.scrollIntoView();
+ }catch(e){}
+}
+frame.addEventListener('load',prefill);
+document.getElementById('gateStudentLogin').addEventListener('click',function(){openClassroom('student')});
+document.getElementById('gateStudentJoin').addEventListener('click',function(){openClassroom('join')});
+document.getElementById('gateTeacherLogin').addEventListener('click',function(){openClassroom('teacher')});
+document.getElementById('classroomClose').addEventListener('click',function(){
+ overlay.classList.add('hidden');document.body.classList.remove('focus-open');
+ document.getElementById('classroom').scrollIntoView({behavior:'smooth'})});
+if(location.hash==='#classroom'){document.getElementById('classroom').scrollIntoView();codeEl.focus()}
 })();
+
 </script></body></html>
