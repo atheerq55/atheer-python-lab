@@ -63,6 +63,21 @@ label{font-weight:800}
 footer{text-align:center;padding:24px 14px;color:#5b6b80;font-weight:700;line-height:2}
 footer a{color:#1e3a5f}
 @media(max-width:560px){body{font-size:17px}.opts{grid-template-columns:1fr}button{width:100%}.controls button{width:auto;flex:1}}
+/* فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة */
+.hidden{display:none!important}
+body.focus-open{overflow:hidden}
+.gate{border:2px solid #b8862b;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fffaf0,#fff);margin-top:14px}
+.gate label{font-weight:800;display:block;margin-top:10px}
+.gate input{font:inherit;width:100%;padding:11px 13px;border:1px solid #c9d6e8;border-radius:12px;background:#fff;margin-top:4px}
+.gate .note{color:#5b6b80;font-size:16px}
+.gate .gate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.gate .gate-actions button{flex:1;min-height:52px;margin-top:0}
+#tGateMsg{display:none;margin-top:14px;border-radius:12px;padding:10px 14px;background:#fdecec;border:1px solid #e5a3a3;color:#7a1610;font-weight:700}
+.classroom-overlay{position:fixed;inset:0;z-index:210;background:#f4f6fa;display:flex;flex-direction:column}
+.classroom-overlay .focus-bar{background:rgba(244,246,250,.97);border-bottom:3px solid #b8862b;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.classroom-overlay .focus-bar b{color:#1e3a5f;font-size:19px}
+.classroom-overlay .focus-close{margin-top:0}
+.classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -78,6 +93,7 @@ footer a{color:#1e3a5f}
 <a href="#lessons">📚 دروس التأسيس</a>
 <a href="#level">🎯 تحديد المستوى</a>
 <a href="#exam">⏱️ المحاكاة</a>
+<a href="#classroom">👩‍🏫 فصلي</a>
 </nav>
 </header>
 
@@ -121,7 +137,28 @@ footer a{color:#1e3a5f}
 </section>
 
 <section id="resultBox" aria-live="polite"></section>
+
+<h2 class="sec" id="classroom">👩‍🏫 فصلي — داخل معمل التحصيلي<small>المعمل كله عام ومفتوح للجميع باسم أثير، والتدريب بالأقسام والدروس دون تسجيل. «فصلي» وحده لطالبات أثير المسجلات: بوابة الدخول والتسجيل هنا داخل هذا القسم، برمز الفصل الذي تعطيك إياه معلمتك.</small></h2>
+<div class="gate" id="tClassGate">
+<h3 style="margin:0;color:#1e3a5f">🔑 بوابة فصلي — الدخول والتسجيل برمز الفصل</h3>
+<label for="tGateCode">رمز الفصل</label>
+<input id="tGateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
+<label for="tGateName">اسم الطالبة (لدخول الطالبة أو انضمامها)</label>
+<input id="tGateName" placeholder="مثال: سارة محمد" autocomplete="name">
+<p class="note">كلمة المرور تُدخلينها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالبة الجديدة يبقى بانتظار موافقة المعلمة، ولا تظهر أي بيانات طالبات قبل تسجيل الدخول.</p>
+<div class="gate-actions">
+<button class="gold" id="tGateStudentLogin" type="button">🎓 دخول الطالبة</button>
+<button id="tGateStudentJoin" type="button">✍️ انضمام طالبة جديدة</button>
+<button class="ghost" id="tGateTeacherLogin" type="button">👩‍🏫 دخول المعلمة</button>
+</div>
+<div id="tGateMsg" role="alert"></div>
+</div>
 </main>
+
+<div class="classroom-overlay hidden" id="tClassroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة">
+<div class="focus-bar"><b>👩‍🏫 فصلي — لطالبات أثير برمز الفصل</b><button class="focus-close" id="tClassroomClose" type="button">✕ إغلاق والرجوع للمعمل</button></div>
+<iframe id="tClassroomFrame" title="فصلي — فصل أثير لطالباتها"></iframe>
+</div>
 
 <footer>
 © 2026 أثير محمد عبدالله قاسم — ATHEER LABS<br>
@@ -477,6 +514,41 @@ function finish(timedOut){
   S=null;
 }
 if(location.hash==="#level")$("startLevel").focus();
+
+// === فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة ===
+(function(){
+var overlay=$("tClassroomOverlay"),frame=$("tClassroomFrame");
+var codeEl=$("tGateCode"),nameEl=$("tGateName"),msg=$("tGateMsg");
+if(!overlay||!frame||!codeEl||!nameEl)return;
+var pending=null;
+function showMsg(t){msg.textContent=t;msg.style.display=t?"block":"none";}
+function openClassroom(mode){
+ var code=(codeEl.value||"").trim().toUpperCase(),name=(nameEl.value||"").trim();
+ if(!code){showMsg("أدخلي رمز الفصل أولًا — تعطيك إياه معلمتك أثير.");codeEl.focus();return;}
+ if(mode!=="teacher"&&!name){showMsg("أدخلي اسم الطالبة كما سجلته معلمتك.");nameEl.focus();return;}
+ showMsg("");pending={mode:mode,code:code,name:name};
+ overlay.classList.remove("hidden");document.body.classList.add("focus-open");
+ if(!frame.getAttribute("src"))frame.src="classroom.html#register";
+ else prefill();
+}
+function prefill(){
+ if(!pending)return;
+ try{var d=frame.contentDocument;if(!d)return;
+  var set=function(id,val){var el=d.getElementById(id);if(el&&val)el.value=val;};
+  if(pending.mode==="teacher"){set("teacherCode",pending.code);var tp=d.getElementById("teacherLoginPass");if(tp)tp.focus();}
+  else{set("regCode",pending.code);set("regName",pending.name);var rp=d.getElementById("regPass");if(rp)rp.focus();}
+  var reg=d.getElementById("register");if(reg)reg.scrollIntoView();
+ }catch(e){}
+}
+frame.addEventListener("load",prefill);
+$("tGateStudentLogin").addEventListener("click",function(){openClassroom("student");});
+$("tGateStudentJoin").addEventListener("click",function(){openClassroom("join");});
+$("tGateTeacherLogin").addEventListener("click",function(){openClassroom("teacher");});
+$("tClassroomClose").addEventListener("click",function(){
+ overlay.classList.add("hidden");document.body.classList.remove("focus-open");
+ var sec=document.getElementById("classroom");if(sec&&sec.scrollIntoView)sec.scrollIntoView({behavior:"smooth"});});
+if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");if(sec2&&sec2.scrollIntoView)sec2.scrollIntoView();codeEl.focus();}
+})();
 </script>
 </body>
 </html>
