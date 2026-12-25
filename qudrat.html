@@ -347,7 +347,7 @@ window.__ideas2={genShape:genShape,topics:TOPICS};
 </script>
 
 <script>
-/* ===== 🔥 تحدي حي — ATHEER LABS: تدريب حماسي مؤقت بسلسلة ونقاط سرعة ===== */
+/* ===== 🔥 تحدي حي — ATHEER LABS: تدريب بسلسلة ونقاط ===== */
 (function(){
 "use strict";
 var LAB="qudrat";
@@ -442,10 +442,10 @@ function startLive(count,minutes,label){
  if(!qs.length){alert("لا توجد أسئلة متاحة الآن، حاول مرة أخرى.");return}
  closeLive();
  S={qs:qs,idx:0,points:0,streak:0,bestStreak:0,correct:0,answered:0,
-    deadline:Date.now()+minutes*60000,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
+    deadline:minutes?Date.now()+minutes*60000:null,minutes:minutes,label:label,qStart:Date.now(),timer:null,locked:false,done:false};
  var ov=document.createElement("div");ov.className="live-overlay";ov.id="liveOverlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","تحدي حي");
  ov.innerHTML='<div class="live-card">'
-  +'<div class="live-hud"><span class="pill" id="liveTimer">⏱️ '+fmtClock(minutes*60)+'</span>'
+  +'<div class="live-hud"><span class="pill" id="liveTimer">'+(minutes?'⏱️ '+fmtClock(minutes*60):'دون مؤقت')+'</span>'
   +'<span class="pill" id="liveStreak">🔥 السلسلة: 0</span>'
   +'<span class="pill" id="liveLevel">'+levelFor(0)+'</span>'
   +'<span class="pill" id="livePoints">⭐ النقاط: 0</span>'
@@ -464,11 +464,11 @@ function startLive(count,minutes,label){
  paintSound();
  sb.onclick=function(){soundOn=!soundOn;try{localStorage.setItem("atheer-live-sound",soundOn?"1":"0")}catch(e){}paintSound();if(soundOn)sndOk()};
  ov.querySelector("#liveNext").onclick=nextQ;
- S.timer=setInterval(tickLive,250);renderLive();tickLive();
+ if(minutes){S.timer=setInterval(tickLive,250);tickLive()}renderLive();
 }
 function tickLive(){
  if(!S||S.done)return;
- var left=(S.deadline-Date.now())/1000,el=document.getElementById("liveTimer");
+ if(!S.deadline)return;var left=(S.deadline-Date.now())/1000,el=document.getElementById("liveTimer");
  if(el){el.textContent="⏱️ "+fmtClock(left);el.className="pill"+(left<=30?" warn":"")}
  if(left<=0)finishLive(true);
 }
@@ -502,7 +502,7 @@ function answerLive(i,btn){
  var fb=document.getElementById("liveFb"),gain=0;
  if(ok){
   S.correct++;S.streak++;if(S.streak>S.bestStreak)S.bestStreak=S.streak;
-  var speed=Math.max(0,Math.round(100-sec*5));
+  var speed=S.minutes?Math.max(0,Math.round(100-sec*5)):0;
   gain=100+speed+Math.min(S.streak,10)*10;S.points+=gain;
   sndOk();
   fb.className="live-fb ok";
@@ -522,7 +522,6 @@ function answerLive(i,btn){
  var nx=document.getElementById("liveNext");
  nx.textContent=S.idx+1>=S.qs.length?"عرض النتيجة 🏁":"السؤال التالي ➡";
  nx.style.display="";
- if(ok)setTimeout(function(){if(S&&!S.done&&S.locked)nextQ()},1400);
 }
 function nextQ(){
  if(!S||S.done)return;
@@ -562,11 +561,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.ge
 
 /* بانر بارز أعلى المعمل */
 var banner=document.createElement("section");banner.className="live-banner";banner.id="liveBanner";
-banner.innerHTML='<h2>🔥 تحدي حي — تدريب صاحي وحماسي</h2>'
- +'<p>10 أسئلة في 3 دقائق: سلسلة إجابات صحيحة، نقاط سرعة، مستويات حماس واحتفال عند الإنجاز. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
+banner.innerHTML='<h2>🔥 تحدي حي — تدريب صاحي</h2>'
+ +'<p>10 أسئلة دون مؤقت: سلسلة إجابات صحيحة ونقاط واحتفال عند الإنجاز، وحل على مهلك. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
+ +'<label style="display:block;margin:8px auto;font-weight:800;color:#fff7e0"><input type="checkbox" id="liveTimerOpt"> أريد مؤقت 3 دقائق (اختياري)</label>'
  +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التحدي الحي</button>'
  +'<button type="button" class="live-btn ghost" id="liveDaily">❓ سؤال اليوم</button>'
- +'<button type="button" class="live-btn ghost" id="liveFive">⏱️ تحدي 5 دقائق</button></div>'
+ +'</div>'
  +'<div class="live-best" id="liveBest"></div>';
 function paintBannerBest(){
  var el=document.getElementById("liveBest"),b=getBest();
@@ -576,12 +576,11 @@ function mountBanner(){
  var main=document.querySelector("main");
  if(main){main.insertBefore(banner,main.firstChild)}
  else{var home=document.getElementById("home");if(home&&home.parentNode)home.parentNode.insertBefore(banner,home);else document.body.insertBefore(banner,document.body.firstChild)}
- banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🔥 التحدي الحي")};
- banner.querySelector("#liveFive").onclick=function(){startLive(10,5,"⏱️ تحدي 5 دقائق")};
+ banner.querySelector("#liveStart").onclick=function(){var t=banner.querySelector("#liveTimerOpt");startLive(10,t&&t.checked?3:null,"🔥 التحدي الحي")};
  banner.querySelector("#liveDaily").onclick=function(){
   var existing=document.getElementById("dailyQBtn");
   if(LAB==="qudrat"&&existing){existing.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){existing.click()},450)}
-  else startLive(1,1,"❓ سؤال اليوم");
+  else startLive(1,null,"❓ سؤال اليوم");
  };
  paintBannerBest();
 }
@@ -623,6 +622,7 @@ function speakable(t){
  sym.forEach(function(s){t=t.replace(s[0],s[1]);});
  t=t.replace(/\s*-\s*/g,' ناقص ');
  t=t.replace(/[|_#*`~]/g,' ');
+ t=t.replace(/إنهاء والعودة|إنهاء والرجوع|اسمع الشرح|إيقاف الصوت|اشرح لي ببساطة|تمرين بملء الشاشة|السؤال التالي/g,' ');
  t=t.replace(/\s+/g,' ').trim();
  return t;
 }
@@ -635,7 +635,7 @@ function pickVoice(){
  if(!ar.length)return null;
  var female=/female|woman|ليلى|laila|layla|سلمى|salma|هدى|hoda|أميرة|amira|زينة|zeina|مريم|maryam|فاطمة|fatima|عائشة|aisha|نور|nour|سارة|sara|هالة|hala|ريم|reem|دانة|dana/i;
  var male=/male|man|ماجد|majed|طارق|tariq|خالد|khalid|عمر|omar|يوسف|youssef|حسن|hassan|كريم|karim/i;
- function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(female.test(v.name))s+=6;if(male.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
+ function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(male.test(v.name))s+=6;if(female.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
  return ar.slice().sort(function(a,b){return score(b)-score(a);})[0];
 }
 function speak(text){
@@ -650,7 +650,7 @@ function speak(text){
    var u=new SpeechSynthesisUtterance(c);
    u.lang=(voice&&voice.lang)||'ar-SA';
    if(voice)u.voice=voice;
-   u.rate=0.82;u.pitch=1.05;
+   u.rate=0.68;u.pitch=0.95;
    u.onend=function(){if(!speechSynthesis.speaking&&!speechSynthesis.pending)stopBtn.style.display='none';};
    u.onerror=function(){stopBtn.style.display='none';};
    speechSynthesis.speak(u);
@@ -661,19 +661,43 @@ if('speechSynthesis' in window&&speechSynthesis.onvoiceschanged!==undefined){
  speechSynthesis.onvoiceschanged=function(){pickVoice();};
 }
 function visibleText(el){return el?el.innerText||el.textContent||'':'';}
+function cleanExplain(t){
+ return String(t||'').replace(/\(من كتاب أثير[^)]*\)/g,'').replace(/\s+/g,' ').trim();
+}
 function questionText(){
- var parts=[];
- var q=document.getElementById('qText')||document.getElementById('qtext')||document.querySelector('.q-text,#questionText');
- if(q)parts.push(visibleText(q));
- var opts=document.querySelectorAll('#opts button,#qOpts button,#options button,.opts button,.options button');
- opts.forEach(function(o,i){parts.push('الخيار '+['أ','ب','ج','د','هـ'][i]+': '+visibleText(o));});
+ // شرح طبيعي كإنسان يشرح خطوة بخطوة، لا قراءة لعناصر الواجهة
+ try{
+  var q=(typeof queue!=='undefined'&&queue&&typeof idx!=='undefined')?queue[idx]:null;
+  if(q&&q.q){
+   var exam=(typeof mode!=='undefined'&&(mode==='sim'||mode==='exam'));
+   var parts=[];
+   parts.push('طيب، خلّنا نحلّها معًا على مهل، خطوة خطوة.');
+   parts.push('أول شيء، وش يقول السؤال؟ '+q.q);
+   if(q.hint)parts.push('الفكرة هنا بسيطة: '+cleanExplain(q.hint));
+   if(exam){
+    parts.push('هذا وضع اختبار، فما أعطيك الإجابة جاهزة. طبّق الفكرة اللي قلتها لك، واحسب على مهل، وبعدها اختر إجابتك.');
+    return parts.join(' ');
+   }
+   var ex=cleanExplain(q.explain);
+   if(ex){
+    parts.push('الآن نمشي في الحل خطوة خطوة.');
+    ex.split(/(?<=[.。])\s+/).filter(Boolean).forEach(function(step,i){
+     parts.push('الخطوة '+(i+1)+': '+step);
+    });
+   }
+   if(q.options&&q.options[q.answer]!=null){
+    parts.push('وبكذا نوصل للإجابة الصحيحة، وهي: '+q.options[q.answer]+'.');
+   }
+   parts.push('واضحة الفكرة؟ جرّب السؤال اللي بعده بنفس الطريقة، وحدة وحدة.');
+   return parts.join(' ');
+  }
+ }catch(e){}
  var simple=document.getElementById('simpleBox');
- if(simple&&visibleText(simple).trim()&&simple.offsetParent!==null)parts.push(visibleText(simple));
- else{
-   var fb=document.getElementById('feedback');
-   if(fb&&visibleText(fb).trim())parts.push(visibleText(fb));
- }
- return parts.join('. ');
+ if(simple&&visibleText(simple).trim()&&simple.offsetParent!==null)return visibleText(simple);
+ var fb=document.getElementById('feedback');
+ if(fb&&visibleText(fb).trim())return visibleText(fb);
+ var qEl=document.getElementById('qtext')||document.getElementById('qText');
+ return qEl?('خلّنا نقرأ السؤال على مهل: '+visibleText(qEl)):'';
 }
 function addBtn(anchor,label,getText){
  if(!anchor||anchor.dataset.atheerTts)return;
