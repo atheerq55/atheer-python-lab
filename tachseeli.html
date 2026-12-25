@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معمل التحصيلي رياضيات — ATHEER LABS</title>
+<title>معمل التحصيلي رياضيات — ATHEER LABS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="معمل التحصيلي رياضيات من ATHEER LABS لأثير محمد عبدالله قاسم: تأسيس وتدريب أصلي مولّد في الجبر والهندسة وحساب المثلثات والتفاضل والتكامل والإحصاء والاحتمال، مع تحديد مستوى ومحاكاة وتحليل حسب القسم، دون تسجيل.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -549,6 +549,139 @@ function(){const p=pick([[1,4,1,3],[1,5,2,5],[1,6,1,3],[1,8,3,8]]);
 ]
 };
 Object.keys(EXTRA_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(EXTRA_GENERATORS[k]);});
+
+// قوالب إضافية أصلية (توسيع 25 ديسمبر 2026)
+const MORE_GENERATORS={
+algebra:[
+function(){const a=randInt(2,6),x=randInt(2,7);const v=Math.pow(a,x);
+ return makeQ("algebra","معادلة أسية","إذا كان "+a+"^س = "+v+" فما قيمة س؟",x,dNum(x,[1,-1,2]),
+ ["نكتب "+v+" قوة للعدد "+a+": "+a+"^"+x+" = "+v+".","إذن س = "+x+"."],"متوسط");},
+function(){const r1=randInt(-6,6);let r2=randInt(-6,7);if(r2===r1)r2++;
+ const b=-(r1+r2),c=r1*r2;
+ return makeQ("algebra","مجموع جذري تربيعية","مجموع جذري المعادلة: س² "+signed(b)+"س "+signed(c)+" = 0",r1+r2,
+ dNum(r1+r2,[1,-1,2*(r1+r2)||2]),
+ ["مجموع الجذرين = −ب/أ حيث ب = "+b+".","المجموع = "+(r1+r2)+"."],"متوسط");},
+function(){const a=randInt(2,9),d=randInt(2,8),n=randInt(6,15);const v=a+(n-1)*d;
+ return makeQ("algebra","الحد النوني","متتابعة حسابية حدها الأول "+a+" وأساسها "+d+". ما حدها رقم "+n+"؟",v,
+ dNum(v,[d,-d,a]),
+ ["الحد النوني = أ + (ن−1)د.","= "+a+" + "+(n-1)+"×"+d+" = "+v+"."],"متوسط");},
+function(){const k=randInt(2,9),m=pick([2,3,5,6,7]);const v=k*k*m;
+ return makeQ("algebra","تبسيط الجذور","بسّطي: √"+v,k+"√"+m,
+ [(k+1)+"√"+m,k+"√"+(m+1),String(k*m)],
+ ["نفكك "+v+" = "+(k*k)+" × "+m+".","√"+v+" = "+k+"√"+m+"."],"متوسط");},
+function(){const a=randInt(2,9),b=a*randInt(2,6),c=randInt(3,12);const v=b*c/a;
+ return makeQ("algebra","التناسب","إذا كانت "+a+" طالبات ينهين العمل في "+c+" ساعات بمعدل ثابت، فكم ساعة تحتاج "+b+" طالبة بنفس المعدل الكلي؟ (تناسب عكسي)",fmt(v),
+ dNum(v,[1,-1,2]),
+ ["حاصل الضرب ثابت: "+a+"×"+c+" = "+(a*c)+".","الزمن = "+(a*c)+" ÷ "+b+" = "+fmt(v)+"."],"صعب");},
+function(){const m=randInt(-5,6)||3,b=randInt(-8,8),x=randInt(-6,9);const y=m*x+b;
+ return makeQ("algebra","معادلة مستقيم","مستقيم ميله "+m+" ويمر بالنقطة (0، "+b+"). ما قيمة ص عندما س = "+x+"؟",y,
+ dNum(y,[m,-m,b||2]),
+ ["المعادلة: ص = "+m+"س "+signed(b)+".","عند س = "+x+": ص = "+y+"."],"سهل");}
+],
+geometry:[
+function(){const r=randInt(2,12);const v=r*r;
+ return makeQ("geometry","مساحة الدائرة","مساحة دائرة نصف قطرها "+r+" بدلالة π هي:",v+"π",
+ [(2*r)+"π",(v+r)+"π",String(v)],
+ ["المساحة = π نق².","= π × "+v+" = "+v+"π."],"سهل");},
+function(){const r=pick([3,6,9]);const v=4*r*r*r/3;
+ return makeQ("geometry","حجم الكرة","حجم كرة نصف قطرها "+r+" بدلالة π هو:",v+"π",
+ [(v/2)+"π",(2*v)+"π",String(v)],
+ ["الحجم = (4/3)π نق³.","= (4/3)π × "+(r*r*r)+" = "+v+"π."],"متوسط");},
+function(){const a=randInt(30,80),b=randInt(30,80);const v=a+b;
+ return makeQ("geometry","زاوية خارجية","في مثلث، زاويتان داخليتان قياسهما "+a+"° و"+b+"°. ما قياس الزاوية الخارجية المقابلة للثالثة؟",v,
+ dNum(v,[10,-10,180-2*v||5]),
+ ["الزاوية الخارجية = مجموع الزاويتين الداخليتين البعيدتين.","= "+a+" + "+b+" = "+v+"°."],"سهل");},
+function(){const l=randInt(4,15),w=randInt(3,12);const v=2*(l+w);
+ return makeQ("geometry","محيط مستطيل","محيط مستطيل طوله "+l+" وعرضه "+w+" يساوي:",v,
+ dNum(v,[l+w,-(l+w),2]),
+ ["المحيط = 2(الطول + العرض).","= 2("+l+" + "+w+") = "+v+"."],"سهل");},
+function(){const s=pick([2,4,5,6,8,10]);const v=s*s;
+ return makeQ("geometry","مساحة مربع","مساحة مربع طول ضلعه "+s+" تساوي:",v,
+ dNum(v,[2*s,-s,s]),
+ ["المساحة = الضلع².","= "+s+"² = "+v+"."],"سهل");},
+function(){const b=randInt(4,14),h=randInt(3,11);const v=b*h;
+ return makeQ("geometry","مساحة متوازي أضلاع","مساحة متوازي أضلاع قاعدته "+b+" وارتفاعه "+h+" تساوي:",v,
+ dNum(v,[b,-h,Math.round(v/2)]),
+ ["المساحة = القاعدة × الارتفاع.","= "+b+" × "+h+" = "+v+"."],"سهل");}
+],
+trig:[
+function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
+ return makeQ("trig","نسبة من مثلث قائم","مثلث قائم أضلاعه "+t[0]+" و"+t[1]+" ووتره "+t[2]+". ما قيمة جيب الزاوية المقابلة للضلع "+t[0]+"؟",
+ frac(t[0],t[2]),[frac(t[1],t[2]),frac(t[0],t[1]),frac(t[2],t[0])],
+ ["الجيب = المقابل ÷ الوتر.","= "+t[0]+"/"+t[2]+" = "+frac(t[0],t[2])+"."],"سهل");},
+function(){const a=pick([30,45,60]);const v=180-a;
+ return makeQ("trig","زاوية مرجعية","الزاوية المرجعية للزاوية "+v+"° هي:",a+"°",
+ [v+"°",(90-a)+"°",(a+30)+"°"],
+ ["في الربع الثاني: المرجعية = 180 − الزاوية.","= 180 − "+v+" = "+a+"°."],"متوسط");},
+function(){const a=pick([30,45,60]);
+ const vals={30:"1/√3",45:"1",60:"√3"};
+ return makeQ("trig","ظل زاوية خاصة","قيمة ظل الزاوية "+a+"° تساوي:",vals[a],
+ [vals[a===30?60:30],a===45?"√3":"1","1/2"],
+ ["من جدول الزوايا الخاصة.","ظا "+a+"° = "+vals[a]+"."],"سهل");},
+function(){const hyp=pick([10,13,17,20,26]);const a=pick([30,60]);
+ const opp=a===30?hyp/2:Math.round(hyp*0.866*100)/100;
+ return makeQ("trig","ضلع مقابل","مثلث قائم وتره "+hyp+" وإحدى زواياه "+a+"°. طول الضلع المقابل لها يساوي تقريبًا:",fmt(opp),
+ dNum(opp,[2,-2,Math.round(hyp/2)]),
+ ["المقابل = الوتر × جا الزاوية.","= "+hyp+" × جا"+a+"° ≈ "+fmt(opp)+"."],"متوسط");}
+],
+calculus:[
+function(){const a=randInt(2,6),b=randInt(2,6),x=randInt(1,5);
+ const v=2*a*x+b; // d/dx (ax+b)(x) approx simple product (ax+b)*x = ax^2+bx
+ return makeQ("calculus","مشتقة حاصل ضرب","إذا كانت د(س) = ("+a+"س + "+b+")(س) فإن د′("+x+") تساوي:",v,
+ dNum(v,[a,-b,2]),
+ ["نفك: د(س) = "+a+"س² + "+b+"س.","د′(س) = "+(2*a)+"س + "+b+"، وعند س="+x+": "+v+"."],"متوسط");},
+function(){const a=randInt(2,8),x=randInt(1,6);const v=2*a*x;
+ return makeQ("calculus","معدل تغير لحظي","موضع جسم: ف(ن) = "+a+"ن². سرعته اللحظية عند ن = "+x+" تساوي:",v,
+ dNum(v,[a,-a,2*a]),
+ ["السرعة = مشتقة الموضع = "+(2*a)+"ن.","عند ن="+x+": "+v+"."],"متوسط");},
+function(){const a=randInt(2,7),b=randInt(1,9);const v=a+b;
+ return makeQ("calculus","نهاية بالتعويض","نهاية (س + "+b+") عندما س تقترب من "+a+" تساوي:",v,
+ dNum(v,[1,-1,b]),
+ ["الدالة متصلة فنعوض مباشرة.","= "+a+" + "+b+" = "+v+"."],"سهل");},
+function(){const a=pick([4,9,16,25]);const r=Math.sqrt(a);const v=frac(1,2*r);
+ return makeQ("calculus","مشتقة جذر","مشتقة √س عند س = "+a+" تساوي:",v,
+ [frac(1,r),String(r),frac(1,a)],
+ ["مشتقة √س = 1/(2√س).","عند س="+a+": 1/(2×"+r+") = "+v+"."],"صعب");},
+function(){const a=randInt(2,6);const v=a*a*a/3;
+ return makeQ("calculus","مساحة تحت منحنى","المساحة تحت منحنى ص = س² من س=0 إلى س="+a+" تساوي:",fmt(v),
+ dNum(v,[a,-a,Math.round(v/2)]),
+ ["المساحة = تكامل س² من 0 إلى "+a+" = س³/3.","= "+(a*a*a)+"/3 = "+fmt(v)+"."],"صعب");},
+function(){const a=randInt(3,9);const v=a;
+ return makeQ("calculus","تكامل ثابت","تكامل العدد "+a+" بالنسبة إلى س من 0 إلى 1 يساوي:",v,
+ dNum(v,[1,-1,a-1]),
+ ["تكامل الثابت = الثابت × س.","من 0 إلى 1: "+a+"×1 = "+v+"."],"سهل");}
+],
+stats:[
+function(){const a=randInt(1,5),b=a+randInt(2,6);
+ return makeQ("stats","احتمال شرطي","كيس فيه "+a+" كرات حمراء و"+(b-a)+" زرقاء. سحبت كرة فكانت حمراء دون إرجاع، ما احتمال أن تكون الثانية حمراء أيضًا؟",
+ frac(a-1,b-1),[frac(a,b),frac(a-1,b),frac(a,b-1)],
+ ["بعد سحب حمراء يبقى "+(a-1)+" حمراء من أصل "+(b-1)+".","الاحتمال = "+frac(a-1,b-1)+"."],"صعب");},
+function(){const base=randInt(2,9);const d=[base,base+2,base+5,base+9].sort((x,y)=>x-y);
+ const v=(d[1]+d[2])/2;
+ return makeQ("stats","وسيط زوجي","وسيط البيانات: "+d.join("، ")+" يساوي:",fmt(v),
+ dNum(v,[1,-1,2]),
+ ["عدد البيانات زوجي فالوسيط متوسط الوسطيين "+d[1]+" و"+d[2]+".","= "+fmt(v)+"."],"سهل");},
+function(){const w1=randInt(1,4),w2=randInt(1,4),x1=randInt(60,90),x2=randInt(60,95);
+ const v=Math.round((w1*x1+w2*x2)/(w1+w2)*100)/100;
+ return makeQ("stats","متوسط مرجح","درجتان: "+x1+" بوزن "+w1+" و"+x2+" بوزن "+w2+". المتوسط المرجح يساوي تقريبًا:",fmt(v),
+ dNum(v,[2,-2,5]),
+ ["المتوسط المرجح = مجموع (الدرجة×الوزن) ÷ مجموع الأوزان.","= ("+(w1*x1)+" + "+(w2*x2)+") ÷ "+(w1+w2)+" ≈ "+fmt(v)+"."],"متوسط");},
+function(){const k=randInt(1,6);
+ return makeQ("stats","احتمال نرد","عند رمي حجر نرد مرة واحدة، احتمال ظهور العدد "+k+" يساوي:","1/6",
+ ["1/3","1/2",k+"/6"],
+ ["للنرد 6 أوجه متساوية.","احتمال أي وجه = 1/6."],"سهل");},
+function(){const n=randInt(5,9),r=2;const v=n*(n-1)/2;
+ return makeQ("stats","اختيار لجنة","بكم طريقة نختار طالبتين من "+n+" طالبات دون ترتيب؟",v,
+ dNum(v,[n,-n,n*(n-1)-v]),
+ ["توافيق "+n+" اختر 2 = "+n+"×"+(n-1)+"÷2.","= "+v+"."],"متوسط");},
+function(){const m=randInt(4,10);const d=[m-2,m,m+2];const v=8/3;
+ return makeQ("stats","تباين بيانات","تباين البيانات: "+d.join("، ")+" يساوي تقريبًا:",fmt(v),
+ ["2","4",fmt(v+1)],
+ ["المتوسط = "+m+"، ومربعات الانحرافات: 4، 0، 4.","التباين = 8÷3 ≈ "+fmt(v)+"."],"صعب");}
+]
+};
+Object.keys(MORE_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(MORE_GENERATORS[k]);});
+
 // تصنيف صعوبة القوالب الأصلية حسب موضوعها
 const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","نظرية فيثاغورس":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","متطابقة أساسية":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
 // تصنيف القوالب حسب السنة الدراسية من منهج الرياضيات السعودي
@@ -566,6 +699,11 @@ const GRADE_BY_TOPIC={
 "المتوسط الحسابي":1,"الوسيط":1,"المدى":1,"احتمال بسيط":1,"احتمال المتممة":1,"المنوال":1,"مبدأ العد":1,
 "التباين":2,"المدى الربيعي":2,"الانحراف المعياري":2,"معامل الارتباط":2,
 "التوافيق":3,"التباديل":3,"حدثان مستقلان":3,"سحب دون إرجاع":3,"القيمة المتوقعة":3,"الدرجة المعيارية":3,"اتحاد متنافيين":3};
+
+Object.assign(GRADE_BY_TOPIC,{"معادلة أسية":2,"مجموع جذري تربيعية":2,"الحد النوني":2,"تبسيط الجذور":1,"التناسب":1,"معادلة مستقيم":1,
+"مساحة الدائرة":1,"حجم الكرة":2,"زاوية خارجية":1,"محيط مستطيل":1,"مساحة مربع":1,"مساحة متوازي أضلاع":1,
+"نسبة من مثلث قائم":1,"زاوية مرجعية":2,"ظل زاوية خاصة":1,"ضلع مقابل":2,
+"احتمال شرطي":3,"وسيط زوجي":1,"متوسط مرجح":2,"احتمال نرد":1,"اختيار لجنة":3,"تباين بيانات":2});
 Object.keys(GENERATORS).forEach(function(k){
  GENERATORS[k]=GENERATORS[k].map(function(fn){
   return function(){const q=fn();if(!q.difficulty)q.difficulty=DIFFICULTY_BY_TOPIC[q.topic]||"متوسط";
@@ -919,6 +1057,53 @@ $("tClassroomClose").addEventListener("click",function(){
  overlay.classList.add("hidden");document.body.classList.remove("focus-open");
  var sec=document.getElementById("classroom");if(sec&&sec.scrollIntoView)sec.scrollIntoView({behavior:"smooth"});});
 if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");if(sec2&&sec2.scrollIntoView)sec2.scrollIntoView();codeEl.focus();}
+})();
+</script>
+
+<!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:12px 14px;font-family:inherit;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 8px">التدريب العام يعمل دون إنترنت بعد أول تحميل. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت.</p>
+<button id="atheerInstallBtn" hidden style="background:#f3d98b;color:#162c48;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّتي المنصة</button>
+<button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #dde5ef;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('atheerOfflineBar');
+  var installBtn=document.getElementById('atheerInstallBtn');
+  var closeBtn=document.getElementById('atheerOfflineClose');
+  var dismissed=false;
+  try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
+  if(bar&&!dismissed)bar.hidden=false;
+  if(closeBtn)closeBtn.addEventListener('click',function(){
+    if(bar)bar.hidden=true;
+    try{localStorage.setItem('atheer-offline-note-v1','1');}catch(e){}
+  });
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(ev){
+    ev.preventDefault();deferred=ev;
+    if(bar)bar.hidden=false;
+    if(installBtn)installBtn.hidden=false;
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;installBtn.hidden=true;});
+  });
+  window.addEventListener('appinstalled',function(){
+    if(installBtn)installBtn.hidden=true;
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return;reloaded=true;location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        reg.update();
+        window.addEventListener('online',function(){reg.update();});
+      }).catch(function(){/* الصفحة تعمل طبيعيًا دون وضع دون إنترنت */});
+    });
+  }
 })();
 </script>
 </body>

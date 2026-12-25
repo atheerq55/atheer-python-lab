@@ -1,0 +1,88 @@
+/* ATHEER LABS — وضع دون إنترنت
+   © 2026 أثير محمد عبدالله قاسم — ATHEER LABS
+   يخزّن صفحات التدريب العام بعد أول تحميل لتعمل دون اتصال.
+   لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
+'use strict';
+
+var CACHE = 'atheer-labs-v1';
+var PAGES = ['./home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
+var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
+var PAGE_NAMES = { 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
+var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1 };
+
+function fileName(url) {
+  var parts = url.pathname.split('/');
+  return parts[parts.length - 1] || '';
+}
+
+/* مفتاح التخزين بلا أي معاملات استعلام، حتى لا يُحفظ رمز فصل أو غيره */
+function cleanKey(url) {
+  return url.origin + url.pathname;
+}
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      /* كل ملف على حدة حتى لا يفشل التثبيت كله لغياب ملف واحد */
+      return Promise.all(ASSETS.map(function (asset) {
+        return cache.add(asset).catch(function () { /* يُخزّن لاحقًا عند أول فتح */ });
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (names) {
+      return Promise.all(names.map(function (name) {
+        return name === CACHE ? null : caches.delete(name);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;               /* الدخول والمزامنة: شبكة فقط */
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return; /* Supabase وZoom وغيرها: شبكة فقط، لا تخزين */
+
+  var name = fileName(url);
+
+  if (req.mode === 'navigate' || PAGE_NAMES[name]) {
+    if (!PAGE_NAMES[name]) return;                 /* صفحات أخرى (Python/SQL): شبكة فقط */
+    /* الشبكة أولًا: نسخة جديدة تلقائيًا عند توفر الإنترنت، والمخزّنة عند انقطاعه */
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(cleanKey(url), copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match('./home.html');
+        });
+      })
+    );
+    return;
+  }
+
+  if (ASSET_NAMES[name]) {
+    /* المخزّن أولًا مع تحديث في الخلفية عند عودة الإنترنت */
+    event.respondWith(
+      caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {
+        var fresh = fetch(req).then(function (res) {
+          if (res && res.ok) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put(cleanKey(url), copy); });
+          }
+          return res;
+        }).catch(function () { return hit; });
+        return hit || fresh;
+      })
+    );
+  }
+  /* أي طلب آخر: شبكة فقط دون تخزين */
+});

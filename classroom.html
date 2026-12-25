@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فصلي — معمل القدرات الكمي | ATHEER LABS</title>
+<title>فصلي — معمل القدرات الكمي | ATHEER LABS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f7fb;color:#1c2736;line-height:1.8}
 header{background:linear-gradient(135deg,#162c48,#1e3a5f 55%,#2f5d8a);color:#fff;padding:22px 16px;text-align:center}
@@ -60,6 +60,13 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 </div></section>
 
 
+
+<section class="card" id="publicViewsCard"><h2>👀 مشاهدات المعمل العام</h2>
+<p class="note">التدريب العام مفتوح للجميع دون تسجيل. إن رغبتِ أن ترى معلمتك أثير تقدمك، سجّلي اسمك اختياريًا؛ ومن لا تسجل تُحسب مشاهدتها مجهولة فقط، ولا يعرف أحد هويتها.</p>
+<div class="grid"><div><label>اسمك (اختياري)</label><input id="publicName" placeholder="مثال: سارة محمد" autocomplete="name"></div></div>
+<button type="button" class="gold" id="publicNameSave">سجّلي اسمي لترى معلمتي تقدمي</button>
+<p class="note" id="publicViewsCount"></p></section>
+
 <section class="card hidden" id="cloudTeacher"><div class="row"><h2 style="margin:0">لوحة المعلمة السحابية</h2><button type="button" id="cloudTeacherLogout">تسجيل الخروج</button></div>
 <div id="cloudTeacherInfo"></div><div id="cloudTeacherResult" style="margin:10px 0"></div>
 <h3>طالبات بانتظار الموافقة</h3><div id="cloudPending"></div>
@@ -116,6 +123,11 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 <div class="grid"><div><label>الطالبة</label><select id="ixCertStudent"></select></div></div>
 <button type="button" class="primary" id="ixCertGen">أنشئي الشهادة الأسبوعية</button>
 <div id="ixCertResult"></div>
+
+<h3>📋 سجل الدخول والمشاهدة والتقدم (لكِ وحدكِ)</h3>
+<p class="note">من دخل من طالبات فصلك، ومتى، وماذا شاهد أو أكمل، إضافة إلى مشاهدات الوضع العام: من سجلت اسمها اختياريًا تظهر باسمها، والباقي عدّاد مشاهدات مجهولة فقط.</p>
+<button type="button" id="activityRefresh">تحديث السجل</button>
+<div id="activityLogBox"><p class="note">يظهر السجل هنا بعد تسجيل دخولك كمعلمة.</p></div>
 <h3>إعدادات الفصل</h3><div class="row" style="justify-content:flex-start"><button type="button" id="cloudRotate">تغيير رمز الفصل</button></div>
 <div class="grid"><div><label>كلمة مرور المعلمة الحالية</label><input id="cloudTeacherCurrent" type="password"></div>
 <div><label>كلمة مرور المعلمة الجديدة</label><input id="cloudTeacherNew" type="password"></div></div>
@@ -1530,4 +1542,179 @@ renderWeekly();
 
 $('studentPick').onchange=render;render();restoreCloudSession();
 }
-</script></body></html>
+</script>
+<!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
+
+<script>
+/* ===== سجل الدخول والمشاهدة والتقدم + عدّاد العام (اسم اختياري) =====
+   سحابيًا عبر RPC في activity-tracking.sql إن شُغّل في Supabase،
+   وإلا fallback محلي موسوم على هذا الجهاز فقط. العام مفتوح دون تسجيل. */
+(function(){
+  var LOG_KEY='atheer-activity-log-v1', VIEWS_KEY='atheer-public-views-v1', NAME_KEY='atheer-public-name-v1';
+  function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function esc2(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function nowAr(){return new Date().toLocaleString('ar-SA-u-nu-latn')}
+  function localLog(name,event,detail){
+    var log=load(LOG_KEY,[]);
+    log.unshift({name:name||'مجهولة',event:event,detail:detail||'',at:new Date().toISOString(),atAr:nowAr()});
+    save(LOG_KEY,log.slice(0,300));
+  }
+  function rpc(name,args){
+    if(typeof SUPABASE_URL==='undefined')return Promise.reject(new Error('no supabase'));
+    return fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',
+      headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify(args||{})}).then(function(r){
+        return r.text().then(function(t){var d=null;try{d=JSON.parse(t)}catch(e){}
+          if(!r.ok)throw new Error((d&&(d.message||d.error))||('HTTP '+r.status));return d;});
+      });
+  }
+  /* عدّاد مشاهدات العام: مرة واحدة لكل جلسة متصفح */
+  var savedName='';try{savedName=localStorage.getItem(NAME_KEY)||''}catch(e){}
+  var nameInput=document.getElementById('publicName');
+  if(nameInput&&savedName)nameInput.value=savedName;
+  function showCount(total,cloud){
+    var el=document.getElementById('publicViewsCount');if(!el)return;
+    el.textContent='مشاهدات المعمل العام: '+total+(cloud?'':' (عدّاد محلي على هذا الجهاز؛ يصبح سحابيًا بعد تشغيل activity-tracking.sql في Supabase)');
+  }
+  function registerView(name){
+    return rpc('register_public_view',{p_name:name||null,p_page:'classroom'})
+      .then(function(d){if(d&&d.ok){showCount(d.total,true);return true}throw new Error('bad')})
+      .catch(function(){
+        var v=load(VIEWS_KEY,{total:0,named:[]});
+        v.total=(v.total||0)+1;
+        if(name)v.named.unshift({name:name,at:new Date().toISOString(),atAr:nowAr()});
+        save(VIEWS_KEY,v);showCount(v.total,false);return false;
+      });
+  }
+  try{
+    if(!sessionStorage.getItem('atheer-view-counted')){
+      sessionStorage.setItem('atheer-view-counted','1');
+      registerView(savedName||null);
+      localLog(savedName||null,'مشاهدة عامة','فتحت صفحة فصلي/المعمل العام');
+    }else{
+      var v0=load(VIEWS_KEY,{total:0});showCount(v0.total||0,false);
+    }
+  }catch(e){}
+  var saveBtn=document.getElementById('publicNameSave');
+  if(saveBtn)saveBtn.onclick=function(){
+    var name=(nameInput&&nameInput.value||'').trim();
+    if(name.length<2){alert('اكتبي اسمك أولًا، أو اتركيه فارغًا وتدربي دون تسجيل.');return}
+    try{localStorage.setItem(NAME_KEY,name)}catch(e){}
+    localLog(name,'تسجيل اسم اختياري','سجلت اسمها في الوضع العام لترى معلمتها تقدمها');
+    registerView(name).then(function(){
+      var el=document.getElementById('publicViewsCount');
+      if(el)el.textContent='شكرًا '+name+'، سُجل اسمك وسترى معلمتك أثير تقدمك. التدريب العام يبقى مفتوحًا لك دائمًا.';
+    });
+  };
+  /* تسجيل دخول/مشاهدة طالبة فصلي وحفظ تقدمها */
+  function logStudent(event,detail){
+    try{
+      if(typeof cloudSession==='undefined'||!cloudSession||cloudSession.role!=='student')return;
+      var name=(cloudSession.student&&cloudSession.student.display_name)||'طالبة فصلي';
+      localLog(name,event,detail);
+      rpc('log_activity',{p_session_token:cloudSession.token,p_event:event,p_detail:detail||''}).catch(function(){});
+    }catch(e){}
+  }
+  window.atheerLogActivity=logStudent;
+  if(typeof refreshStudentDashboard==='function'){
+    var _origStudent=refreshStudentDashboard;
+    refreshStudentDashboard=function(){
+      return _origStudent.apply(this,arguments).then(function(r){
+        try{
+          if(!sessionStorage.getItem('atheer-login-logged')){
+            sessionStorage.setItem('atheer-login-logged','1');
+            logStudent('دخول','سجلت الدخول إلى فصلي وشاهدت لوحتها');
+          }
+          var prog=null;try{prog=JSON.parse(localStorage.getItem('atheer-progress-v1'))}catch(e){}
+          var detail='شاهدت لوحتها في فصلي';
+          if(prog&&(prog.best!=null||prog.level))detail+=' — تقدم محفوظ: أفضل نتيجة '+(prog.best!=null?prog.best+'%':'—')+(prog.level?'، المستوى: '+prog.level:'');
+          logStudent('تقدم',detail);
+        }catch(e){}
+        return r;
+      });
+    };
+  }
+  /* عرض السجل للمعلمة وحدها داخل لوحتها */
+  function renderLog(cloudData){
+    var box=document.getElementById('activityLogBox');if(!box)return;
+    var rows=[],views=null,cloud=false;
+    if(cloudData&&cloudData.ok){cloud=true;rows=cloudData.log||[];views=cloudData.public_views||null;}
+    else{
+      rows=load(LOG_KEY,[]).map(function(x){return{name:x.name,event:x.event,detail:x.detail,at:x.atAr||x.at}});
+      var v=load(VIEWS_KEY,{total:0,named:[]});
+      views={total:v.total||0,named:(v.named||[]).length,recent_named:(v.named||[]).slice(0,20)};
+    }
+    var html='<p class="note">'+(cloud?'سجل سحابي من Supabase.':'وضع محلي على هذا الجهاز فقط؛ يصبح السجل سحابيًا كاملًا بعد تشغيل activity-tracking.sql مرة واحدة في Supabase.')+'</p>';
+    if(views)html+='<p><strong>مشاهدات الوضع العام:</strong> '+esc2(views.total)+' مشاهدة، منها '+esc2(views.named||0)+' باسم مسجل اختياريًا والباقي مجهولة.</p>';
+    if(views&&views.recent_named&&views.recent_named.length)
+      html+='<p><strong>من سجلت اسمها في العام:</strong> '+views.recent_named.map(function(x){return esc2(x.name)+' ('+esc2(x.atAr||x.at||'')+')'}).join('، ')+'</p>';
+    if(!rows.length)html+='<p class="note">لا سجل دخول أو مشاهدة بعد.</p>';
+    else html+='<table><tr><th>من</th><th>ماذا</th><th>التفاصيل</th><th>متى</th></tr>'+
+      rows.slice(0,100).map(function(x){return '<tr><td>'+esc2(x.name)+'</td><td>'+esc2(x.event)+'</td><td>'+esc2(x.detail)+'</td><td>'+esc2(x.atAr||x.at||'')+'</td></tr>'}).join('')+'</table>';
+    box.innerHTML=html;
+  }
+  function refreshLog(){
+    try{
+      if(typeof cloudSession==='undefined'||!cloudSession||cloudSession.role!=='teacher'){renderLog(null);return}
+      rpc('get_activity_log',{p_session_token:cloudSession.token})
+        .then(function(d){renderLog(d)})
+        .catch(function(){renderLog(null)});
+    }catch(e){renderLog(null)}
+  }
+  var rb=document.getElementById('activityRefresh');
+  if(rb)rb.onclick=refreshLog;
+  if(typeof refreshTeacherDashboard==='function'){
+    var _origTeacher=refreshTeacherDashboard;
+    refreshTeacherDashboard=function(){
+      return _origTeacher.apply(this,arguments).then(function(r){refreshLog();return r;});
+    };
+  }
+})();
+</script>
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:12px 14px;font-family:inherit;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 8px">التدريب العام يعمل دون إنترنت بعد أول تحميل. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت.</p>
+<button id="atheerInstallBtn" hidden style="background:#f3d98b;color:#162c48;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّتي المنصة</button>
+<button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #dde5ef;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('atheerOfflineBar');
+  var installBtn=document.getElementById('atheerInstallBtn');
+  var closeBtn=document.getElementById('atheerOfflineClose');
+  var dismissed=false;
+  try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
+  if(bar&&!dismissed)bar.hidden=false;
+  if(closeBtn)closeBtn.addEventListener('click',function(){
+    if(bar)bar.hidden=true;
+    try{localStorage.setItem('atheer-offline-note-v1','1');}catch(e){}
+  });
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(ev){
+    ev.preventDefault();deferred=ev;
+    if(bar)bar.hidden=false;
+    if(installBtn)installBtn.hidden=false;
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;installBtn.hidden=true;});
+  });
+  window.addEventListener('appinstalled',function(){
+    if(installBtn)installBtn.hidden=true;
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return;reloaded=true;location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        reg.update();
+        window.addEventListener('online',function(){reg.update();});
+      }).catch(function(){/* الصفحة تعمل طبيعيًا دون وضع دون إنترنت */});
+    });
+  }
+})();
+</script>
+</body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATHEER LABS — منصة أثير التعليمية التفاعلية</title>
+<title>ATHEER LABS — منصة أثير التعليمية التفاعلية</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="ATHEER LABS منصة أثير محمد عبدالله قاسم: معمل Python ومعمل SQL مفتوحان دون تسجيل أو فصل، ومعمل قدرات كمي بمليون سؤال وفصله الخاص — تعلم بالممارسة داخل المتصفح.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-size:17px;line-height:1.8;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6fa;color:#1d2a3d;direction:rtl}
@@ -101,4 +101,51 @@ footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
 </nav></div></div></section>
 </main>
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS · <a href="https://doi.org/10.5281/zenodo.25617623" style="color:inherit">DOI: 10.5281/zenodo.25617623</a></footer>
+
+<!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:12px 14px;font-family:inherit;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<p style="margin:0 0 8px">التدريب العام يعمل دون إنترنت بعد أول تحميل. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت.</p>
+<button id="atheerInstallBtn" hidden style="background:#f3d98b;color:#162c48;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّتي المنصة</button>
+<button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #dde5ef;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('atheerOfflineBar');
+  var installBtn=document.getElementById('atheerInstallBtn');
+  var closeBtn=document.getElementById('atheerOfflineClose');
+  var dismissed=false;
+  try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
+  if(bar&&!dismissed)bar.hidden=false;
+  if(closeBtn)closeBtn.addEventListener('click',function(){
+    if(bar)bar.hidden=true;
+    try{localStorage.setItem('atheer-offline-note-v1','1');}catch(e){}
+  });
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(ev){
+    ev.preventDefault();deferred=ev;
+    if(bar)bar.hidden=false;
+    if(installBtn)installBtn.hidden=false;
+  });
+  if(installBtn)installBtn.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;installBtn.hidden=true;});
+  });
+  window.addEventListener('appinstalled',function(){
+    if(installBtn)installBtn.hidden=true;
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    var reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(reloaded)return;reloaded=true;location.reload();
+    });
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        reg.update();
+        window.addEventListener('online',function(){reg.update();});
+      }).catch(function(){/* الصفحة تعمل طبيعيًا دون وضع دون إنترنت */});
+    });
+  }
+})();
+</script>
 </body></html>
