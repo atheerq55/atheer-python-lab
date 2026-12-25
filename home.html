@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATHEER LABS — منصة أثير التعليمية التفاعلية</title>
-<meta name="description" content="ATHEER LABS منصة أثير محمد عبدالله قاسم: قدرات كمي بمليون سؤال، فصلي، Python، SQL، بنك أسئلة وشهادات — تعلم بالممارسة داخل المتصفح.">
+<meta name="description" content="ATHEER LABS منصة أثير محمد عبدالله قاسم: معمل Python ومعمل SQL مفتوحان دون تسجيل أو فصل، ومعمل قدرات كمي بمليون سؤال وفصله الخاص — تعلم بالممارسة داخل المتصفح.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6fa;color:#1d2a3d;direction:rtl}
 .hero{background:radial-gradient(900px 420px at 85% -10%,#2f5d8a 0,transparent 60%),radial-gradient(700px 380px at 8% 0,#51406e 0,transparent 55%),linear-gradient(135deg,#162c48,#1e3a5f 55%,#3d3157);color:#fff;text-align:center;padding:34px 16px 30px;position:relative;overflow:hidden}
@@ -27,6 +27,7 @@ main{max-width:980px;margin:auto;padding:18px 14px 34px}
 .btn{display:inline-block;background:#1e3a5f;color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:8px}
 .py .btn{background:#51406e}.sql .btn{background:#6d1220}.bank .btn{background:#8a6414}.cert .btn{background:#2f5d8a}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a:focus-visible,footer a:focus-visible{outline:3px solid #b8862b;outline-offset:2px}
 .links a{background:#fff;border:2px solid #1e3a5f;color:#1e3a5f;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700}
 .about{background:#fff;border:1px solid #dde5ef;border-radius:20px;padding:20px;line-height:2;margin-top:16px}
 footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
@@ -48,9 +49,9 @@ footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
 
 
 <main>
-<h2 class="sec">معامل المنصة<small>كل معمل بأقسامه وفصله في بطنه</small></h2>
+<h2 class="sec">معامل المنصة<small>معملا Python وSQL مفتوحان للجميع دون تسجيل أو فصل، بتعلّم ذاتي داخل المتصفح</small></h2>
 <div class="grid">
-<section class="card py"><div class="icon">🐍</div><h3>معمل Python</h3><ul><li>تشغيل Python داخل المتصفح مع اقتراحات كلمات بشرح عربي</li><li>pandas وnumpy وmatplotlib ورفع البيانات</li></ul><nav class="links">
+<section class="card py" aria-labelledby="h-python"><div class="icon" aria-hidden="true">🐍</div><h3 id="h-python">معمل Python</h3><ul><li>تشغيل Python داخل المتصفح مع اقتراحات كلمات بشرح عربي</li><li>pandas وnumpy وmatplotlib ورفع البيانات</li><li>دخول مفتوح دون تسجيل أو فصل — تعلّم ذاتي، وتقدّمك محلي أو تُصدّره بنفسك</li></ul><nav class="links" aria-label="روابط معمل Python">
 <a href="https://atheerq55.github.io/atheer-python-lab/">المعمل</a>
 <a href="https://github.com/atheerq55/atheer-python-lab/blob/main/CURRICULUM.md">المنهج الشامل</a>
 <a href="https://github.com/atheerq55/atheer-python-lab/blob/main/EXERCISES.md">التمارين</a>
@@ -59,7 +60,7 @@ footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
 <a href="https://atheerq55.github.io/atheer-python-lab/levels.html">التمارين المتدرجة</a>
 <a href="https://atheerq55.github.io/atheer-python-lab/datasets/">بيانات التدريب</a>
 </nav></section>
-<section class="card sql"><div class="icon">🗄️</div><h3>معمل SQL</h3><ul><li>PostgreSQL حقيقي داخل المتصفح، إكمال تلقائي وسجل أوامر</li><li>جداول وبيانات تدريب سعودية افتراضية</li></ul><nav class="links">
+<section class="card sql" aria-labelledby="h-sql"><div class="icon" aria-hidden="true">🗄️</div><h3 id="h-sql">معمل SQL</h3><ul><li>PostgreSQL حقيقي داخل المتصفح، إكمال تلقائي وسجل أوامر</li><li>جداول وبيانات تدريب سعودية افتراضية</li><li>دخول مفتوح دون تسجيل أو فصل — تعلّم ذاتي، وتقدّمك محلي أو تُصدّره بنفسك</li></ul><nav class="links" aria-label="روابط معمل SQL">
 <a href="https://atheerq55.github.io/atheer-sql-lab/">المعمل</a>
 <a href="https://github.com/atheerq55/atheer-sql-lab/blob/main/CURRICULUM.md">المنهج الشامل</a>
 <a href="https://github.com/atheerq55/atheer-sql-lab/blob/main/EXERCISES.md">التمارين</a>
@@ -68,7 +69,7 @@ footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
 <a href="https://atheerq55.github.io/atheer-sql-lab/levels.html">التمارين المتدرجة</a>
 <a href="https://atheerq55.github.io/atheer-sql-lab/datasets/">بيانات التدريب</a>
 </nav></section>
-<section class="card"><div class="icon">🧮</div><h3>معمل القدرات الكمي</h3><ul><li>1,088,022 سؤالًا فريدًا في 46 مهارة و6 موضوعات</li><li>فصلي داخل المعمل لطالبات أثير برمز الفصل</li></ul><nav class="links">
+<section class="card" aria-labelledby="h-qudrat"><div class="icon" aria-hidden="true">🧮</div><h3 id="h-qudrat">معمل القدرات الكمي</h3><ul><li>1,088,022 سؤالًا فريدًا في 46 مهارة و6 موضوعات</li><li>فصلي داخل المعمل لطالبات أثير برمز الفصل</li></ul><nav class="links" aria-label="روابط معمل القدرات الكمي">
 <a href="qudrat.html">تدريب دون تسجيل</a>
 <a href="qudrat.html#level">تحديد المستوى</a>
 <a href="qudrat.html#lessons">دروس التأسيس</a>
@@ -79,7 +80,7 @@ footer{text-align:center;padding:24px;color:#5b6b80;font-weight:700}
 <a href="qudrat.html#skillmap">خريطة المهارات</a>
 <a href="qudrat.html#classroom">فصلي</a>
 </nav></section>
-<section class="card soon" aria-disabled="true"><div class="icon">🔒</div><h3>معمل تحصيلي رياضيات</h3><p style="line-height:1.95">مغلق — قريبًا ✨<br>تأسيس وتدريب متدرج وتصحيح فوري وشرح عربي واضح بأسلوب ATHEER LABS.</p></section>
+<section class="card soon" aria-disabled="true" aria-labelledby="h-tahsili"><div class="icon" aria-hidden="true">🔒</div><h3 id="h-tahsili">معمل تحصيلي رياضيات</h3><p style="line-height:1.95">مغلق — قريبًا ✨<br>تأسيس وتدريب متدرج وتصحيح فوري وشرح عربي واضح بأسلوب ATHEER LABS.</p></section>
 </div>
 </main>
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS · <a href="https://doi.org/10.5281/zenodo.25617623" style="color:inherit">DOI: 10.5281/zenodo.25617623</a></footer>
