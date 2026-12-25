@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "Atheer Python Lab: An Arabic-First Interactive Environment for Python and Data Analysis"
+abstract: "An Arabic-first, browser-based learning environment for Python and data analysis, designed to support interactive practice with datasets, charts, and exportable notebooks."
+type: software
+authors:
+  - family-names: "Qassim"
+    given-names: "Atheer Mohammed Abdullah"
+repository-code: "https://github.com/atheerq55/atheer-python-lab"
+url: "https://atheerq55.github.io/atheer-python-lab/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25617623"
+    description: "ATHEER LABS concept DOI"
+license: MIT
+version: "0.9.0"
+keywords:
+  - Python
+  - data analysis
+  - Arabic education
+  - interactive learning
+  - Pyodide
