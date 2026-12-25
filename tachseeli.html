@@ -145,7 +145,7 @@ body.focus-open{overflow:hidden}
 <div class="opts" id="qOpts"></div>
 <div id="feedback"></div><div id="simpleBox" class="simple-box" style="display:none" aria-live="polite"></div>
 <div class="controls">
-<button type="button" class="gold" id="simpleBtn">🧩 اشرح لي ببساطة</button>
+<button type="button" class="gold" id="simpleBtn">💡 اشرح لي</button>
 <button type="button" class="ghost" id="prevBtn">السابق</button>
 <button type="button" id="nextBtn">التالي</button>
 <button type="button" class="gold" id="finishBtn">إنهاء وعرض النتيجة</button>
@@ -377,7 +377,7 @@ function startLive(count,minutes,label){
   +'<p style="margin:4px 0 0;font-weight:800;color:#5b6b80" id="liveMeta"></p>'
   +'<div class="live-q" id="liveQ"></div><div class="live-opts" id="liveOpts"></div>'
   +'<div class="live-fb" id="liveFb" aria-live="polite"></div>'
-  +'<div class="live-actions"><button type="button" class="live-btn" id="liveNext" style="display:none">السؤال التالي ➡</button></div>'
+  +'<div class="live-actions"><button type="button" class="live-btn ghost small" id="liveExplain">💡 اشرح لي</button><button type="button" class="live-btn" id="liveNext" style="display:none">السؤال التالي ➡</button></div>'
   +'</div>';
  document.body.appendChild(ov);document.body.style.overflow="hidden";
  ov.querySelector("#liveClose").onclick=function(){finishLive(false)};
@@ -385,7 +385,7 @@ function startLive(count,minutes,label){
  function paintSound(){sb.textContent=soundOn?"🔊 الصوت يعمل":"🔇 الصوت صامت"}
  paintSound();
  sb.onclick=function(){soundOn=!soundOn;try{localStorage.setItem("atheer-live-sound",soundOn?"1":"0")}catch(e){}paintSound();if(soundOn)sndOk()};
- ov.querySelector("#liveNext").onclick=nextQ;
+ ov.querySelector("#liveNext").onclick=nextQ;ov.querySelector("#liveExplain").onclick=function(){var q=S.qs[S.idx];var fb=document.getElementById("liveFb");fb.className="live-fb no";fb.innerHTML="<b>💡 شرح مفصل:</b><br>١) حدّد المطلوب من آخر السؤال.<br>٢) طبّق فكرة "+esc(q.meta||"المهارة")+" خطوة واحدة صغيرة.<br>٣) قارن ناتجك بالاختيارات واستبعد البعيد.<br>"+(S.locked&&q.explain?"<b>الحل خطوة بخطوة:</b> "+esc(q.explain):"الإجابة تظهر بعد اختيارك حتى لا يفسد التدريب المؤقت.");};
  S.timer=setInterval(tickLive,250);renderLive();tickLive();
 }
 function tickLive(){
@@ -1585,7 +1585,7 @@ function renderQ(){
     box.appendChild(b);
   });
   const sx=$("simpleBox");if(sx){sx.style.display="none";sx.innerHTML="";}
-  const sb=$("simpleBtn");if(sb)sb.style.display=S.mode==="training"?"":"none";
+  const sb=$("simpleBtn");if(sb)sb.style.display="";
   const fb=$("feedback");
   if(S.revealed[S.idx]){
     const ok=S.answers[S.idx]===q.correctIndex;

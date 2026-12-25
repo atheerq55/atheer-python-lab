@@ -191,7 +191,7 @@ body.focus-open{overflow:hidden}
 <div class="feedback" id="hintBox"></div><div class="simple-box hidden" id="simpleBox" aria-live="polite"></div>
 <div class="feedback" id="feedback"></div>
 <div id="simNav" class="hidden" style="margin-top:14px"><div class="row" style="justify-content:flex-start"><button id="simPrev" type="button">⬅ السابق</button><button id="simFlag" type="button">🚩 علّم للمراجعة</button><button id="simNextQ" type="button">التالي ➡</button><button id="simSubmit" class="gold" type="button">تسليم القسم</button></div><div id="simPalette" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div><p class="note">محاكاة بأسلوب قياس، أسئلة أصلية. تنقّل وراجع داخل القسم، والتسليم نهائي بلا رجوع.</p></div>
-<div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button id="hintBtn" type="button">تلميح</button><button id="simpleBtn" type="button">🧩 اشرح لي ببساطة</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
+<div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button id="hintBtn" type="button">تلميح</button><button id="simpleBtn" type="button">💡 اشرح لي</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
 </section>
 
 <section class="card hidden" id="lessonView"></section>
@@ -455,7 +455,7 @@ function startLive(count,minutes,label){
   +'<p style="margin:4px 0 0;font-weight:800;color:#5b6b80" id="liveMeta"></p>'
   +'<div class="live-q" id="liveQ"></div><div class="live-opts" id="liveOpts"></div>'
   +'<div class="live-fb" id="liveFb" aria-live="polite"></div>'
-  +'<div class="live-actions"><button type="button" class="live-btn" id="liveNext" style="display:none">السؤال التالي ➡</button></div>'
+  +'<div class="live-actions"><button type="button" class="live-btn ghost small" id="liveExplain">💡 اشرح لي</button><button type="button" class="live-btn" id="liveNext" style="display:none">السؤال التالي ➡</button></div>'
   +'</div>';
  document.body.appendChild(ov);document.body.style.overflow="hidden";
  ov.querySelector("#liveClose").onclick=function(){finishLive(false)};
@@ -463,7 +463,7 @@ function startLive(count,minutes,label){
  function paintSound(){sb.textContent=soundOn?"🔊 الصوت يعمل":"🔇 الصوت صامت"}
  paintSound();
  sb.onclick=function(){soundOn=!soundOn;try{localStorage.setItem("atheer-live-sound",soundOn?"1":"0")}catch(e){}paintSound();if(soundOn)sndOk()};
- ov.querySelector("#liveNext").onclick=nextQ;
+ ov.querySelector("#liveNext").onclick=nextQ;ov.querySelector("#liveExplain").onclick=function(){var q=S.qs[S.idx];var fb=document.getElementById("liveFb");fb.className="live-fb no";fb.innerHTML="<b>💡 شرح مفصل:</b><br>١) حدّد المطلوب من آخر السؤال.<br>٢) طبّق فكرة "+esc(q.meta||"المهارة")+" خطوة واحدة صغيرة.<br>٣) قارن ناتجك بالاختيارات واستبعد البعيد.<br>"+(S.locked&&q.explain?"<b>الحل خطوة بخطوة:</b> "+esc(q.explain):"الإجابة تظهر بعد اختيارك حتى لا يفسد التدريب المؤقت.");};
  S.timer=setInterval(tickLive,250);renderLive();tickLive();
 }
 function tickLive(){
@@ -1667,7 +1667,7 @@ $('prog').style.width=(idx/queue.length*100)+'%';$('qtext').textContent=q.q;
 $('feedback').className='feedback';$('feedback').innerHTML='';
 $('hintBox').className='feedback';$('hintBox').innerHTML='';
 $('hintBtn').classList.toggle('hidden',mode!=='train');
-const sb=$('simpleBtn'),sx=$('simpleBox');if(sb)sb.classList.toggle('hidden',mode!=='train');if(sx){sx.classList.add('hidden');sx.innerHTML=''}
+const sb=$('simpleBtn'),sx=$('simpleBox');if(sb)sb.classList.remove('hidden');if(sx){sx.classList.add('hidden');sx.innerHTML=''}
 $('next').classList.add('hidden');const opts=$('opts');opts.innerHTML='';
 q.options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=['أ','ب','ج','د'][i]+') '+o;
 b.onclick=()=>answer(i,b);opts.appendChild(b)})}
@@ -1677,7 +1677,7 @@ h.innerHTML=hintStage===1?'<b>تلميح:</b> '+q.hint:'<b>تلميح أقوى �
 
 const simpleBtnEl=$('simpleBtn');
 if(simpleBtnEl)simpleBtnEl.onclick=()=>{const q=queue[idx];if(!q)return;
- const answered=[...$('opts').children].some(b=>b.disabled);
+ const answered=mode==='train'||[...$('opts').children].some(b=>b.disabled);
  const sx=$('simpleBox');sx.innerHTML=simpleQuestionHtml(q,answered);sx.classList.remove('hidden');
  sx.scrollIntoView({behavior:'smooth',block:'nearest'});};
 

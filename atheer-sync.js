@@ -116,3 +116,28 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
+
+/* ATHEER LABS: 💡 اشرح لي عند كل تمرين — شرح مكتوب مفصل */
+(function(){
+  function detailed(text){
+    var q=(text||'').replace(/\s+/g,' ').trim().slice(0,600);
+    return '💡 شرح مفصل خطوة بخطوة:\n١) وش المطلوب؟ اقرأ نص التمرين: «'+q.slice(0,220)+'» وحدّد الناتج المطلوب بالضبط.\n٢) الفكرة: حدّد الأمر أو المفهوم الأساسي في التمرين، وراجع صيغته الصحيحة قبل الكتابة.\n٣) التنفيذ: اكتب جزءًا واحدًا صغيرًا في كل مرة، وشغّل أو تحقق بعد كل جزء.\n٤) التحقق: قارن ناتجك بالمطلوب؛ إذا اختلف، راجع أول سطر يختلف فيه الناتج عن توقعك.\n٥) خطأ شائع: تغيير أكثر من شيء دفعة واحدة؛ غيّر شيئًا واحدًا ثم جرّب.';
+  }
+  function scan(){
+    document.querySelectorAll('section,article,.exercise,.task,.question,li').forEach(function(el){
+      if(el.dataset.atheerExplainBtn) return;
+      var btns=el.querySelectorAll('button');
+      var hasRun=[].some.call(btns,function(b){return /تشغيل|تحقق|فحص|إرسال|Run|Check|Submit/i.test(b.textContent||'')});
+      if(!hasRun) return;
+      el.dataset.atheerExplainBtn='1';
+      var b=document.createElement('button'); b.type='button'; b.textContent='💡 اشرح لي';
+      b.style.cssText='background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:9px 16px;margin:8px 4px;font:700 15px system-ui;cursor:pointer';
+      var out=document.createElement('div');
+      out.style.cssText='display:none;white-space:pre-line;background:#fdf6e3;color:#12355b;border-radius:12px;padding:12px;margin:8px 0;line-height:1.9;font:16px system-ui';
+      b.onclick=function(){out.textContent=detailed(el.innerText);out.style.display=out.style.display==='block'?'none':'block';};
+      el.appendChild(b); el.appendChild(out);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
+  setInterval(scan,3000);
+})();
