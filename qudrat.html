@@ -86,6 +86,7 @@ body.focus-open{overflow:hidden}
 .gate .gate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .gate .gate-actions button{flex:1;min-height:52px;font-size:1.05rem}
 .classroom-overlay{position:fixed;inset:0;z-index:210;background:#f4f7fb;display:flex;flex-direction:column}
+.classroom-overlay.hidden,.classroom-overlay[hidden]{display:none!important;visibility:hidden;pointer-events:none}
 .classroom-overlay .focus-bar{margin:0;padding:10px 14px}
 .classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
 .simple-box{margin-top:12px;border:2px dashed #b8862b;background:#fffaf0;border-radius:14px;padding:14px 16px;line-height:2;text-align:right}
@@ -242,7 +243,7 @@ body.focus-open{overflow:hidden}
 <div id="gateMsg" class="feedback no" role="alert"></div>
 </div>
 </section>
-<div class="classroom-overlay hidden" id="classroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة">
+<div class="classroom-overlay hidden" id="classroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة" aria-hidden="true" hidden style="display:none">
 <div class="focus-bar"><b>👩‍🏫 فصلي — لطالبات أثير برمز الفصل</b><button class="focus-close" id="classroomClose" type="button">✕ إغلاق والرجوع للمعمل</button></div>
 <iframe id="classroomFrame" title="فصلي — فصل أثير لطالباتها"></iframe>
 </div>
@@ -1165,12 +1166,15 @@ var overlay=document.getElementById('classroomOverlay'),frame=document.getElemen
 var codeEl=document.getElementById('gateCode'),nameEl=document.getElementById('gateName'),msg=document.getElementById('gateMsg');
 if(!overlay||!frame)return;
 var pending=null;
+function hideClassroom(){overlay.classList.add('hidden');overlay.hidden=true;overlay.style.display='none';overlay.setAttribute('aria-hidden','true');document.body.classList.remove('focus-open')}
+function showClassroom(){overlay.classList.remove('hidden');overlay.hidden=false;overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');document.body.classList.add('focus-open')}
+hideClassroom();
 function openClassroom(mode){
  var code=(codeEl.value||'').trim().toUpperCase(),name=(nameEl.value||'').trim();
  if(!code){msg.textContent='أدخلي رمز الفصل أولًا — تعطيك إياه معلمتك أثير.';msg.classList.add('no');codeEl.focus();return}
  if(mode!=='teacher'&&!name){msg.textContent='أدخلي اسم الطالبة كما سجلته معلمتك.';msg.classList.add('no');nameEl.focus();return}
  msg.textContent='';pending={mode:mode,code:code,name:name};
- overlay.classList.remove('hidden');document.body.classList.add('focus-open');
+ showClassroom();
  if(!frame.getAttribute('src'))frame.src='classroom.html#register';
  else prefill();
 }
@@ -1188,8 +1192,9 @@ document.getElementById('gateStudentLogin').addEventListener('click',function(){
 document.getElementById('gateStudentJoin').addEventListener('click',function(){openClassroom('join')});
 document.getElementById('gateTeacherLogin').addEventListener('click',function(){openClassroom('teacher')});
 document.getElementById('classroomClose').addEventListener('click',function(){
- overlay.classList.add('hidden');document.body.classList.remove('focus-open');
+ hideClassroom();
  document.getElementById('classroom').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)hideClassroom()});
 if(location.hash==='#classroom'){document.getElementById('classroom').scrollIntoView();codeEl.focus()}
 })();
 
