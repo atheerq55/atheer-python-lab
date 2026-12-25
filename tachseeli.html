@@ -759,6 +759,210 @@ window.__askExplain={explain:explain};
 })();
 </script>
 
+
+<!-- ATHEER SUGGESTIONS: photo OCR + mistakes assistant + certificate -->
+<style>
+#atheerSuggest{border:2px solid #b8860b;border-radius:18px;padding:18px;margin:24px auto;max-width:980px;background:#fff8e1;text-align:right}
+#atheerSuggest h2{margin:0 0 6px;color:#1e3a5f}
+.sug-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sug-row button,.sug-file{font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;border:none;cursor:pointer;background:#1e3a5f;color:#fff}
+.sug-row button.gold{background:#b8860b;color:#fff}
+.sug-row button.ghost{background:#fff;color:#1e3a5f;border:1.5px solid #1e3a5f}
+.sug-row button:disabled{opacity:.55;cursor:wait}
+.sug-mistake{background:#fff;border:1px dashed #b8860b;border-radius:12px;padding:10px 14px;margin:8px 0;line-height:1.9}
+.sug-mistake summary{cursor:pointer;font-weight:700}
+</style>
+<section id="atheerSuggest" aria-label="صوّر السؤال ومساعد الأخطاء وشهادة المستوى"></section>
+<script>window.__ATHEER_SUGGEST_CFG={"lab": "tachseeli", "labName": "معمل التحصيلي رياضيات", "progressKey": "atheer-tachseeli-progress-v1", "arabicDigits": false, "accent": "#b8860b", "bg": "#fff8e1"};</script>
+<script>
+/* ATHEER LABS suggestions: photo OCR + mistakes assistant + level certificate.
+   Local only; OCR runs in the browser (Tesseract.js, needs internet first load). */
+(function(){
+if(window.__atheerSuggest) return; window.__atheerSuggest=true;
+var CFG=window.__ATHEER_SUGGEST_CFG||{lab:'qudrat',labName:'معمل القدرات',progressKey:'atheer-qudrat-progress-v2',arabicDigits:true,accent:'#1d4ed8',bg:'#eef4ff'};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dig(n){var s=String(n);return CFG.arabicDigits?s.replace(/[0-9]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[+d];}):s;}
+function readJSON(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function stats(){
+  if(CFG.code){
+    var log=readJSON('atheer-lab-progress-v1',[]); if(!Array.isArray(log))log=[];
+    var mine=log.filter(function(r){return r&&r.lab===CFG.lab;});
+    var done={}; mine.forEach(function(r){done[String(r.exercise||'')]=1;});
+    var next=(CFG.topics||[]).filter(function(t){return !Object.keys(done).some(function(d){return d.indexOf(t)>-1;});})[0];
+    return{rows:[],total:mine.length,correct:mine.length,accuracy:null,
+      weak:next?{skill:next,acc:null,total:0,correct:0,codeNext:true}:null,
+      mistakes:mine.slice(0,5).map(function(r){return{q:'أكملت: '+(r.exercise||'تمرين'),skill:CFG.lab,chosen:'',correct:'أحسنت، أكمل التمرين التالي',explain:''};}),
+      mistakeCount:0,code:true};
+  }
+  var p=readJSON(CFG.progressKey,{}), at=(p&&p.attempts)||{};
+  var rows=Object.keys(at).map(function(k){var v=at[k]||{};return{skill:k,total:v.total||0,correct:v.correct||0};}).filter(function(r){return r.total>0;});
+  var total=rows.reduce(function(a,r){return a+r.total;},0), correct=rows.reduce(function(a,r){return a+r.correct;},0);
+  var mk=readJSON('atheer-mistakes-v1',[]); if(!Array.isArray(mk))mk=[];
+  var mine=mk.filter(function(m){return m&&(!rows.length||rows.some(function(r){return r.skill===m.skill;}));});
+  var weak=null;
+  rows.filter(function(r){return r.total>=3;}).forEach(function(r){var acc=r.correct/r.total;if(!weak||acc<weak.acc)weak={skill:r.skill,acc:acc,total:r.total,correct:r.correct};});
+  if(!weak&&mine.length){var cnt={};mine.forEach(function(m){cnt[m.skill]=(cnt[m.skill]||0)+1;});
+    var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+    weak={skill:top,acc:null,total:cnt[top],correct:0,byMistakes:true};}
+  return{rows:rows,total:total,correct:correct,accuracy:total?Math.round(correct/total*100):null,weak:weak,mistakes:mine.slice(0,5),mistakeCount:mine.length};
+}
+function levelName(acc){if(acc==null)return'بداية الطريق';if(acc>=90)return'متقن 🏆';if(acc>=75)return'متقدم 🚀';if(acc>=60)return'جيد جدًا ⭐';if(acc>=40)return'يتطور 🌱';return'بداية الطريق 🌱';}
+function renderAssistant(){
+  var box=$('sugAssistant'); if(!box)return;
+  var s=stats(), h='';
+  if(!s.total&&!s.mistakeCount){
+    h='<p>'+(CFG.code?'لا توجد تمارين مكتملة محفوظة على هذا الجهاز بعد. أكمل تمرينًا، وسأراجع تقدمك هنا وأقترح خطوتك التالية.':'لا توجد أخطاء أو محاولات محفوظة على هذا الجهاز بعد. ابدأ التدريب أو تحديد المستوى، وسأراجع أخطاءك هنا وأقترح أضعف مهارة تحتاج تقوية.')+'</p>';
+  }else{
+    h= s.code? '<p>تمارين أكملتها في هذا المعمل: <b>'+dig(s.total)+'</b>.</p>' : '<p>محاولاتك المحفوظة: <b>'+dig(s.total)+'</b>، الصحيحة: <b>'+dig(s.correct)+'</b>'+(s.accuracy!=null?'، الدقة: <b>'+dig(s.accuracy)+'%</b>':'')+'، وأخطاء محفوظة للمراجعة: <b>'+dig(s.mistakeCount)+'</b>.</p>';
+    if(s.weak)h+='<p>🧭 <b>'+(s.weak.codeNext?'خطوتك التالية المقترحة: ':'أضعف مهارة عندك الآن: ')+esc(s.weak.skill)+'</b>'+(s.weak.acc!=null?' (دقتك فيها '+dig(Math.round(s.weak.acc*100))+'% من '+dig(s.weak.total)+' محاولة)':(s.weak.codeNext?' — لم تُكمل تمرينًا فيها بعد على هذا الجهاز. جرّبها الآن وراجع الشرح عند الحاجة.':' (تكررت أخطاؤك فيها '+dig(s.weak.total)+' مرة)'))+(s.weak.codeNext?'':'. اقتراحي: تدرّب عليها '+dig(10)+' أسئلة الآن، وراجع شرح كل غلطة.')+'</p>'
+      +(s.weak.codeNext?'':'<div class="sug-row"><button type="button" class="gold" id="sugTrainWeak">🎯 تدرّب على '+esc(s.weak.skill)+'</button></div>');
+    if(s.mistakes.length){h+='<h3>'+(s.code?'📒 آخر تمارين أكملتها':'📒 آخر أخطائك — راجعها بهدوء')+'</h3>'+s.mistakes.map(function(m){
+      return '<details class="sug-mistake"><summary>'+esc(String(m.q||'').slice(0,110))+' <span class="note">('+esc(m.skill||'')+')</span></summary>'
+        +'<p>إجابتك: '+esc(m.chosen||'—')+'<br>الإجابة الصحيحة: <b>'+esc(m.correct||'—')+'</b>'+(m.explain?'<br>الشرح: '+esc(m.explain):'')+'</p></details>';}).join('');}
+  }
+  box.innerHTML=h;
+  var b=$('sugTrainWeak');
+  if(b)b.onclick=function(){
+    var skill=s.weak.skill, btn=document.querySelector('[data-train-skill="'+CSS.escape(skill)+'"]');
+    if(!btn){var cands=document.querySelectorAll('[data-train]');for(var i=0;i<cands.length;i++){if(cands[i].textContent.indexOf(skill)>-1){btn=cands[i];break;}}}
+    if(btn){btn.scrollIntoView({behavior:'smooth',block:'center'});btn.click();}
+    else{var t=$('training')||$('sectionGrid');if(t)t.scrollIntoView({behavior:'smooth'});}
+  };
+  var cert=$('sugCertInfo');
+  if(cert)cert.textContent=s.total?(s.code?('أكملت '+dig(s.total)+' تمرينًا في هذا المعمل على هذا الجهاز.') : ('نتيجتك المحلية: دقة '+dig(s.accuracy)+'% من '+dig(s.total)+' محاولة — مستواك: '+levelName(s.accuracy))):'لا توجد نتيجة محفوظة بعد؛ تدرّب أولًا ثم عد لشهادتك.';
+}
+/* ---------- OCR ---------- */
+var ocrFile=null;
+function ocrMsg(t){var m=$('sugOcrMsg');if(m)m.textContent=t;}
+function loadTesseract(){
+  return new Promise(function(res,rej){
+    if(window.Tesseract)return res(window.Tesseract);
+    var sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=function(){window.Tesseract?res(window.Tesseract):rej(new Error('load'));};
+    sc.onerror=function(){rej(new Error('load'));};
+    document.head.appendChild(sc);
+  });
+}
+function runOcr(){
+  if(!ocrFile){ocrMsg('اختر صورة السؤال أولًا 📷');return;}
+  ocrMsg('جارٍ قراءة الصورة على جهازك… قد تأخذ لحظات، وأول مرة تحتاج إنترنت لتحميل أداة القراءة.');
+  var btn=$('sugOcrGo'); if(btn)btn.disabled=true;
+  var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},120000);});
+  Promise.race([loadTesseract().then(function(T){
+    return T.recognize(ocrFile,'ara+eng',{logger:function(m){
+      if(m&&m.status==='recognizing text')ocrMsg('جارٍ قراءة الصورة… '+dig(Math.round((m.progress||0)*100))+'%');
+    }});
+  }),timeout]).then(function(r){
+    var text=((r&&r.data&&r.data.text)||'').replace(/\s+\n/g,'\n').trim();
+    if(btn)btn.disabled=false;
+    if(text.length<3){ocrMsg('لم أستطع قراءة نص واضح من الصورة. جرّب صورة أوضح وأقرب، أو اكتب نص السؤال بنفسك في الخانة ثم اضغط «اشرح لي».');return;}
+    $('sugOcrText').value=text;
+    ocrMsg('قرأت النص التالي من صورتك — راجعه وصحّح أي كلمة، ثم اضغط «اشرح لي».');
+  }).catch(function(){
+    if(btn)btn.disabled=false;
+    ocrMsg('تعذّرت قراءة الصورة الآن (قد تحتاج إنترنت أول مرة). الصورة معروضة أمامك؛ اكتب نص السؤال بنفسك في الخانة ثم اضغط «اشرح لي».');
+  });
+}
+function explainOcr(speak){
+  var text=($('sugOcrText').value||'').trim();
+  if(!text){ocrMsg('اكتب نص السؤال أو اقرأه من الصورة أولًا.');return;}
+  var q=$('askQ'), go=$('askGo');
+  if(q&&go){q.value=text;go.click();$('askExplain').scrollIntoView({behavior:'smooth'});
+    if(speak){var l=$('askListen');if(l)setTimeout(function(){l.click();},400);}return;}
+  var eq=$('atheer-explain-q'), ego=$('atheer-explain-go'), ev=$('atheer-explain-voice');
+  if(eq&&(ego||ev)){eq.value=text;var p=$('atheer-explain-panel');if(p)p.style.display='block';(speak&&ev?ev:ego).click();return;}
+  ocrMsg('نص سؤالك جاهز في الخانة؛ انسخه إلى «اسأل واشرح لي».');
+}
+/* ---------- Certificate ---------- */
+function drawCert(){
+  var s=stats(), name=($('sugCertName').value||'').trim()||'طالب مجتهد';
+  var c=document.createElement('canvas'); c.width=1200; c.height=850;
+  var x=c.getContext('2d');
+  x.fillStyle='#fffaf0'; x.fillRect(0,0,1200,850);
+  x.strokeStyle='#1e3a5f'; x.lineWidth=10; x.strokeRect(35,35,1130,780);
+  x.strokeStyle='#d9a441'; x.lineWidth=4; x.strokeRect(60,60,1080,730);
+  x.textAlign='center'; x.direction='rtl';
+  x.fillStyle='#1e3a5f'; x.font='bold 54px system-ui, sans-serif';
+  x.fillText('🏆 شهادة مستوى — ATHEER LABS',600,160);
+  x.font='34px system-ui, sans-serif'; x.fillStyle='#555';
+  x.fillText('شهادة تحفيزية غير رسمية',600,220);
+  x.fillStyle='#1e3a5f'; x.font='bold 64px system-ui, sans-serif';
+  x.fillText(name,600,330);
+  x.font='36px system-ui, sans-serif'; x.fillStyle='#333';
+  x.fillText(CFG.labName,600,410);
+  var score=s.total?(s.code?('أكمل '+dig(s.total)+' تمرينًا'):('الدقة '+dig(s.accuracy)+'% من '+dig(s.total)+' محاولة')):'بداية الطريق في التدريب';
+  x.fillText(score,600,480);
+  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#b8860b';
+  x.fillText('المستوى: '+(s.code?(s.total>=10?'متقدم 🚀':s.total>=5?'جيد جدًا ⭐':'يتطور 🌱'):levelName(s.accuracy)),600,560);
+  if(s.weak){x.font='30px system-ui, sans-serif';x.fillStyle='#555';
+    x.fillText('خطوتك التالية: '+(s.weak.codeNext?'':'تقوية مهارة ')+s.weak.skill,600,625);}
+  x.font='28px system-ui, sans-serif'; x.fillStyle='#555';
+  x.fillText(dig(new Date().toISOString().slice(0,10)),600,695);
+  x.font='bold 30px system-ui, sans-serif'; x.fillStyle='#1e3a5f';
+  x.fillText('© 2026 أثير محمد عبدالله قاسم — ATHEER LABS',600,755);
+  return c;
+}
+function certBlob(){return new Promise(function(res){drawCert().toBlob(res,'image/png');});}
+function downloadCert(){
+  certBlob().then(function(b){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download='atheer-labs-certificate.png'; a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  });
+}
+function shareCert(){
+  certBlob().then(function(b){
+    var f=new File([b],'atheer-labs-certificate.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:'شهادة مستوى — ATHEER LABS',text:'شهادتي التحفيزية من ATHEER LABS 🏆'}).catch(function(){});
+    }else downloadCert();
+  });
+}
+function build(){
+  var host=$('atheerSuggest');
+  if(!host||host.dataset.built)return; host.dataset.built='1';
+  host.innerHTML=
+  '<h2>📷 صوّر السؤال واشرحه</h2>'
+  +'<p class="note">صوّر سؤالًا أو ارفع صورته، وسأقرأ نصه على جهازك ثم أشرحه مكتوبًا وصوتيًا. الصورة لا تُرفع لأي خادم؛ أول قراءة تحتاج إنترنت لتحميل أداة القراءة.</p>'
+  +'<div class="sug-row"><label class="sug-file">📷 تصوير / رفع صورة<input type="file" id="sugOcrFile" accept="image/*" capture="environment" hidden></label>'
+  +'<button type="button" class="gold" id="sugOcrGo">🔍 اقرأ الصورة</button></div>'
+  +'<img id="sugOcrImg" alt="معاينة صورة السؤال" style="display:none;max-width:100%;border-radius:14px;margin-top:12px">'
+  +'<div id="sugOcrMsg" role="status" style="margin-top:8px;color:#555"></div>'
+  +'<textarea id="sugOcrText" placeholder="نص السؤال سيظهر هنا بعد القراءة، أو اكتبه بنفسك" aria-label="نص السؤال" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px;border-radius:12px;border:1.5px solid '+CFG.accent+';min-height:64px;margin-top:10px"></textarea>'
+  +'<div class="sug-row"><button type="button" class="gold" id="sugOcrExplain">🧩 اشرح لي مكتوبًا</button>'
+  +'<button type="button" id="sugOcrSpeak">🔊 اشرح لي صوتيًا</button></div>'
+  +'<hr style="border:none;border-top:2px dashed '+CFG.accent+';margin:22px 0">'
+  +'<h2>🤖 مساعد أخطائي</h2><div id="sugAssistant"></div>'
+  +'<div class="sug-row"><button type="button" class="ghost" id="sugRefresh">🔄 حدّث مراجعة أخطائي</button></div>'
+  +'<hr style="border:none;border-top:2px dashed '+CFG.accent+';margin:22px 0">'
+  +'<h2>🏆 شهادة مستواي</h2>'
+  +'<p class="note" id="sugCertInfo"></p>'
+  +'<input id="sugCertName" type="text" placeholder="اسمك على الشهادة (اختياري)" aria-label="الاسم على الشهادة" style="width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px;border-radius:12px;border:1.5px solid '+CFG.accent+'">'
+  +'<div class="sug-row"><button type="button" class="gold" id="sugCertDownload">⬇️ تنزيل الشهادة</button>'
+  +'<button type="button" id="sugCertShare">📤 مشاركة الشهادة</button></div>'
+  +'<p class="note">شهادة تحفيزية غير رسمية من نتيجتك المحلية على هذا الجهاز.</p>';
+  $('sugOcrFile').addEventListener('change',function(e){
+    ocrFile=e.target.files&&e.target.files[0];
+    if(!ocrFile)return;
+    var img=$('sugOcrImg'); img.src=URL.createObjectURL(ocrFile); img.style.display='block';
+    ocrMsg('الصورة جاهزة. اضغط «اقرأ الصورة».');
+  });
+  $('sugOcrGo').onclick=runOcr;
+  $('sugOcrExplain').onclick=function(){explainOcr(false);};
+  $('sugOcrSpeak').onclick=function(){explainOcr(true);};
+  $('sugRefresh').onclick=renderAssistant;
+  $('sugCertDownload').onclick=downloadCert;
+  $('sugCertShare').onclick=shareCert;
+  renderAssistant();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+window.__atheerSuggestApi={stats:stats,levelName:levelName};
+})();
+
+</script>
+
 <footer>
 © 2026 أثير محمد عبدالله قاسم — ATHEER LABS<br>
 <a href="https://doi.org/10.5281/zenodo.25617623">DOI: 10.5281/zenodo.25617623</a>
