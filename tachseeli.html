@@ -63,6 +63,11 @@ label{font-weight:800}
 footer{text-align:center;padding:24px 14px;color:#5b6b80;font-weight:700;line-height:2}
 footer a{color:#1e3a5f}
 @media(max-width:560px){body{font-size:17px}.opts{grid-template-columns:1fr}button{width:100%}.controls button{width:auto;flex:1}}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.levels button{margin-top:0;background:#fff;color:#1e3a5f}
+.levels button.on{background:#1e3a5f;color:#fff;border-color:#b8862b;box-shadow:0 0 0 3px #f3d98b inset}
+.level-note{color:#5b6b80;font-weight:700;margin:6px 0 0}
+.badge{display:inline-block;background:#eef3f9;border:1px solid #cfdcee;color:#1e3a5f;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;margin:2px}
 /* فصلي داخل التحصيلي: بوابة رمز فقط، وفتح بملء الشاشة */
 .hidden{display:none!important}
 body.focus-open{overflow:hidden}
@@ -99,12 +104,19 @@ body.focus-open{overflow:hidden}
 
 <main>
 <h2 class="sec" id="lessons">أقسام المنهج ودروس التأسيس<small>اقرئي الدرس القصير أولًا، ثم تدرّبي على أسئلة مولّدة جديدة في كل مرة — لا أسئلة منسوخة من أي تجميعات.</small></h2>
+<div class="levels" id="levelPicker" role="group" aria-label="اختيار المستوى الدراسي">
+<button type="button" data-grade="0">🌐 كل المستويات</button>
+<button type="button" data-grade="1">1️⃣ أول ثانوي — المستوى الأول</button>
+<button type="button" data-grade="2">2️⃣ ثاني ثانوي — المستوى الثاني</button>
+<button type="button" data-grade="3">3️⃣ ثالث ثانوي — المستوى الثالث</button>
+</div>
+<p class="level-note" id="levelNote"></p>
 <div class="grid" id="sectionGrid"></div>
 
-<h2 class="sec" id="level">تحديد المستوى<small>١٥ سؤالًا مختلطًا (٣ من كل قسم) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّزين.</small></h2>
+<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا (3 من كل قسم) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّزين.</small></h2>
 <div class="card gold">
 <p>ابدئي دون مراجعة سريعة قبله حتى تعكس النتيجة مستواك الحقيقي، ثم راجعي حلول الأسئلة بعد الانتهاء خطوة بخطوة.</p>
-<button type="button" class="gold" id="startLevel">🎯 ابدئي تحديد المستوى (١٥ سؤالًا)</button>
+<button type="button" class="gold" id="startLevel">🎯 ابدئي تحديد المستوى (15 سؤالًا)</button>
 </div>
 
 <h2 class="sec" id="exam">المحاكاة<small>اختاري عدد الأسئلة والوقت، وأجيبي دون تغذية فورية كما في الاختبار، ثم نتيجتك وتحليلك حسب القسم ومراجعة الحلول.</small></h2>
@@ -382,7 +394,7 @@ function(){const a=pick([2,3,4]),x=randInt(3,12),b=randInt(-9,9),c=a*x+b-1;
  ["ننقل الثابت ونقسم على "+a+": x > "+fmt((c-b)/a)+".","أصغر عدد صحيح أكبر من ذلك هو "+x+"."],"سهل");},
 function(){const a=randInt(2,9),b=randInt(1,8),c=randInt(1,8),d=randInt(2,9),det=a*d-b*c;
  return makeQ("algebra","محدد مصفوفة","ما محدد المصفوفة [[ "+a+" ، "+b+" ]، [ "+c+" ، "+d+" ]]؟",det,dNum(det,[2*b*c,-2*b*c||2,1]),
- ["محدد ٢×٢ = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر.","= "+a+"×"+d+" − "+b+"×"+c+" = "+det+"."],"متوسط");}
+ ["محدد 2×2 = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر.","= "+a+"×"+d+" − "+b+"×"+c+" = "+det+"."],"متوسط");}
 ],
 geometry:[
 function(){const b=pick([6,8,10,12,14]),h=randInt(4,15),area=b*h/2;
@@ -405,7 +417,7 @@ function(){const r=randInt(3,9),h=pick([3,6,9,12]),v=r*r*h/3;
  ["حجم المخروط = ثلث πr²h.","= π×"+(r*r)+"×"+h+" ÷ 3 = "+fmt(v)+"π."],"متوسط");},
 function(){const s=randInt(3,12);
  return makeQ("geometry","مساحة سطح مكعب","مكعب طول حرفه "+s+". ما مساحة سطحه الكلية؟",6*s*s,dNum(6*s*s,[s*s,-s*s,2*s]),
- ["للمكعب ٦ أوجه مربعة، مساحة كل وجه "+s+"² = "+(s*s)+".","المساحة الكلية = 6 × "+(s*s)+" = "+(6*s*s)+"."],"سهل");},
+ ["للمكعب 6 أوجه مربعة، مساحة كل وجه "+s+"² = "+(s*s)+".","المساحة الكلية = 6 × "+(s*s)+" = "+(6*s*s)+"."],"سهل");},
 function(){const n=pick([5,6,7,8,9,10,12]),sum=(n-2)*180;
  return makeQ("geometry","مجموع زوايا مضلع","ما مجموع قياسات الزوايا الداخلية لمضلع عدد أضلاعه "+n+"؟",sum+"°",[fmt(n*180)+"°",fmt(sum-180)+"°",fmt(360)+"°"],
  ["المجموع = (n − 2) × 180°.","= ("+n+" − 2) × 180 = "+sum+"°."],"سهل");},
@@ -539,23 +551,95 @@ function(){const p=pick([[1,4,1,3],[1,5,2,5],[1,6,1,3],[1,8,3,8]]);
 Object.keys(EXTRA_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(EXTRA_GENERATORS[k]);});
 // تصنيف صعوبة القوالب الأصلية حسب موضوعها
 const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","نظرية فيثاغورس":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","متطابقة أساسية":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
+// تصنيف القوالب حسب السنة الدراسية من منهج الرياضيات السعودي
+const GRADE_NAMES={1:"أول ثانوي",2:"ثاني ثانوي",3:"ثالث ثانوي"};
+const GRADE_BY_TOPIC={
+"معادلة خطية":1,"معادلة تربيعية":1,"قيمة دالة":1,"ميل مستقيم":1,"نظام معادلتين":1,"متباينة خطية":1,
+"الأسس":2,"اللوغاريتمات":2,"خواص اللوغاريتمات":2,"متتابعة حسابية":2,"متتابعة هندسية":2,"مجموع متتابعة حسابية":2,"مجموع متتابعة هندسية":2,
+"قيمة مطلقة":2,"تبسيط كسر جبري":2,"مجال دالة جذرية":2,"تركيب دوال":2,"الدالة العكسية":2,"محدد مصفوفة":2,
+"زوايا المثلث":1,"نظرية فيثاغورس":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
+"مساحة مثلث":1,"مساحة شبه منحرف":1,"مساحة سطح مكعب":1,"مجموع زوايا مضلع":1,
+"المضلع المنتظم":2,"حجم الأسطوانة":2,"زاوية محيطية":2,"طول قوس":2,"مساحة قطاع دائري":2,"حجم مخروط":2,"ميلان متعامدان":2,"معادلة دائرة":2,
+"زوايا خاصة":1,"النسب المثلثية":1,"إيجاد الزاوية":1,"من sin إلى tan":1,"زاوية ارتفاع":1,
+"متطابقة أساسية":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"قانون الجيب":2,"قانون جيب التمام":2,
+"زوايا الربع الثاني":2,"زوايا سالبة":2,"حلول معادلة مثلثية":2,"من راديان لدرجات":2,"متطابقة مع قيمة":2,"قيمة عظمى لدالة":2,
+"المتوسط الحسابي":1,"الوسيط":1,"المدى":1,"احتمال بسيط":1,"احتمال المتممة":1,"المنوال":1,"مبدأ العد":1,
+"التباين":2,"المدى الربيعي":2,"الانحراف المعياري":2,"معامل الارتباط":2,
+"التوافيق":3,"التباديل":3,"حدثان مستقلان":3,"سحب دون إرجاع":3,"القيمة المتوقعة":3,"الدرجة المعيارية":3,"اتحاد متنافيين":3};
 Object.keys(GENERATORS).forEach(function(k){
  GENERATORS[k]=GENERATORS[k].map(function(fn){
-  return function(){const q=fn();if(!q.difficulty)q.difficulty=DIFFICULTY_BY_TOPIC[q.topic]||"متوسط";return q;};
+  return function(){const q=fn();if(!q.difficulty)q.difficulty=DIFFICULTY_BY_TOPIC[q.topic]||"متوسط";
+   q.grade=(q.section==="calculus")?3:(GRADE_BY_TOPIC[q.topic]||2);q.gradeName=GRADE_NAMES[q.grade];return q;};
  });
 });
-
-function generateQuestion(sectionId){const list=GENERATORS[sectionId];return list[Math.floor(Math.random()*list.length)]();}
-function mixedQuestions(count){
-  const ids=SECTIONS.map(function(s){return s.id;});const qs=[];const seen=new Set();
-  for(let i=0;i<count;i++){
-    let q=generateQuestion(ids[i%ids.length]);let tries=0;
-    while(seen.has(q.text)&&tries<20){q=generateQuestion(ids[i%ids.length]);tries++;}
-    seen.add(q.text);qs.push(q);
-  }
-  return shuffle(qs);
+function templatesFor(sectionId,grade){
+  if(!grade)return GENERATORS[sectionId].slice();
+  return GENERATORS[sectionId].filter(function(fn){return fn().grade===grade;});
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTIONS,GENERATORS:GENERATORS,generateQuestion:generateQuestion,mixedQuestions:mixedQuestions};}
+function gradeCounts(){
+  const out={1:0,2:0,3:0};
+  Object.keys(GENERATORS).forEach(function(k){GENERATORS[k].forEach(function(fn){out[fn().grade]++;});});
+  return out;
+}
+
+function generateQuestion(sectionId,grade,difficulty){
+  let list=templatesFor(sectionId,grade||0);
+  if(!list.length)return null;
+  if(difficulty){
+    const f=list.filter(function(fn){return fn().difficulty===difficulty;});
+    if(f.length)list=f;
+  }
+  return list[Math.floor(Math.random()*list.length)]();
+}
+function mixedQuestions(count,grade){
+  grade=grade||0;
+  const ids=SECTIONS.map(function(s){return s.id;}).filter(function(id){return templatesFor(id,grade).length;});
+  const qs=[];const seen=new Set();
+  for(let i=0;i<count;i++){
+    // تدرج الصعوبة داخل الجلسة: سهل ثم متوسط ثم صعب
+    const diff=i<count/3?"سهل":(i<2*count/3?"متوسط":"صعب");
+    let q=generateQuestion(ids[i%ids.length],grade,diff);let tries=0;
+    while(q&&seen.has(q.text)&&tries<25){q=generateQuestion(ids[i%ids.length],grade,diff);tries++;}
+    if(q){seen.add(q.text);qs.push(q);}
+  }
+  return qs;
+}
+// أسئلة قسم واحد ومستوى سنة واحد فقط، بلا تكرار نصي، وبتدرج صعوبة
+function sectionQuestions(sectionId,grade,count){
+  grade=grade||0;
+  const list=templatesFor(sectionId,grade);
+  if(!list.length||!count)return [];
+  const qs=[];const seen=new Set();
+  let pool=shuffle(list);
+  for(let i=0;i<count;i++){
+    if(!pool.length)pool=shuffle(list);
+    let q=null;
+    // جرّبي قوالب القسم/المستوى بالتناوب حتى يأتي نص غير مكرر
+    for(let t=0;t<list.length*3&&!q;t++){
+      if(!pool.length)pool=shuffle(list);
+      const cand=pool.pop()();
+      if(cand.section===sectionId&&(!grade||cand.grade===grade)&&!seen.has(cand.text))q=cand;
+    }
+    if(!q){ // نصوص هذا القسم/المستوى محدودة جدًا: خذي أي سؤال منه
+      for(let t=0;t<60&&!q;t++){const cand=generateQuestion(sectionId,grade);if(cand&&!seen.has(cand.text))q=cand;}
+    }
+    if(q){seen.add(q.text);qs.push(q);}
+  }
+  const rank={"سهل":0,"متوسط":1,"صعب":2};
+  qs.sort(function(a,b){return (rank[a.difficulty]||1)-(rank[b.difficulty]||1);});
+  return qs;
+}
+// درجة تقديرية من 100 مرجحة بصعوبة الأسئلة (ليست درجة رسمية)
+function estimatedScore(questions,answers){
+  const w={"سهل":0.8,"متوسط":1,"صعب":1.3};
+  let got=0,full=0;
+  questions.forEach(function(q,i){
+    const weight=w[q.difficulty]||1;full+=weight;
+    if(answers[i]===q.correctIndex)got+=weight;
+  });
+  return full?Math.round(got/full*100):0;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTIONS,GENERATORS:GENERATORS,generateQuestion:generateQuestion,mixedQuestions:mixedQuestions,sectionQuestions:sectionQuestions,estimatedScore:estimatedScore,templatesFor:templatesFor,gradeCounts:gradeCounts,GRADE_BY_TOPIC:GRADE_BY_TOPIC,GRADE_NAMES:GRADE_NAMES};}
 // === GENERATORS END ===
 
 const LESSONS={
@@ -566,33 +650,83 @@ calculus:{points:["قاعدة السلسلة: اشتقّي الخارجية ثم
 stats:{points:["المنوال الأكثر تكرارًا، والانحراف المعياري جذر التباين.","المستقلان: اضربي الاحتمالين، والمتنافيان: اجمعيهما، ودون إرجاع ينقص العدد الكلي.","المتوسط = المجموع ÷ العدد. الوسيط القيمة الوسطى بعد الترتيب. المدى = الأكبر − الأصغر.","الاحتمال = الحالات المواتية ÷ الكلية، واحتمال المتممة = 1 − احتمال الحدث.","الترتيب يهم؟ تباديل P. لا يهم؟ توافيق C.","التباين = متوسط مربعات الانحرافات عن المتوسط."],formula:"P(A) = n(A) / n(S)"}
 };
 
+const LESSON_POINT_GRADES={
+algebra:[[1,2],[2],[1],[1,2],[2],[1,2]],
+geometry:[[1],[2],[1],[1,2],[1],[1]],
+trig:[[2],[2],[1],[1],[1,2],[2]],
+calculus:[[3],[3],[3],[3],[3],[3]],
+stats:[[2,3],[3],[1],[1],[3],[2,3]]};
 const $=function(id){return document.getElementById(id);};
 const sectionName=function(id){return SECTIONS.find(function(s){return s.id===id;}).name;};
 
 const grid=$("sectionGrid");
-SECTIONS.forEach(function(s,i){
-  const card=document.createElement("section");
-  card.className="card"+(i%2?" gold":"");card.id=s.id;
-  card.setAttribute("aria-labelledby","h-"+s.id);
-  const lesson=LESSONS[s.id];
-  card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#b8862b'>"+s.icon+"</div>"+
-   "<h3 id='h-"+s.id+"'>"+s.name+"</h3><p>"+s.topics+"</p>"+
-   "<details><summary>درس تأسيس قصير</summary><ul>"+
-   lesson.points.map(function(p){return "<li>"+p+"</li>";}).join("")+
-   "</ul><div class='formula'>"+lesson.formula+"</div></details>"+
-   "<button type='button' data-train='"+s.id+"'>✏️ تدرّبي على "+s.name+"</button>";
-  grid.appendChild(card);
+let currentGrade=0;
+try{currentGrade=Number(localStorage.getItem("atheer-tachseeli-grade")||0)||0;}catch(e){}
+const GRADE_NOTES={
+0:"كل المستويات: من منهج أول ثانوي إلى ثالث ثانوي، بتدرج صعوبة داخل كل جلسة (سهل ← متوسط ← صعب).",
+1:"المستوى الأول — أول ثانوي: أساسيات الجبر والهندسة والمثلثات الأولية والإحصاء الأساسي.",
+2:"المستوى الثاني — ثاني ثانوي: الدوال واللوغاريتمات والمتتابعات والهندسة والمثلثات المتقدمة والإحصاء.",
+3:"المستوى الثالث — ثالث ثانوي: التفاضل والتكامل والنهايات والاحتمالات المتقدمة."};
+function renderSections(){
+  grid.innerHTML="";
+  const counts=gradeCounts();
+  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+counts[currentGrade]+" قالب سؤال في هذا المستوى)":" (92 قالب سؤال)");
+  document.querySelectorAll("#levelPicker button").forEach(function(b){
+    b.classList.toggle("on",Number(b.getAttribute("data-grade"))===currentGrade);
+  });
+  SECTIONS.forEach(function(sec,i){
+    const n=templatesFor(sec.id,currentGrade).length;
+    if(currentGrade&&!n)return; // قسم غير موجود في هذا المستوى (مثل التفاضل في أول/ثاني)
+    const card=document.createElement("section");
+    card.className="card"+(i%2?" gold":"");card.id=sec.id;
+    card.setAttribute("aria-labelledby","h-"+sec.id);
+    const lesson=LESSONS[sec.id];
+    const pts=lesson.points.filter(function(pt,idx){
+      return !currentGrade||(LESSON_POINT_GRADES[sec.id][idx]||[]).indexOf(currentGrade)>=0;
+    });
+    card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#b8862b'>"+sec.icon+"</div>"+
+     "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
+     "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
+     "<span class='badge'>"+n+" قالب سؤال</span>"+
+     "<details><summary>درس تأسيس قصير</summary><ul>"+
+     pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
+     "</ul><div class='formula'>"+lesson.formula+"</div></details>"+
+     "<button type='button' data-train='"+sec.id+"'>✏️ تدرّبي على "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+"</button>"+
+     "<p class='note' style='margin:10px 0 0'>بعد القسم: اختبار مستوى قصير (10 أسئلة) ومحاكاة مؤقتة (15 سؤالًا في 20 دقيقة) من أسئلة "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+" فقط، بنتيجة وتحليل ودرجة تقديرية وخطة.</p>"+
+     "<button type='button' class='gold' data-seclevel='"+sec.id+"'>🎯 اختبار مستوى قسم "+sec.name+"</button>"+
+     "<button type='button' data-secsim='"+sec.id+"'>⏱️ محاكاة قسم "+sec.name+"</button>";
+    grid.appendChild(card);
+  });
+}
+$("levelPicker").addEventListener("click",function(e){
+  const g=e.target.getAttribute&&e.target.getAttribute("data-grade");
+  if(g===null||g===undefined)return;
+  currentGrade=Number(g)||0;
+  try{localStorage.setItem("atheer-tachseeli-grade",String(currentGrade));}catch(err){}
+  renderSections();
 });
+renderSections();
+function startSectionTest(kind,sectionId,grade){
+  const isLevel=kind==="section-level";
+  const count=isLevel?10:15,minutes=isLevel?12:20;
+  const qs=sectionQuestions(sectionId,grade,count);
+  if(qs.length)startSession(kind,sectionId,qs,minutes,grade);
+}
 grid.addEventListener("click",function(e){
-  const id=e.target.getAttribute&&e.target.getAttribute("data-train");
-  if(id)startSession("training",id,[generateQuestion(id)],0);
+  if(!e.target.getAttribute)return;
+  const id=e.target.getAttribute("data-train");
+  if(id){const q=generateQuestion(id,currentGrade);if(q)startSession("training",id,[q],0);return;}
+  const lv=e.target.getAttribute("data-seclevel");
+  if(lv){startSectionTest("section-level",lv,currentGrade);return;}
+  const sm=e.target.getAttribute("data-secsim");
+  if(sm)startSectionTest("section-exam",sm,currentGrade);
 });
 
 let S=null;
 function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");}
-function startSession(mode,sectionId,questions,minutes){
+function startSession(mode,sectionId,questions,minutes,grade){
   stopTimer();
-  S={mode:mode,sectionId:sectionId,questions:questions,idx:0,answers:new Array(questions.length).fill(null),
+  S={mode:mode,sectionId:sectionId,grade:grade||0,minutes:minutes||0,questions:questions,idx:0,answers:new Array(questions.length).fill(null),
      revealed:new Array(questions.length).fill(false),correct:0,answered:0,
      startAt:Date.now(),deadline:minutes?Date.now()+minutes*60000:0,qStartAt:Date.now(),finished:false};
   $("resultBox").style.display="none";
@@ -620,7 +754,7 @@ function renderQ(){
   const q=S.questions[S.idx];
   S.qStartAt=Date.now();
   $("qProgress").textContent="السؤال "+(S.idx+1)+" من "+S.questions.length+(S.mode==="training"?" (تدريب مفتوح)":"");
-  $("qSection").textContent=sectionName(q.section)+" — "+q.topic+(q.difficulty?" • "+q.difficulty:"");
+  $("qSection").textContent=sectionName(q.section)+" — "+q.topic+(q.difficulty?" • "+q.difficulty:"")+(q.gradeName?" • "+q.gradeName:"");
   $("scorePill").textContent=S.mode==="training"?("✅ صح: "+S.correct+" من "+S.answered):("أُجيب عن "+S.answers.filter(function(a){return a!==null;}).length+" من "+S.questions.length);
   $("qText").textContent=q.text;
   const box=$("qOpts");box.innerHTML="";
@@ -660,7 +794,7 @@ function choose(i){
 $("nextBtn").addEventListener("click",function(){
   if(!S)return;
   if(S.mode==="training"){
-    S.questions.push(generateQuestion(S.sectionId));
+    S.questions.push(generateQuestion(S.sectionId,currentGrade));
     S.answers.push(null);S.revealed.push(false);S.idx=S.questions.length-1;
   }else if(S.idx<S.questions.length-1)S.idx++;
   renderQ();
@@ -668,9 +802,9 @@ $("nextBtn").addEventListener("click",function(){
 $("prevBtn").addEventListener("click",function(){if(S&&S.idx>0){S.idx--;renderQ();}});
 $("quitBtn").addEventListener("click",function(){stopTimer();S=null;$("quizBox").style.display="none";});
 $("finishBtn").addEventListener("click",function(){finish(false);});
-$("startLevel").addEventListener("click",function(){startSession("level",null,mixedQuestions(15),23);});
+$("startLevel").addEventListener("click",function(){startSession("level",null,mixedQuestions(15,currentGrade),23);});
 $("startSim").addEventListener("click",function(){
-  startSession("exam",null,mixedQuestions(Number($("simCount").value)),Number($("simMinutes").value));
+  startSession("exam",null,mixedQuestions(Number($("simCount").value),currentGrade),Number($("simMinutes").value));
 });
 function finish(timedOut){
   if(!S||S.finished)return;
@@ -684,11 +818,17 @@ function finish(timedOut){
   });
   const pct=Math.round(correct/total*100);
   const mins=fmtTime((Date.now()-S.startAt)/1000);
-  const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":"⏱️ نتيجة المحاكاة";
+  const isSection=S.mode==="section-level"||S.mode==="section-exam";
+  const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":
+    S.mode==="section-level"?"🎯 نتيجة اختبار مستوى قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
+    S.mode==="section-exam"?"⏱️ نتيجة محاكاة قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
+    "⏱️ نتيجة المحاكاة";
+  const est=estimatedScore(S.questions,S.answers);
   const verdict=pct>=85?"مستوى ممتاز — ركّزي على السرعة والدقة.":pct>=70?"مستوى جيد جدًا — عالجي الأقسام الأضعف بالتدريب.":pct>=50?"مستوى متوسط — ابدئي بدروس التأسيس ثم تدريب كل قسم.":"تحتاجين تأسيسًا — ابدئي بدروس التأسيس قسمًا قسمًا ثم أعيدي القياس.";
   let html="<h3 style='margin:0;color:#162c48;font-size:26px'>"+title+"</h3>"+
    (timedOut?"<p>انتهى الوقت، وسُلّمت إجاباتك تلقائيًا.</p>":"")+
    "<p style='font-size:22px'><b>نتيجتك: "+correct+" من "+total+" ("+pct+"٪)</b> — الزمن المستغرق "+mins+"</p>"+
+   "<p style='font-size:20px'><b>درجتك التقديرية: "+est+" من 100</b> <span class='note'>(تقديرية تقريبية لمستواك مرجحة بصعوبة الأسئلة، ليست درجة رسمية)</span></p>"+
    "<p>"+verdict+"</p><h4>التحليل حسب القسم</h4><table><tr><th>القسم</th><th>الصحيح</th><th>النسبة</th><th></th></tr>";
   SECTIONS.forEach(function(s){
     const p=per[s.id];if(!p.total)return;
@@ -696,7 +836,35 @@ function finish(timedOut){
     html+="<tr><td>"+s.name+"</td><td>"+p.correct+" / "+p.total+"</td><td>"+pc+"٪</td>"+
      "<td><div class='bar'><i style='width:"+pc+"%'></i></div></td></tr>";
   });
-  html+="</table><h4>مراجعة الأسئلة والحلول</h4>";
+  html+="</table>";
+  if(isSection){
+    const perTopic={};
+    S.questions.forEach(function(q,i){
+      if(!perTopic[q.topic])perTopic[q.topic]={total:0,correct:0};
+      perTopic[q.topic].total++;
+      if(S.answers[i]===q.correctIndex)perTopic[q.topic].correct++;
+    });
+    const topics=Object.keys(perTopic).sort(function(a,b){
+      return (perTopic[a].correct/perTopic[a].total)-(perTopic[b].correct/perTopic[b].total);});
+    html+="<h4>التحليل حسب موضوعات قسم "+sectionName(S.sectionId)+"</h4><table><tr><th>الموضوع</th><th>الصحيح</th><th>النسبة</th><th></th></tr>";
+    topics.forEach(function(t){
+      const p=perTopic[t],pc=Math.round(p.correct/p.total*100);
+      html+="<tr><td>"+t+"</td><td>"+p.correct+" / "+p.total+"</td><td>"+pc+"٪</td>"+
+       "<td><div class='bar'><i style='width:"+pc+"%'></i></div></td></tr>";
+    });
+    html+="</table><h4>خطتك لرفع درجتك في "+sectionName(S.sectionId)+"</h4><ol>";
+    const weak=topics.filter(function(t){return perTopic[t].correct<perTopic[t].total;}).slice(0,3);
+    if(weak.length){
+      weak.forEach(function(t){
+        html+="<li>راجعي درس تأسيس "+sectionName(S.sectionId)+" وركّزي على «"+t+"»، ثم تدرّبي على القسم حتى تتقنيها.</li>";
+      });
+      html+="<li>بعد التدريب أعيدي "+(S.mode==="section-level"?"اختبار مستوى القسم":"محاكاة القسم")+" وقارني درجتك التقديرية بـ"+est+".</li>";
+    }else{
+      html+="<li>أتقنتِ موضوعات هذا الاختبار — انتقلي لمحاكاة أطول أو للمستوى التالي، وحافظي على السرعة والدقة.</li>";
+    }
+    html+="</ol>";
+  }
+  html+="<h4>مراجعة الأسئلة والحلول</h4>";
   S.questions.forEach(function(q,i){
     const ok=S.answers[i]===q.correctIndex;
     html+="<div class='review'><b>"+(i+1)+". ["+sectionName(q.section)+" — "+q.topic+"] "+(ok?"✅":"❌")+"</b><br>"+
@@ -705,13 +873,14 @@ function finish(timedOut){
   });
   html+="<div class='controls'><button type='button' class='gold' id='againBtn'>إعادة بنفس النوع</button>"+
         "<a href='#lessons'><button type='button' class='ghost'>العودة لدروس التأسيس</button></a></div>";
-  const mode=S.mode;
+  const mode=S.mode,secId=S.sectionId,secGrade=S.grade;
   $("quizBox").style.display="none";
   const rb=$("resultBox");rb.innerHTML=html;rb.style.display="block";
   rb.scrollIntoView({behavior:"smooth",block:"start"});
   $("againBtn").addEventListener("click",function(){
-    if(mode==="level")startSession("level",null,mixedQuestions(15),23);
-    else startSession("exam",null,mixedQuestions(Number($("simCount").value)),Number($("simMinutes").value));
+    if(mode==="section-level"||mode==="section-exam")startSectionTest(mode,secId,secGrade);
+    else if(mode==="level")startSession("level",null,mixedQuestions(15,currentGrade),23);
+    else startSession("exam",null,mixedQuestions(Number($("simCount").value),currentGrade),Number($("simMinutes").value));
   });
   S=null;
 }
