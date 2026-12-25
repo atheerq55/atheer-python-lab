@@ -168,6 +168,99 @@ body.focus-open{overflow:hidden}
 </div>
 <div id="tGateMsg" role="alert"></div>
 </div>
+
+<section id="ideas2" style="margin:24px auto;max-width:980px;padding:20px;border:2px solid #b8860b;border-radius:18px;background:#fff8e1">
+<h2>🎨 أسئلة الأشكال والرسوم + 📅 خطة مذاكرة ذكية + 🖨️ طباعة واجب/اختبار</h2>
+<p>أسئلة أصلية مرسومة داخل المعمل، وخطة حسب أضعف مهاراتك وموعد اختبارك، وطباعة نظيفة بمفتاح إجابة منفصل للمعلمة.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" id="shapesStart">🎨 تدريب أشكال ورسوم (10 أسئلة)</button>
+<button type="button" id="printHw">🖨️ طباعة واجب/اختبار</button>
+<label><input type="checkbox" id="printKey"> مفتاح الإجابة للمعلمة في صفحة منفصلة</label>
+</div>
+<div id="shapesBox" style="margin-top:14px"></div>
+<hr>
+<h3>📅 خطتي اليومية الذكية</h3>
+<label>موعد الاختبار <input type="date" id="planDate"></label>
+<label>دقائق المذاكرة يوميًا <input type="number" id="planMins" value="45" min="10" max="300" style="width:80px"></label>
+<label>أضعف مهارة عندي <select id="planWeak"></select></label>
+<button type="button" id="planMake">اصنعي خطتي</button>
+<div id="planBox" style="margin-top:12px"></div>
+</section>
+<script>
+(function(){
+var TOPICS=["الجبر","الهندسة","حساب المثلثات","التفاضل والتكامل","الإحصاء والاحتمال"];var LAB="tachseeli";
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function opts(c,ds){var s=[String(c)];ds.forEach(function(d){d=String(d);if(s.indexOf(d)<0&&s.length<4)s.push(d)});var k=2;while(s.length<4){var v=String(Number(c)+k);if(s.indexOf(v)<0)s.push(v);k++}return sh(s)}
+function svg(inner){return '<svg viewBox="0 0 260 170" width="260" height="170" role="img" style="background:#fff;border-radius:12px;max-width:100%">'+inner+'</svg>'}
+function genShape(){
+ var t=R(0,6),q,svgH,ans,ds,exp;
+ if(t===0){var a=R(30,80),b=R(30,80);ans=180-a-b;q="في المثلث زاويتان "+a+"° و"+b+"°، فما قياس الزاوية الثالثة؟";
+  svgH=svg('<polygon points="30,140 230,140 90,30" fill="#dbeafe" stroke="#1e3a5f" stroke-width="3"/><text x="55" y="132" font-size="16">'+a+'°</text><text x="185" y="132" font-size="16">'+b+'°</text><text x="95" y="60" font-size="16">؟</text>');
+  ds=[ans+10,ans-10,90];exp="ببساطة: مجموع زوايا المثلث 180°. اطرحي الزاويتين: 180 - "+a+" - "+b+" = "+ans+"°."}
+ else if(t===1){var w=R(4,15),h=R(3,12);ans=w*h;q="ما مساحة المستطيل في الشكل؟";
+  svgH=svg('<rect x="40" y="35" width="180" height="100" fill="#fef3c7" stroke="#92400e" stroke-width="3"/><text x="115" y="25" font-size="16">'+w+'</text><text x="8" y="90" font-size="16">'+h+'</text>');
+  ds=[2*(w+h),ans+w,ans-h];exp="ببساطة: مساحة المستطيل = الطول × العرض = "+w+" × "+h+" = "+ans+"."}
+ else if(t===2){var r=R(2,10);ans=2*r;q="ما قطر الدائرة إذا كان نصف قطرها "+r+"؟";
+  svgH=svg('<circle cx="130" cy="85" r="65" fill="#dcfce7" stroke="#166534" stroke-width="3"/><line x1="130" y1="85" x2="195" y2="85" stroke="#166534" stroke-width="3"/><text x="150" y="75" font-size="16">'+r+'</text>');
+  ds=[r,r*r,4*r];exp="ببساطة: القطر ضعف نصف القطر: 2 × "+r+" = "+ans+"."}
+ else if(t===3){var v=[R(2,9),R(2,9),R(2,9)];var mx=Math.max.apply(null,v);ans=mx;q="من الرسم البياني، ما أكبر قيمة؟";
+  var bars="";v.forEach(function(x,i){var bh=x*12;bars+='<rect x="'+(40+i*70)+'" y="'+(145-bh)+'" width="42" height="'+bh+'" fill="#93c5fd"/><text x="'+(52+i*70)+'" y="163" font-size="14">'+["أ","ب","ج"][i]+'</text><text x="'+(52+i*70)+'" y="'+(138-bh)+'" font-size="14">'+x+'</text>'});
+  svgH=svg(bars);ds=v.filter(function(x){return x!==mx}).concat([mx+1,mx-1]);exp="ببساطة: أطول عمود هو الأكبر، وقيمته "+mx+"."}
+ else if(t===4){var s=R(2,6),d=R(2,5);var seq=[s,s+d,s+2*d,s+3*d];ans=s+4*d;q="ما العدد التالي في النمط؟ "+seq.join(" ، ")+" ، ؟";
+  var cs="";seq.forEach(function(x,i){cs+='<circle cx="'+(40+i*60)+'" cy="85" r="24" fill="#fde68a" stroke="#92400e"/><text x="'+(34+i*60)+'" y="92" font-size="16">'+x+'</text>'});
+  svgH=svg(cs);ds=[ans+d,ans-d,ans+1];exp="ببساطة: كل مرة نضيف "+d+"، فالتالي "+seq[3]+" + "+d+" = "+ans+"."}
+ else if(t===5){var x=R(35,75);ans=180-x;q="زاويتان متجاورتان على خط مستقيم، إحداهما "+x+"°، فما الأخرى؟";
+  svgH=svg('<line x1="20" y1="130" x2="240" y2="130" stroke="#1e3a5f" stroke-width="3"/><line x1="130" y1="130" x2="190" y2="35" stroke="#1e3a5f" stroke-width="3"/><text x="145" y="118" font-size="16">'+x+'°</text><text x="70" y="105" font-size="16">؟</text>');
+  ds=[90-x>0?90-x:x+10,ans+10,ans-10];exp="ببساطة: الزاويتان على خط مستقيم مجموعهما 180°: 180 - "+x+" = "+ans+"°."}
+ else{var p=[25,50,75][R(0,2)];ans=p;q="ما النسبة المئوية للجزء المظلل من الدائرة؟";
+  var end=p===25?'130,20':(p===50?'130,150':'65,85');var large=p>50?1:0;
+  svgH=svg('<circle cx="130" cy="85" r="65" fill="#fff" stroke="#7c3aed" stroke-width="3"/><path d="M130,85 L130,20 A65,65 0 '+large+' 1 '+end+' Z" fill="#c4b5fd"/>');
+  ds=[100-p,p/2,p+25>100?p-25:p+25];exp="ببساطة: الجزء المظلل "+(p===25?"ربع":p===50?"نصف":"ثلاثة أرباع")+" الدائرة، أي "+p+"%."}
+ return {q:q,svg:svgH,options:opts(ans,ds),answer:String(ans),exp:exp};
+}
+var session=null,idx=0,score=0;
+function renderShape(){
+ var box=document.getElementById('shapesBox');if(!session)return;
+ if(idx>=session.length){box.innerHTML='<b>انتهى تدريب الأشكال: '+score+' من '+session.length+'</b> — أحسنتِ، راجعي الشرح المبسط تحت كل سؤال.';return}
+ var it=session[idx];
+ box.innerHTML='<p><b>سؤال '+(idx+1)+' من '+session.length+':</b> '+it.q+'</p>'+it.svg+'<div>'+it.options.map(function(o,i){return '<button type="button" data-o="'+o+'" style="margin:4px">'+o+'</button>'}).join('')+'</div><div id="shapeFb"></div>';
+ box.querySelectorAll('button[data-o]').forEach(function(btn){btn.onclick=function(){
+   var ok=btn.getAttribute('data-o')===it.answer;if(ok)score++;
+   document.getElementById('shapeFb').innerHTML='<p>'+(ok?'✅ صحيحة':'❌ الصحيحة: '+it.answer)+'</p><p>🧩 اشرح لي ببساطة: '+it.exp+'</p><button type="button" id="shapeNext">التالي</button>';
+   box.querySelectorAll('button[data-o]').forEach(function(b){b.disabled=true});
+   document.getElementById('shapeNext').onclick=function(){idx++;renderShape()};
+ }});
+}
+document.getElementById('shapesStart').onclick=function(){session=[];for(var i=0;i<10;i++)session.push(genShape());idx=0;score=0;renderShape()};
+var weak=document.getElementById('planWeak');TOPICS.forEach(function(t){var o=document.createElement('option');o.textContent=t;weak.appendChild(o)});
+try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');if(mk.length){} }catch(e){}
+document.getElementById('planMake').onclick=function(){
+ var d=document.getElementById('planDate').value,mins=Math.max(10,Number(document.getElementById('planMins').value)||45);
+ if(!d){document.getElementById('planBox').innerHTML='اختاري موعد الاختبار أولًا.';return}
+ var days=Math.max(1,Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000));
+ var w=weak.value,others=TOPICS.filter(function(t){return t!==w});
+ var rows='';var show=Math.min(days,14);
+ for(var i=0;i<show;i++){var topic=i%2===0?w:others[i%others.length];
+  var kind=i===show-1&&days<=14?'محاكاة كاملة ومراجعة أخطاء':(i%3===2?'تدريب أصعب + مراجعة دفتر الأخطاء':'درس مبسط + تدريب');
+  rows+='<tr><td>اليوم '+(i+1)+'</td><td>'+topic+'</td><td>'+kind+'</td><td>'+Math.round(mins*0.4)+' دقيقة درس، '+Math.round(mins*0.45)+' تدريب، '+Math.max(5,mins-Math.round(mins*0.85))+' مراجعة</td></tr>'}
+ var html='<p><b>بقي '+days+' يومًا على اختبارك.</b> نركز على «'+w+'» يومًا بعد يوم لأنها أضعف مهارة، ونبدّل بقية المحاور، وآخر يوم محاكاة ومراجعة أخطاء.</p><table border="1" cellspacing="0" cellpadding="6" style="background:#fff"><tr><th>اليوم</th><th>المحور</th><th>المهمة</th><th>التقسيم</th></tr>'+rows+'</table>'+(days>14?'<p>تتكرر الخطة أسبوعيًا حتى قبل الاختبار بيومين، ثم محاكاة يومية.</p>':'');
+ document.getElementById('planBox').innerHTML=html;
+ try{localStorage.setItem('atheer-plan-'+LAB,JSON.stringify({date:d,mins:mins,weak:w}))}catch(e){}
+};
+document.getElementById('printHw').onclick=function(){
+ var items=[];for(var i=0;i<10;i++)items.push(genShape());
+ var key=document.getElementById('printKey').checked;
+ var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
+ var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلمة فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
+ var w=window.open('','_blank');if(!w){alert('اسمحي بالنوافذ المنبثقة للطباعة');return}
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.close();w.focus();
+};
+window.__ideas2={genShape:genShape,topics:TOPICS};
+})();
+</script>
+
 </main>
 
 <div class="classroom-overlay hidden" id="tClassroomOverlay" role="dialog" aria-label="فصلي بملء الشاشة">
