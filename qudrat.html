@@ -624,8 +624,12 @@ stopBtn.type='button';stopBtn.className='atheer-tts-stop';stopBtn.textContent='�
 stopBtn.addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.cancel();stopBtn.style.display='none';});
 function pickVoice(){
  var vs=speechSynthesis.getVoices()||[];
- return vs.filter(function(v){return /^ar[-_]/i.test(v.lang);})[0]||
-        vs.filter(function(v){return /arab/i.test(v.name);})[0]||null;
+ var ar=vs.filter(function(v){return /^ar[-_]/i.test(v.lang)||/arab/i.test(v.name);});
+ if(!ar.length)return null;
+ var female=/female|woman|ليلى|laila|layla|سلمى|salma|هدى|hoda|أميرة|amira|زينة|zeina|مريم|maryam|فاطمة|fatima|عائشة|aisha|نور|nour|سارة|sara|هالة|hala|ريم|reem|دانة|dana/i;
+ var male=/male|man|ماجد|majed|طارق|tariq|خالد|khalid|عمر|omar|يوسف|youssef|حسن|hassan|كريم|karim/i;
+ function score(v){var s=0;if(/^ar[-_]SA/i.test(v.lang))s+=4;else if(/^ar/i.test(v.lang))s+=2;if(female.test(v.name))s+=6;if(male.test(v.name))s-=6;if(/natural|neural|premium|enhanced/i.test(v.name))s+=2;return s;}
+ return ar.slice().sort(function(a,b){return score(b)-score(a);})[0];
 }
 function speak(text){
  if(!('speechSynthesis' in window)){alert('المتصفح لا يدعم قراءة الشرح صوتيًا. جرّب متصفحًا حديثًا.');return;}
@@ -639,7 +643,7 @@ function speak(text){
    var u=new SpeechSynthesisUtterance(c);
    u.lang=(voice&&voice.lang)||'ar-SA';
    if(voice)u.voice=voice;
-   u.rate=0.85;u.pitch=1;
+   u.rate=0.82;u.pitch=1.05;
    u.onend=function(){if(!speechSynthesis.speaking&&!speechSynthesis.pending)stopBtn.style.display='none';};
    u.onerror=function(){stopBtn.style.display='none';};
    speechSynthesis.speak(u);
