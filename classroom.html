@@ -84,6 +84,38 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 <h3>رسالة تشجيع</h3><label>إلى</label><select id="cloudMsgTo"></select>
 <label>نص الرسالة</label><textarea id="cloudMsgText" rows="2"></textarea>
 <button type="button" class="gold" id="cloudSendMsg">أرسلي التشجيع</button><div id="cloudMessages"></div>
+
+<h3>🎙️ الحصة المباشرة — كلاس مباشر مع طالباتك</h3>
+<p class="note">ضعي رابط Zoom أو Teams وموعد الحصة؛ يظهر لطالبات فصلك المسجلات فقط، ولا يراه العامة.</p>
+<div class="grid"><div><label>عنوان الحصة</label><input id="ixLiveTitle" placeholder="مثال: شرح النسب المئوية مباشرة"></div>
+<div><label>رابط الحصة (Zoom / Teams)</label><input id="ixLiveUrl" dir="ltr" placeholder="https://zoom.us/j/..."></div>
+<div><label>موعد الحصة</label><input id="ixLiveWhen" type="datetime-local"></div></div>
+<button type="button" class="primary" id="ixLiveSave">انشري الحصة لطالباتي</button>
+<div id="ixTeacherLive"></div>
+<h3>💬 ساحة أسئلة الفصل</h3>
+<p class="note">طالباتك يسألن هنا، وتردين عليهن، وكل طالبات الفصل يرين السؤال والرد دون أسماء. أنتِ وحدك ترين اسم صاحبة السؤال.</p>
+<div id="ixTeacherQuestions"></div>
+<h3>📓 دفاتر طالباتي</h3>
+<p class="note">لكل طالبة دفترها داخل الفصل؛ تراه هي وأنتِ فقط، ولا تراه أي طالبة أخرى.</p>
+<div class="grid"><div><label>الطالبة</label><select id="ixNotebookStudent"></select></div></div>
+<button type="button" id="ixNotebookLoad">اعرضي دفترها</button>
+<div id="ixTeacherNotebook"></div>
+<h3>🏆 التحدي الأسبوعي والحماس</h3>
+<div class="grid"><div><label>عنوان التحدي</label><input id="ixChallengeTitle" placeholder="مثال: تحدي نجوم هذا الأسبوع"></div>
+<div><label>هدف النجوم</label><input id="ixChallengeGoal" type="number" min="1" max="1000" value="30"></div>
+<div><label>ينتهي في</label><input id="ixChallengeEnds" type="date"></div></div>
+<button type="button" class="gold" id="ixChallengeSave">انشري التحدي</button>
+<div id="ixTeacherChallenge"></div>
+<div id="ixTeacherResult" style="margin:10px 0"></div>
+
+<h3>💌 رسالة تشجيع تظهر لطالباتي عند الدخول</h3>
+<label>رسالتك</label><textarea id="ixWelcomeText" rows="2" placeholder="مثال: صباح الهمة يا بطلاتي، أنا فخورة بكنّ"></textarea>
+<button type="button" class="gold" id="ixWelcomeSave">انشري الرسالة</button>
+<h3>🎓 شهادة أسبوعية باسم الطالبة</h3>
+<p class="note">شهادة تشجيعية منك باسم الطالبة ونجومها، للطباعة أو الحفظ.</p>
+<div class="grid"><div><label>الطالبة</label><select id="ixCertStudent"></select></div></div>
+<button type="button" class="primary" id="ixCertGen">أنشئي الشهادة الأسبوعية</button>
+<div id="ixCertResult"></div>
 <h3>إعدادات الفصل</h3><div class="row" style="justify-content:flex-start"><button type="button" id="cloudRotate">تغيير رمز الفصل</button></div>
 <div class="grid"><div><label>كلمة مرور المعلمة الحالية</label><input id="cloudTeacherCurrent" type="password"></div>
 <div><label>كلمة مرور المعلمة الجديدة</label><input id="cloudTeacherNew" type="password"></div></div>
@@ -96,6 +128,31 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 <button type="button" class="primary" id="cloudSaveSim">سجّلي النتيجة سحابيًا</button>
 <button type="button" id="cloudSaveSkills">حفظ ملخص مهاراتي من معمل القدرات</button>
 <h3>رسائل التشجيع لي</h3><div id="cloudStudentMessages"></div>
+
+
+<div id="ixWelcomeBanner"></div>
+<h3>🏁 سباق فرق فصلنا (مجهول)</h3>
+<p class="note">فرق بأسماء رمزية ونجوم مجمعة فقط؛ لا أسماء طالبات ولا معلومات أحد.</p>
+<div id="ixTeamRace"></div>
+<h3>🎓 شهادتي الأسبوعية</h3>
+<div id="ixMyCert"></div>
+<h3>🎙️ حصتي المباشرة مع أستاذتي</h3>
+<div id="ixStudentLive"></div>
+<h3>💬 ساحة أسئلة فصلنا</h3>
+<p class="note">اسألي أي سؤال، وسترد أستاذتك هنا، وكل طالبات الفصل يستفدن من السؤال والرد. لا تظهر أسماء ولا معلومات أي طالبة.</p>
+<label>سؤالك</label><textarea id="ixAskText" rows="2" placeholder="اكتبي سؤالك هنا..."></textarea>
+<button type="button" class="primary" id="ixAskBtn">اسألي في ساحة الفصل</button>
+<div id="ixStudentQuestions"></div>
+<h3>📓 دفتري</h3>
+<p class="note">دفترك الخاص داخل الفصل: ملاحظاتك وملخصاتك وأسئلتك المحفوظة. ترينه أنتِ وأستاذتك فقط.</p>
+<div class="grid"><div><label>النوع</label><select id="ixNoteKind"><option>ملاحظة</option><option>ملخص</option><option>سؤال محفوظ</option><option>قانون مهم</option><option>غلطة</option></select></div>
+<div><label>العنوان</label><input id="ixNoteTitle" placeholder="مثال: قانون النسبة المئوية"></div></div>
+<label>المحتوى</label><textarea id="ixNoteBody" rows="3" placeholder="اكتبي ملاحظتك أو ملخصك..."></textarea>
+<button type="button" class="gold" id="ixNoteSave">احفظي في دفتري</button> <button type="button" id="ixMistakesImport">📕 استوردي أخطائي من التدريب إلى دفتري</button>
+<div id="ixStudentNotebook"></div>
+<h3>⭐ حماسي وإنجازي</h3>
+<div id="ixStudentMotivation"></div>
+<div id="ixStudentResult" style="margin:10px 0"></div>
 <h3>تغيير كلمة مروري</h3><div class="grid"><div><label>الحالية</label><input id="cloudStudentCurrent" type="password"></div>
 <div><label>الجديدة (6 أحرف على الأقل)</label><input id="cloudStudentNew" type="password"></div></div>
 <button type="button" id="cloudChangeStudentPass">تغيير كلمة المرور</button></section>
@@ -946,6 +1003,153 @@ async function cloudLogout(){try{if(cloudSession)await cloudApi.logout(cloudSess
  $('cloudParentText').value='';$('cloudParentStudent').innerHTML='';showBox('cloudParentResult','',true);
  $('cloudTeacher').classList.add('hidden');$('cloudStudent').classList.add('hidden');setDemoVisible(false);$('toggleDemo').classList.add('hidden');
  setCloudStatus('سُجل الخروج سحابيًا.')}
+
+/* ===== فصلي التفاعلي: ساحة أسئلة، دفتري، حصة مباشرة، حماس =====
+   خصوصية: الطالبة لا ترى أسماء/نتائج/دفاتر غيرها؛ المعلمة وحدها ترى الكل.
+   سحابي عبر RPC، وعند غياب الجداول fallback محلي موسوم على هذا الجهاز. */
+const IX_KEY='atheer-ix-local-v1';
+let ixData=null,ixLocal=false;
+function ixStore(){try{return JSON.parse(localStorage.getItem(IX_KEY))||{}}catch(e){return{}}}
+function ixSaveStore(st){try{localStorage.setItem(IX_KEY,JSON.stringify(st))}catch(e){}}
+function ixClassLocal(){const st=ixStore();const code=(cloudSession&&cloudSession.class&&cloudSession.class.code)||'LOCAL';
+ st[code]=st[code]||{questions:[],live:[],challenge:null,welcome:'',notebooks:{}};
+ return{st,code,data:st[code]}}
+function ixRpc(name,args){return createSupabaseRpc(fetch,SUPABASE_URL,SUPABASE_ANON_KEY)(name,args)}
+async function ixCall(name,args,localFn){
+ try{const d=requireOk(await ixRpc(name,args));ixLocal=false;return d}
+ catch(e){ixLocal=true;return localFn?localFn():{ok:true,local:true}}}
+function ixBadge(){return ixLocal?' <span class="badge demo">وضع محلي على هذا الجهاز — فعّلي السحابة بتشغيل interactive-classroom.sql في Supabase</span>':''}
+const IX_TEAMS=['فريق النجوم ⭐','فريق القمر 🌙','فريق الشمس ☀️','فريق البرق ⚡'];
+function ixLiveHtml(list,teacher){
+ if(!list||!list.length)return '<p class="note">لا حصة مباشرة مجدولة بعد.</p>';
+ return list.map(l=>`<div class="ex"><div class="row"><span><strong>🎙️ ${esc(l.title)}</strong><br><span class="note">${l.starts_at?esc(String(l.starts_at).replace('T',' ').slice(0,16)):'الموعد يعلن قريبًا'}</span></span><span><a href="${esc(l.url)}" target="_blank" rel="noopener" style="display:inline-block;background:#b8862b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:700">انضمي للحصة</a>${teacher?` <button type="button" data-ix="del-live" data-id="${l.id}">حذف</button>`:''}</span></div></div>`).join('')}
+function ixQuestionsHtml(list,teacher){
+ if(!list||!list.length)return '<p class="note">لا أسئلة بعد؛ كوني أول من يسأل وتستفيد.</p>';
+ return list.map(q=>`<div class="msg"><strong>❓ ${esc(q.body)}</strong>${teacher&&q.student_name?`<br><span class="note">من: ${esc(q.student_name)}</span>`:(!teacher&&q.mine?'<br><span class="note">سؤالك</span>':'')}<br>${q.teacher_reply?`<span>💬 <strong>رد أستاذتك أثير:</strong> ${esc(q.teacher_reply)}</span>`:'<span class="note">بانتظار رد أستاذتك…</span>'}${teacher?`<div style="margin-top:8px"><textarea rows="2" id="ixReply-${q.id}" placeholder="اكتبي ردك لطالباتك...">${esc(q.teacher_reply||'')}</textarea><button type="button" class="primary" data-ix="reply" data-id="${q.id}">انشري الرد</button> <button type="button" data-ix="del-q" data-id="${q.id}">حذف السؤال</button></div>`:''}</div>`).join('')}
+function ixNotebookHtml(list,own){
+ if(!list||!list.length)return '<p class="note">الدفتر فارغ بعد؛ اكتبي أول ملاحظة أو ملخص.</p>';
+ return list.map(n=>`<div class="ex"><span class="badge">${esc(n.kind)}</span> <strong>${esc(n.title||'')}</strong><br>${esc(n.body)}<br><span class="note">${fmtDate(n.created_at)}</span>${own?` <button type="button" data-ix="del-note" data-id="${n.id}">حذف</button>`:''}</div>`).join('')}
+function ixChallengeHtml(ch,stars){
+ if(!ch)return '<p class="note">لا تحدي أسبوعي منشور بعد.</p>';
+ const pct=stars!=null?Math.min(100,Math.round(stars/Math.max(1,ch.goal_count)*100)):null;
+ return `<div class="ex"><strong>🏆 ${esc(ch.title)}</strong><br><span class="note">الهدف: ${ch.goal_count} نجمة${ch.ends_at?' — ينتهي '+fmtDate(ch.ends_at):''}</span>${pct!=null?`<div class="bar"><i style="width:${pct}%"></i></div>تقدمك: ${stars} من ${ch.goal_count} نجمة (${pct}%) ${pct>=100?'🎉 حققتِ الهدف!':'واصلي، أنتِ قريبة!'}`:''}</div>`}
+async function ixLoadTeacher(){
+ if(!cloudSession||cloudSession.role!=='teacher')return;
+ const d=await ixCall('get_teacher_interactive',{p_session_token:cloudSession.token},()=>{
+  const{data}=ixClassLocal();
+  return{ok:true,questions:data.questions,live_sessions:data.live,challenge:data.challenge}});
+ ixData=d;
+ $('ixTeacherLive').innerHTML=ixBadge()+ixLiveHtml(d.live_sessions,true);
+ $('ixTeacherQuestions').innerHTML=ixQuestionsHtml(d.questions,true);
+ $('ixTeacherChallenge').innerHTML=ixChallengeHtml(d.challenge,null);
+ const active=(cloudTeacherData&&cloudTeacherData.students||[]).filter(x=>x.status==='active');
+ const opts=active.length?active.map(x=>`<option value="${esc(x.id)}">${esc(x.display_name)}</option>`).join(''):'<option value="">لا طالبات معتمدات بعد</option>';
+ $('ixNotebookStudent').innerHTML=opts;$('ixCertStudent').innerHTML=opts;
+}
+async function ixLoadStudent(){
+ if(!cloudSession||cloudSession.role!=='student'||cloudSession.status!=='active')return;
+ const name=(cloudSession.student&&cloudSession.student.display_name)||'';
+ const d=await ixCall('get_student_interactive',{p_session_token:cloudSession.token},()=>{
+  const{data}=ixClassLocal();
+  const stars=(cloudStudentData&&cloudStudentData.progress&&cloudStudentData.progress.stars)||0;
+  return{ok:true,questions:data.questions.map(q=>({id:q.id,body:q.body,teacher_reply:q.teacher_reply,mine:q.student_name===name,created_at:q.created_at})),
+   notebook:data.notebooks[name]||[],live_sessions:data.live,challenge:data.challenge,
+   my_stars:stars,my_anonymous_rank:null,class_active_count:null}});
+ ixData=d;
+ const w=await ixCall('get_welcome_message',{p_session_token:cloudSession.token},()=>{
+  const{data}=ixClassLocal();return{ok:true,welcome:data.welcome}});
+ $('ixWelcomeBanner').innerHTML=w.welcome?`<div class="ok">💌 <strong>رسالة من أستاذتك أثير:</strong> ${esc(w.welcome)}</div>`:'';
+ $('ixStudentLive').innerHTML=ixBadge()+ixLiveHtml(d.live_sessions,false);
+ $('ixStudentQuestions').innerHTML=ixQuestionsHtml(d.questions,false);
+ $('ixStudentNotebook').innerHTML=ixNotebookHtml(d.notebook,true);
+ const stars=d.my_stars||0;
+ const badge=stars>=100?'🏅 نجمة الفصل':stars>=50?'🥇 بطلة التدريب':stars>=20?'🥈 مجتهدة':stars>=5?'🥉 بداية قوية':'🌱 أول خطوة';
+ $('ixStudentMotivation').innerHTML=`<div class="ex"><strong>${badge}</strong> — نجومي: <strong>${stars} ★</strong>${d.my_anonymous_rank?` — ترتيبي المجهول: <strong>${d.my_anonymous_rank}</strong> من ${d.class_active_count} طالبة (دون أسماء)`:''}</div>`+ixChallengeHtml(d.challenge,stars);
+ $('ixMyCert').innerHTML=stars>=5?`<button type="button" class="gold" id="ixMyCertBtn">🎓 اعرضي شهادتي الأسبوعية (${stars} نجمة)</button>`:'<p class="note">اجمعي 5 نجوم لتحصلي على شهادتك الأسبوعية من أثير.</p>';
+ const cb=$('ixMyCertBtn');if(cb)cb.onclick=()=>ixCertificate(name,stars);
+ const race=await ixCall('get_team_race',{p_session_token:cloudSession.token},()=>({ok:true,teams:[],my_team:null}));
+ $('ixTeamRace').innerHTML=(race.teams&&race.teams.length)?race.teams.map(t=>`<div class="ex"><div class="row"><span><strong>${IX_TEAMS[t.team]||'فريق'}</strong>${race.my_team===t.team?' <span class="badge">فريقي</span>':''}</span><span>${t.stars} ★ — ${t.members} طالبة</span></div></div>`).join(''):'<p class="note">سباق الفرق يظهر بعد تفعيل السحابة واعتماد الطالبات.</p>';
+}
+function ixCertificate(name,stars){
+ const w=window.open('','_blank');if(!w)return alert('تعذرت نافذة الشهادة');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>شهادة أسبوعية</title><style>body{font-family:sans-serif;padding:40px;text-align:center}.cert{border:4px double #b8862b;border-radius:20px;padding:40px;background:#fdfaf2}h1{color:#1e3a5f}.name{font-size:2rem;font-weight:800;color:#b8862b}</style></head><body><div class="cert"><p>ATHEER LABS — فصلي</p><h1>🎓 شهادة إنجاز أسبوعية</h1><p>تشهد الأستاذة أثير محمد عبدالله قاسم بأن الطالبة</p><p class="name"></p><p class="stars"></p><p>واصلت التدريب وحققت تقدمًا يستحق الفخر. أحسنتِ وإلى الأمام دائمًا ⭐</p><p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p></div></body></html>');
+ w.document.querySelector('.name').textContent=name;
+ w.document.querySelector('.stars').textContent='جمعت '+stars+' نجمة في معمل القدرات الكمي';
+ w.document.close();w.focus();w.print();
+}
+async function ixAction(fn,refresh,resultId,msg){
+ try{await fn();await refresh();if(msg)showBox(resultId,esc(msg)+(ixLocal?' (محلي على هذا الجهاز)':''),true)}
+ catch(e){showBox(resultId,cloudErrorText(e),false)}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ix]');if(!b||!cloudSession)return;
+ const id=b.dataset.id,act=b.dataset.ix;
+ if(act==='reply'){const reply=$('ixReply-'+id).value.trim();if(!reply)return;
+  ixAction(()=>ixCall('reply_class_question',{p_session_token:cloudSession.token,p_question_id:id,p_reply:reply},()=>{
+   const{st,code,data}=ixClassLocal();const q=data.questions.find(x=>String(x.id)===String(id));
+   if(q)q.teacher_reply=reply;ixSaveStore(st);return{ok:true}}),ixLoadTeacher,'ixTeacherResult','نُشر ردك لطالباتك.')}
+ if(act==='del-q'&&confirm('حذف هذا السؤال؟'))
+  ixAction(()=>ixCall('delete_class_question',{p_session_token:cloudSession.token,p_question_id:id},()=>{
+   const{st,data}=ixClassLocal();data.questions=data.questions.filter(x=>String(x.id)!==String(id));ixSaveStore(st);return{ok:true}}),ixLoadTeacher,'ixTeacherResult','حُذف السؤال.');
+ if(act==='del-live'&&confirm('حذف هذه الحصة؟'))
+  ixAction(()=>ixCall('delete_live_session',{p_session_token:cloudSession.token,p_live_id:id},()=>{
+   const{st,data}=ixClassLocal();data.live=data.live.filter(x=>String(x.id)!==String(id));ixSaveStore(st);return{ok:true}}),ixLoadTeacher,'ixTeacherResult','حُذفت الحصة.');
+ if(act==='del-note'&&confirm('حذف هذا المدخل من دفترك؟'))
+  ixAction(()=>ixCall('delete_notebook_entry',{p_session_token:cloudSession.token,p_entry_id:id},()=>{
+   const{st,data}=ixClassLocal();const name=cloudSession.student.display_name;
+   data.notebooks[name]=(data.notebooks[name]||[]).filter(x=>String(x.id)!==String(id));ixSaveStore(st);return{ok:true}}),ixLoadStudent,'ixStudentResult','حُذف من دفترك.');
+});
+$('ixLiveSave').onclick=()=>{const title=$('ixLiveTitle').value.trim(),url=$('ixLiveUrl').value.trim();
+ if(title.length<2||!/^https:\/\//.test(url))return showBox('ixTeacherResult','اكتبي عنوان الحصة ورابطًا يبدأ بـ https://',false);
+ ixAction(()=>ixCall('set_live_session',{p_session_token:cloudSession.token,p_title:title,p_url:url,p_starts_at:$('ixLiveWhen').value?new Date($('ixLiveWhen').value).toISOString():null},()=>{
+  const{st,data}=ixClassLocal();data.live.unshift({id:'l'+Date.now(),title,url,starts_at:$('ixLiveWhen').value||null});ixSaveStore(st);return{ok:true}}),
+  ixLoadTeacher,'ixTeacherResult','نُشرت الحصة لطالباتك المسجلات فقط.')};
+$('ixChallengeSave').onclick=()=>{const title=$('ixChallengeTitle').value.trim();if(title.length<2)return showBox('ixTeacherResult','اكتبي عنوان التحدي',false);
+ ixAction(()=>ixCall('set_weekly_challenge',{p_session_token:cloudSession.token,p_title:title,p_goal_count:Number($('ixChallengeGoal').value)||30,p_ends_at:$('ixChallengeEnds').value||null},()=>{
+  const{st,data}=ixClassLocal();data.challenge={id:'c'+Date.now(),title,goal_count:Number($('ixChallengeGoal').value)||30,ends_at:$('ixChallengeEnds').value||null};ixSaveStore(st);return{ok:true}}),
+  ixLoadTeacher,'ixTeacherResult','نُشر التحدي الأسبوعي.')};
+$('ixWelcomeSave').onclick=()=>{const body=$('ixWelcomeText').value.trim();if(!body)return showBox('ixTeacherResult','اكتبي رسالتك أولًا',false);
+ ixAction(()=>ixCall('set_welcome_message',{p_session_token:cloudSession.token,p_body:body},()=>{
+  const{st,data}=ixClassLocal();data.welcome=body;ixSaveStore(st);return{ok:true}}),
+  ixLoadTeacher,'ixTeacherResult','ستظهر رسالتك لطالباتك عند دخولهن.')};
+$('ixNotebookLoad').onclick=async()=>{const id=$('ixNotebookStudent').value;if(!id)return;
+ const d=await ixCall('get_student_notebook_teacher',{p_session_token:cloudSession.token,p_student_id:id},()=>{
+  const st=(cloudTeacherData.students||[]).find(x=>String(x.id)===String(id));
+  const{data}=ixClassLocal();
+  return{ok:true,student_name:st?st.display_name:'',notebook:st?(data.notebooks[st.display_name]||[]):[]}});
+ $('ixTeacherNotebook').innerHTML=`<p><strong>دفتر ${esc(d.student_name||'')}</strong>${ixBadge()}</p>`+ixNotebookHtml(d.notebook,false)};
+$('ixCertGen').onclick=()=>{const st=(cloudTeacherData&&cloudTeacherData.students||[]).find(x=>String(x.id)===$('ixCertStudent').value);
+ if(!st)return showBox('ixTeacherResult','اختاري طالبة معتمدة أولًا',false);
+ ixCertificate(st.display_name,st.stars||0)};
+$('ixAskBtn').onclick=()=>{const body=$('ixAskText').value.trim();if(body.length<2)return showBox('ixStudentResult','اكتبي سؤالك أولًا',false);
+ ixAction(()=>ixCall('ask_class_question',{p_session_token:cloudSession.token,p_body:body},()=>{
+  const{st,data}=ixClassLocal();
+  data.questions.unshift({id:'q'+Date.now(),body,teacher_reply:null,student_name:cloudSession.student.display_name,created_at:new Date().toISOString()});
+  ixSaveStore(st);return{ok:true}}),
+  async()=>{$('ixAskText').value='';await ixLoadStudent()},'ixStudentResult','نُشر سؤالك في ساحة الفصل دون اسمك.')};
+$('ixNoteSave').onclick=()=>{const body=$('ixNoteBody').value.trim();if(!body)return showBox('ixStudentResult','اكتبي محتوى الدفتر أولًا',false);
+ ixAction(()=>ixCall('save_notebook_entry',{p_session_token:cloudSession.token,p_kind:$('ixNoteKind').value,p_title:$('ixNoteTitle').value.trim(),p_body:body},()=>{
+  const{st,data}=ixClassLocal();const name=cloudSession.student.display_name;
+  data.notebooks[name]=data.notebooks[name]||[];
+  data.notebooks[name].unshift({id:'n'+Date.now(),kind:$('ixNoteKind').value,title:$('ixNoteTitle').value.trim(),body,created_at:new Date().toISOString()});
+  ixSaveStore(st);return{ok:true}}),
+  async()=>{$('ixNoteBody').value='';$('ixNoteTitle').value='';await ixLoadStudent()},'ixStudentResult','حُفظ في دفترك الخاص.')};
+$('ixMistakesImport').onclick=async()=>{
+ let mistakes=[];try{mistakes=JSON.parse(localStorage.getItem('atheer-mistakes-v1'))||[]}catch(e){}
+ if(!mistakes.length)return showBox('ixStudentResult','لا أخطاء مسجلة من التدريب على هذا الجهاز بعد؛ تدرّبي في معمل القدرات وستُحفظ أخطاؤك بحلولها.',false);
+ let added=0;
+ for(const m of mistakes.slice(0,20)){
+  await ixCall('save_notebook_entry',{p_session_token:cloudSession.token,p_kind:'غلطة',p_title:m.skill||'غلطة تدريب',p_body:'السؤال: '+m.q+'\nإجابتي: '+m.chosen+'\nالصحيحة: '+m.correct+'\nالحل: '+m.explain},()=>{
+   const{st,data}=ixClassLocal();const name=cloudSession.student.display_name;
+   data.notebooks[name]=data.notebooks[name]||[];
+   if(!data.notebooks[name].some(x=>x.body.includes(m.q)))
+    data.notebooks[name].unshift({id:'m'+Date.now()+added,kind:'غلطة',title:m.skill||'غلطة تدريب',body:'السؤال: '+m.q+'\nإجابتي: '+m.chosen+'\nالصحيحة: '+m.correct+'\nالحل: '+m.explain,created_at:new Date().toISOString()});
+   ixSaveStore(st);return{ok:true}});
+  added++}
+ await ixLoadStudent();showBox('ixStudentResult','استُوردت '+added+' غلطة بحلولها إلى دفتر أخطائك للمراجعة.'+(ixLocal?' (محلي)':''),true)};
+const _ixRenderTeacher=renderCloudTeacher,_ixRenderStudent=renderCloudStudent;
+renderCloudTeacher=function(){_ixRenderTeacher();ixLoadTeacher()};
+renderCloudStudent=function(){_ixRenderStudent();ixLoadStudent()};
+
 $('cloudTeacherLogout').onclick=cloudLogout;$('cloudStudentLogout').onclick=cloudLogout;
 async function restoreCloudSession(){
  try{cloudSession=JSON.parse(sessionStorage.getItem(CLOUD_SESSION_KEY))}catch(e){cloudSession=null}
