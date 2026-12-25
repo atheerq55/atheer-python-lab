@@ -84,6 +84,8 @@ body.focus-open{overflow:hidden}
 .classroom-overlay .focus-close{margin-top:0}
 .classroom-overlay iframe{flex:1;width:100%;border:none;background:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.simple-box{margin-top:12px;border:2px dashed #c98f04;background:#fff8e1;border-radius:14px;padding:14px 16px;line-height:2;text-align:right;color:#162c48}
+.simple-box h4{margin:0 0 6px;color:#162c48}.simple-box ol{margin:6px 0;padding-right:24px}.simple-box .mistake{background:#fdf3e3;border-radius:10px;padding:8px 12px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -139,8 +141,9 @@ body.focus-open{overflow:hidden}
 </div>
 <div id="qText"></div>
 <div class="opts" id="qOpts"></div>
-<div id="feedback"></div>
+<div id="feedback"></div><div id="simpleBox" class="simple-box" style="display:none" aria-live="polite"></div>
 <div class="controls">
+<button type="button" class="gold" id="simpleBtn">🧩 اشرح لي ببساطة</button>
 <button type="button" class="ghost" id="prevBtn">السابق</button>
 <button type="button" id="nextBtn">التالي</button>
 <button type="button" class="gold" id="finishBtn">إنهاء وعرض النتيجة</button>
@@ -794,6 +797,38 @@ geometry:[[1],[2],[1],[1,2],[1],[1]],
 trig:[[2],[2],[1],[1],[1,2],[2]],
 calculus:[[3],[3],[3],[3],[3],[3]],
 stats:[[2,3],[3],[1],[1],[3],[2,3]]};
+
+/* ===== شرح مبسط أسهل لكل قسم وسؤال (25 ديسمبر 2026) ===== */
+const SIMPLE_LESSONS={
+algebra:{idea:"الجبر يعني أن المجهول x رقم مخفي، وكل خطوة صحيحة على الطرفين تقرّبنا منه حتى يبقى وحده.",easier:"اعزلي x تدريجيًا: انقلي الثوابت أولًا ثم اقسمي على معامل x، وعوّضي في النهاية للتأكد.",steps:["حدّدي المطلوب: قيمة x أم قيمة دالة أم مجال؟","انقلي الحدود بعيدًا عن x مع تغيير الإشارة عند النقل.","اقسمي أو حلّلي بحسب نوع المعادلة، خطوة واحدة في كل مرة.","عوّضي بالناتج في السؤال الأصلي للتأكد."],example:"2x + 6 = 14 ← 2x = 8 ← x = 4، وبالتعويض: 2×4 + 6 = 14 ✓",mistake:"نقل العدد للطرف الآخر دون تغيير إشارته، أو القسمة على معامل x قبل نقل الثوابت."},
+geometry:{idea:"الهندسة صورة قبل أن تكون حسابًا: حدّدي الشكل وعناصره، والقانون يأتي وحده بعدها.",easier:"ارسمي رسمًا سريعًا واكتبي المعطيات على الشكل، وفرّقي دائمًا: محيط حول الشكل ومساحة داخله.",steps:["ارسمي الشكل وعلّمي الأطوال والزوايا المعطاة.","اسألي: المطلوب طول أم زاوية أم مساحة أم حجم؟","اختاري قانونًا واحدًا يناسب المطلوب وعوّضي فيه.","تأكدي من الوحدة: طول بوحدة، ومساحة بمربعها، وحجم بمكعبها."],example:"مثلث قاعدته 10 وارتفاعه 6: المساحة = (1/2)×10×6 = 30.",mistake:"استخدام قطر الدائرة مكان نصف قطرها، أو الخلط بين المساحة والمحيط."},
+trig:{idea:"النسب المثلثية مقارنة أضلاع في مثلث قائم: sin مقابل/وتر، وcos مجاور/وتر، وtan مقابل/مجاور.",easier:"احفظيها بجملة واحدة «مقابل، مجاور، وتر» وحدّدي الضلعين من الزاوية المعطاة قبل أي قانون.",steps:["حدّدي الزاوية والضلعين المرتبطين بها في المثلث.","اختاري النسبة التي تجمع المعطى والمطلوب.","عوّضي وحلّي للمجهول.","انتبهي للربع وإشارة النسبة إن كانت الزاوية أكبر من 90°."],example:"إذا كان المقابل 3 والوتر 5 فإن sin = 3/5 = 0.6.",mistake:"تبديل المقابل والمجاور، أو نسيان إشارة النسبة في الأرباع المختلفة."},
+calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها: يجمع المساحة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضربي في الأس وأنقصيه 1، وفي التكامل زيدي الأس 1 واقسمي عليه.",steps:["حدّدي: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّقي قاعدة واحدة في كل خطوة وبسّطي قبل التعويض.","للنقطة الحرجة: اشتقّي وساوي المشتقة بصفر.","تأكدي بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
+stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسألي أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية دائمًا.",steps:["رتّبي البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عدّي الحالات المواتية ثم كل الحالات.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
+};
+function simpleLessonHtml(sectionId){
+ const s=SIMPLE_LESSONS[sectionId];if(!s)return "";
+ return "<div class='simple-box'><h4>🧩 الفكرة ببساطة</h4><p>"+s.idea+"</p>"
+ +"<h4>⚡ طريقة أسهل</h4><p>"+s.easier+"</p>"
+ +"<h4>👣 خطوات الحل القصيرة</h4><ol>"+s.steps.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"
+ +"<h4>✏️ مثال محلول</h4><p>"+s.example+"</p>"
+ +"<div class='mistake'><b>⚠️ خطأ شائع:</b> "+s.mistake+"</div></div>";
+}
+function simpleQuestionHtml(q,answered){
+ const s=SIMPLE_LESSONS[q.section]||{idea:"حدّدي المطلوب والمعطيات أولًا.",easier:"خطوة واحدة صغيرة في كل مرة.",mistake:"البدء بالحساب قبل فهم المطلوب."};
+ let h="<h4>🧩 اشرح لي ببساطة — "+sectionName(q.section)+" • "+q.topic+"</h4><ol>"
+ +"<li><b>وش المطلوب؟</b> موضوع السؤال «"+q.topic+"»، اقرئي آخره أولًا وحدّدي الناتج المطلوب.</li>"
+ +"<li><b>الفكرة ببساطة:</b> "+s.idea+"</li>"
+ +"<li><b>طريقة أسهل:</b> "+s.easier+"</li>"
+ +"<li><b>ثم:</b> نفّذي خطوة واحدة، اكتبي ناتجها، وبعدها انتقلي للتالية وقارني بالاختيارات.</li></ol>";
+ if(answered&&q.steps&&q.steps.length){
+   h+="<b>الحل مبسطًا خطوة بخطوة:</b><ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>"
+   +"<p><b>الإجابة:</b> "+q.answer+"</p>";
+ }
+ h+="<div class='mistake'><b>⚠️ خطأ شائع:</b> "+s.mistake+"</div>";
+ return h;
+}
+
 const $=function(id){return document.getElementById(id);};
 const sectionName=function(id){return SECTIONS.find(function(s){return s.id===id;}).name;};
 
@@ -808,7 +843,7 @@ const GRADE_NOTES={
 function renderSections(){
   grid.innerHTML="";
   const counts=gradeCounts();
-  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+counts[currentGrade]+" قالب سؤال في هذا المستوى)":" (92 قالب سؤال)");
+  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+counts[currentGrade]+" قالب سؤال في هذا المستوى)":" ("+SECTIONS.reduce(function(a,s){return a+templatesFor(s.id,0).length;},0)+" قالب سؤال)");
   document.querySelectorAll("#levelPicker button").forEach(function(b){
     b.classList.toggle("on",Number(b.getAttribute("data-grade"))===currentGrade);
   });
@@ -828,7 +863,7 @@ function renderSections(){
      "<span class='badge'>"+n+" قالب سؤال</span>"+
      "<details><summary>درس تأسيس قصير</summary><ul>"+
      pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
-     "</ul><div class='formula'>"+lesson.formula+"</div></details>"+
+     "</ul><div class='formula'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
      "<button type='button' data-train='"+sec.id+"'>✏️ تدرّبي على "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+"</button>"+
      "<p class='note' style='margin:10px 0 0'>بعد القسم: اختبار مستوى قصير (10 أسئلة) ومحاكاة مؤقتة (15 سؤالًا في 20 دقيقة) من أسئلة "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+" فقط، بنتيجة وتحليل ودرجة تقديرية وخطة.</p>"+
      "<button type='button' class='gold' data-seclevel='"+sec.id+"'>🎯 اختبار مستوى قسم "+sec.name+"</button>"+
@@ -907,6 +942,8 @@ function renderQ(){
     b.addEventListener("click",function(){choose(i);});
     box.appendChild(b);
   });
+  const sx=$("simpleBox");if(sx){sx.style.display="none";sx.innerHTML="";}
+  const sb=$("simpleBtn");if(sb)sb.style.display=S.mode==="training"?"":"none";
   const fb=$("feedback");
   if(S.revealed[S.idx]){
     const ok=S.answers[S.idx]===q.correctIndex;
@@ -936,6 +973,15 @@ $("nextBtn").addEventListener("click",function(){
     S.answers.push(null);S.revealed.push(false);S.idx=S.questions.length-1;
   }else if(S.idx<S.questions.length-1)S.idx++;
   renderQ();
+});
+
+$("simpleBtn").addEventListener("click",function(){
+  if(!S||S.mode!=="training")return;
+  const q=S.questions[S.idx];
+  const sx=$("simpleBox");
+  sx.innerHTML=simpleQuestionHtml(q,!!S.revealed[S.idx]);
+  sx.style.display="block";
+  sx.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 $("prevBtn").addEventListener("click",function(){if(S&&S.idx>0){S.idx--;renderQ();}});
 $("quitBtn").addEventListener("click",function(){stopTimer();S=null;$("quizBox").style.display="none";});
@@ -1007,7 +1053,7 @@ function finish(timedOut){
     const ok=S.answers[i]===q.correctIndex;
     html+="<div class='review'><b>"+(i+1)+". ["+sectionName(q.section)+" — "+q.topic+"] "+(ok?"✅":"❌")+"</b><br>"+
      q.text.replace(/\n/g,"<br>")+"<br>إجابتك: <b>"+(S.answers[i]===null?"لم تُجب":q.options[S.answers[i]])+"</b> — الصحيحة: <b>"+q.answer+"</b>"+
-     "<ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol></div>";
+     "<ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>"+simpleQuestionHtml(q,true)+"</div>";
   });
   html+="<div class='controls'><button type='button' class='gold' id='againBtn'>إعادة بنفس النوع</button>"+
         "<a href='#lessons'><button type='button' class='ghost'>العودة لدروس التأسيس</button></a></div>";
