@@ -727,6 +727,110 @@ window.__ideas2={genShape:genShape,topics:TOPICS};
 </script>
 
 </main>
+
+<!-- ATHEER ASK-EXPLAIN -->
+<style>
+#askExplain{border:2px solid #1d4ed8;border-radius:18px;padding:18px;margin:24px auto;max-width:980px;background:#eef4ff;text-align:right}
+#askExplain h2{margin:0 0 6px;color:#1e3a5f}
+#askQ{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:12px;border-radius:12px;border:1.5px solid #1d4ed8;min-height:64px}
+.ask-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask-row button{font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;border:none;cursor:pointer;background:#1e3a5f;color:#fff}
+.ask-row button.gold{background:#1d4ed8;color:#fff}
+.ask-row button.ghost{background:#fff;color:#1e3a5f;border:1.5px solid #1e3a5f}
+#askAns{margin-top:14px;line-height:2;font-size:1.08rem;display:none;background:#fff;border-radius:14px;padding:14px 16px;border:1px dashed #1d4ed8}
+#askAns h3{margin:0 0 6px;color:#1e3a5f}
+#askMsg{margin-top:8px;color:#555}
+</style>
+<section id="askExplain" aria-label="اسأل واشرح لي">
+<h2>💬 اسأل واشرح لي</h2>
+<p class="note">اكتب سؤالك أو تكلّم بالميكروفون، وستحصل على شرح مبسط مكتوب وصوتي من دروس هذا المعمل وقوانينه.</p>
+<textarea id="askQ" placeholder="مثال: اشرح لي النسبة المئوية؟ أو: كيف أحل معادلة؟" aria-label="اكتب سؤالك"></textarea>
+<div class="ask-row">
+<button type="button" class="gold" id="askGo">🧩 اشرح لي</button>
+<button type="button" id="askMic">🎙️ تكلّم</button>
+<button type="button" class="ghost" id="askListen">🔊 اسمع الشرح</button>
+<button type="button" class="ghost" id="askStop">⏹️ إيقاف</button>
+</div>
+<div id="askMsg" role="status"></div>
+<div id="askAns" aria-live="polite"></div>
+</section>
+<script>
+(function(){
+var KB=[["النسبة المئوية", "نسبه مئويه بالمئه خصم زياده تخفيض", "القانون بالعربية: النسبة المئوية = الجزء ÷ الكل × ١٠٠. وكلمة «من» بين عددين تعني الضرب: ٣٠٪ من ٢٠٠ = ٠٫٣٠ × ٢٠٠ = ٦٠.", "احسب ١٠٪ أولًا ثم اشتق الباقي، وحدّد: هل المطلوب الجزء أم الكل أم النسبة؟"], ["الكسور", "كسر بسط مقام جمع طرح ضرب قسمه تبسيط مقارنه", "لجمع الكسور وطرحها وحّد المقامات أولًا، وللضرب اضرب البسط في البسط والمقام في المقام، وللقسمة اقلب الكسر الثاني ثم اضرب. مثال: ١/٢ + ١/٣ = ٣/٦ + ٢/٦ = ٥/٦.", "بسّط قبل الحساب إن أمكن، وقارن الكسور بتوحيد المقامات."], ["الأسس والجذور", "اس اسس جذر جذور تربيع تكعيب قوه", "عند ضرب قوى لها الأساس نفسه نجمع الأسس، وعند القسمة نطرحها، وعند رفع قوة لقوة نضرب الأسس. الجذر: √٥٠ = √(٢٥×٢) = ٥√٢.", "لا تجمع الأساسات أبدًا، ولمقارنة الجذور ربّع الطرفين."], ["المعادلات والجبر", "معادله جبر مجهول س حل متغير", "اعزل المجهول: انقل الحدود بعكس الإشارة، ثم اقسم على معامل المجهول. مثال: ٣س + ٥ = ٢٠، إذن ٣س = ١٥، فس = ٥.", "تحقق بتعويض الحل في المعادلة الأصلية."], ["النسبة والتناسب", "نسبه تناسب طردي عكسي مقص عمال ايام", "التناسب الطردي: زاد الأول زاد الثاني ونحل بالضرب التبادلي (المقص). العكسي: زاد الأول نقص الثاني ونضرب مباشرة. مثال عكسي: ٦ عمال في ٣٠ يومًا، ففي ٢٠ يومًا يلزم ٩ عمال.", "اسأل: هل يزيدان معًا أم أحدهما يزيد والآخر ينقص؟"], ["المعدل والوسط الحسابي", "متوسط معدل وسط حسابي مجموع", "الوسط الحسابي = مجموع القيم ÷ عددها، والمجموع = المتوسط × العدد. مثال: متوسط ٥ و١٠ و١٥ هو ٣٠ ÷ ٣ = ١٠.", "إذا عُرف المتوسط وعدد القيم فابدأ بإيجاد المجموع."], ["السرعة والزمن", "سرعه زمن مسافه قطار سياره لحاق", "السرعة = المسافة ÷ الزمن، والمسافة = السرعة × الزمن، والزمن = المسافة ÷ السرعة. جسمان متعاكسان: اجمع السرعتين، وفي الاتجاه نفسه: اطرحهما.", "وحّد الوحدات أولًا: كيلومتر مع ساعة، ومتر مع ثانية."], ["الهندسة والزوايا", "زاويه زوايا مثلث دائره محيط مساحه هندسه متوازي مستطيل مربع", "زوايا المثلث مجموعها ١٨٠°، والزاوية المستقيمة ١٨٠°، والقائمة ٩٠°. مساحة المستطيل = الطول × العرض، والمحيط = ٢ × (الطول + العرض)، ومساحة الدائرة = ط × نق².", "ارسم الشكل واكتب المعطيات عليه قبل اختيار القانون."], ["الاحتمال", "احتمال فرصه نرد عمله كرات سحب", "الاحتمال = عدد الحالات المطلوبة ÷ عدد الحالات الكلية. مثال: احتمال ظهور عدد زوجي في النرد = ٣ ÷ ٦ = ١/٢.", "عدّ الحالات الكلية أولًا، وانتبه: مع الإرجاع أم بدونه؟"], ["المتتابعات والأنماط", "متتابعه نمط تالي فرق حدود", "ابحث عن الفرق بين الحدود: فرق ثابت يعني جمعًا أو طرحًا، ونسبة ثابتة تعني ضربًا أو قسمة. مثال: ٣، ٩، ١٥، ٢١ الفرق ٦ فالتالي ٢٧.", "جرّب الفروق أولًا، ثم النسب، ثم فصل الفردي عن الزوجي."], ["التناظر اللفظي", "تناظر لفظي علاقه كلمتين", "حدّد علاقة الكلمتين الأوليين في جملة: جزء من كل، أو وظيفة، أو سبب ونتيجة، ثم طبّق العلاقة نفسها وبالاتجاه نفسه على الخيارات.", "صِغ العلاقة قبل النظر للخيارات، وانتبه للترتيب."], ["إكمال الجمل", "اكمال جمل فراغ سياق جمله", "اقرأ الجملة كاملة وخمّن المعنى قبل الخيارات، وانتبه لكلمات الاستدراك والنفي مثل: لكن، غير أن، بالرغم من، لذلك.", "المعنى العام للجملة هو المفتاح، لا كلمة واحدة."], ["استيعاب المقروء", "استيعاب مقروء نص قراءه فكره رئيسه", "اقرأ الأسئلة أولًا ثم ابحث في النص عن مواضعها، والإجابة من النص نفسه لا من معلوماتك العامة. الفكرة الرئيسة هي ما يدور حوله النص كله.", "استبعد الخيارات التي لم يذكرها النص أو تناقضه."], ["الخطأ السياقي", "خطا سياقي كلمه شاذه", "الكلمة الخاطئة لا تناسب معنى الجملة أو تناقضه، وغالبًا عكسها هو المناسب. جرّب وضع عكس كل كلمة مشتبه بها.", "لا تبحث عن خطأ إملائي، بل عن كلمة ضد المعنى."], ["تحويل الوحدات", "تحويل وحدات كيلو متر سم طن كجم ساعه دقيقه", "الكيلومتر = ١٠٠٠ متر، والمتر = ١٠٠ سنتيمتر، والطن = ١٠٠٠ كيلوجرام، والساعة = ٦٠ دقيقة. وحّد الوحدات قبل أي حساب.", "اكتب الوحدة بجانب كل عدد حتى لا تخلط بينها."]];
+function norm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^a-z0-9\u0600-\u06FF ]/g,' ');}
+var STOP={'اشرح':1,'لي':1,'كيف':1,'ما':1,'هو':1,'هي':1,'في':1,'من':1,'على':1,'ان':1,'احل':1,'حل':1,'سوال':1,'عندي':1,'ابغى':1,'ابي':1,'وش':1,'قانون':1,'قوانين':1,'يعني':1,'the':1,'what':1,'how':1,'is':1,'a':1,'of':1};
+function tokens(s){return norm(s).split(/\s+/).map(function(w){return w.length>4&&w.indexOf('ال')===0?w.slice(2):w;}).filter(function(w){return w.length>2&&!STOP[w];});}
+function tokMatch(a,b){return a===b||(a.length>=4&&b.length>=4&&(a.indexOf(b)===0||b.indexOf(a)===0));}
+function domLessons(){
+ var out=[];
+ document.querySelectorAll('.lesson-card, #sectionGrid .card, #sectionGrid article, details').forEach(function(el){
+   var h=el.querySelector('h3,h4,summary'); if(!h)return;
+   var t=(el.innerText||'').trim(); if(t.length<20)return;
+   out.push([h.innerText.trim().replace(/^[^\u0600-\u06FFa-zA-Z]+/,''),'',t.slice(0,700),'راجع درس هذا القسم في المعمل وتدرّب على أسئلته.']);
+ });
+ return out;
+}
+function score(q,entry){
+ var qt=tokens(q), key=tokens(entry[0]+' '+entry[1]), body=tokens(entry[2]), s=0;
+ qt.forEach(function(w){
+   if(key.some(function(k){return tokMatch(w,k);}))s+=3;
+   else if(body.some(function(k){return tokMatch(w,k);}))s+=1;
+ });
+ return s;
+}
+function arithmetic(q){
+ var t=norm(q).replace(/٪/g,'%');
+ var m=t.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);
+ if(m){var r=(+m[1])/100*(+m[2]);return 'نحسبها خطوة خطوة: '+m[1]+'% تعني '+m[1]+' ÷ 100، ثم نضرب في '+m[2]+'، فالناتج = '+r+'.';}
+ m=t.match(/(\d+(?:\.\d+)?)\s*([+\-x*\/÷])\s*(\d+(?:\.\d+)?)/);
+ if(m){var a=+m[1],b=+m[3],op=m[2],r=op==='+'?a+b:op==='-'?a-b:(op==='/'||op==='÷')?(b?a/b:NaN):a*b;
+   if(isFinite(r))return 'نحسبها خطوة خطوة: '+a+' '+op+' '+b+' = '+(Math.round(r*1000)/1000)+'.';}
+ return null;
+}
+var lastAnswer='';
+function explain(){
+ var q=document.getElementById('askQ').value.trim();
+ var box=document.getElementById('askAns'), msg=document.getElementById('askMsg');
+ if(!q){msg.textContent='اكتب سؤالك أولًا أو اضغط زر الميكروفون وتكلّم.';return;}
+ msg.textContent='';
+ var all=KB.concat(domLessons());
+ var ranked=all.map(function(e){return [score(q,e),e];}).sort(function(a,b){return b[0]-a[0];});
+ var arith=arithmetic(q);
+ if(/%|٪/.test(q)){var pi=all.findIndex(function(e){return /مئوية|Percentages/.test(e[0]);});if(pi>-1)ranked.unshift([99,all[pi]]);}
+ var html='', speech='';
+ if(ranked.length&&ranked[0][0]>=3){
+   var e=ranked[0][1];
+   html='<h3>🧩 '+e[0]+'</h3><p>'+e[2]+'</p>'+(arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>طريقة أسهل:</b> '+e[3]+'</p>';
+   speech=e[0]+'. '+e[2]+(arith?' '+arith:'')+' طريقة أسهل: '+e[3];
+ }else{
+   var near=ranked.length?ranked[0][1][0]:'دروس التأسيس';
+   html='<h3>🧩 طريقة التفكير</h3><p>لم أجد درسًا مطابقًا تمامًا لسؤالك في هذا المعمل، فابدأ هكذا: ١) حدّد المعطيات والمطلوب بدقة. ٢) ابحث عن القانون أو الفكرة التي تربطهما. ٣) عوّض خطوة خطوة دون استعجال. ٤) تحقق من الناتج بالتعويض أو التقدير.</p>'+(arith?'<p><b>سؤالك بالأرقام:</b> '+arith+'</p>':'')+'<p><b>أقرب درس في المعمل:</b> '+near+' — راجعه ثم تدرّب على أسئلته.</p>';
+   speech='طريقة التفكير: حدد المعطيات والمطلوب، ثم ابحث عن القانون الذي يربطهما، وعوض خطوة خطوة، وتحقق من الناتج.'+(arith?' '+arith:'')+' أقرب درس في المعمل: '+near;
+ }
+ box.innerHTML=html; box.style.display='block'; lastAnswer=speech;
+}
+document.getElementById('askGo').addEventListener('click',explain);
+document.getElementById('askQ').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))explain();});
+document.getElementById('askListen').addEventListener('click',function(){
+ if(!lastAnswer)explain();
+ if(window.ATHEER_TTS&&lastAnswer)window.ATHEER_TTS.speak(lastAnswer);
+});
+document.getElementById('askStop').addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.cancel();});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var mic=document.getElementById('askMic');
+if(!SR){mic.disabled=true;mic.textContent='🎙️ الميكروفون غير متاح في هذا المتصفح';}
+else mic.addEventListener('click',function(){
+ var r=new SR(); r.lang='ar-SA'; r.interimResults=false; r.maxAlternatives=1;
+ var msg=document.getElementById('askMsg'); msg.textContent='🎙️ أستمع إليك… تكلّم الآن';
+ r.onresult=function(ev){document.getElementById('askQ').value=ev.results[0][0].transcript;msg.textContent='';explain();};
+ r.onerror=function(){msg.textContent='لم أستطع سماعك. جرّب مرة أخرى أو اكتب سؤالك.';};
+ r.onend=function(){if(msg.textContent.indexOf('أستمع')>-1)msg.textContent='';};
+ try{r.start();}catch(e){msg.textContent='تعذّر تشغيل الميكروفون. اكتب سؤالك بدلًا من ذلك.';}
+});
+window.__askExplain={explain:explain};
+})();
+</script>
+
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS · <a href="https://doi.org/10.5281/zenodo.25617623" style="color:inherit">DOI: 10.5281/zenodo.25617623</a></footer>
 <script>
 /*GEN*/
