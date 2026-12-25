@@ -66,3 +66,65 @@
 
 /* ATHEER LABS offline: register same-scope service worker after first load. */
 (function(){try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}})();
+
+/* ATHEER LABS: written + spoken explanation in Python/SQL labs. */
+(function(){
+  if(window.__atheerExplain) return; window.__atheerExplain=true;
+  var isSql=/sql/i.test(location.pathname+document.title);
+  var topics=isSql?[
+    [/select|استعلام|عرض/i,'SELECT تعرض الأعمدة المطلوبة من الجدول. اكتب أسماء الأعمدة بعد SELECT، ثم FROM واسم الجدول.'],
+    [/where|شرط|تصفية/i,'WHERE تصفّي الصفوف بشرط، فلا تظهر إلا الصفوف التي تحقق الشرط.'],
+    [/join|ربط|جدولين/i,'JOIN يربط جدولين بعمود مشترك، وغالبًا نكتب شرط الربط بعد ON.'],
+    [/group|تجميع|count|sum|avg/i,'GROUP BY تجمّع الصفوف المتشابهة، ودوال مثل COUNT وSUM وAVG تحسب نتيجة لكل مجموعة.'],
+    [/order|ترتيب/i,'ORDER BY ترتّب النتائج تصاعديًا ASC أو تنازليًا DESC.'],
+    [/insert|إضافة|إدخال/i,'INSERT INTO تضيف صفًا جديدًا: حدّد الجدول والأعمدة ثم القيم بعد VALUES.'],
+    [/update|تحديث|تعديل/i,'UPDATE تعدّل بيانات موجودة، ولا تنسَ WHERE حتى لا تعدّل كل الصفوف.'],
+    [/delete|حذف/i,'DELETE تحذف صفوفًا، وWHERE تحدد الصفوف المقصودة بدقة.'],
+    [/primary|مفتاح|أساسي/i,'المفتاح الأساسي يعرّف كل صف تعريفًا فريدًا ولا يتكرر.']
+  ]:[
+    [/print|طباعة|إخراج/i,'print تعرض النتيجة على الشاشة. ما بين القوسين هو ما سيظهر للمستخدم.'],
+    [/input|إدخال|مستخدم/i,'input تأخذ قيمة من المستخدم كنص، وحوّلها بـ int أو float عند الحاجة لحساب.'],
+    [/for|تكرار|حلقة/i,'حلقة for تكرر تنفيذ الأسطر عددًا معروفًا أو على عناصر قائمة، وانتبه للمسافة البادئة.'],
+    [/while|بينما/i,'حلقة while تكرر ما دام الشرط صحيحًا، وغيّر قيمة الشرط داخلها حتى لا تدور بلا نهاية.'],
+    [/if|شرط|قرار/i,'if تنفّذ الأسطر التابعة إذا كان الشرط صحيحًا، وelse للحالة الأخرى.'],
+    [/def|دالة/i,'def تعرّف دالة باسم ومدخلات، وreturn ترجع النتيجة لمن استدعاها.'],
+    [/list|قائمة/i,'القائمة تجمع قيمًا مرتبة بين قوسين مربعين، وأول عنصر رقمه صفر.'],
+    [/dict|قاموس/i,'القاموس يخزن أزواج مفتاح وقيمة، ونصل للقيمة باسم مفتاحها.'],
+    [/متغير|variable/i,'المتغير اسم نخزن فيه قيمة لنستخدمها لاحقًا، وعلامة يساوي تعني التخزين لا المقارنة.'],
+    [/خطأ|error|exception/i,'اقرأ آخر سطر في رسالة الخطأ أولًا: فيه نوع الخطأ وسببه، ثم راجع رقم السطر المذكور.']
+  ];
+  function explain(q){
+    q=(q||'').trim();
+    for(var i=0;i<topics.length;i++) if(topics[i][0].test(q)) return topics[i][1];
+    var sel=(window.getSelection&&String(window.getSelection()).trim())||'';
+    if(sel) return 'النص المحدد: «'+sel.slice(0,180)+'». اقرأه جزءًا جزءًا: حدّد المطلوب أولًا، ثم نفّذ خطوة واحدة وجرّب النتيجة قبل الانتقال لما بعدها.';
+    return isSql?'اسأل عن أمر مثل SELECT أو WHERE أو JOIN، أو حدّد نصًا من الصفحة ثم اضغط اشرح لي. تذكّر ترتيب الاستعلام: SELECT ثم FROM ثم WHERE ثم GROUP BY ثم ORDER BY.'
+                :'اسأل عن أمر مثل print أو for أو if أو الدوال، أو حدّد نصًا من الصفحة ثم اضغط اشرح لي. جرّب الكود خطوة خطوة ولاحظ النتيجة بعد كل تعديل.';
+  }
+  function speak(text){
+    try{
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=.88;
+      var vs=speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)});
+      var male=vs.filter(function(v){return /male|رجل|طارق|ماجد|حامد|نايف|tariq|majed|hamed/i.test(v.name)})[0];
+      if(male||vs[0]) u.voice=male||vs[0];
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function build(){
+    if(!document.body||document.getElementById('atheer-explain-btn')) return;
+    var style=document.createElement('style');
+    style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:#12355b;border:2px solid #d9a441;border-radius:16px;padding:14px;font:16px/1.7 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:#fdf6e3;border-radius:10px;padding:10px;min-height:52px}';
+    document.head.appendChild(style);
+    var btn=document.createElement('button'); btn.id='atheer-explain-btn'; btn.textContent='🔊 اسمع الشرح';
+    var panel=document.createElement('div'); panel.id='atheer-explain-panel';
+    panel.innerHTML='<strong>اسأل واشرح لي</strong><textarea id="atheer-explain-q" rows="2" placeholder="اكتب سؤالك هنا"></textarea><div><button id="atheer-explain-go">✍️ اشرح لي مكتوبًا</button><button id="atheer-explain-voice">🔊 اسمع الشرح</button><button id="atheer-explain-stop">⏹️ إيقاف</button></div><div id="atheer-explain-out">اكتب سؤالك أو حدّد نصًا من الصفحة.</div>';
+    document.body.appendChild(btn); document.body.appendChild(panel);
+    var out=panel.querySelector('#atheer-explain-out'), q=panel.querySelector('#atheer-explain-q');
+    btn.onclick=function(){panel.style.display=panel.style.display==='block'?'none':'block';};
+    panel.querySelector('#atheer-explain-go').onclick=function(){out.textContent=explain(q.value);};
+    panel.querySelector('#atheer-explain-voice').onclick=function(){var t=explain(q.value);out.textContent=t;speak(t);};
+    panel.querySelector('#atheer-explain-stop').onclick=function(){try{speechSynthesis.cancel()}catch(e){}};
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+})();
