@@ -731,7 +731,9 @@ function commonMistakeFor(name){
  return 'البدء بالحساب قبل تحديد المطلوب؛ اقرئي آخر السؤال أولًا ثم اجمعي المعطيات اللازمة فقط.';
 }
 function simpleLessonHtml(title,idea,example,trick){
+ const lawLabel=/تناظر|إكمال|سياقي|مفردة|ارتباط|مقروء|استيعاب|قرون|عقود/.test(String(title||''))?'📐 القاعدة بالعربية':'📐 القانون بالعربية';
  return '<div class="lf-block"><h3>🧩 الفكرة ببساطة</h3><p>'+escHtml(idea)+'</p></div>'
+ +'<div class="lf-block"><h3>'+lawLabel+'</h3><p><b>'+escHtml(title)+':</b> '+escHtml(idea)+'</p></div>'
  +'<div class="lf-block"><h3>⚡ طريقة أسهل</h3><p>'+escHtml(trick)+'</p></div>'
  +'<div class="lf-block"><h3>👣 خطوات الحل القصيرة</h3><ol>'
  +'<li>اقرئي المطلوب في «'+escHtml(title)+'» وحدّديه بكلماتك قبل أي حساب.</li>'

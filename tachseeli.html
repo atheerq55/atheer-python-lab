@@ -32,6 +32,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 details{background:#fff6da;border:1px solid #f0dfae;border-radius:14px;padding:10px 16px;margin-top:12px}
 summary{cursor:pointer;font-weight:900;color:#7a5200;font-size:19px}
 details p,details li{line-height:2}
+.law-en{direction:ltr;text-align:left;padding-left:22px;padding-right:0}
 .formula{background:#fff3cf;border-right:5px solid #f2b705;color:#162c48;border-radius:10px;padding:8px 14px;margin:10px 0;font-weight:700;direction:ltr;text-align:center;font-size:19px}
 #quizBox{display:none;background:#fffdf6;border:2px solid #e3a008;border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 10px 26px rgba(22,44,72,.10)}
 .meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-weight:800;color:#1e3a5f}
@@ -334,7 +335,7 @@ function(){const a=randInt(30,80),b=randInt(30,150-a),c=180-a-b;
  return makeQ("geometry","زوايا المثلث","زاويتا مثلث قياساهما "+a+"° و"+b+"°. ما قياس الزاوية الثالثة؟",c+"°",[fmt(c+10)+"°",fmt(Math.abs(c-10))+"°",fmt(180-a)+"°"],
  ["مجموع زوايا المثلث 180°.","الثالثة = 180 − "+a+" − "+b+" = "+c+"°."]);},
 function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]]);
- return makeQ("geometry","نظرية فيثاغورس","مثلث قائم الزاوية طولا ضلعي القائمة فيه "+t[0]+" و"+t[1]+". ما طول الوتر؟",t[2],dNum(t[2],[1,-1,t[0]+t[1]-t[2]]),
+ return makeQ("geometry","Pythagorean Theorem","مثلث قائم الزاوية طولا ضلعي القائمة فيه "+t[0]+" و"+t[1]+". ما طول الوتر؟",t[2],dNum(t[2],[1,-1,t[0]+t[1]-t[2]]),
  ["الوتر² = "+t[0]+"² + "+t[1]+"² = "+(t[0]*t[0]+t[1]*t[1])+".","الوتر = √"+(t[0]*t[0]+t[1]*t[1])+" = "+t[2]+"."]);},
 function(){const r=randInt(3,15);
  return makeQ("geometry","محيط الدائرة","ما محيط دائرة نصف قطرها "+r+"؟ (بدلالة π)",(2*r)+"π",[fmt(r*r)+"π",fmt(r)+"π",fmt(4*r)+"π"],
@@ -366,7 +367,7 @@ function(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);const fn=pick(["
  return makeQ("trig","النسب المثلثية","مثلث قائم الزاوية: المقابل لزاوية θ طوله "+t[0]+"، والمجاور "+t[1]+"، والوتر "+t[2]+". ما قيمة "+fn+"(θ)؟",ans,others.slice(0,3),
  ["sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","بالتعويض: "+fn+"(θ) = "+ans+"."]);},
 function(){const a=randInt(15,75);
- return makeQ("trig","متطابقة أساسية","ما قيمة sin²("+a+"°) + cos²("+a+"°)؟",1,[0,2,"1/2"],
+ return makeQ("trig","Pythagorean Identity","ما قيمة sin²("+a+"°) + cos²("+a+"°)؟",1,[0,2,"1/2"],
  ["المتطابقة الأساسية: sin²θ + cos²θ = 1 لأي زاوية θ.","إذن القيمة = 1."]);},
 function(){const t=pick([[30,"π/6"],[45,"π/4"],[60,"π/3"],[90,"π/2"],[180,"π"],[270,"3π/2"]]);
  const pool=["π/6","π/4","π/3","π/2","π","3π/2","2π"].filter(function(v){return v!==t[1];});
@@ -532,13 +533,13 @@ function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
  ["tan θ = sin θ ÷ cos θ.","= "+frac(t[0],t[2])+" ÷ "+frac(t[1],t[2])+" = "+frac(t[0],t[1])+"."],"سهل");},
 function(){const a=pick([6,8,10,12]),ang=pick([30,90]);
  const ans=ang===30?a/2:a;
- return makeQ("trig","قانون الجيب","في مثلث، ضلع طوله "+a+" يقابل زاوية "+ang+"°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",ans,
+ return makeQ("trig","Law of Sines","في مثلث، ضلع طوله "+a+" يقابل زاوية "+ang+"°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",ans,
  dNum(ans,[ans/2,-ans/2||2,2]),
- ["بقانون الجيب: "+a+" ÷ sin("+ang+"°) = الضلع ÷ sin(90°).","sin("+ang+"°) = "+(ang===30?"1/2":"1")+"، فيكون الضلع = "+ans+"."],"صعب");},
+ ["Law of Sines: "+a+" ÷ sin("+ang+"°) = الضلع ÷ sin(90°).","sin("+ang+"°) = "+(ang===30?"1/2":"1")+"، فيكون الضلع = "+ans+"."],"صعب");},
 function(){const a=randInt(3,9),b=randInt(3,9);
- return makeQ("trig","قانون جيب التمام","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
+ return makeQ("trig","Law of Cosines","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
  dNum(a*a+b*b,[2*a*b,-2*a*b||4,1]),
- ["بقانون جيب التمام: c² = a² + b² − 2ab·cos(90°)، وcos90 = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
+ ["Law of Cosines: c² = a² + b² − 2ab·cos(90°)، وcos90 = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
 function(){const t=pick([["sin","150°","1/2"],["cos","120°","−1/2"],["sin","180°","0"],["cos","180°","−1"],["tan","135°","−1"]]);
  const pool=["0","1/2","−1/2","1","−1","√3/2"].filter(function(v){return v!==t[2];});
  return makeQ("trig","زوايا الربع الثاني","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
@@ -779,18 +780,18 @@ function(){const m=randInt(4,10);const d=[m-2,m,m+2];const v=8/3;
 Object.keys(MORE_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(MORE_GENERATORS[k]);});
 
 // تصنيف صعوبة القوالب الأصلية حسب موضوعها
-const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","نظرية فيثاغورس":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","متطابقة أساسية":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
+const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","Pythagorean Theorem":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","Pythagorean Identity":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
 // تصنيف القوالب حسب السنة الدراسية من منهج الرياضيات السعودي
 const GRADE_NAMES={1:"أول ثانوي",2:"ثاني ثانوي",3:"ثالث ثانوي"};
 const GRADE_BY_TOPIC={
 "معادلة خطية":1,"معادلة تربيعية":1,"قيمة دالة":1,"ميل مستقيم":1,"نظام معادلتين":1,"متباينة خطية":1,
 "الأسس":2,"اللوغاريتمات":2,"خواص اللوغاريتمات":2,"متتابعة حسابية":2,"متتابعة هندسية":2,"مجموع متتابعة حسابية":2,"مجموع متتابعة هندسية":2,
 "قيمة مطلقة":2,"تبسيط كسر جبري":2,"مجال دالة جذرية":2,"تركيب دوال":2,"الدالة العكسية":2,"محدد مصفوفة":2,
-"زوايا المثلث":1,"نظرية فيثاغورس":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
+"زوايا المثلث":1,"Pythagorean Theorem":1,"محيط الدائرة":1,"التشابه":1,"نقطة المنتصف":1,"المسافة بين نقطتين":1,
 "مساحة مثلث":1,"مساحة شبه منحرف":1,"مساحة سطح مكعب":1,"مجموع زوايا مضلع":1,
 "المضلع المنتظم":2,"حجم الأسطوانة":2,"زاوية محيطية":2,"طول قوس":2,"مساحة قطاع دائري":2,"حجم مخروط":2,"ميلان متعامدان":2,"معادلة دائرة":2,
 "زوايا خاصة":1,"النسب المثلثية":1,"إيجاد الزاوية":1,"من sin إلى tan":1,"زاوية ارتفاع":1,
-"متطابقة أساسية":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"قانون الجيب":2,"قانون جيب التمام":2,
+"Pythagorean Identity":2,"الزوايا بالراديان":2,"سعة الدالة الدورية":2,"دورة الدالة":2,"مقلوب النسب":2,"Law of Sines":2,"Law of Cosines":2,
 "زوايا الربع الثاني":2,"زوايا سالبة":2,"حلول معادلة مثلثية":2,"من راديان لدرجات":2,"متطابقة مع قيمة":2,"قيمة عظمى لدالة":2,
 "المتوسط الحسابي":1,"الوسيط":1,"المدى":1,"احتمال بسيط":1,"احتمال المتممة":1,"المنوال":1,"مبدأ العد":1,
 "التباين":2,"المدى الربيعي":2,"الانحراف المعياري":2,"معامل الارتباط":2,
@@ -877,11 +878,11 @@ if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTION
 // === GENERATORS END ===
 
 const LESSONS={
-algebra:{points:["نظام معادلتين: اجمعي أو اطرحي لحذف مجهول. القيمة المطلقة |x−a|=b حلاها a+b وa−b.","مجال الجذر: ما تحته ≥ 0. تركيب الدوال: الداخلية أولًا، والعكسية تعيد الناتج لمدخله.","المعادلة الخطية: اعزلي x بنقل الثوابت ثم القسمة على معاملها.","التربيعية x²+bx+c: ابحثي عن عددين حاصل ضربهما c ومجموعهما b للتحليل.","ضرب القوى ذات الأساس نفسه: نجمع الأسس. log_a(v) هو الأس الذي نرفع a له لنحصل على v.","الميل = فرق الصادات ÷ فرق السينات. الحسابية: a_n=a_1+(n−1)d، والهندسية: a_n=a_1·r^(n−1)."],formula:"m = (y2 − y1) / (x2 − x1)"},
-geometry:{points:["مساحة المثلث نصف القاعدة×الارتفاع، وشبه المنحرف نصف مجموع القاعدتين×الارتفاع.","المحيطية نصف المركزية على القوس نفسه. ميلا المتعامدين مقلوبان متعاكسا الإشارة.","مجموع زوايا المثلث 180°، وفي القائم: الوتر² = مجموع مربعي الضلعين الآخرين.","الدائرة: المحيط 2πr والمساحة πr². الأسطوانة: الحجم πr²h.","مجموع زوايا مضلع من n ضلعًا = (n−2)×180°.","نقطة المنتصف متوسط الإحداثيات، والمسافة جذر مجموع مربعي الفرقين."],formula:"d = √((x2−x1)² + (y2−y1)²)"},
-trig:{points:["tan = sin÷cos. في الربع الثاني sin موجبة وcos وtan سالبتان.","cos زوجية وsin وtan فرديتان. القيمة العظمى لـ a·sin(bx)+c هي a+c.","sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","الزوايا الخاصة: sin30=1/2، sin45=√2/2، sin60=√3/2، وcos عكسها.","المتطابقة الأساسية: sin²θ + cos²θ = 1.","للتحويل للراديان نضرب في π/180. سعة a·sin(bx) هي |a| ودورتها 2π/b."],formula:"sin²θ + cos²θ = 1"},
-calculus:{points:["قاعدة السلسلة: اشتقّي الخارجية ثم اضربي في مشتقة الداخلية.","عند اللانهاية قارني معاملي أعلى قوة. التزايد حيث المشتقة موجبة.","مشتقة x^n هي n·x^(n−1): اضربي في الأس وأنقصيه واحدًا.","النهاية عند نقطة لكثيرة حدود: عوّضي مباشرة؛ وإن ظهر 0/0 حلّلي واختصري.","تكامل x^n هو x^(n+1)/(n+1)+C: زيدي الأس واحدًا واقسمي عليه.","النقطة الحرجة حيث المشتقة صفر، وميل المماس هو قيمة المشتقة عند النقطة."],formula:"d/dx (x^n) = n·x^(n−1)"},
-stats:{points:["المنوال الأكثر تكرارًا، والانحراف المعياري جذر التباين.","المستقلان: اضربي الاحتمالين، والمتنافيان: اجمعيهما، ودون إرجاع ينقص العدد الكلي.","المتوسط = المجموع ÷ العدد. الوسيط القيمة الوسطى بعد الترتيب. المدى = الأكبر − الأصغر.","الاحتمال = الحالات المواتية ÷ الكلية، واحتمال المتممة = 1 − احتمال الحدث.","الترتيب يهم؟ تباديل P. لا يهم؟ توافيق C.","التباين = متوسط مربعات الانحرافات عن المتوسط."],formula:"P(A) = n(A) / n(S)"}
+algebra:{points:["System of Equations: add or subtract the equations to eliminate one variable. Absolute Value: |x - a| = b has solutions x = a + b and x = a - b.","Domain of a Square Root: the expression under the root must be at least 0. Function Composition: apply the inner function first; an inverse function returns the output to its input.","Linear Equation: isolate x by moving constants first, then divide by its coefficient.","Quadratic Factoring: for x² + bx + c, find two numbers whose product is c and whose sum is b.","Product of Powers: add exponents when multiplying powers with the same base. Logarithm: log_a(v) is the exponent to which a is raised to get v.","Slope Formula: m = (y2 - y1) / (x2 - x1). Arithmetic Sequence: a_n = a_1 + (n - 1)d. Geometric Sequence: a_n = a_1 · r^(n - 1)."],formula:"Slope Formula: m = (y2 - y1) / (x2 - x1)<br>Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)"},
+geometry:{points:["Area of a Triangle: A = (1/2)bh. Area of a Trapezoid: A = (1/2)(b1 + b2)h.","Inscribed Angle Theorem: an inscribed angle is half the central angle on the same arc. Perpendicular Lines: their slopes are negative reciprocals.","Triangle Angle Sum: the angles add to 180°. Pythagorean Theorem: c² = a² + b².","Circle: Circumference C = 2πr and Area A = πr². Cylinder Volume: V = πr²h.","Polygon Interior Angles: the sum for an n-sided polygon is (n - 2) × 180°.","Midpoint Formula: average the coordinates. Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)."],formula:"Pythagorean Theorem: c² = a² + b²<br>Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)"},
+trig:{points:["Tangent Identity: tan θ = sin θ / cos θ. In Quadrant II, sine is positive while cosine and tangent are negative.","Even and Odd Functions: cosine is even; sine and tangent are odd. Maximum Value: the maximum of a·sin(bx) + c is a + c.","Right-Triangle Ratios: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.","Special Angles: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cosine values reverse this order.","Pythagorean Identity: sin²θ + cos²θ = 1.","Radians: multiply degrees by π/180 to convert to radians. Amplitude and Period: for a·sin(bx), amplitude = |a| and period = 2π/b."],formula:"Pythagorean Identity: sin²θ + cos²θ = 1<br>Law of Sines: a / sin A = b / sin B = c / sin C<br>Law of Cosines: c² = a² + b² - 2ab·cos C"},
+calculus:{points:["Chain Rule: differentiate the outer function, then multiply by the derivative of the inner function.","Limits at Infinity: compare the leading coefficients when the degrees are equal. Increasing Function: a function increases where its derivative is positive.","Power Rule for Derivatives: d/dx (x^n) = n·x^(n - 1).","Limits of Polynomials: substitute directly; if the result is 0/0, factor and simplify first.","Power Rule for Integrals: ∫x^n dx = x^(n + 1)/(n + 1) + C, for n ≠ -1.","Critical Points: set the derivative equal to 0. Tangent Slope: the derivative value at the point."],formula:"Power Rule: d/dx (x^n) = n·x^(n - 1)<br>Integral Power Rule: ∫x^n dx = x^(n + 1)/(n +  1) + C"},
+stats:{points:["Mode: the most frequent value. Standard Deviation: the square root of the variance.","Independent Events: multiply the probabilities. Mutually Exclusive Events: add the probabilities. Without Replacement: the total count decreases after each draw.","Mean: sum of values divided by their count. Median: the middle value after ordering. Range: maximum - minimum.","Probability: P(A) = n(A) / n(S). Complement Rule: P(A') = 1 - P(A).","Permutations: use P when order matters. Combinations: use C when order does not matter.","Variance: the mean of the squared deviations from the mean."],formula:"Probability: P(A) = n(A) / n(S)<br>Complement Rule: P(A') = 1 - P(A)"}
 };
 
 const LESSON_POINT_GRADES={
@@ -954,9 +955,9 @@ function renderSections(){
      "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
      "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
      "<span class='badge'>"+n+" قالب سؤال</span>"+
-     "<details><summary>درس تأسيس قصير</summary><ul>"+
+     "<details><summary>درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)</summary><ul class='law-en' lang='en' dir='ltr'>"+
      pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
-     "</ul><div class='formula'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
+     "</ul><div class='formula' lang='en' dir='ltr'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
      "<button type='button' data-train='"+sec.id+"'>✏️ تدرّبي على "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+"</button>"+
      "<p class='note' style='margin:10px 0 0'>بعد القسم: اختبار مستوى قصير (10 أسئلة) ومحاكاة مؤقتة (15 سؤالًا في 20 دقيقة) من أسئلة "+sec.name+(currentGrade?" — "+GRADE_NAMES[currentGrade]:"")+" فقط، بنتيجة وتحليل ودرجة تقديرية وخطة.</p>"+
      "<button type='button' class='gold' data-seclevel='"+sec.id+"'>🎯 اختبار مستوى قسم "+sec.name+"</button>"+
