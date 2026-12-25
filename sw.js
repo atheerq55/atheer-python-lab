@@ -4,11 +4,11 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v1';
-var PAGES = ['./home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
+var CACHE = 'atheer-labs-v2';
+var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
-var PAGE_NAMES = { 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
-var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1 };
+var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
+var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1, 'atheer-sync.js': 1 };
 
 function fileName(url) {
   var parts = url.pathname.split('/');
@@ -51,7 +51,7 @@ self.addEventListener('fetch', function (event) {
   var name = fileName(url);
 
   if (req.mode === 'navigate' || PAGE_NAMES[name]) {
-    if (!PAGE_NAMES[name]) return;                 /* صفحات أخرى (Python/SQL): شبكة فقط */
+    if (!PAGE_NAMES[name] && !/\.(html)$/.test(name)) return; /* صفحات المعمل: شبكة أولًا ثم مخزّن */
     /* الشبكة أولًا: نسخة جديدة تلقائيًا عند توفر الإنترنت، والمخزّنة عند انقطاعه */
     event.respondWith(
       fetch(req).then(function (res) {

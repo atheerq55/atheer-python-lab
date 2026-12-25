@@ -222,6 +222,7 @@ body.focus-open{overflow:hidden}
 <div class="row" style="justify-content:flex-start;margin-top:14px">
 <button class="gold" id="verbalTrain" type="button" style="font-size:1.05rem;padding:13px 24px">🎯 ابدأ تدريبًا لفظيًا من كتاب أثير (10 أسئلة)</button>
 <button class="primary" id="verbalGenTrain" type="button" style="font-size:1.05rem;padding:13px 24px">✨ تدريب لفظي مولّد (10 أسئلة)</button>
+<button class="gold" id="verbalReadingTrain" type="button" style="font-size:1.05rem;padding:13px 24px">📖 استيعاب مقروء: نصوص وأسئلة (10 أسئلة)</button>
 <button class="primary" id="verbalMixTrain" type="button" style="font-size:1.05rem;padding:13px 24px">🔀 لفظي مختلط: كتاب + مولّد (10 أسئلة)</button>
 </div>
 </section>
@@ -313,7 +314,12 @@ function renderShape(){
 }
 document.getElementById('shapesStart').onclick=function(){session=[];for(var i=0;i<10;i++)session.push(genShape());idx=0;score=0;renderShape()};
 var weak=document.getElementById('planWeak');TOPICS.forEach(function(t){var o=document.createElement('option');o.textContent=t;weak.appendChild(o)});
-try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');if(mk.length){} }catch(e){}
+var autoNote=document.createElement('p');autoNote.id='planAutoNote';weak.parentNode.parentNode.insertBefore(autoNote,weak.parentNode.nextSibling);
+function autoWeakest(){var score={};TOPICS.forEach(function(t){score[t]=0});
+ try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');mk.forEach(function(m){if(m&&score.hasOwnProperty(m.skill))score[m.skill]+=2;else if(m&&m.skill){var s=String(m.skill);TOPICS.forEach(function(t){if(s.indexOf(t)>=0||t.indexOf(s)>=0)score[t]+=2})}})}catch(e){}
+ try{var p=JSON.parse(localStorage.getItem('atheer-qudrat-progress-v2')||localStorage.getItem('atheer-qudrat-progress-v1')||'{}');var at=p.attempts||{};Object.keys(at).forEach(function(s){var v=at[s];if(v&&v.total>=3){var miss=1-(v.correct/v.total);TOPICS.forEach(function(t){if(s===t||s.indexOf(t)>=0)score[t]+=miss*3})}})}catch(e){}
+ var best=null,bv=0;TOPICS.forEach(function(t){if(score[t]>bv){bv=score[t];best=t}});return best}
+var autoW=autoWeakest();if(autoW){weak.value=autoW;autoNote.textContent='🤖 اخترنا لك تلقائيًا «'+autoW+'» من سجل أخطائك وإتقانك على هذا الجهاز، ويمكنك تغييرها يدويًا.'}else{autoNote.textContent='🤖 لا توجد بيانات كافية بعد لاختيار أضعف مهارة تلقائيًا؛ اخترها يدويًا، وستُستنتج بعد التدريب.'}
 document.getElementById('planMake').onclick=function(){
  var d=document.getElementById('planDate').value,mins=Math.max(10,Number(document.getElementById('planMins').value)||45);
  if(!d){document.getElementById('planBox').innerHTML='اختر موعد الاختبار أولًا.';return}
@@ -793,6 +799,20 @@ const _vt=$('verbalTrain');if(_vt)_vt.onclick=()=>startQueue(bookQueue(BOOK_VERB
 
 /* ===== لفظي مولّد أصلي (من إنشاء المعمل، لا نسخ من أي كتاب) ===== */
 const VERBAL_GEN={
+"استيعاب المقروء":[
+["النص: بدأت مكتبة الحي بفتح قاعة هادئة للقراءة كل مساء، ووضعت رفًا للكتب المستعارة التي يعيدها القراء. لاحظ المشرف أن عدد الزوار ازداد بعد أن صارت القاعة تفتح في المساء.\nالسؤال: ما سبب ازدياد عدد الزوار بحسب النص؟","فتح القاعة في المساء",["رف الكتب المستعارة","هدوء القاعة فقط","إعادة القراء الكتب"],"ربط النص الازدياد بفتح القاعة مساءً."],
+["النص: بدأت مكتبة الحي بفتح قاعة هادئة للقراءة كل مساء، ووضعت رفًا للكتب المستعارة التي يعيدها القراء.\nالسؤال: الفكرة الرئيسة للنص هي:","خدمات مكتبة الحي للقراء",["تاريخ المكتبات","أنواع الكتب","أوقات العمل الرسمية"],"النص يصف خدمتين تقدمهما المكتبة."],
+["النص: يزرع الفلاح بذور الطماطم في أحواض صغيرة أولًا، ثم ينقل الشتلات القوية إلى الأرض بعد أن يشتد ساقها، لأنه لاحظ أن النقل المبكر يضعف النبات.\nالسؤال: لماذا يؤخر الفلاح نقل الشتلات؟","حتى يشتد ساقها فلا تضعف",["ليوفر الماء","لأن الأرض بعيدة","حتى تكبر الثمار"],"ذكر النص أن النقل المبكر يضعف النبات."],
+["النص: يزرع الفلاح بذور الطماطم في أحواض صغيرة أولًا، ثم ينقل الشتلات القوية إلى الأرض.\nالسؤال: معنى «الشتلات» في النص:","نباتات صغيرة ناشئة",["ثمار ناضجة","أدوات زراعة","أحواض ماء"],"الشتلة نبات صغير يُنقل ليُزرع."],
+["النص: اعتمدت المدرسة لوحات إرشادية ملونة عند المداخل، فصار الطلاب الجدد يصلون إلى فصولهم دون سؤال، وقلّ الازدحام عند مكتب الاستقبال.\nالسؤال: ما أثر اللوحات الإرشادية؟","سهّلت الوصول وقللت الازدحام",["زادت عدد الطلاب","غيّرت أماكن الفصول","ألغت مكتب الاستقبال"],"النص ذكر الأثرين صراحة."],
+["النص: اعتمدت المدرسة لوحات إرشادية ملونة عند المداخل، فصار الطلاب الجدد يصلون إلى فصولهم دون سؤال.\nالسؤال: يُستنتج من النص أن الطلاب الجدد كانوا قبل اللوحات:","يحتاجون إلى من يدلهم",["يعرفون الفصول جيدًا","لا يدخلون المدرسة","يستخدمون الخرائط"],"وصولهم دون سؤال بعد اللوحات يعني حاجتهم قبلها."],
+["النص: يحتفظ النحل داخل الخلية بحرارة ثابتة تقريبًا؛ فإذا برد الجو تجمعت الشغالات حول الحضنة وحرّكت أجنحتها لتوليد الدفء.\nالسؤال: كيف يدفئ النحل الحضنة عند البرد؟","بالتجمع وتحريك الأجنحة",["بإغلاق الخلية","بجمع الرحيق","بالخروج نهارًا"],"هذا ما وصفه النص مباشرة."],
+["النص: يحتفظ النحل داخل الخلية بحرارة ثابتة تقريبًا، وتعمل الشغالات على توليد الدفء عند الحاجة.\nالسؤال: عنوان مناسب للنص:","تنظيم حرارة خلية النحل",["أنواع العسل","حياة الملكة","جمع الرحيق"],"النص كله عن ثبات حرارة الخلية."],
+["النص: قبل أن يبدأ العدّاء سباقه الطويل يشرب كمية معتدلة من الماء، ويتجنب الأكل الثقيل، لأنه يعلم أن الامتلاء يبطئ حركته ويشعره بالثقل.\nالسؤال: لماذا يتجنب العداء الأكل الثقيل؟","لأنه يبطئ حركته",["لأنه يزيد سرعته","لأنه يمنع العطش","لأنه يقوي عضلاته"],"علل النص ذلك بالبطء والثقل."],
+["النص: قبل أن يبدأ العدّاء سباقه الطويل يشرب كمية معتدلة من الماء.\nالسؤال: معنى «معتدلة» هنا:","متوسطة غير زائدة",["كبيرة جدًا","قليلة جدًا","باردة"],"الاعتدال توسط بلا إفراط."],
+["النص: صمّم المهندسون جسرًا للمشاة فوق الطريق السريع، وجعلوا له منحدرات واسعة بدل السلالم، حتى يستطيع كبار السن وأصحاب الكراسي المتحركة عبوره بسهولة.\nالسؤال: لماذا اختيرت المنحدرات بدل السلالم؟","لتسهيل العبور على الجميع",["لتقليل طول الجسر","لمنع السيارات","لزيادة ارتفاعه"],"ذكر النص فائدة المنحدرات لكبار السن وأصحاب الكراسي."],
+["النص: صمّم المهندسون جسرًا للمشاة فوق الطريق السريع، وجعلوا له منحدرات واسعة.\nالسؤال: الفكرة الرئيسة:","جسر مشاة يراعي سهولة الاستخدام",["ازدحام الطرق السريعة","تاريخ الجسور","أنواع المنحدرات"],"النص يبرز تصميم الجسر لسهولة العبور."]
+],
 "التناظر اللفظي":[
 ["طبيب : مستشفى","معلم : مدرسة",["قلم : ورقة","كتاب : مكتبة","باب : مفتاح"],"مكان عمل الطبيب المستشفى، ومكان عمل المعلم المدرسة."],
 ["عين : بصر","أذن : سمع",["يد : قفاز","قدم : حذاء","لسان : كلام"],"العين أداة البصر، والأذن أداة السمع."],
@@ -906,6 +926,7 @@ function verbalGenQueue(skill,n){
 const VERBAL_GEN_COUNT=Object.values(VERBAL_GEN).reduce((a,v)=>a+v.length,0);
 
 const _vg=$('verbalGenTrain');if(_vg)_vg.onclick=()=>startQueue(verbalGenQueue(null,10),'train','تدريب لفظي مولّد');
+const _vr=$('verbalReadingTrain');if(_vr)_vr.onclick=()=>startQueue(verbalGenQueue('استيعاب المقروء',10),'train','تدريب استيعاب مقروء');
 const _vm=$('verbalMixTrain');if(_vm)_vm.onclick=()=>startQueue(shuffle(bookQueue(BOOK_VERBAL,5).concat(verbalGenQueue(null,5))),'train','تدريب لفظي مختلط');
 renderLessonGrid();renderSkillGrid();
 // skill stats

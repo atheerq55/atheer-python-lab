@@ -235,7 +235,12 @@ function renderShape(){
 }
 document.getElementById('shapesStart').onclick=function(){session=[];for(var i=0;i<10;i++)session.push(genShape());idx=0;score=0;renderShape()};
 var weak=document.getElementById('planWeak');TOPICS.forEach(function(t){var o=document.createElement('option');o.textContent=t;weak.appendChild(o)});
-try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');if(mk.length){} }catch(e){}
+var autoNote=document.createElement('p');autoNote.id='planAutoNote';weak.parentNode.parentNode.insertBefore(autoNote,weak.parentNode.nextSibling);
+function autoWeakest(){var score={};TOPICS.forEach(function(t){score[t]=0});
+ try{var mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');mk.forEach(function(m){if(m&&score.hasOwnProperty(m.skill))score[m.skill]+=2;else if(m&&m.skill){var s=String(m.skill);TOPICS.forEach(function(t){if(s.indexOf(t)>=0||t.indexOf(s)>=0)score[t]+=2})}})}catch(e){}
+ try{var p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');var at=p.attempts||{};Object.keys(at).forEach(function(s){var v=at[s];if(v&&v.total>=3){var miss=1-(v.correct/v.total);TOPICS.forEach(function(t){if(s===t||s.indexOf(t)>=0)score[t]+=miss*3})}})}catch(e){}
+ var best=null,bv=0;TOPICS.forEach(function(t){if(score[t]>bv){bv=score[t];best=t}});return best}
+var autoW=autoWeakest();if(autoW){weak.value=autoW;autoNote.textContent='🤖 اخترنا لك تلقائيًا «'+autoW+'» من سجل أخطائك وإتقانك على هذا الجهاز، ويمكنك تغييرها يدويًا.'}else{autoNote.textContent='🤖 لا توجد بيانات كافية بعد لاختيار أضعف مهارة تلقائيًا؛ اخترها يدويًا، وستُستنتج بعد التدريب.'}
 document.getElementById('planMake').onclick=function(){
  var d=document.getElementById('planDate').value,mins=Math.max(10,Number(document.getElementById('planMins').value)||45);
  if(!d){document.getElementById('planBox').innerHTML='اختر موعد الاختبار أولًا.';return}
@@ -1057,6 +1062,13 @@ function choose(i){
   if(S.mode==="training"){
     S.revealed[S.idx]=true;S.answered++;
     if(i===S.questions[S.idx].correctIndex)S.correct++;
+    try{var _q=S.questions[S.idx],_sec=(SECTIONS.find(function(s){return s.id===_q.section})||{}).name||_q.topic;
+      var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};
+      var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(i===_q.correctIndex)_a.correct++;
+      localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));
+      if(i!==_q.correctIndex){var _mk=JSON.parse(localStorage.getItem('atheer-mistakes-v1')||'[]');
+        if(!_mk.some(function(m){return m.q===_q.text})){_mk.unshift({q:_q.text,skill:_sec,chosen:_q.options[i],correct:_q.answer,explain:(_q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});
+        localStorage.setItem('atheer-mistakes-v1',JSON.stringify(_mk.slice(0,100)))}}}catch(e){}
   }
   renderQ();
 }
