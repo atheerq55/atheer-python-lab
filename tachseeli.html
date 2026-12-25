@@ -184,13 +184,13 @@ function frac(a,b){const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+"/"+b;}
 function signed(n){return n>=0?"+"+n:"−"+Math.abs(n);}
 function term(coef,variable){if(coef===0)return "0";const c=Math.abs(coef)===1&&variable?"":String(Math.abs(coef));return (coef<0?"−":"")+c+variable;}
 function poly(terms){let s="";terms.forEach(function(t){if(t[0]===0)return;const piece=term(t[0],t[1]);if(!s)s=piece;else s+=piece.startsWith("−")?" − "+piece.slice(1):" + "+piece;});return s||"0";}
-function makeQ(section,topic,text,answer,distractors,steps){
+function makeQ(section,topic,text,answer,distractors,steps,difficulty){
   const ans=String(answer);const seen=new Set([ans]);const ds=[];
   distractors.forEach(function(d){const s=String(d);if(!seen.has(s)){seen.add(s);ds.push(s);}});
   let k=1;const numeric=!isNaN(Number(ans));
   while(ds.length<3){const cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):ans+" ("+k+")";if(!seen.has(cand)){seen.add(cand);ds.push(cand);}k++;}
   const options=shuffle([ans].concat(ds.slice(0,3)));
-  return {section:section,topic:topic,text:text,options:options,correctIndex:options.indexOf(ans),answer:ans,steps:steps};
+  return {section:section,topic:topic,text:text,options:options,correctIndex:options.indexOf(ans),answer:ans,steps:steps,difficulty:difficulty||null};
 }
 function dNum(ans,deltas){return deltas.map(function(d){return fmt(ans+d);});}
 
@@ -347,21 +347,223 @@ function(){const p=pick([[1,2],[1,3],[1,4],[2,3],[3,4]]);
  ["احتمال المتممة = 1 − احتمال الحدث.","= 1 − "+frac(p[0],p[1])+" = "+frac(p[1]-p[0],p[1])+"."]);}
 ]
 };
+// قوالب أصلية إضافية (أفكار مهارية عامة من منهج رياضيات الثانوي، دون نسخ من أي كتاب)
+const EXTRA_GENERATORS={
+algebra:[
+function(){const x=randInt(3,20),y=randInt(2,15),s=x+y,d=x-y;
+ return makeQ("algebra","نظام معادلتين","إذا كان x + y = "+s+" و x − y = "+d+"، فما قيمة x؟",x,dNum(x,[y-x||2,1,-1]),
+ ["نجمع المعادلتين: 2x = "+(s+d)+".","إذن x = "+(s+d)+" ÷ 2 = "+x+"."],"سهل");},
+function(){const a=randInt(2,9),b=randInt(3,12);
+ return makeQ("algebra","قيمة مطلقة","ما أكبر حل للمعادلة |x − "+a+"| = "+b+"؟",a+b,dNum(a+b,[-2*b,1,-1]),
+ ["إما x − "+a+" = "+b+" أو x − "+a+" = −"+b+".","الحلان: "+(a+b)+" و"+(a-b)+"، والأكبر "+(a+b)+"."],"سهل");},
+function(){const a=randInt(2,9),x=a+randInt(2,9);
+ return makeQ("algebra","تبسيط كسر جبري","ما قيمة (x² − "+(a*a)+") ÷ (x − "+a+") عند x = "+x+"؟",x+a,dNum(x+a,[1,-1,-2*a]),
+ ["نحلّل البسط فرقًا بين مربعين: (x − "+a+")(x + "+a+").","نختصر فيبقى x + "+a+"، وبالتعويض = "+(x+a)+"."],"متوسط");},
+function(){const a=randInt(2,12);
+ return makeQ("algebra","مجال دالة جذرية","ما مجال الدالة f(x) = √(x − "+a+")؟","x ≥ "+a,["x > "+a,"x ≤ "+a,"جميع الأعداد الحقيقية"],
+ ["ما تحت الجذر التربيعي لا يكون سالبًا: x − "+a+" ≥ 0.","إذن x ≥ "+a+"."],"متوسط");},
+function(){const a=randInt(2,5),b=randInt(-6,6),c=randInt(2,4),d=randInt(-5,5),x=randInt(-3,4),g=c*x+d,y=a*g+b;
+ return makeQ("algebra","تركيب دوال","إذا كانت f(x) = "+a+"x "+signed(b)+" و g(x) = "+c+"x "+signed(d)+"، فما قيمة f(g("+x+"))؟",y,dNum(y,[a,-a,2]),
+ ["نحسب الداخلية أولًا: g("+x+") = "+g+".","ثم f("+g+") = "+a+"×"+g+" "+signed(b)+" = "+y+"."],"متوسط");},
+function(){const a=pick([2,3,4,5]),b=randInt(-8,8),x=randInt(-4,6),y=a*x+b;
+ return makeQ("algebra","الدالة العكسية","إذا كانت f(x) = "+a+"x "+signed(b)+"، فما قيمة f⁻¹("+y+")؟",x,dNum(x,[1,-1,2]),
+ ["الدالة العكسية تعيد الناتج إلى المدخل الأصلي.","لأن f("+x+") = "+y+"، فإن f⁻¹("+y+") = "+x+"."],"متوسط");},
+function(){const a1=randInt(2,15),d=randInt(2,7),n=pick([8,10,12,20]),sum=n*(2*a1+(n-1)*d)/2;
+ return makeQ("algebra","مجموع متتابعة حسابية","متتابعة حسابية حدها الأول "+a1+" وأساسها "+d+". ما مجموع أول "+n+" حدود؟",sum,dNum(sum,[n*d,-n*d,a1]),
+ ["مجموع n حدًا: S = n/2 × (2a₁ + (n−1)d).","S = "+n+"/2 × (2×"+a1+" + "+(n-1)+"×"+d+") = "+sum+"."],"صعب");},
+function(){const a1=randInt(2,6),n=randInt(4,7),sum=a1*(Math.pow(2,n)-1);
+ return makeQ("algebra","مجموع متتابعة هندسية","متتابعة هندسية حدها الأول "+a1+" وأساسها 2. ما مجموع أول "+n+" حدود؟",sum,dNum(sum,[a1,-a1,2*a1]),
+ ["مجموع الهندسية: S = a₁(rⁿ − 1) ÷ (r − 1).","S = "+a1+"×(2^"+n+" − 1) ÷ 1 = "+sum+"."],"صعب");},
+function(){const a=pick([2,10]),m=randInt(2,4),n=randInt(2,4),v1=Math.pow(a,m),v2=Math.pow(a,n);
+ return makeQ("algebra","خواص اللوغاريتمات","ما قيمة log_"+a+"("+v1+") + log_"+a+"("+v2+")؟",m+n,dNum(m+n,[m*n-(m+n),1,-1]),
+ ["كل لوغاريتم هو الأس: الأول "+m+" والثاني "+n+".","المجموع = "+m+" + "+n+" = "+(m+n)+"."],"متوسط");},
+function(){const a=pick([2,3,4]),x=randInt(3,12),b=randInt(-9,9),c=a*x+b-1;
+ return makeQ("algebra","متباينة خطية","ما أصغر عدد صحيح يحقق "+a+"x "+signed(b)+" > "+c+"؟",x,dNum(x,[1,-1,2]),
+ ["ننقل الثابت ونقسم على "+a+": x > "+fmt((c-b)/a)+".","أصغر عدد صحيح أكبر من ذلك هو "+x+"."],"سهل");},
+function(){const a=randInt(2,9),b=randInt(1,8),c=randInt(1,8),d=randInt(2,9),det=a*d-b*c;
+ return makeQ("algebra","محدد مصفوفة","ما محدد المصفوفة [[ "+a+" ، "+b+" ]، [ "+c+" ، "+d+" ]]؟",det,dNum(det,[2*b*c,-2*b*c||2,1]),
+ ["محدد ٢×٢ = حاصل ضرب القطر الرئيس − حاصل ضرب القطر الآخر.","= "+a+"×"+d+" − "+b+"×"+c+" = "+det+"."],"متوسط");}
+],
+geometry:[
+function(){const b=pick([6,8,10,12,14]),h=randInt(4,15),area=b*h/2;
+ return makeQ("geometry","مساحة مثلث","مثلث طول قاعدته "+b+" وارتفاعه "+h+". ما مساحته؟",area,dNum(area,[area,1,-1]),
+ ["مساحة المثلث = نصف القاعدة × الارتفاع.","= "+b+"×"+h+" ÷ 2 = "+area+"."],"سهل");},
+function(){const b1=randInt(4,10),b2=b1+randInt(2,8),h=pick([4,6,8,10]),area=(b1+b2)*h/2;
+ return makeQ("geometry","مساحة شبه منحرف","شبه منحرف طولا قاعدتيه "+b1+" و"+b2+" وارتفاعه "+h+". ما مساحته؟",area,dNum(area,[h,-h,2]),
+ ["المساحة = نصف مجموع القاعدتين × الارتفاع.","= ("+b1+" + "+b2+")÷2 × "+h+" = "+area+"."],"سهل");},
+function(){const c=pick([40,60,80,100,120,140]);
+ return makeQ("geometry","زاوية محيطية","زاوية مركزية في دائرة قياسها "+c+"° تقابل القوس نفسه الذي تقابله زاوية محيطية. ما قياس المحيطية؟",(c/2)+"°",[fmt(c)+"°",fmt(c/2+10)+"°",fmt(180-c/2)+"°"],
+ ["قياس الزاوية المحيطية نصف قياس المركزية المقابلة للقوس نفسه.","= "+c+" ÷ 2 = "+(c/2)+"°."],"سهل");},
+function(){const r=pick([6,9,12,18]),ang=pick([60,90,120,180]),arc=r*ang/180;
+ return makeQ("geometry","طول قوس","قوس في دائرة نصف قطرها "+r+" وزاويته المركزية "+ang+"°. ما طوله بدلالة π؟",fmt(arc)+"π",[fmt(arc*2)+"π",fmt(r)+"π",fmt(arc/2)+"π"],
+ ["طول القوس = (الزاوية÷360) × 2πr.","= ("+ang+"÷360) × 2π×"+r+" = "+fmt(arc)+"π."],"متوسط");},
+function(){const r=pick([4,6,8,10]),ang=pick([90,180,270]),area=r*r*ang/360;
+ return makeQ("geometry","مساحة قطاع دائري","قطاع دائري نصف قطره "+r+" وزاويته "+ang+"°. ما مساحته بدلالة π؟",fmt(area)+"π",[fmt(area*2)+"π",fmt(r*r)+"π",fmt(area/2)+"π"],
+ ["مساحة القطاع = (الزاوية÷360) × πr².","= ("+ang+"÷360) × π×"+(r*r)+" = "+fmt(area)+"π."],"متوسط");},
+function(){const r=randInt(3,9),h=pick([3,6,9,12]),v=r*r*h/3;
+ return makeQ("geometry","حجم مخروط","مخروط نصف قطر قاعدته "+r+" وارتفاعه "+h+". ما حجمه بدلالة π؟",fmt(v)+"π",[fmt(v*3)+"π",fmt(v*2)+"π",fmt(r*h)+"π"],
+ ["حجم المخروط = ثلث πr²h.","= π×"+(r*r)+"×"+h+" ÷ 3 = "+fmt(v)+"π."],"متوسط");},
+function(){const s=randInt(3,12);
+ return makeQ("geometry","مساحة سطح مكعب","مكعب طول حرفه "+s+". ما مساحة سطحه الكلية؟",6*s*s,dNum(6*s*s,[s*s,-s*s,2*s]),
+ ["للمكعب ٦ أوجه مربعة، مساحة كل وجه "+s+"² = "+(s*s)+".","المساحة الكلية = 6 × "+(s*s)+" = "+(6*s*s)+"."],"سهل");},
+function(){const n=pick([5,6,7,8,9,10,12]),sum=(n-2)*180;
+ return makeQ("geometry","مجموع زوايا مضلع","ما مجموع قياسات الزوايا الداخلية لمضلع عدد أضلاعه "+n+"؟",sum+"°",[fmt(n*180)+"°",fmt(sum-180)+"°",fmt(360)+"°"],
+ ["المجموع = (n − 2) × 180°.","= ("+n+" − 2) × 180 = "+sum+"°."],"سهل");},
+function(){const m=pick([2,3,4,-2,-3]);const ans=m>0?"−1/"+m:"1/"+Math.abs(m);
+ const pool=["1/"+Math.abs(m),"−1/"+Math.abs(m),String(m),String(-m)].filter(function(v){return v!==ans;});
+ return makeQ("geometry","ميلان متعامدان","مستقيم ميله "+m+". ما ميل أي مستقيم عمودي عليه؟",ans,pool.slice(0,3),
+ ["ميلا المتعامدين مقلوبان متعاكسان في الإشارة.","مقلوب "+m+" هو 1/"+Math.abs(m)+" وبعكس الإشارة: "+ans+"."],"متوسط");},
+function(){const h=randInt(-6,8),k=randInt(-6,8),r=randInt(3,10);
+ return makeQ("geometry","معادلة دائرة","دائرة معادلتها (x "+signed(-h)+")² + (y "+signed(-k)+")² = "+(r*r)+". ما نصف قطرها؟",r,dNum(r,[r*r-r,1,-1]),
+ ["الصورة القياسية: (x−h)²+(y−k)²=r²، فالطرف الأيمن مربع نصف القطر.","r² = "+(r*r)+" إذن r = "+r+"."],"متوسط");}
+],
+trig:[
+function(){const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
+ return makeQ("trig","من sin إلى tan","إذا كانت θ حادة و sin θ = "+frac(t[0],t[2])+" و cos θ = "+frac(t[1],t[2])+"، فما tan θ؟",frac(t[0],t[1]),
+ [frac(t[1],t[0]),frac(t[0],t[2]),frac(t[1],t[2])],
+ ["tan θ = sin θ ÷ cos θ.","= "+frac(t[0],t[2])+" ÷ "+frac(t[1],t[2])+" = "+frac(t[0],t[1])+"."],"سهل");},
+function(){const a=pick([6,8,10,12]),ang=pick([30,90]);
+ const ans=ang===30?a/2:a;
+ return makeQ("trig","قانون الجيب","في مثلث، ضلع طوله "+a+" يقابل زاوية "+ang+"°، وضلع آخر يقابل زاوية 90°. ما طول الضلع المقابل للزاوية القائمة؟",ans,
+ dNum(ans,[ans/2,-ans/2||2,2]),
+ ["بقانون الجيب: "+a+" ÷ sin("+ang+"°) = الضلع ÷ sin(90°).","sin("+ang+"°) = "+(ang===30?"1/2":"1")+"، فيكون الضلع = "+ans+"."],"صعب");},
+function(){const a=randInt(3,9),b=randInt(3,9);
+ return makeQ("trig","قانون جيب التمام","مثلث فيه ضلعان طولاهما "+a+" و"+b+" والزاوية بينهما 90°. ما مربع طول الضلع الثالث؟",a*a+b*b,
+ dNum(a*a+b*b,[2*a*b,-2*a*b||4,1]),
+ ["بقانون جيب التمام: c² = a² + b² − 2ab·cos(90°)، وcos90 = 0.","c² = "+(a*a)+" + "+(b*b)+" = "+(a*a+b*b)+"."],"متوسط");},
+function(){const t=pick([["sin","150°","1/2"],["cos","120°","−1/2"],["sin","180°","0"],["cos","180°","−1"],["tan","135°","−1"]]);
+ const pool=["0","1/2","−1/2","1","−1","√3/2"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","زوايا الربع الثاني","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["نرجع للزاوية المرجعية في الربع الثاني ونراعي إشارة الدالة فيه.","القيمة = "+t[2]+"."],"متوسط");},
+function(){const t=pick([["cos","−60°","1/2"],["sin","−30°","−1/2"],["tan","−45°","−1"],["cos","−90°","0"]]);
+ const pool=["0","1/2","−1/2","1","−1"].filter(function(v){return v!==t[2];});
+ return makeQ("trig","زوايا سالبة","ما قيمة "+t[0]+"("+t[1]+")؟",t[2],shuffle(pool).slice(0,3),
+ ["cos دالة زوجية: cos(−θ)=cos θ، وsin وtan فرديتان: تتغير إشارتهما.","القيمة = "+t[2]+"."],"متوسط");},
+function(){const t=pick([["sin θ = 1/2","150°"],["cos θ = 1/2","300°"],["tan θ = 1","225°"],["sin θ = 0","180°"]]);
+ const pool=["90°","150°","180°","225°","300°","330°"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","حلول معادلة مثلثية","ما أكبر حل في الفترة [0°، 360°) للمعادلة "+t[0]+"؟",t[1],shuffle(pool).slice(0,3),
+ ["نجد الحل المرجعي ثم الحل الثاني في الربع المناسب.","أكبر حل في الفترة هو "+t[1]+"."],"صعب");},
+function(){const t=pick([["π/3","60°"],["3π/4","135°"],["5π/6","150°"],["7π/6","210°"],["3π/2","270°"]]);
+ const pool=["60°","135°","150°","210°","270°","315°"].filter(function(v){return v!==t[1];});
+ return makeQ("trig","من راديان لدرجات","ما قياس الزاوية "+t[0]+" راديان بالدرجات؟",t[1],shuffle(pool).slice(0,3),
+ ["نضرب في 180/π.",""+t[0]+" × 180/π = "+t[1]+"."],"سهل");},
+function(){const t=pick([[3,5],[4,5],[5,13],[12,13]]);
+ return makeQ("trig","متطابقة مع قيمة","إذا كانت cos θ = "+frac(t[0],t[1])+"، فما قيمة 1 − sin²θ؟",frac(t[0]*t[0],t[1]*t[1]),
+ [frac(t[0],t[1]),frac(t[1]*t[1]-t[0]*t[0],t[1]*t[1]),"1"],
+ ["من المتطابقة: 1 − sin²θ = cos²θ.","= ("+frac(t[0],t[1])+")² = "+frac(t[0]*t[0],t[1]*t[1])+"."],"متوسط");},
+function(){const d=randInt(10,60);
+ return makeQ("trig","زاوية ارتفاع","برج يُرى من نقطة على بعد "+d+" مترًا من قاعدته بزاوية ارتفاع 45°. ما ارتفاع البرج بالمتر؟",d,
+ dNum(d,[d/2,-d/2,10]),
+ ["tan(45°) = الارتفاع ÷ المسافة، وtan45 = 1.","إذن الارتفاع = المسافة = "+d+" مترًا."],"سهل");},
+function(){const a=randInt(2,8),b=pick([2,3,4]);
+ return makeQ("trig","قيمة عظمى لدالة","ما القيمة العظمى للدالة y = "+a+" sin("+b+"x) + "+b+"؟",a+b,
+ dNum(a+b,[-2*a,1,-1]),
+ ["أكبر قيمة لـ sin هي 1.","القيمة العظمى = "+a+"×1 + "+b+" = "+(a+b)+"."],"متوسط");}
+],
+calculus:[
+function(){const a=randInt(2,6),b=randInt(-6,6),x=randInt(-3,4),y=2*a*x+b;
+ return makeQ("calculus","مشتقة حاصل ضرب","إذا كانت f(x) = x("+a+"x "+signed(b)+")، فما قيمة f′("+x+")؟",y,dNum(y,[2*a,-2*a||2,a]),
+ ["نفك القوس: f(x) = "+a+"x² "+signed(b)+"x، فمشتقتها "+(2*a)+"x "+signed(b)+".","f′("+x+") = "+(2*a)+"×"+x+" "+signed(b)+" = "+y+"."],"متوسط");},
+function(){const a=pick([2,3]),n=pick([2,3]),b=randInt(-5,5),coef=n*a;
+ const ans=coef+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):"");
+ return makeQ("calculus","قاعدة السلسلة","إذا كانت f(x) = ("+a+"x "+signed(b)+")^"+n+"، فما f′(x)؟",ans,
+ [n+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):""),coef+"("+a+"x "+signed(b)+")^"+n,a+"("+a+"x "+signed(b)+")"+(n-1>1?"^"+(n-1):"")],
+ ["نشتق القوة ثم نضرب في مشتقة ما داخل القوس ("+a+").","f′(x) = "+n+"×"+a+"("+a+"x "+signed(b)+")^"+(n-1)+" = "+ans+"."],"صعب");},
+function(){const a=randInt(2,9),b=randInt(2,9);
+ return makeQ("calculus","نهاية عند اللانهاية","ما نهاية ("+a+"x² + "+b+") ÷ (x² − "+b+") عندما x → ∞؟",a,dNum(a,[1,-1,b-a||2]),
+ ["عند اللانهاية نأخذ نسبة معاملي أعلى قوة في البسط والمقام.","النسبة = "+a+" ÷ 1 = "+a+"."],"متوسط");},
+function(){const a=randInt(2,6),x0=randInt(1,5),v=a*x0;
+ return makeQ("calculus","قيمة الاتصال","دالة معرفة بـ f(x) = "+a+"x عند x ≠ "+x0+"، و f("+x0+") = k. ما قيمة k لتكون f متصلة عند x = "+x0+"؟",v,dNum(v,[a,-a,1]),
+ ["الاتصال يعني قيمة الدالة تساوي نهايتها عند النقطة.","النهاية = "+a+"×"+x0+" = "+v+"، إذن k = "+v+"."],"متوسط");},
+function(){const a=pick([3,6]);
+ return makeQ("calculus","تكامل محدد لقوة","ما قيمة ∫ من 0 إلى "+a+" للدالة x² dx؟",a*a*a/3,dNum(a*a*a/3,[a*a,-a,2]),
+ ["الدالة الأصلية x³/3.","نعوّض: "+a+"³÷3 − 0 = "+(a*a*a/3)+"."],"متوسط");},
+function(){const a=randInt(2,8),b=pick([4,6,8]),area=a*b*b/2;
+ return makeQ("calculus","مساحة تحت منحنى","ما المساحة تحت منحنى y = "+a+"x فوق محور السينات من x=0 إلى x="+b+"؟",area,dNum(area,[area,-area/2,2]),
+ ["المساحة هي التكامل المحدد: ∫"+a+"x dx من 0 إلى "+b+".","= "+fmt(a/2)+"×"+b+"² = "+area+"."],"صعب");},
+function(){const r=randInt(-4,6);
+ return makeQ("calculus","فترة التزايد","إذا كانت f′(x) = x "+signed(-r)+"، فعلى أي فترة تكون f متزايدة؟","x > "+r,["x < "+r,"x = "+r,"جميع الأعداد الحقيقية"],
+ ["تتزايد الدالة حيث مشتقتها موجبة: x "+signed(-r)+" > 0.","إذن x > "+r+"."],"متوسط");},
+function(){const h=randInt(-5,7),k=randInt(-9,9);
+ return makeQ("calculus","قيمة صغرى محلية","للدالة f(x) = (x "+signed(-h)+")² "+signed(k)+" قيمة صغرى. ما قيمتها؟",k,dNum(k,[1,-1,h-k||2]),
+ ["المربع لا يكون سالبًا، وأصغر قيمة له صفر عند x = "+h+".","القيمة الصغرى = 0 "+signed(k)+" = "+k+"."],"سهل");},
+function(){const a=randInt(2,9);
+ return makeQ("calculus","مشتقة مثلثية","إذا كانت f(x) = "+a+" sin x، فما قيمة f′(0)؟",a,dNum(a,[-2*a,1,-1]),
+ ["مشتقة sin x هي cos x، فـ f′(x) = "+a+" cos x.","f′(0) = "+a+"×cos(0) = "+a+"×1 = "+a+"."],"سهل");},
+function(){const a=randInt(2,9);
+ return makeQ("calculus","تكامل مثلثي محدد","ما قيمة ∫ من 0 إلى π/2 للدالة "+a+" cos x dx؟",a,dNum(a,[-2*a,1,-1]),
+ ["الدالة الأصلية "+a+" sin x.","نعوّض: "+a+"×sin(π/2) − "+a+"×sin(0) = "+a+"."],"متوسط");},
+function(){const a=randInt(2,6),x1=randInt(0,4),x2=x1+pick([2,3,4]),rate=a*(x1+x2);
+ return makeQ("calculus","معدل تغير متوسط","إذا كانت f(x) = "+a+"x²، فما معدل تغيرها المتوسط من x="+x1+" إلى x="+x2+"؟",rate,dNum(rate,[2*a,-2*a,a]),
+ ["المعدل المتوسط = (f("+x2+") − f("+x1+")) ÷ ("+x2+" − "+x1+").","= ("+(a*x2*x2)+" − "+(a*x1*x1)+") ÷ "+(x2-x1)+" = "+rate+"."],"متوسط");}
+],
+stats:[
+function(){const m=randInt(3,15);let vals=[m,m,m,randInt(1,20),randInt(1,20)];vals=shuffle(vals);
+ return makeQ("stats","المنوال","ما منوال القيم: "+vals.join("، ")+"؟",m,dNum(m,[1,-1,2]),
+ ["المنوال هو القيمة الأكثر تكرارًا.","القيمة "+m+" تكررت ثلاث مرات، فهي المنوال."],"سهل");},
+function(){const base=randInt(2,10),vals=[base,base+2,base+4,base+6,base+8];
+ return makeQ("stats","المدى الربيعي","للقيم: "+vals.join("، ")+"، ما المدى الربيعي (الربيع الأعلى − الربيع الأدنى)؟",6,dNum(6,[2,-2,1]),
+ ["الوسيط "+(base+4)+"، الربيع الأدنى متوسط "+base+" و"+(base+2)+" = "+(base+1)+"، والأعلى متوسط "+(base+6)+" و"+(base+8)+" = "+(base+7)+".","المدى الربيعي = "+(base+7)+" − "+(base+1)+" = 6."],"صعب");},
+function(){const v=pick([4,9,16,25,36,49]);
+ return makeQ("stats","الانحراف المعياري","إذا كان تباين مجموعة قيم "+v+"، فما انحرافها المعياري؟",Math.sqrt(v),dNum(Math.sqrt(v),[1,-1,2]),
+ ["الانحراف المعياري هو الجذر التربيعي للتباين.","√"+v+" = "+Math.sqrt(v)+"."],"سهل");},
+function(){const p=pick([[1,2,1,3],[1,2,1,4],[1,3,1,3],[2,3,1,2]]);
+ return makeQ("stats","حدثان مستقلان","احتمال حدث أول "+frac(p[0],p[1])+" وحدث ثانٍ مستقل عنه "+frac(p[2],p[3])+". ما احتمال وقوعهما معًا؟",frac(p[0]*p[2],p[1]*p[3]),
+ [frac(p[0],p[1]),frac(p[2],p[3]),frac(p[0]+p[2],p[1]+p[3])],
+ ["للمستقلين نضرب الاحتمالين.","= "+frac(p[0],p[1])+" × "+frac(p[2],p[3])+" = "+frac(p[0]*p[2],p[1]*p[3])+"."],"متوسط");},
+function(){const red=randInt(3,7),blue=randInt(2,6),tot=red+blue;
+ return makeQ("stats","سحب دون إرجاع","كيس فيه "+red+" حمراء و"+blue+" زرقاء. سحبنا كرتين دون إرجاع، ما احتمال أن تكونا حمراوين؟",frac(red*(red-1),tot*(tot-1)),
+ [frac(red,tot),frac(red*red,tot*tot),frac(blue*(blue-1),tot*(tot-1))],
+ ["الأولى حمراء باحتمال "+frac(red,tot)+"، ثم الثانية "+frac(red-1,tot-1)+" لأن كرة نقصت.","نضرب: "+frac(red,tot)+" × "+frac(red-1,tot-1)+" = "+frac(red*(red-1),tot*(tot-1))+"."],"صعب");},
+function(){const win=pick([10,20,30]);
+ return makeQ("stats","القيمة المتوقعة","لعبة: تربحين "+win+" ريالًا باحتمال 1/5، ولا تربحين شيئًا غير ذلك. ما القيمة المتوقعة للربح؟",win/5,dNum(win/5,[1,-1,2]),
+ ["القيمة المتوقعة = مجموع (القيمة × احتمالها).","= "+win+"×(1/5) + 0×(4/5) = "+(win/5)+" ريالات."],"متوسط");},
+function(){const mean=pick([50,60,70]),sd=pick([5,10]),z=pick([-2,-1,1,2]),x=mean+z*sd;
+ return makeQ("stats","الدرجة المعيارية","متوسط درجات "+mean+" وانحرافها المعياري "+sd+". ما الدرجة المعيارية لدرجة "+x+"؟",z,dNum(z,[1,-1,-2*z]),
+ ["الدرجة المعيارية = (القيمة − المتوسط) ÷ الانحراف المعياري.","= ("+x+" − "+mean+") ÷ "+sd+" = "+z+"."],"متوسط");},
+function(){const t=pick([["يقترب من 1","علاقة طردية قوية"],["يقترب من −1","علاقة عكسية قوية"],["يقترب من 0","علاقة ضعيفة جدًا"]]);
+ const pool=["علاقة طردية قوية","علاقة عكسية قوية","علاقة ضعيفة جدًا","علاقة مستحيلة"].filter(function(v){return v!==t[1];});
+ return makeQ("stats","معامل الارتباط","معامل ارتباط بين متغيرين "+t[0]+". ماذا يعني ذلك؟",t[1],pool.slice(0,3),
+ ["إشارة المعامل تدل على اتجاه العلاقة، وقربه من 1 أو −1 على قوتها.","إذن: "+t[1]+"."],"سهل");},
+function(){const a=randInt(3,8),b=randInt(2,7),c=randInt(2,6);
+ return makeQ("stats","مبدأ العد","وجبة تختارينها من "+a+" أطباق رئيسة و"+b+" مشروبات و"+c+" حلويات. كم وجبة مختلفة ممكنة؟",a*b*c,
+ dNum(a*b*c,[a+b+c-(a*b*c),a,-a]),
+ ["بمبدأ العد نضرب عدد خيارات كل مرحلة.","= "+a+" × "+b+" × "+c+" = "+(a*b*c)+"."],"سهل");},
+function(){const p=pick([[1,4,1,3],[1,5,2,5],[1,6,1,3],[1,8,3,8]]);
+ const ans=frac(p[0]*p[3]+p[2]*p[1],p[1]*p[3]);
+ return makeQ("stats","اتحاد متنافيين","حدثان متنافيان احتمالاهما "+frac(p[0],p[1])+" و"+frac(p[2],p[3])+". ما احتمال وقوع أحدهما؟",ans,
+ [frac(p[0]*p[2],p[1]*p[3]),frac(p[0],p[1]),frac(p[2],p[3])],
+ ["للمتنافيين نجمع الاحتمالين.","= "+frac(p[0],p[1])+" + "+frac(p[2],p[3])+" = "+ans+"."],"متوسط");}
+]
+};
+Object.keys(EXTRA_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(EXTRA_GENERATORS[k]);});
+// تصنيف صعوبة القوالب الأصلية حسب موضوعها
+const DIFFICULTY_BY_TOPIC={"معادلة خطية":"سهل","معادلة تربيعية":"متوسط","الأسس":"سهل","اللوغاريتمات":"متوسط","قيمة دالة":"سهل","ميل مستقيم":"سهل","متتابعة حسابية":"متوسط","متتابعة هندسية":"متوسط","زوايا المثلث":"سهل","نظرية فيثاغورس":"سهل","محيط الدائرة":"سهل","المضلع المنتظم":"متوسط","التشابه":"سهل","نقطة المنتصف":"سهل","المسافة بين نقطتين":"متوسط","حجم الأسطوانة":"متوسط","زوايا خاصة":"سهل","النسب المثلثية":"سهل","متطابقة أساسية":"سهل","الزوايا بالراديان":"متوسط","سعة الدالة الدورية":"سهل","دورة الدالة":"متوسط","إيجاد الزاوية":"سهل","مقلوب النسب":"متوسط","مشتقة قوة":"سهل","مشتقة عند نقطة":"متوسط","نهاية كثيرة حدود":"سهل","نهاية بالتحليل":"صعب","تكامل قوة":"متوسط","تكامل محدد":"متوسط","نقطة حرجة":"متوسط","ميل المماس":"متوسط","المتوسط الحسابي":"سهل","الوسيط":"سهل","المدى":"سهل","احتمال بسيط":"سهل","التوافيق":"متوسط","التباديل":"متوسط","التباين":"صعب","احتمال المتممة":"سهل"};
+Object.keys(GENERATORS).forEach(function(k){
+ GENERATORS[k]=GENERATORS[k].map(function(fn){
+  return function(){const q=fn();if(!q.difficulty)q.difficulty=DIFFICULTY_BY_TOPIC[q.topic]||"متوسط";return q;};
+ });
+});
+
 function generateQuestion(sectionId){const list=GENERATORS[sectionId];return list[Math.floor(Math.random()*list.length)]();}
 function mixedQuestions(count){
-  const ids=SECTIONS.map(function(s){return s.id;});const qs=[];
-  for(let i=0;i<count;i++)qs.push(generateQuestion(ids[i%ids.length]));
+  const ids=SECTIONS.map(function(s){return s.id;});const qs=[];const seen=new Set();
+  for(let i=0;i<count;i++){
+    let q=generateQuestion(ids[i%ids.length]);let tries=0;
+    while(seen.has(q.text)&&tries<20){q=generateQuestion(ids[i%ids.length]);tries++;}
+    seen.add(q.text);qs.push(q);
+  }
   return shuffle(qs);
 }
 if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTIONS,GENERATORS:GENERATORS,generateQuestion:generateQuestion,mixedQuestions:mixedQuestions};}
 // === GENERATORS END ===
 
 const LESSONS={
-algebra:{points:["المعادلة الخطية: اعزلي x بنقل الثوابت ثم القسمة على معاملها.","التربيعية x²+bx+c: ابحثي عن عددين حاصل ضربهما c ومجموعهما b للتحليل.","ضرب القوى ذات الأساس نفسه: نجمع الأسس. log_a(v) هو الأس الذي نرفع a له لنحصل على v.","الميل = فرق الصادات ÷ فرق السينات. الحسابية: a_n=a_1+(n−1)d، والهندسية: a_n=a_1·r^(n−1)."],formula:"m = (y2 − y1) / (x2 − x1)"},
-geometry:{points:["مجموع زوايا المثلث 180°، وفي القائم: الوتر² = مجموع مربعي الضلعين الآخرين.","الدائرة: المحيط 2πr والمساحة πr². الأسطوانة: الحجم πr²h.","مجموع زوايا مضلع من n ضلعًا = (n−2)×180°.","نقطة المنتصف متوسط الإحداثيات، والمسافة جذر مجموع مربعي الفرقين."],formula:"d = √((x2−x1)² + (y2−y1)²)"},
-trig:{points:["sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","الزوايا الخاصة: sin30=1/2، sin45=√2/2، sin60=√3/2، وcos عكسها.","المتطابقة الأساسية: sin²θ + cos²θ = 1.","للتحويل للراديان نضرب في π/180. سعة a·sin(bx) هي |a| ودورتها 2π/b."],formula:"sin²θ + cos²θ = 1"},
-calculus:{points:["مشتقة x^n هي n·x^(n−1): اضربي في الأس وأنقصيه واحدًا.","النهاية عند نقطة لكثيرة حدود: عوّضي مباشرة؛ وإن ظهر 0/0 حلّلي واختصري.","تكامل x^n هو x^(n+1)/(n+1)+C: زيدي الأس واحدًا واقسمي عليه.","النقطة الحرجة حيث المشتقة صفر، وميل المماس هو قيمة المشتقة عند النقطة."],formula:"d/dx (x^n) = n·x^(n−1)"},
-stats:{points:["المتوسط = المجموع ÷ العدد. الوسيط القيمة الوسطى بعد الترتيب. المدى = الأكبر − الأصغر.","الاحتمال = الحالات المواتية ÷ الكلية، واحتمال المتممة = 1 − احتمال الحدث.","الترتيب يهم؟ تباديل P. لا يهم؟ توافيق C.","التباين = متوسط مربعات الانحرافات عن المتوسط."],formula:"P(A) = n(A) / n(S)"}
+algebra:{points:["نظام معادلتين: اجمعي أو اطرحي لحذف مجهول. القيمة المطلقة |x−a|=b حلاها a+b وa−b.","مجال الجذر: ما تحته ≥ 0. تركيب الدوال: الداخلية أولًا، والعكسية تعيد الناتج لمدخله.","المعادلة الخطية: اعزلي x بنقل الثوابت ثم القسمة على معاملها.","التربيعية x²+bx+c: ابحثي عن عددين حاصل ضربهما c ومجموعهما b للتحليل.","ضرب القوى ذات الأساس نفسه: نجمع الأسس. log_a(v) هو الأس الذي نرفع a له لنحصل على v.","الميل = فرق الصادات ÷ فرق السينات. الحسابية: a_n=a_1+(n−1)d، والهندسية: a_n=a_1·r^(n−1)."],formula:"m = (y2 − y1) / (x2 − x1)"},
+geometry:{points:["مساحة المثلث نصف القاعدة×الارتفاع، وشبه المنحرف نصف مجموع القاعدتين×الارتفاع.","المحيطية نصف المركزية على القوس نفسه. ميلا المتعامدين مقلوبان متعاكسا الإشارة.","مجموع زوايا المثلث 180°، وفي القائم: الوتر² = مجموع مربعي الضلعين الآخرين.","الدائرة: المحيط 2πr والمساحة πr². الأسطوانة: الحجم πr²h.","مجموع زوايا مضلع من n ضلعًا = (n−2)×180°.","نقطة المنتصف متوسط الإحداثيات، والمسافة جذر مجموع مربعي الفرقين."],formula:"d = √((x2−x1)² + (y2−y1)²)"},
+trig:{points:["tan = sin÷cos. في الربع الثاني sin موجبة وcos وtan سالبتان.","cos زوجية وsin وtan فرديتان. القيمة العظمى لـ a·sin(bx)+c هي a+c.","sin = المقابل÷الوتر، cos = المجاور÷الوتر، tan = المقابل÷المجاور.","الزوايا الخاصة: sin30=1/2، sin45=√2/2، sin60=√3/2، وcos عكسها.","المتطابقة الأساسية: sin²θ + cos²θ = 1.","للتحويل للراديان نضرب في π/180. سعة a·sin(bx) هي |a| ودورتها 2π/b."],formula:"sin²θ + cos²θ = 1"},
+calculus:{points:["قاعدة السلسلة: اشتقّي الخارجية ثم اضربي في مشتقة الداخلية.","عند اللانهاية قارني معاملي أعلى قوة. التزايد حيث المشتقة موجبة.","مشتقة x^n هي n·x^(n−1): اضربي في الأس وأنقصيه واحدًا.","النهاية عند نقطة لكثيرة حدود: عوّضي مباشرة؛ وإن ظهر 0/0 حلّلي واختصري.","تكامل x^n هو x^(n+1)/(n+1)+C: زيدي الأس واحدًا واقسمي عليه.","النقطة الحرجة حيث المشتقة صفر، وميل المماس هو قيمة المشتقة عند النقطة."],formula:"d/dx (x^n) = n·x^(n−1)"},
+stats:{points:["المنوال الأكثر تكرارًا، والانحراف المعياري جذر التباين.","المستقلان: اضربي الاحتمالين، والمتنافيان: اجمعيهما، ودون إرجاع ينقص العدد الكلي.","المتوسط = المجموع ÷ العدد. الوسيط القيمة الوسطى بعد الترتيب. المدى = الأكبر − الأصغر.","الاحتمال = الحالات المواتية ÷ الكلية، واحتمال المتممة = 1 − احتمال الحدث.","الترتيب يهم؟ تباديل P. لا يهم؟ توافيق C.","التباين = متوسط مربعات الانحرافات عن المتوسط."],formula:"P(A) = n(A) / n(S)"}
 };
 
 const $=function(id){return document.getElementById(id);};
@@ -418,7 +620,7 @@ function renderQ(){
   const q=S.questions[S.idx];
   S.qStartAt=Date.now();
   $("qProgress").textContent="السؤال "+(S.idx+1)+" من "+S.questions.length+(S.mode==="training"?" (تدريب مفتوح)":"");
-  $("qSection").textContent=sectionName(q.section)+" — "+q.topic;
+  $("qSection").textContent=sectionName(q.section)+" — "+q.topic+(q.difficulty?" • "+q.difficulty:"");
   $("scorePill").textContent=S.mode==="training"?("✅ صح: "+S.correct+" من "+S.answered):("أُجيب عن "+S.answers.filter(function(a){return a!==null;}).length+" من "+S.questions.length);
   $("qText").textContent=q.text;
   const box=$("qOpts");box.innerHTML="";
