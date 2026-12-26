@@ -2144,4 +2144,94 @@ document.addEventListener('change',function(e){
 },true);
 })();
 </script>
+<!-- ATHEER LEVEL FUN v1 -->
+<style>.atheer-level{max-width:980px;margin:16px auto;padding:18px;border:3px solid #d9a441;border-radius:20px;background:linear-gradient(180deg,#fffdf6,#fdf6e3);color:#12355b;line-height:1.9}.atheer-level h2{margin:0 0 6px}.atheer-level .bar{height:16px;background:#f0e2bd;border-radius:999px;overflow:hidden;margin:8px 0}.atheer-level .bar i{display:block;height:100%;background:linear-gradient(90deg,#c98f04,#1e7d46);border-radius:999px}.atheer-level button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:11px 18px;margin:6px 2px;font:700 16px system-ui;cursor:pointer;min-height:48px}html[data-atheer-theme=dark] .atheer-level{background:#16233c;color:#e5edf7}@media print{.atheer-level{display:none!important}}</style>
+<script>
+(function(){
+if(window.__atheerLevel)return;window.__atheerLevel=true;
+if(/classroom|certificate/.test(location.pathname))return;
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function stats(){
+ var total=0,correct=0;
+ ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+  var at=(read(k,{})||{}).attempts||{};
+  Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
+ });
+ var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log)){total+=log.length;correct+=log.length}
+ return{total:total,correct:correct,acc:total?Math.round(correct/total*100):null};
+}
+var LEVELS=[[0,'🌱 بداية الطريق'],[40,'🌿 يتطور'],[60,'⭐ جيد جدًا'],[75,'🚀 متقدم'],[90,'🏆 متقن']];
+var CHALLENGES=['🎯 تحدي قصير: 5 أسئلة دون خطأ واحد!','⏱️ تحدي السرعة: 10 أسئلة في 5 دقائق!','⭐ تحدي النجوم: اجمع نجمة سؤال اليوم!','👥 تحدي صديق: شارك رمزًا وقارنا النقاط!','📷 تحدي الصورة: صوّر سؤالًا صعبًا واشرحه!','📒 تحدي الأخطاء: راجع 5 أخطاء وصحّحها!'];
+function build(){
+ if(!document.body||document.getElementById('atheerLevel'))return;
+ var s=stats(),stars=Math.floor(s.correct/5);
+ var lvl=LEVELS[0],next=null;
+ LEVELS.forEach(function(l,i){if(s.acc!=null&&s.acc>=l[0]){lvl=l;next=LEVELS[i+1]||null}});
+ var pct=s.acc==null?0:s.acc;
+ var day=Math.floor(Date.now()/864e5),challenge=CHALLENGES[day%CHALLENGES.length];
+ var sec=document.createElement('section');sec.className='atheer-level';sec.id='atheerLevel';sec.setAttribute('aria-label','مستواي ونجومي');
+ sec.innerHTML='<h2>🎮 مستواي: '+lvl[1]+' &nbsp;⭐ '+stars+' نجمة</h2>'
+  +(s.total?('<p>دقتك <b>'+pct+'%</b> من '+s.total+' محاولة على هذا الجهاز.'
+    +(next?' باقي '+(next[0]-pct)+'% دقة لتصل إلى «'+next[1]+'».':' وصلت لأعلى مستوى، حافظ عليه بالمحاكاة!')+'</p>')
+   :'<p>ابدأ تحديد المستوى أو تدريبًا قصيرًا، وسيظهر مستواك ونجومك هنا.</p>')
+  +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'
+  +'<p><b>تحدي اليوم الممتع:</b> '+challenge+'</p>'
+  +'<button type="button" id="atheerFunGo">🎲 تحدي قصير الآن</button>'
+  +'<button type="button" id="atheerFunMix">🔀 نوّع تدريبي</button>';
+ var laws=document.getElementById('atheerLpc');
+ if(laws&&laws.parentNode)laws.parentNode.insertBefore(sec,laws.nextSibling);
+ else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
+ function go(texts,sel){
+  var el=sel&&document.querySelector(sel);
+  if(!el)el=[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(b){return texts.test(b.textContent||'')})[0];
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
+ }
+ document.getElementById('atheerFunGo').onclick=function(){go(/تحدي 5 دقائق|سؤال اليوم|تدريب سريع|تحدي الأصدقاء/,'#atheerFriends')};
+ document.getElementById('atheerFunMix').onclick=function(){
+  var opts=[[/تحديد المستوى/,'#level'],[/دروس التأسيس/,'#lessons'],[/تدريب حسب/,'#training'],[/محاكاة/,'#exam'],[/تصوير|صوّر السؤال/,'#atheerSuggest']];
+  var pick=opts[Math.floor(Math.random()*opts.length)];go(pick[0],pick[1]);
+ };
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,1100);
+})();
+</script>
+<!-- ATHEER FOUNDATION v1 -->
+<style>.atheer-found{max-width:980px;margin:16px auto;padding:18px;border:2px solid #b9cbe2;border-radius:20px;background:#fff;color:#12355b;line-height:1.9}.atheer-found h2{margin:0 0 8px}.atheer-found .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.atheer-found .stage{border:2px solid #d7e2f0;border-radius:16px;padding:14px;background:#f8fbff}.atheer-found .stage.done{border-color:#1e7d46;background:#eefaf2}.atheer-found button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:10px 16px;margin-top:8px;font:700 15px system-ui;cursor:pointer;min-height:46px}html[data-atheer-theme=dark] .atheer-found,html[data-atheer-theme=dark] .atheer-found .stage{background:#16233c;color:#e5edf7;border-color:#334a6b}@media print{.atheer-found{display:none!important}}</style>
+<script>
+(function(){
+if(window.__atheerFoundation)return;window.__atheerFoundation=true;
+if(/classroom|certificate/.test(location.pathname))return;
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function build(){
+ if(!document.body||document.getElementById('atheerFoundation'))return;
+ var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);
+ var stages=isCode?[
+  {n:'١) الأساسيات',d:'المتغيرات والطباعة والإدخال والشروط.',done:att>=5,btn:'ابدأ الأساسيات'},
+  {n:'٢) البناء',d:'الحلقات والدوال والقوائم/الاستعلامات والربط.',done:att>=15,btn:'أكمل البناء'},
+  {n:'٣) الإتقان',d:'مشاريع قصيرة وأخطاء شائعة وتحديات.',done:att>=30,btn:'تحدَّ نفسك'}
+ ]:[
+  {n:'١) الأساسيات',d:'العمليات والكسور والنسب والمعادلات البسيطة.',done:att>=10,btn:'ابدأ الأساسيات'},
+  {n:'٢) البناء',d:'النسبة والتناسب والهندسة والمتتابعات والاحتمال.',done:att>=30,btn:'أكمل البناء'},
+  {n:'٣) الإتقان',d:'أفكار مركبة وسرعة ومحاكاة كاملة.',done:att>=60,btn:'تحدَّ نفسك'}
+ ];
+ var sec=document.createElement('section');sec.className='atheer-found';sec.id='atheerFoundation';sec.setAttribute('aria-label','التأسيس المتدرج');
+ sec.innerHTML='<h2>🧱 تأسيس قوي متدرج — من الأساسيات للإتقان</h2><p>لا تقفز: أتقن كل مرحلة بدرس قصير ثم تدريب، وستُعلَّم المرحلة ✅ تلقائيًا مع تقدمك.</p><div class="stages">'
+  +stages.map(function(s,i){return '<div class="stage'+(s.done?' done':'')+'"><b>'+(s.done?'✅ ':'')+s.n+'</b><br>'+s.d+'<br><button type="button" data-stage="'+i+'">'+s.btn+'</button></div>'}).join('')
+  +'</div>';
+ var lvl=document.getElementById('atheerLevel');
+ if(lvl&&lvl.parentNode)lvl.parentNode.insertBefore(sec,lvl.nextSibling);
+ else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
+ sec.querySelectorAll('[data-stage]').forEach(function(b){b.onclick=function(){
+  var i=+b.getAttribute('data-stage');
+  var sel=i===0?'#lessons':i===1?'#training':'#exam';
+  var el=document.querySelector(sel)||[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(x){return /دروس التأسيس|تدريب حسب|محاكاة|ابدأ التدريب/.test(x.textContent||'')})[0];
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
+ }});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,1300);
+})();
+</script>
 </body></html>
