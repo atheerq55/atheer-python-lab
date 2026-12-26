@@ -277,5 +277,20 @@ if(typeof module !== "undefined" && module.exports){
 }
 </script>
 <footer style="text-align:center;color:#5B7A99;font-size:14px;padding:0 16px 30px;line-height:1.9">© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
+<style id="atheer-panel-fix">
+#atheer-details-bar>*:nth-child(1){order:1}#atheer-details-bar>*:nth-child(2){order:2}
+#atheer-details-bar>*:nth-child(4){order:3}#atheer-details-bar>*:nth-child(3){order:4}
+#atheer-details-bar>*:nth-child(5){order:5}
+.atheer-panel{max-height:min(55dvh,520px)!important;width:min(92vw,400px)!important;overflow:auto!important}
+</style>
+<script>
+/* Escape closes the tools/explain panels (created by atheer-sync.js) */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var closed=false;
+ document.querySelectorAll('.atheer-panel.open,#atheer-explain-panel.open').forEach(function(p){p.classList.remove('open');closed=true;});
+ if(closed){var b=document.getElementById('atheerToolsBtn');if(b)b.focus();}
+});
+</script>
 </body>
 </html>

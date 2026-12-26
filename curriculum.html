@@ -1814,7 +1814,12 @@ function render(md){var out=[],code=false,buf=[],lines=md.split(/\n/),i=0;
      out.push('<div class="twrap"><table><thead><tr>'+rows[0].map(function(c){return '<th>'+inline(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
        rows.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>');}
    continue}
-  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');if(h[1].length===3&&/التمارين/.test(document.title)){out.push('<p><button type="button" class="btn openlab" data-ex="'+esc(h[2].replace(/"/g,''))+'">▶ افتح هذا التمرين في المعمل</button></p>')}i++;continue}
+  if(/^\s*(---+|\*\*\*+|___+)\s*$/.test(l)){out.push('<hr>');i++;continue}
+  if(/^\s*<details>\s*$/.test(l)){out.push('<details>');i++;continue}
+  var sm=l.match(/^\s*<summary>(.*)<\/summary>\s*$/); if(sm){out.push('<summary>'+inline(sm[1])+'</summary>');i++;continue}
+  if(/^\s*<\/details>\s*$/.test(l)){out.push('</details>');i++;continue}
+  if(/^\s*>\s?/.test(l)){var q=[];while(i<lines.length&&/^\s*>\s?/.test(lines[i])){q.push(lines[i].replace(/^\s*>\s?/,''));i++}out.push('<blockquote>'+q.filter(function(x){return x.trim()}).map(function(x){return '<p>'+inline(x)+'</p>'}).join('')+'</blockquote>');continue}
+  var h=l.match(/^(#{1,6})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');if(h[1].length===3&&/التمارين/.test(document.title)){out.push('<p><button type="button" class="btn openlab" data-ex="'+esc(h[2].replace(/"/g,''))+'">▶ افتح هذا التمرين في المعمل</button></p>')}i++;continue}
   if(/^\s*[-*]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');i++;continue}
   if(/^\s*\d+[.)]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*\d+[.)]\s+/,''))+'</li>');i++;continue}
   if(l.trim())out.push('<p>'+inline(l)+'</p>');
@@ -1836,4 +1841,19 @@ function load(){document.getElementById('err').hidden=true;var d=document.getEle
  .then(function(t){d.innerHTML=render(t)})
  .catch(function(){d.textContent='';document.getElementById('err').hidden=false})}
 document.getElementById('retry').onclick=load;load();
-</script></body></html>
+</script><style id="atheer-panel-fix">
+#atheer-details-bar>*:nth-child(1){order:1}#atheer-details-bar>*:nth-child(2){order:2}
+#atheer-details-bar>*:nth-child(4){order:3}#atheer-details-bar>*:nth-child(3){order:4}
+#atheer-details-bar>*:nth-child(5){order:5}
+.atheer-panel{max-height:min(55dvh,520px)!important;width:min(92vw,400px)!important;overflow:auto!important}
+</style>
+<script>
+/* Escape closes the tools/explain panels (created by atheer-sync.js) */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var closed=false;
+ document.querySelectorAll('.atheer-panel.open,#atheer-explain-panel.open').forEach(function(p){p.classList.remove('open');closed=true;});
+ if(closed){var b=document.getElementById('atheerToolsBtn');if(b)b.focus();}
+});
+</script>
+</body></html>
