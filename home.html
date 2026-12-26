@@ -1003,4 +1003,69 @@ html[data-atheer-theme=dark] body header button,html[data-atheer-theme=dark] bod
 @media print{body,main{background:#FFFFFF!important}}
 </style>
 
+<style id="atheer-font-unify-v1">
+/* ===== توحيد الخطوط والأحجام — ATHEER LABS (ملاحظات د. عثمان: توحيد خطوط، تباين AA،
+   هوية معتمدة كحلي #16324F / ذهبي #C2A15C / تركوازي مطفي #2F6F6A-#1F4F4B، ألوان أثير «تم»).
+   خط عربي واحد واضح بتكديس نظام موحد، وكود بخط أحادي واضح، دون تغيير الهوية أو حذف وظائف.
+   السلم الموحد (الأساس 16px، ويعمل مع زرّي A+/A- لأنه بوحدة rem):
+   عنوان رئيسي 28–40، عنوان ثانوي 22–30، عنوان فرعي 19–23، عنوان صغير 18،
+   نص 17 بسطر 1.9، سؤال 19، خيارات 18، أزرار ومدخلات 17، صغير/ملاحظة 15 (حد أدنى)،
+   كود وجداول 16 بخط أحادي للكود. تباين محسوب WCAG AA فأعلى نهارًا وليلًا:
+   حبر #1B2A3A على دافئ #F7F3E8 ‏13.16:1، كريمي #F5EFE0 على كحلي داكن #0F2438 ‏13.77:1،
+   أبيض على كحلي 13.10:1، أبيض على تركوازي 5.83:1 وعلى تركوازي داكن 9.22:1،
+   ذهبي فاتح #E8D9A8 على كحلي 9.31:1، كحلي داكن على ذهبي 6.43:1،
+   تركوازي داكن على فاتح 9.06:1، تركوازي فاتح #A8D8D2 على كحلي داكن 10.09:1. */
+:root{--atheer-font:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+--atheer-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+html body{font-family:var(--atheer-font)!important;font-size:1.0625rem!important;line-height:1.9!important}
+html body p,html body li,html body label,html body td,html body th,html body summary,
+html body blockquote,html body figcaption,html body dt,html body dd{
+ font-family:var(--atheer-font)!important;font-size:1.0625rem!important;line-height:1.9!important}
+html body h1{font-family:var(--atheer-font)!important;font-size:clamp(1.75rem,5vw,2.5rem)!important;line-height:1.35!important;font-weight:900!important}
+html body h2{font-family:var(--atheer-font)!important;font-size:clamp(1.375rem,3.5vw,1.875rem)!important;line-height:1.45!important;font-weight:850!important}
+html body h3{font-family:var(--atheer-font)!important;font-size:clamp(1.1875rem,2.5vw,1.4375rem)!important;line-height:1.55!important;font-weight:800!important}
+html body h4,html body h5,html body h6{font-family:var(--atheer-font)!important;font-size:1.125rem!important;line-height:1.6!important;font-weight:800!important}
+html body button,html body .btn,html body [role=button],html body input,html body select,
+html body textarea,html body summary,html body nav a,html body .chip,html body .tab{
+ font-family:var(--atheer-font)!important;font-size:1.0625rem!important;line-height:1.6!important}
+html body button,html body .btn,html body [role=button]{font-weight:750!important}
+html body input,html body select,html body textarea{font-weight:600!important}
+html body a{font-family:var(--atheer-font)!important}
+html body small,html body .small,html body .note,html body .muted,html body .hint,
+html body .caption,html body .badge,html body .pill,html body .tag,html body .meta,
+html body .qmeta,html body .level-note,html body .lab-desc,html body footer,
+html body .atheer-btn-hint,html body .pane-subtitle,html body .col-type{
+ font-family:var(--atheer-font)!important;font-size:.9375rem!important;line-height:1.8!important;opacity:1!important}
+html body main small,html body main .small,html body main .note,html body main .muted,
+html body main .hint,html body main .caption{color:inherit!important}
+html body .qtext,html body .q-text,html body .question,html body [class*=question]{
+ font-family:var(--atheer-font)!important;font-size:1.1875rem!important;line-height:1.95!important;font-weight:800!important}
+html body .opt,html body .choice,html body .fr-opt,html body .live-opt,html body [class*=option]{
+ font-family:var(--atheer-font)!important;font-size:1.125rem!important;line-height:1.85!important;font-weight:700!important}
+html body code,html body pre,html body kbd,html body samp,html body #code,html body #output,
+html body #stdin,html body .CodeMirror,html body .cm-editor,html body .cm-content,
+html body .editor-fallback,html body textarea.code,html body .hist-sql{
+ font-family:var(--atheer-mono)!important;font-size:1rem!important;line-height:1.7!important}
+html body table{font-family:var(--atheer-font)!important;font-size:1rem!important;line-height:1.7!important}
+html body th,html body td{font-size:1rem!important}
+html body header,html body header *,html body .hero,html body .hero *,
+html body .signature,html body .signature *,html body .brand,html body .brand-name{
+ font-family:var(--atheer-font)!important}
+html body .brand-name,html body .alt-name{font-size:1.1875rem!important;font-weight:850!important}
+html body .alt-sub{font-size:.9375rem!important}
+html body #atheerLabHelp h2{font-size:1.375rem!important}
+html body #atheerLabHelp h3{font-size:1.1875rem!important}
+@media(max-width:640px){
+ html body,html body p,html body li,html body label{font-size:1.0625rem!important}
+ html body h1{font-size:1.75rem!important}
+ html body h2{font-size:1.375rem!important}
+ html body h3{font-size:1.1875rem!important}
+ html body .qtext,html body .q-text,html body .question{font-size:1.125rem!important}
+ html body .opt,html body .choice,html body .fr-opt,html body .live-opt{font-size:1.0625rem!important}
+ html body code,html body pre,html body #code,html body .cm-editor{font-size:1rem!important}
+}
+@media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
+</style>
 </body></html>
