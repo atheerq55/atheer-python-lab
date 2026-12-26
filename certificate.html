@@ -525,7 +525,7 @@ function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
 function build(){
  if(!document.body||document.getElementById('atheerFoundation'))return;
- var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);
+ var att=attempts(),LABID=(document.documentElement.getAttribute('data-lab-id')||'').toLowerCase(),isCode=(LABID==='python'||LABID==='sql'),isMath=(LABID==='qudrat'||LABID==='tachseeli');if(!isCode&&!isMath)return;
  var stages=isCode?[
   {n:'١) الأساسيات',d:'المتغيرات والطباعة والإدخال والشروط.',done:att>=5,btn:'ابدأ الأساسيات'},
   {n:'٢) البناء',d:'الحلقات والدوال والقوائم/الاستعلامات والربط.',done:att>=15,btn:'أكمل البناء'},

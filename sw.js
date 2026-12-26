@@ -4,7 +4,7 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v45';
+var CACHE = 'atheer-labs-v46';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js', './levels.html', './feedback.html']);
 var ENGINE_CACHE = 'atheer-engine-v1';
@@ -89,7 +89,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(names.map(function (name) {
-        return (name === CACHE || name === ENGINE_CACHE) ? null : caches.delete(name);
+        return (name === CACHE || name === ENGINE_CACHE || (name.indexOf('atheer-labs-')!==0 && name.indexOf('atheer-engine-')!==0)) ? null : caches.delete(name);
       }));
     }).then(function () { return self.clients.claim(); })
   );

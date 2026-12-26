@@ -6,6 +6,7 @@ Run from the repository root:  python3 scripts/check.py
 Exits non-zero and prints every problem found.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -76,6 +77,15 @@ def exists(rel: str) -> bool:
 
 def main() -> int:
     problems = []
+
+    # CSP gate: stale inline-script hashes silently block the Python engine
+    # in the browser (review 2026-12-26). Fail CI/pre-publish instead.
+    csp = subprocess.run([sys.executable, str(ROOT / "scripts" / "csp_hashes.py")],
+                         capture_output=True, text=True)
+    print(csp.stdout.strip())
+    if csp.returncode != 0:
+        problems.append("stale CSP inline-script hashes in index.html "
+                        "(run: python3 scripts/csp_hashes.py --write)")
 
     for name in REQUIRED_FILES:
         if not (ROOT / name).is_file():

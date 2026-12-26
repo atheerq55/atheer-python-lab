@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-lab-id="qudrat" lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>معمل القدرات الكمي — ATHEER LABS</title><meta property="og:type" content="website"><meta property="og:title" content="ATHEER LABS"><meta property="og:description" content="منصة أثير محمد عبدالله قاسم التعليمية التفاعلية: Python وSQL والقدرات والتحصيلي"><meta property="og:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#046c4e"><link rel="icon" type="image/png" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png"><link rel="apple-touch-icon" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#E6F7EF;color:#06231B;line-height:1.8}
@@ -661,7 +661,7 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>window.__atheerSyncOnly=true;<\/script><script src="atheer-sync.js" data-lab="qudrat"><\/script></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}@page{margin:15mm}svg{max-width:100%;height:auto}div{page-break-inside:avoid}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
@@ -3022,7 +3022,7 @@ function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 function attempts(){var n=0;[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function build(){
  if(!document.body||document.getElementById('atheerFoundation'))return;
- var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);
+ var att=attempts(),LABID=(document.documentElement.getAttribute('data-lab-id')||'').toLowerCase(),isCode=(LABID==='python'||LABID==='sql'),isMath=(LABID==='qudrat'||LABID==='tachseeli');if(!isCode&&!isMath)return;
  var stages=isCode?[
   {n:'١) الأساسيات',d:'المتغيرات والطباعة والإدخال والشروط.',done:att>=5,btn:'ابدأ الأساسيات'},
   {n:'٢) البناء',d:'الحلقات والدوال والقوائم/الاستعلامات والربط.',done:att>=15,btn:'أكمل البناء'},
