@@ -428,7 +428,6 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 <section class="card entries">
 <a class="entry gold-e" href="#home" onclick="document.getElementById('startLevel').click();return false"><b>⭐ تحديد المستوى</b><span>ابدأ هنا واعرف مستواك وخطتك</span></a>
 <a class="entry" href="#home" onclick="document.getElementById('startTrain').click();return false"><b>🎯 تدريب عام</b><span>دون تسجيل، من مليون+ سؤال</span></a>
-<a class="entry" href="#classroom"><b>🚪 الانضمام للفصل</b><span>فصلي داخل المعمل: حصص مباشرة وتنبيهات وتمارين من أثير برمز الفصل</span></a>
 <a class="entry" href="#home" onclick="document.getElementById('startExam').click();return false"><b>📝 محاكاة قياس</b><span>3 أقسام مؤقتة كالاختبار الحقيقي</span></a>
 <a class="entry" href="#home" onclick="document.getElementById('startHard').click();return false"><b>🔥 التدريب الأصعب</b><span>أسئلة صعبة فقط وتشخيص فوري</span></a>
 </section>
@@ -480,7 +479,6 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 <div class="skill-grid" id="skillGrid"></div>
 <div class="chips" style="margin-top:16px">
 <button id="daily" type="button">تحدي اليوم (10 أسئلة)</button>
-<button id="speed" type="button">سباق سرعة مؤقت (10 في 5 دقائق)</button>
 <button id="weekly" type="button">واجب أسبوعي مختلط (30 سؤالًا)</button>
 <button id="reviewWrong" type="button">مراجعة أخطائي</button>
 </div>
@@ -510,7 +508,7 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 <div class="feedback" id="hintBox"></div><div class="simple-box hidden" id="simpleBox" aria-live="polite"></div>
 <div class="feedback" id="feedback"></div>
 <div id="simNav" class="hidden" style="margin-top:14px"><div class="row" style="justify-content:flex-start"><button id="simPrev" type="button">⬅ السابق</button><button id="simFlag" type="button">🚩 علّم للمراجعة</button><button id="simNextQ" type="button">التالي ➡</button><button id="simSubmit" class="gold" type="button">تسليم القسم</button></div><div id="simPalette" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div><p class="note">محاكاة بأسلوب قياس، أسئلة أصلية. تنقّل وراجع داخل القسم، والتسليم نهائي بلا رجوع.</p></div>
-<div class="row" style="margin-top:14px"><button id="quit" type="button">إنهاء والعودة</button><button id="hintBtn" type="button">تلميح</button><button id="simpleBtn" type="button">💡 اشرح لي</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
+<div class="row" style="margin-top:14px"><button id="hintBtn" type="button">تلميح</button><button id="simpleBtn" type="button">💡 اشرح لي</button><button class="primary hidden" id="next" type="button">السؤال التالي</button></div>
 </section>
 
 <section class="card hidden" id="lessonView"></section>
@@ -532,7 +530,6 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 <p>148 صفحة</p>
 <div class="row" style="justify-content:flex-start">
 <button class="gold" id="bookTrainQ" type="button">🎯 تدريب كمي من كتاب أثير</button>
-<button class="primary" id="bookTrainV" type="button">📝 تدريب لفظي من كتاب أثير</button>
 </div>
 </div></div>
 <h3 style="margin-top:22px">📚 دروس الكتاب الكمية — من كتاب أثير</h3>
@@ -902,7 +899,6 @@ var banner=document.createElement("section");banner.className="live-banner";bann
 banner.innerHTML='<h2>🎯 تدريب سريع بمؤقّت</h2>'
  +'<p>10 أسئلة في 3 دقائق: سلسلة إجابات صحيحة، نقاط سرعة، مستويات حماس واحتفال عند الإنجاز. دون تسجيل، ونتيجتك محفوظة على جهازك.</p>'
  +'<div class="row"><button type="button" class="live-btn" id="liveStart">🚀 ابدأ التدريب السريع</button>'
- +'<button type="button" class="live-btn ghost" id="liveDaily">❓ سؤال اليوم</button>'
  +'<button type="button" class="live-btn ghost" id="liveFive">⏱️ تحدي 5 دقائق</button></div>'
  +'<div class="live-best" id="liveBest"></div>';
 function paintBannerBest(){
@@ -915,11 +911,6 @@ function mountBanner(){
  else{var home=document.getElementById("home");if(home&&home.parentNode)home.parentNode.insertBefore(banner,home);else document.body.insertBefore(banner,document.body.firstChild)}
  banner.querySelector("#liveStart").onclick=function(){startLive(10,3,"🎯 تدريب سريع بمؤقّت")};
  banner.querySelector("#liveFive").onclick=function(){startLive(10,5,"⏱️ تحدي 5 دقائق")};
- banner.querySelector("#liveDaily").onclick=function(){
-  var existing=document.getElementById("dailyQBtn");
-  if(LAB==="qudrat"&&existing){existing.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){existing.click()},450)}
-  else startLive(1,1,"❓ سؤال اليوم");
- };
  paintBannerBest();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountBanner);else mountBanner();
@@ -1719,10 +1710,9 @@ v.innerHTML='<div class="focus-bar"><b>📚 درس: '+escHtml(skill)+'</b><butto
 +'<div class="lesson-full"><p class="note">موضوع المهارة: '+escHtml(skillTopic(skill))+' — درس تأسيس من معمل القدرات الكمي مع أثير محمد عبدالله قاسم</p>'
 +simpleLessonHtml(skill,L[0],L[1],L[2])
 +'<div class="row" style="justify-content:flex-start"><button class="gold" id="lessonTrainNow" type="button" style="font-size:1.1rem;padding:14px 26px">🎯 تدرب الآن على '+escHtml(skill)+' (10 أسئلة)</button>'
-+'<button id="lessonBack" type="button">رجوع للدروس</button></div></div>';
++'</div></div>';
 show('lessonView');
 $('lessonClose').onclick=()=>show('home');
-$('lessonBack').onclick=()=>show('home');
 $('lessonTrainNow').onclick=()=>startQueue(sampleQuestions({skill,n:10}),'train','تدريب مهارة: '+skill);}
 
 // دروس وأسئلة كتاب أثير المنشور (كمي ولفظي) منسوبة لها
@@ -1735,13 +1725,12 @@ const v=$('lessonView');
 v.innerHTML='<div class="focus-bar"><b>📖 درس من كتاب أثير: '+escHtml(L.title)+'</b><button class="focus-close" id="lessonClose" type="button">✕ إغلاق الدرس والرجوع</button></div>'
 +'<div class="lesson-full"><p class="note">من كتاب «أساسيات الرياضيات ومهارات اختبار القدرات (لفظي – كمي)» تأليف أثير محمد عبدالله قاسم — شرحها وطريقتها</p>'
 +simpleLessonHtml(L.title,L.idea,L.example,L.trick)
-+'<div class="row" style="justify-content:flex-start"><button id="lessonBack" type="button">رجوع للدروس</button></div></div>';
-show('lessonView');$('lessonClose').onclick=()=>show('home');$('lessonBack').onclick=()=>show('home');});}
++'</div>';
+show('lessonView');$('lessonClose').onclick=()=>show('home');});}
 renderBookLessons('bookLessonGridQ',BOOK_LESSONS_Q,'q');
 renderBookLessons('bookLessonGridV',BOOK_LESSONS_V,'v');
 function bookQueue(list,n){return shuffle(list.map(q=>Object.assign({},q))).slice(0,n)}
 const _bq=$('bookTrainQ');if(_bq)_bq.onclick=()=>startQueue(bookQueue(BOOK_QUESTIONS,10),'train','تدريب كمي من كتاب أثير');
-const _bv=$('bookTrainV');if(_bv)_bv.onclick=()=>startQueue(bookQueue(BOOK_VERBAL,10),'train','تدريب لفظي من كتاب أثير');
 const _vt=$('verbalTrain');if(_vt)_vt.onclick=()=>startQueue(bookQueue(BOOK_VERBAL,10),'train','تدريب لفظي من كتاب أثير');
 
 /* ===== لفظي مولّد أصلي (من إنشاء المعمل، لا نسخ من أي كتاب) ===== */
@@ -2055,7 +2044,6 @@ $('startHard').onclick=()=>startQueue(sampleQuestions({skill:hardSel.value==='ا
 'hard','التدريب الأصعب'+(hardSel.value==='الكل'?' — كل المهارات':' — '+hardSel.value),10);
 $('daily').onclick=()=>{const d=new Date();const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 startQueue(sampleQuestions({n:10,seed}),'train','تحدي اليوم')};
-$('speed').onclick=()=>startQueue(sampleQuestions({n:10}),'exam','سباق سرعة',5);
 $('weekly').onclick=()=>startQueue(sampleQuestions({n:30}),'train','واجب أسبوعي مختلط');
 $('reviewWrong').onclick=()=>{const qs=progress.wrong.map(questionById).filter(Boolean);
 if(!qs.length){alert('لا توجد أخطاء مسجلة بعد. أحسنت!');return}
@@ -2121,7 +2109,6 @@ f.innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة ★':'ليست الإج
 +solutionHtml(q);
 $('next').textContent=idx+1>=queue.length?'إنهاء':'السؤال التالي';$('next').classList.remove('hidden')}
 $('next').onclick=()=>{idx++;if(idx>=queue.length){try{if(window.atheerSyncProgress)window.atheerSyncProgress('qudrat',queueLabel||'تدريب القدرات',queue.length?Math.round(trainCorrect/queue.length*100):null)}catch(e){}show('home')}else renderQ()};
-$('quit').onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
 const quizCloseBtn=$('quizClose');if(quizCloseBtn)quizCloseBtn.onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
 $('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وخريطة مهاراتك نهائيًا من هذا الجهاز. هل تريد المتابعة؟')){
 progress={mastered:[],masteryCounts:{},best:null,attempts:{},wrong:[],level:null,examDate:'',times:[]};save()}};
@@ -2184,7 +2171,6 @@ h+='<p><b>'+(i+1)+'. '+q.q+'</b> <span class="note">('+q.skill+(qTimes[i]!=null?
 +'<br>'+wrongWhy(q,examAnswers[i]==null?q.answer:examAnswers[i]))
 +solutionHtml(q)+'</p>'});
 h+='<div class="focus-bar"><b>🏁 نتيجتك ومراجعة الحلول</b><button class="focus-close" onclick="show(\'home\')">✕ إغلاق والرجوع</button></div>'+h;
-h+='<button class="primary" onclick="show(\'home\')">عودة للبداية</button>';
 $('result').innerHTML=h;show('result');window.scrollTo({top:0,behavior:'smooth'});
 [...$('result').querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));wireNextStep($('result'))}
 renderStats();renderSkillMap();renderDiagnosis();renderLevelPlan();renderDailyPlan();renderNextStep();
@@ -2683,14 +2669,8 @@ function build(){
    var key='atheer-daily-check:'+today(),done=read(key,{});
    var tasks=['سؤال اليوم أو تدريب سريع (10 أسئلة)','تدريب على '+(weak?'أضعف مهارة: '+weak:'مهارة من اختيارك')+' — 10 أسئلة','مراجعة آخر 5 أخطاء من «أخطائي»','درس تأسيس واحد أو شرح «💡 اشرح لي» لسؤال صعب','محاكاة قصيرة أو تحديد مستوى عند الحاجة'];
    body.innerHTML='<p><b>خطة اليوم '+today()+'</b> — علّم على ما أنجزته، ويُحفظ تلقائيًا:</p>'
-    +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('')
-    +'<div>'+(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan')?'<button type="button" class="act" id="atheerGoPlan">📅 افتح خطة المعمل</button>':'')
-    +(document.getElementById('atheerFriends')?'<button type="button" class="act" id="atheerGoFriends">👥 تحدي الأصدقاء</button>':'')
-    +(document.getElementById('sugCertDownload')||document.getElementById('atheerSuggest')?'<button type="button" class="act" id="atheerGoCert">🏆 شهادة مستواي</button>':'')+'</div>';
+    +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('');
    body.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){var d=read(key,{});d[c.getAttribute('data-task')]=c.checked;write(key,d)}});
-   var gp=$('atheerGoPlan');if(gp)gp.onclick=function(){go(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan'))};
-   var gf=$('atheerGoFriends');if(gf)gf.onclick=function(){go(document.getElementById('atheerFriends'))};
-   var gc=$('atheerGoCert');if(gc)gc.onclick=function(){go(document.getElementById('atheerSuggest'))};
   }
   else if(tab==='print'){
    body.innerHTML='<p>اطبع الصفحة الحالية نظيفة، أو ملخصك (مفضلة + أخطاء + خطة اليوم):</p>'
@@ -2889,8 +2869,7 @@ function build(){
   +'<p><b>متابعة تقدمي:</b> '+(p.total?('أنجزت '+p.total+' محاولة/تمرينًا على هذا الجهاز'+(p.acc!=null?' بدقة '+p.acc+'%':'')+'، وأخطاء محفوظة للمراجعة: '+p.mistakes+'، ومفضلة: '+p.favs+'.'):'ابدأ التدريب وستظهر متابعة تقدمك هنا تلقائيًا.')+'</p>'
   +'<div><button type="button" id="atheerSaveLaws">💾 احفظ قوانين هذا المعمل</button>'
   +'<button type="button" id="atheerPrintLaws">🖨️ اطبع قوانيني</button>'
-  +'<button type="button" id="atheerGoProgress">🗺️ خريطة تقدمي</button>'
-  +'<button type="button" id="atheerShareCert">🏆 شارك شهادة مستواي</button></div>'
+  +'</div>'
   +'<div id="atheerLawsList">'+(saved.length?'<p><b>قوانينك المحفوظة ('+saved.length+'):</b></p><ul>'+saved.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>اضغط «احفظ قوانين هذا المعمل» لحفظ قوانينه هنا على جهازك.</p>')+'</div>';
  var path=document.getElementById('atheerPath');
  if(path&&path.parentNode)path.parentNode.insertBefore(sec,path.nextSibling);
@@ -2908,16 +2887,6 @@ function build(){
    +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
    +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script></body></html>');
   w.document.close();
- };
- document.getElementById('atheerGoProgress').onclick=function(){
-  var el=document.getElementById('frMap')||document.getElementById('atheerFriends');
-  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
-  else{var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="plan"]');if(tab)tab.click()}
- };
- document.getElementById('atheerShareCert').onclick=function(){
-  var share=document.getElementById('sugCertShare'),host=document.getElementById('atheerSuggest');
-  if(host)host.scrollIntoView({behavior:'smooth',block:'center'});
-  if(share)setTimeout(function(){share.click()},700);
  };
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
@@ -2959,7 +2928,7 @@ function toast(){
  clearTimeout(timer);timer=setTimeout(function(){el.style.display='none'},2600);
 }
 document.addEventListener('click',function(e){
- var b=e.target.closest&&e.target.closest('#atheerPath [data-step],#atheerSmartGo,#atheerSaveLaws,#atheerShareCert');
+ var b=e.target.closest&&e.target.closest('#atheerPath [data-step],#atheerSmartGo,#atheerSaveLaws');
  if(b)setTimeout(toast,350);
 },true);
 document.addEventListener('change',function(e){
@@ -3063,8 +3032,6 @@ setTimeout(build,1300);
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWdUsWNTLD7cZsQrUNhcI9ItoeFKHpCIb0ivrY433_2s7qdA/viewform" target="_blank" rel="noopener" style="background:#046C4E;color:#fff;border:2px solid #10B981;border-radius:999px;padding:12px 22px;font:700 17px system-ui;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">🛠️ الإبلاغ عن مشكلة أو تقديم اقتراح</a>
 </div>
 <div id="atheer-details-bar" dir="rtl" style="position:sticky;top:8px;z-index:999;margin:12px auto;max-width:980px;justify-content:center;display:flex;gap:6px;flex-wrap:wrap">
-<a href="https://atheer-labs.com/" style="background:#046C4E;color:#fff;border:2px solid #10B981;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px">🏠 الرئيسية</a>
-<button onclick="alert('اختر درسًا أو تمرينًا، حلّ، اقرأ الشرح المكتوب، راجع أخطاءك، ثم أعد التدريب أو ادخل المحاكاة. تقدمك محفوظ على هذا الجهاز ويمكنك الاستكمال من حيث وقفت.')" style="background:#046C4E;color:#fff;border:2px solid #10B981;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px">❓ كيف أستخدم المعمل؟</button>
 <span dir="ltr" style="display:inline-flex;gap:6px"><button onclick="atheerFont(-0.1)" aria-label="تصغير الخط" style="background:#046C4E;color:#fff;border:2px solid #10B981;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button><button onclick="atheerFont(0.1)" aria-label="تكبير الخط" style="background:#046C4E;color:#fff;border:2px solid #10B981;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button></span>
 <span id="atheer-progress-chip" style="background:#F6FBF8;color:#046C4E;border:2px solid #10B981;border-radius:999px;padding:8px 12px;font-size:14px">📈 تقدمي على هذا الجهاز</span></div>
 <script>(function(){var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';window.atheerFont=function(d){fs=Math.min(1.4,Math.max(0.85,fs+d));localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'};var done=0;try{for(var i=0;i<localStorage.length;i++){if(/progress|attempt|score|completed|done/i.test(localStorage.key(i)))done++}}catch(e){}var c=document.getElementById('atheer-progress-chip');if(c)c.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين')})();</script><section dir="rtl" style="max-width:900px;margin:24px auto;padding:18px;background:#F6FBF8;border:2px solid #10B981;border-radius:16px;color:#046C4E;line-height:1.9"><h2>المصداقية العلمية</h2><p>محتوى الكتاب من تأليف أثير محمد عبدالله قاسم ومميز بعبارة «من كتاب أثير». بقية الأسئلة أصلية مولّدة برمجيًا بقوالب من إعداد المنصة، وليست من اختبارات رسمية أو تجميعات. محاكاة قياس تدريبية غير رسمية، ودرجتها تقديرية وليست درجة قياس الرسمية. © 2026 أثير محمد عبدالله قاسم — ATHEER LABS، جميع الحقوق محفوظة.</p></section>
@@ -3340,17 +3307,17 @@ var CONTENT=`
 <h3>🧭 أقسام المعمل وأزراره الرئيسية</h3>
 <ul>
 <li><b>إحصاءاتك أعلى المعمل:</b> «نجوم الإنجاز»، و«أسئلة أتقنتها» (تُحتسب إجابتان صحيحتان للسؤال نفسه إتقانًا) من سعة البنك، و«أفضل نتيجة محاكاة»، و«مستواك». زر «إعادة التقدم» يحذف تقدم هذا المعمل من هذا الجهاز بعد تأكيد.</li>
-<li><b>بطاقات البداية:</b> «⭐ تحديد المستوى»، «🎯 تدريب عام»، «🚪 الانضمام للفصل»، «📝 محاكاة قياس»، «🔥 التدريب الأصعب».</li>
-<li><b>🎯 تدريب سريع بمؤقّت</b> (بانر أعلى المعمل): «🚀 ابدأ التدريب السريع» 10 أسئلة في 3 دقائق بنقاط سرعة وسلسلة إجابات، وزرا «❓ سؤال اليوم» و«⏱️ تحدي 5 دقائق».</li>
+<li><b>بطاقات البداية:</b> «⭐ تحديد المستوى»، «🎯 تدريب عام»، «📝 محاكاة قياس»، «🔥 التدريب الأصعب» — تبدأ التمرين مباشرة، بينما شريط الأقسام أعلى المعمل ينقلك للقسم نفسه.</li>
+<li><b>🎯 تدريب سريع بمؤقّت</b> (بانر أعلى المعمل): «🚀 ابدأ التدريب السريع» 10 أسئلة في 3 دقائق بنقاط سرعة وسلسلة إجابات، وزر «⏱️ تحدي 5 دقائق» بنفس محرك النقاط والسلسلة.</li>
 <li><b>🌟 حماس اليوم:</b> «❓ سؤال اليوم» سؤال واحد بمؤقّت دقيقة، مرة واحدة في اليوم ويُعطَّل الزر بعد إنجازه؛ «🔥 سلسلة الحماس» أيامك المتتالية؛ «⏱️ تحدي 5 دقائق» 10 أسئلة مختلطة في 5 دقائق؛ «🗺️ خريطة كنز المهارات» شارات لكل مهارة من 🌱 إلى 💎 بحسب دقتك ومحاولاتك.</li>
 <li><b>📅 خطتي اليومية الذكية:</b> أدخل «موعد اختبارك» فتُبنى خطة بهدف يومي وأضعف مهاراتك، و«ابدأ خطة اليوم» يبدأ أسئلة الهدف. وفي قسم الأشكال خطة ثانية: موعد الاختبار ودقائق المذاكرة يوميًا وأضعف مهارة ثم «اصنع خطتي» لجدول يومي حتى 14 يومًا.</li>
 <li><b>⭐ تحديد المستوى:</b> «اختبار تحديد المستوى» و«إعادة تحديد المستوى» (15 سؤالًا، 15 دقيقة)، و«سؤال يناسب مستواي» 10 أسئلة على أضعف مهاراتك بمستوى يناسب دقتك فيها.</li>
 <li><b>📚 دروس التأسيس — 46 درسًا:</b> درس لكل مهارة من مهارات الكمي الـ46، مرتبة بموضوعاتها الستة: حساب ونسب، جبر ومعادلات، هندسة، إحصاء واحتمال، مقارنة كميات، متتابعات وأنماط.</li>
-<li><b>🎯 التدريب حسب المهارة والموضوع:</b> اختر موضوعًا ثم «ابدأ التدريب» (20 سؤالًا)، أو اضغط أي مهارة من الـ46 فيبدأ تمرينها بملء الشاشة (10 أسئلة). وأزرار: «تحدي اليوم (10 أسئلة)»، «سباق سرعة مؤقت (10 في 5 دقائق)»، «واجب أسبوعي مختلط (30 سؤالًا)»، «مراجعة أخطائي» (حتى 20 سؤالًا من أخطائك المسجلة).</li>
+<li><b>🎯 التدريب حسب المهارة والموضوع:</b> اختر موضوعًا ثم «ابدأ التدريب» (20 سؤالًا)، أو اضغط أي مهارة من الـ46 فيبدأ تمرينها بملء الشاشة (10 أسئلة). وأزرار: «تحدي اليوم (10 أسئلة)»، «واجب أسبوعي مختلط (30 سؤالًا)»، «مراجعة أخطائي» (حتى 20 سؤالًا من أخطائك المسجلة).</li>
 <li><b>🔥 التدريب الأصعب:</b> اختر مهارة أو «كل المهارات» ثم «ابدأ التدريب الأصعب»: 15 سؤالًا من المستوى الصعب فقط في 10 دقائق، ثم تشخيص بأضعف مهاراتك وروابط دروسها.</li>
 <li><b>📝 محاكاة قياس:</b> «ابدأ اختبار المحاكاة»: 3 أقسام مؤقتة، كل قسم 10 أسئلة اختيار من متعدد بأربعة خيارات في 10 دقائق، بتوزيع موضوعات وصعوبة متدرجة داخل القسم. تنقّل بـ«⬅ السابق / التالي ➡» و«🚩 علّم للمراجعة» ولوحة أرقام الأسئلة داخل القسم، و«تسليم القسم» نهائي بلا رجوع. في النهاية: نتيجتك ودرجة تقديرية تقريبية (ليست درجة قياس الرسمية) وتحليل حسب الموضوع ومراجعة كاملة بالشرح. الأسئلة أصلية مولّدة بأسلوب قياس، ليست أسئلة قياس ولا تجميعات.</li>
 <li><b>🗺️ خريطة المهارات:</b> المهارات الـ46 بموضوعاتها الستة مع دقتك في كل مهارة وزر درس تأسيس وزر تدريب لكل منها، وتشخيص لأضعفها.</li>
-<li><b>📖 كتاب أثير المنشور</b> «أساسيات الرياضيات ومهارات اختبار القدرات (لفظي – كمي)»: 67 سؤالًا من الكتاب (37 كميًا و30 لفظيًا) و25 درسًا (18 كميًا و7 لفظية)، بأزرار «🎯 تدريب كمي من كتاب أثير» و«📝 تدريب لفظي من كتاب أثير» وقسم «📚 دروس الكتاب الكمية».</li>
+<li><b>📖 كتاب أثير المنشور</b> «أساسيات الرياضيات ومهارات اختبار القدرات (لفظي – كمي)»: 67 سؤالًا من الكتاب (37 كميًا و30 لفظيًا) و25 درسًا (18 كميًا و7 لفظية)، بزر «🎯 تدريب كمي من كتاب أثير» وقسم «📚 دروس الكتاب الكمية»، والتدريب اللفظي من الكتاب في القسم اللفظي التالي.</li>
 <li><b>📝 القسم اللفظي — من كتاب أثير:</b> دروس إكمال الجمل والتناظر اللفظي واستيعاب المقروء والخطأ السياقي وغيرها، وأربعة تدريبات من 10 أسئلة: «🎯 ابدأ تدريبًا لفظيًا من كتاب أثير»، «✨ تدريب لفظي مولّد»، «📖 استيعاب مقروء: نصوص وأسئلة»، «🔀 لفظي مختلط: كتاب + مولّد».</li>
 
 <li><b>💬 اسأل واشرح لي:</b> اكتب سؤالك أو اضغط «🎙️ تكلّم» إن دعم متصفحك الميكروفون، ثم «🧩 اشرح لي». الشرح من دروس وقوانين مدمجة في المعمل، ويحل أنماطًا حسابية شائعة بأرقامك أنت؛ ليس ذكاءً اصطناعيًا عامًا، فقد لا يطابق سؤالًا خارج أنماطه — راجع الناتج دائمًا.</li>
@@ -3373,7 +3340,7 @@ var CONTENT=`
 <li>زر «تلميح» في التدريب: ضغطة أولى تلميح، وثانية تلميح أقوى بفكرة المهارة وحيلتها — دون كشف الإجابة.</li>
 <li>زر «💡 اشرح لي»: <b>قبل الإجابة</b> يعطيك تلميحًا مبسطًا (وش المطلوب؟ الفكرة ببساطة، ابدأ من هنا، طريقة أسهل، خطأ شائع) دون الحل؛ و<b>بعد الإجابة</b> يضيف الحل مبسطًا خطوة بخطوة.</li>
 <li>في تحديد المستوى والتدريب الأصعب والتحديات المؤقتة لا تصحيح فوريًا: تجيب وتنتقل، والنتيجة والتحليل ومراجعة الحلول في النهاية. وفي المحاكاة يمكنك تغيير إجابتك والتنقل داخل القسم قبل تسليمه.</li>
-<li>«✕ إنهاء والرجوع» أو «إنهاء والعودة» يخرجك من التمرين في أي وقت.</li>
+<li>«✕ إنهاء والرجوع» أعلى التمرين يخرجك منه في أي وقت.</li>
 </ul>
 
 <h3>💾 حفظ التقدم وتصديره — وحدوده</h3>
