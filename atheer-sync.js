@@ -366,7 +366,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* /ATHEER acceptance guard */
 
 /* ATHEER visual system */
-(function(){var sql=/sql/i.test(location.pathname);var p=sql?{a:'#6D1220',b:'#7A1626',c:'#C04A63',s:'#FBE9EC',bg:'#FFFAFA',t:'#3D0A12',bd:'#F0C4CE',d:'#2A0810',d2:'#3D0F18'}:{a:'#1D4ED8',b:'#1D4ED8',c:'#60A5FA',s:'#EFF6FF',bg:'#F8FBFF',t:'#172554',bd:'#BFDBFE',d:'#0B1B3A',d2:'#12275C'};
+(function(){var sql=/sql/i.test(location.pathname);var p=sql?{a:'#6D1220',b:'#7A1626',c:'#C04A63',s:'#FBE9EC',bg:'#FFFAFA',t:'#3D0A12',bd:'#F0C4CE',d:'#2A0810',d2:'#3D0F18'}:{a:'#16324F',b:'#16324F',c:'#7FA8C9',s:'#EDF2F7',bg:'#F8FBFF',t:'#12263A',bd:'#C3D2E0',d:'#0B1B3A',d2:'#12275C'};
 var st=document.createElement('style');st.id='atheer-visual-system';
 st.textContent=':root{--lab-primary:'+p.a+';--lab-btn:'+p.b+';--lab-accent:'+p.c+';--lab-soft:'+p.s+';--lab-bg:'+p.bg+';--lab-text:'+p.t+';--lab-border:'+p.bd+';--lab-dark:'+p.d+';--lab-dark2:'+p.d2+';--lab-success:#1E7D46;--lab-error:#B3261E;--lab-warning:#92400E}'
 +'body{background:var(--lab-bg)!important;color:var(--lab-text)}h1,h2,h3,h4{color:var(--lab-primary)!important}a{color:var(--lab-primary)}'
