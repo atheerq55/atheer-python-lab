@@ -1921,7 +1921,7 @@ if(location.hash==='#classroom'){document.getElementById('classroom').scrollInto
 
 </script>
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
-<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:12px 14px;font-family:inherit;line-height:1.8;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#1e3a5f;color:#fff;border:2px solid #b8862b;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
 <p style="margin:0 0 8px">التدريب العام يعمل دون إنترنت بعد أول تحميل. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت.</p>
 <button id="atheerInstallBtn" hidden style="background:#f3d98b;color:#162c48;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #dde5ef;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
@@ -1933,15 +1933,17 @@ if(location.hash==='#classroom'){document.getElementById('classroom').scrollInto
   var closeBtn=document.getElementById('atheerOfflineClose');
   var dismissed=false;
   try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
-  if(bar&&!dismissed)bar.hidden=false;
+  function pad(){try{document.body.style.paddingBottom=(bar&&!bar.hidden)?(bar.offsetHeight+28)+'px':'';}catch(e){}}
+  if(bar&&!dismissed){bar.hidden=false;pad();}
+  window.addEventListener('resize',pad);
   if(closeBtn)closeBtn.addEventListener('click',function(){
-    if(bar)bar.hidden=true;
+    if(bar)bar.hidden=true;pad();
     try{localStorage.setItem('atheer-offline-note-v1','1');}catch(e){}
   });
   var deferred=null;
   window.addEventListener('beforeinstallprompt',function(ev){
     ev.preventDefault();deferred=ev;
-    if(bar)bar.hidden=false;
+    if(bar){bar.hidden=false;pad();}
     if(installBtn)installBtn.hidden=false;
   });
   if(installBtn)installBtn.addEventListener('click',function(){
