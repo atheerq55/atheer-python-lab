@@ -123,9 +123,10 @@ html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFF
 <p class="note">ينشئ المعلم فصلًا بكلمة مرور خاصة فيتولد رمز مثل <span dir="ltr">ATH-XXXXXX</span> تشاركه مع طلابه. ينضم الطالب بالرمز واسمه وكلمة مرور يختارها، ويبقى قيد موافقة المعلم قبل رؤية التمارين والرسائل.</p>
 <div class="warn"><strong>تنبيه خصوصية:</strong> لا يُطلب بريد أو جوال أو صورة. كلمات المرور تُجزأ في قاعدة البيانات ولا تُحفظ صريحة. استخدم كلمة مرور للمعمل فقط لا تستخدمها في حسابات أخرى.</div>
 <div class="grid" style="margin-top:12px">
-<div><details><summary><strong>للمعلم فقط: إنشاء فصل جديد</strong></summary><p class="warn"><strong>قيد معروف لم يُحسم بعد:</strong> إنشاء فصل سحابي متاح حاليًا من هذه الواجهة لأي زائر يصل إليها، ولا يوجد تحقق خادمي أن المنشئ هو المعلم أثير. لا تنشئ فصلًا ولا تشارك رمزًا لم يصدر عن أثير، وسيُقيَّد الإنشاء بعد اعتماد آلية تحقق من المعلم.</p>
+<div><details><summary><strong>للمعلم فقط: إنشاء فصل جديد</strong></summary><p class="warn"><strong>قيد معروف لم يُحسم بعد:</strong> إنشاء فصل سحابي متاح حاليًا من هذه الواجهة لأي زائر يصل إليها، ولا يوجد بعد تحقق خادمي مفعّل أن المنشئ هو المعلم أثير. حقل «رمز إنشاء المعلم» أدناه جاهز في الواجهة اختياريًا/مشروطًا: لا يُرسل إلا إذا مُلئ، ولا يصبح حارسًا فعليًا إلا بعد أن يفعّله أثير خادميًا في Supabase. لا تنشئ فصلًا ولا تشارك رمزًا لم يصدر عن أثير.</p>
 <label>اسم الفصل</label><input id="className" placeholder="مثال: قدرات كمي — ثالث ثانوي">
 <label>كلمة مرور المعلم (8 أحرف على الأقل)</label><input id="teacherPass" type="password" autocomplete="new-password" placeholder="كلمة مرور خاصة بالمعلم">
+<label>رمز إنشاء المعلم (اختياري الآن — يُطلب فقط إن فعّله أثير خادميًا)</label><input id="teacherCreateCode" type="password" autocomplete="off" placeholder="اتركه فارغًا إن لم يُطلب منك"><p class="note">هذا الرمز سرّي خاص بأثير وحده: لا تشاركه مع الطلاب، ولا يُحفظ في المتصفح، ويُمسح من الحقل بعد كل محاولة إنشاء.</p>
 <button type="button" class="primary" id="createClass">أنشئ الفصل سحابيًا وولّد الرمز</button></details>
 <h3>دخول المعلم لفصل موجود</h3>
 <label>رمز الفصل</label><input id="teacherCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
@@ -524,7 +525,7 @@ function createSupabaseRpc(fetchFn,baseUrl,anonKey){
 }
 function createCloudApi(rpc){
   return {
-    createClass:(name,password)=>rpc('create_class',{p_class_name:name,p_teacher_password:password}),
+    createClass:(name,password,createCode)=>{const args={p_class_name:name,p_teacher_password:password};const code=(createCode||'').trim();if(code)args.p_create_code=code;return rpc('create_class',args)},
     teacherLogin:(code,password)=>rpc('teacher_login',{p_class_code:code,p_teacher_password:password}),
     joinClass:(code,name,password)=>rpc('join_class',{p_class_code:code,p_display_name:name,p_password:password}),
     studentLogin:(code,name,password)=>rpc('student_login',{p_class_code:code,p_display_name:name,p_password:password}),
@@ -971,9 +972,18 @@ function requireOk(data){if(!data||data.ok===false)throw new Error((data&&data.e
 async function cloudCreateClass(){
  try{
   const name=$('className').value.trim(),password=$('teacherPass').value;
+  const createCodeEl=$('teacherCreateCode'),createCode=createCodeEl?createCodeEl.value.trim():'';
   if(name.length<2)throw new Error('اكتب اسم الفصل أولًا');
   if(password.length<8)throw new Error('كلمة مرور المعلم 8 أحرف على الأقل');
-  const data=requireOk(await cloudApi.createClass(name,password));
+  let data;
+  try{data=requireOk(await cloudApi.createClass(name,password,createCode))}
+  catch(e){
+    if(createCodeEl)createCodeEl.value='';
+    if(createCode&&e&&(e.status===404||/p_create_code|create_class|schema cache|Could not find the function/i.test(e.message||'')))
+      throw new Error('أدخلت رمز إنشاء، لكن الخادم لم يفعّل التحقق منه بعد (دالة create_class الحالية لا تقبل p_create_code). لم يُنشأ فصل بهذه المحاولة؛ لا تعِد المحاولة بالرمز إلا بعد تأكيد أثير تفعيله خادميًا.');
+    throw e;
+  }
+  if(createCodeEl)createCodeEl.value='';
   $('teacherPass').value='';cloudSession={role:'teacher',token:data.session_token,class:data.class};saveCloudSession();
   $('classResult').innerHTML=`<p>أُنشئ فصل «${esc(data.class.name)}» سحابيًا. شارك الرمز مع طلابك:</p><div class="code">${esc(data.class.code)}</div>`;
   await refreshTeacherDashboard();setCloudStatus('متصلة سحابيًا كمعلم لفصل '+data.class.code);
