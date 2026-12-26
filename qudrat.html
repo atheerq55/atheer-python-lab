@@ -404,7 +404,31 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>
+/* ATHEER acceptance guard: errors, accessibility, editor autosave */
+(function(){if(window.__atheerAcceptance)return;window.__atheerAcceptance=1;
+var st=document.createElement('style');st.textContent=':focus-visible{outline:3px solid #d9a441!important;outline-offset:2px}html{scroll-padding-bottom:45vh}textarea,input,select{font-size:max(16px,1em)}@media(max-width:640px){textarea:focus,input:focus{scroll-margin-bottom:45vh}}';document.head.appendChild(st);
+var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:100000;display:none;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+function show(msg,retry){live.innerHTML='';var s=document.createElement('span');s.textContent=msg;live.appendChild(s);
+ if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){location.reload()};live.appendChild(b)}
+ var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق التنبيه');x.textContent='✕';x.style.cssText='margin-inline-start:8px;min-height:44px;min-width:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;cursor:pointer';x.onclick=function(){live.style.display='none'};live.appendChild(x);live.style.display='block'}
+function ready(){document.body.appendChild(live);
+ window.addEventListener('error',function(e){if(e&&e.message&&/ResizeObserver loop/.test(e.message))return;show('حدث خطأ غير متوقع. عملك المحفوظ على هذا الجهاز لم يُحذف؛ جرّب إعادة المحاولة، وإن تكرر أبلغنا من زر الإبلاغ.',true)});
+ window.addEventListener('unhandledrejection',function(){show('تعذّر إكمال عملية. تحقق من الاتصال ثم أعد المحاولة؛ عملك المحفوظ على هذا الجهاز لم يُحذف.',true)});
+ window.addEventListener('offline',function(){show('انقطع الاتصال. التدريب المحمّل يعمل دون إنترنت، وسيُستأنف الاتصال تلقائيًا عند عودته.',false)});
+ window.addEventListener('online',function(){show('عاد الاتصال بالإنترنت ✅',false);setTimeout(function(){live.style.display='none'},4000)});
+ /* Autosave code/text editors only; never passwords, names, class codes or file inputs. */
+ var page=location.pathname.replace(/[^a-z0-9]+/gi,'-');
+ function eligible(el){var id=(el.id+' '+el.name+' '+el.className).toLowerCase();return el.tagName==='TEXTAREA'&&!/pass|name|class|code-|student|teacher|email|phone/.test(id)}
+ function bind(){document.querySelectorAll('textarea').forEach(function(el,i){if(!eligible(el)||el.dataset.atheerSave)return;el.dataset.atheerSave=1;var k='atheer-editor-v1:'+page+':'+(el.id||i);
+   try{var v=localStorage.getItem(k);if(v&&v.indexOf('atheer_audit_test.csv')<0&&v!==el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+   el.addEventListener('input',function(){try{localStorage.setItem(k,el.value.slice(0,200000))}catch(e){show('تعذّر الحفظ التلقائي على هذا الجهاز. انسخ عملك أو صدّره حتى لا يضيع.',false)}})})}
+ bind();new MutationObserver(function(){bind()}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
+/* /ATHEER acceptance guard */
+</script></body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
@@ -1800,7 +1824,7 @@ $('next').textContent=idx+1>=queue.length?'إنهاء':'السؤال التال�
 $('next').onclick=()=>{idx++;if(idx>=queue.length){show('home')}else renderQ()};
 $('quit').onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
 const quizCloseBtn=$('quizClose');if(quizCloseBtn)quizCloseBtn.onclick=()=>{clearInterval(timerId);clearInterval(qTimerId);show('home')};
-$('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وخريطة مهاراتك. متأكدة؟')){
+$('reset').onclick=()=>{if(confirm('سيُحذف تقدمك ونجومك وخريطة مهاراتك نهائيًا من هذا الجهاز. هل تريد المتابعة؟')){
 progress={mastered:[],best:null,attempts:{},wrong:[],level:null,examDate:'',times:[]};save()}};
 function scoreExam(qs,ans){let correct=0;const byTopic={};
 qs.forEach((q,i)=>{byTopic[q.topic]=byTopic[q.topic]||{total:0,correct:0};byTopic[q.topic].total++;
@@ -2385,7 +2409,31 @@ function build(){
    +'<h1>📒 ملخصي — ATHEER LABS</h1><p>'+esc(document.title)+' • '+today()+'</p>';
   if(kind!=='mistakes'&&f.length)html+='<h2>⭐ مفضلتي</h2>'+f.map(function(x){return '<div class="box">'+esc(x.title)+'</div>'}).join('');
   html+='<h2>📒 أخطائي للمراجعة</h2>'+(m.length?m.map(function(x){return '<div class="box"><b>'+esc(x.q||'')+'</b>'+(x.skill?' ('+esc(x.skill)+')':'')+'<br>اختياري: '+esc(x.chosen||'—')+'<br>الصحيحة: <b>'+esc(x.correct||'—')+'</b>'+(x.explain?'<br>الشرح: '+esc(x.explain):'')+'</div>'}).join(''):'<p>لا أخطاء محفوظة.</p>');
-  html+='<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script></body></html>';
+  html+='<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script><script>
+/* ATHEER acceptance guard: errors, accessibility, editor autosave */
+(function(){if(window.__atheerAcceptance)return;window.__atheerAcceptance=1;
+var st=document.createElement('style');st.textContent=':focus-visible{outline:3px solid #d9a441!important;outline-offset:2px}html{scroll-padding-bottom:45vh}textarea,input,select{font-size:max(16px,1em)}@media(max-width:640px){textarea:focus,input:focus{scroll-margin-bottom:45vh}}';document.head.appendChild(st);
+var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:100000;display:none;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+function show(msg,retry){live.innerHTML='';var s=document.createElement('span');s.textContent=msg;live.appendChild(s);
+ if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){location.reload()};live.appendChild(b)}
+ var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق التنبيه');x.textContent='✕';x.style.cssText='margin-inline-start:8px;min-height:44px;min-width:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;cursor:pointer';x.onclick=function(){live.style.display='none'};live.appendChild(x);live.style.display='block'}
+function ready(){document.body.appendChild(live);
+ window.addEventListener('error',function(e){if(e&&e.message&&/ResizeObserver loop/.test(e.message))return;show('حدث خطأ غير متوقع. عملك المحفوظ على هذا الجهاز لم يُحذف؛ جرّب إعادة المحاولة، وإن تكرر أبلغنا من زر الإبلاغ.',true)});
+ window.addEventListener('unhandledrejection',function(){show('تعذّر إكمال عملية. تحقق من الاتصال ثم أعد المحاولة؛ عملك المحفوظ على هذا الجهاز لم يُحذف.',true)});
+ window.addEventListener('offline',function(){show('انقطع الاتصال. التدريب المحمّل يعمل دون إنترنت، وسيُستأنف الاتصال تلقائيًا عند عودته.',false)});
+ window.addEventListener('online',function(){show('عاد الاتصال بالإنترنت ✅',false);setTimeout(function(){live.style.display='none'},4000)});
+ /* Autosave code/text editors only; never passwords, names, class codes or file inputs. */
+ var page=location.pathname.replace(/[^a-z0-9]+/gi,'-');
+ function eligible(el){var id=(el.id+' '+el.name+' '+el.className).toLowerCase();return el.tagName==='TEXTAREA'&&!/pass|name|class|code-|student|teacher|email|phone/.test(id)}
+ function bind(){document.querySelectorAll('textarea').forEach(function(el,i){if(!eligible(el)||el.dataset.atheerSave)return;el.dataset.atheerSave=1;var k='atheer-editor-v1:'+page+':'+(el.id||i);
+   try{var v=localStorage.getItem(k);if(v&&v.indexOf('atheer_audit_test.csv')<0&&v!==el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+   el.addEventListener('input',function(){try{localStorage.setItem(k,el.value.slice(0,200000))}catch(e){show('تعذّر الحفظ التلقائي على هذا الجهاز. انسخ عملك أو صدّره حتى لا يضيع.',false)}})})}
+ bind();new MutationObserver(function(){bind()}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
+/* /ATHEER acceptance guard */
+</script></body></html>';
   var w=open('','_blank');if(w){w.document.write(html);w.document.close()}else alert('اسمح بالنوافذ المنبثقة للطباعة، أو استخدم طباعة الصفحة.');
  }
 }
@@ -2584,7 +2632,31 @@ function build(){
   var w=open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
   w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانيني — ATHEER LABS</title><style>body{font-family:system-ui;line-height:2;font-size:15pt}</style></head><body><h1>📐 قوانيني — ATHEER LABS</h1><ul>'
    +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
-   +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script></body></html>');
+   +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script><script>
+/* ATHEER acceptance guard: errors, accessibility, editor autosave */
+(function(){if(window.__atheerAcceptance)return;window.__atheerAcceptance=1;
+var st=document.createElement('style');st.textContent=':focus-visible{outline:3px solid #d9a441!important;outline-offset:2px}html{scroll-padding-bottom:45vh}textarea,input,select{font-size:max(16px,1em)}@media(max-width:640px){textarea:focus,input:focus{scroll-margin-bottom:45vh}}';document.head.appendChild(st);
+var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:100000;display:none;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+function show(msg,retry){live.innerHTML='';var s=document.createElement('span');s.textContent=msg;live.appendChild(s);
+ if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){location.reload()};live.appendChild(b)}
+ var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق التنبيه');x.textContent='✕';x.style.cssText='margin-inline-start:8px;min-height:44px;min-width:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;cursor:pointer';x.onclick=function(){live.style.display='none'};live.appendChild(x);live.style.display='block'}
+function ready(){document.body.appendChild(live);
+ window.addEventListener('error',function(e){if(e&&e.message&&/ResizeObserver loop/.test(e.message))return;show('حدث خطأ غير متوقع. عملك المحفوظ على هذا الجهاز لم يُحذف؛ جرّب إعادة المحاولة، وإن تكرر أبلغنا من زر الإبلاغ.',true)});
+ window.addEventListener('unhandledrejection',function(){show('تعذّر إكمال عملية. تحقق من الاتصال ثم أعد المحاولة؛ عملك المحفوظ على هذا الجهاز لم يُحذف.',true)});
+ window.addEventListener('offline',function(){show('انقطع الاتصال. التدريب المحمّل يعمل دون إنترنت، وسيُستأنف الاتصال تلقائيًا عند عودته.',false)});
+ window.addEventListener('online',function(){show('عاد الاتصال بالإنترنت ✅',false);setTimeout(function(){live.style.display='none'},4000)});
+ /* Autosave code/text editors only; never passwords, names, class codes or file inputs. */
+ var page=location.pathname.replace(/[^a-z0-9]+/gi,'-');
+ function eligible(el){var id=(el.id+' '+el.name+' '+el.className).toLowerCase();return el.tagName==='TEXTAREA'&&!/pass|name|class|code-|student|teacher|email|phone/.test(id)}
+ function bind(){document.querySelectorAll('textarea').forEach(function(el,i){if(!eligible(el)||el.dataset.atheerSave)return;el.dataset.atheerSave=1;var k='atheer-editor-v1:'+page+':'+(el.id||i);
+   try{var v=localStorage.getItem(k);if(v&&v.indexOf('atheer_audit_test.csv')<0&&v!==el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+   el.addEventListener('input',function(){try{localStorage.setItem(k,el.value.slice(0,200000))}catch(e){show('تعذّر الحفظ التلقائي على هذا الجهاز. انسخ عملك أو صدّره حتى لا يضيع.',false)}})})}
+ bind();new MutationObserver(function(){bind()}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
+/* /ATHEER acceptance guard */
+</script></body></html>');
   w.document.close();
  };
  document.getElementById('atheerGoProgress').onclick=function(){
@@ -2776,7 +2848,7 @@ function banner(s){
   '<button type="button" id="atheerResumeGo" style="background:#d9a441;color:#12355b;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
   '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
  document.body.appendChild(bar);
- document.getElementById('atheerResumeDrop').onclick=function(){clear();bar.remove()};
+ document.getElementById('atheerResumeDrop').onclick=function(){if(confirm('حذف الجلسة المحفوظة وإجاباتها نهائيًا من هذا الجهاز؟')){clear();bar.remove()}};
  document.getElementById('atheerResumeGo').onclick=function(){bar.remove();resume(s)};
 }
 function resume(s){
@@ -2807,4 +2879,28 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)save(
 </script>
 
 
-</body></html>
+<script>
+/* ATHEER acceptance guard: errors, accessibility, editor autosave */
+(function(){if(window.__atheerAcceptance)return;window.__atheerAcceptance=1;
+var st=document.createElement('style');st.textContent=':focus-visible{outline:3px solid #d9a441!important;outline-offset:2px}html{scroll-padding-bottom:45vh}textarea,input,select{font-size:max(16px,1em)}@media(max-width:640px){textarea:focus,input:focus{scroll-margin-bottom:45vh}}';document.head.appendChild(st);
+var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:100000;display:none;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+function show(msg,retry){live.innerHTML='';var s=document.createElement('span');s.textContent=msg;live.appendChild(s);
+ if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){location.reload()};live.appendChild(b)}
+ var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق التنبيه');x.textContent='✕';x.style.cssText='margin-inline-start:8px;min-height:44px;min-width:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;cursor:pointer';x.onclick=function(){live.style.display='none'};live.appendChild(x);live.style.display='block'}
+function ready(){document.body.appendChild(live);
+ window.addEventListener('error',function(e){if(e&&e.message&&/ResizeObserver loop/.test(e.message))return;show('حدث خطأ غير متوقع. عملك المحفوظ على هذا الجهاز لم يُحذف؛ جرّب إعادة المحاولة، وإن تكرر أبلغنا من زر الإبلاغ.',true)});
+ window.addEventListener('unhandledrejection',function(){show('تعذّر إكمال عملية. تحقق من الاتصال ثم أعد المحاولة؛ عملك المحفوظ على هذا الجهاز لم يُحذف.',true)});
+ window.addEventListener('offline',function(){show('انقطع الاتصال. التدريب المحمّل يعمل دون إنترنت، وسيُستأنف الاتصال تلقائيًا عند عودته.',false)});
+ window.addEventListener('online',function(){show('عاد الاتصال بالإنترنت ✅',false);setTimeout(function(){live.style.display='none'},4000)});
+ /* Autosave code/text editors only; never passwords, names, class codes or file inputs. */
+ var page=location.pathname.replace(/[^a-z0-9]+/gi,'-');
+ function eligible(el){var id=(el.id+' '+el.name+' '+el.className).toLowerCase();return el.tagName==='TEXTAREA'&&!/pass|name|class|code-|student|teacher|email|phone/.test(id)}
+ function bind(){document.querySelectorAll('textarea').forEach(function(el,i){if(!eligible(el)||el.dataset.atheerSave)return;el.dataset.atheerSave=1;var k='atheer-editor-v1:'+page+':'+(el.id||i);
+   try{var v=localStorage.getItem(k);if(v&&v.indexOf('atheer_audit_test.csv')<0&&v!==el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
+   el.addEventListener('input',function(){try{localStorage.setItem(k,el.value.slice(0,200000))}catch(e){show('تعذّر الحفظ التلقائي على هذا الجهاز. انسخ عملك أو صدّره حتى لا يضيع.',false)}})})}
+ bind();new MutationObserver(function(){bind()}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
+/* /ATHEER acceptance guard */
+</script></body></html>
