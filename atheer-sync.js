@@ -7,9 +7,10 @@
   window.atheerSyncProgress = function (lab, exercise, score) {
     var rec = { lab: lab, exercise: exercise, score: score, at: new Date().toISOString() };
     try {
-      var log = JSON.parse(localStorage.getItem('atheer-lab-progress-v1')) || [];
+      var progKey = 'atheer-' + String(lab).toLowerCase() + '-progress-log-v1';
+      var log = JSON.parse(localStorage.getItem(progKey)) || [];
       log.unshift(rec);
-      localStorage.setItem('atheer-lab-progress-v1', JSON.stringify(log.slice(0, 200)));
+      localStorage.setItem(progKey, JSON.stringify(log.slice(0, 200)));
     } catch (e) {}
     var session = null;
     try { session = JSON.parse(sessionStorage.getItem('atheer-cloud-session-v1')); } catch (e) {}
@@ -395,3 +396,223 @@ document.head.appendChild(st);})();
 /* atheer-floatfix-v1 */(function(){try{var s=document.createElement('style');s.id='atheer-floatfix-v1';s.textContent="\n/* ATHEER floatfix v1: floating tools stay a slim bottom stack; content never hides under them */\nbody{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}\n.atheer-tools-bar{bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important}\n.atheer-tools-bar button{min-height:46px!important;padding:8px 14px!important;font-size:15px!important}\n#atheer-explain-btn{bottom:calc(66px + env(safe-area-inset-bottom))!important;min-height:46px!important;\n padding:9px 14px!important;font-size:15px!important}\n.atheer-panel,#atheer-explain-panel{bottom:calc(126px + env(safe-area-inset-bottom))!important}\n.atheer-resume{bottom:calc(126px + env(safe-area-inset-bottom))!important}\nmain,section,article,.qbox,.question{scroll-margin-bottom:210px}\n";document.head.appendChild(s);}catch(e){}})();
 
 /* atheer-clarity-wide-v1 */(function(){var s=document.createElement('style');s.id='atheer-clarity-wide-v1';s.textContent="\n/* ATHEER clarity+wide v1: big readable fonts, contrast >=4.5, full-width screens, no horizontal scroll */\nhtml{font-size:18px;overflow-x:clip}\nbody{font-size:1.09rem!important;line-height:1.95!important;overflow-x:clip}\np,li,td,label{font-size:1.07rem;line-height:1.95}\nsmall,.small,.hint,.note,.muted,[class*=hint],[class*=note],[class*=muted],[class*=desc],[class*=sub],[class*=caption]{\n font-size:.99rem!important;line-height:1.85!important;opacity:1!important}\nh1{font-size:clamp(1.95rem,4.6vw,3rem)!important;line-height:1.35}\nh2{font-size:clamp(1.55rem,3.4vw,2.25rem)!important;line-height:1.45}\nh3{font-size:clamp(1.28rem,2.4vw,1.65rem)!important;line-height:1.55}\nbutton,.btn,[role=button],input,select,textarea{font-size:1.06rem!important}\ncode,pre,.CodeMirror,.cm-editor{font-size:1.03rem!important;line-height:1.9!important}\nth,td{font-size:1.05rem!important}\n.q-text,.question,[class*=question]{font-size:1.22rem!important;line-height:2!important;font-weight:700}\n.opt,.choice,[class*=option]{font-size:1.14rem!important;line-height:1.9!important}\n.output,#output,.result,#result,pre{font-weight:600}\n/* muted text: strong readable tones, never faint grey */\n[class*=muted],[class*=hint],.note,.small{color:#3E3A34}\nbody.theme-dark [class*=muted],body.theme-dark [class*=hint],body.theme-dark .note,body.theme-dark .small,\n[data-theme=dark] [class*=muted],[data-theme=dark] [class*=hint],[data-theme=dark] .note,[data-theme=dark] .small,\nbody.dark [class*=muted],body.dark [class*=hint],body.dark .note,body.dark .small{color:#EFE9DA!important}\n@media(prefers-color-scheme:dark){\n [class*=muted],[class*=hint],.note,.small{color:#EFE9DA}\n}\n/* widen: use the full screen, no narrow margins */\nmain,.container,.wrap,.wrapper,.inner,.content,.page,[class*=container],[class*=inner]{\n max-width:min(1440px,100%)!important}\nmain,.container,.wrap,.wrapper,.content,.page{width:100%!important;margin-inline:auto!important;\n padding-inline:clamp(10px,2.2vw,30px)!important}\nsection,header,footer,nav{max-width:100%!important}\nimg,video,iframe,svg,table{max-width:100%!important}\npre{overflow-x:auto!important}\n.flex,.row,[class*=flex],[class*=grid]{min-width:0}\n.flex>*,.row>*,[class*=flex]>*,[class*=grid]>*{min-width:0}\n@media(min-width:1025px){ /* laptop */\n body{font-size:1.1rem!important}\n main,.container,.wrap,.wrapper,.content,.page{padding-inline:clamp(18px,3vw,44px)!important}\n}\n@media(min-width:641px) and (max-width:1024px){ /* tablet / iPad */\n html{font-size:17.5px}\n main,.container,.wrap,.wrapper,.content,.page{padding-inline:16px!important}\n}\n@media(max-width:640px){ /* phone */\n html{font-size:17px}\n body{font-size:1.06rem!important;line-height:1.9!important}\n main,.container,.wrap,.wrapper,.content,.page{padding-inline:10px!important}\n h1{font-size:1.85rem!important} h2{font-size:1.5rem!important} h3{font-size:1.24rem!important}\n .q-text,.question,[class*=question]{font-size:1.16rem!important}\n}\n@media print{body{font-size:12pt!important}}\n";document.head.appendChild(s);})();
+
+
+/* ===== atheer-mydata-v1 (sync labs): per-lab storage + «بياناتي وتقدّمي» + IndexedDB projects =====
+   Python/SQL progress logs were stored in ONE shared key (atheer-lab-progress-v1) on the
+   same github.io origin, mixing both labs' achievement. atheerSyncProgress now writes to
+   atheer-python-progress-log-v1 / atheer-sql-progress-log-v1; this module migrates the
+   matching records (by their lab field) out of the shared log.
+   Python workspace files are mirrored to IndexedDB; SQL queries can be saved as projects
+   in IndexedDB. No forced registration; فصلي/cloud session keys are never touched. */
+(function () {
+  if (window.__atheerMyData) return; window.__atheerMyData = true;
+  var sc = document.currentScript;
+  var LABNAME = (sc && sc.getAttribute('data-lab')) || (/sql/i.test(location.pathname) ? 'SQL' : 'Python');
+  var LAB = LABNAME === 'SQL' ? 'sql' : 'python';
+  var ACCENT = LAB === 'sql' ? '#6D1220' : '#16324F';
+  var PROGKEY = 'atheer-' + LAB + '-progress-log-v1';
+  var EXACT_PY = ['atheer-python-workspace-v6', 'atheer-python-project-v2', 'atheer-python-lab-draft-v5',
+    'atheer-draft-auto', 'atheer-workspace-auto-v6', 'atheer-python-progress-log-v1'];
+  var EXACT_SQL = ['atheer-sql-progress-log-v1'];
+  var EXACT = LAB === 'sql' ? EXACT_SQL : EXACT_PY;
+  var PREFIXES = ['atheer-' + LAB + '-'];
+  var MIRROR_KEYS = ['atheer-python-workspace-v6', 'atheer-python-project-v2', 'atheer-python-lab-draft-v5', 'atheer-draft-auto'];
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function readJSON(k, d) { try { var v = JSON.parse(lsGet(k)); return v == null ? d : v; } catch (e) { return d; } }
+  /* --- migration: split the shared progress log by lab --- */
+  (function migrate() {
+    if (lsGet(PROGKEY) != null) return;
+    var old = readJSON('atheer-lab-progress-v1', null);
+    if (Array.isArray(old)) {
+      var mine = old.filter(function (r) { return r && (!r.lab || r.lab === LABNAME); });
+      lsSet(PROGKEY, JSON.stringify(mine));
+    }
+  })();
+  /* --- IndexedDB helpers --- */
+  var idbP = null;
+  function idb() {
+    if (idbP) return idbP;
+    idbP = new Promise(function (res, rej) {
+      try {
+        var rq = indexedDB.open('atheer-labs-data-v1', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('kv'); };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { rej(rq.error); };
+      } catch (e) { rej(e); }
+    });
+    return idbP;
+  }
+  function idbGet(k) { return idb().then(function (db) { return new Promise(function (res) { var r = db.transaction('kv').objectStore('kv').get(k); r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(undefined); }; }); }).catch(function () { return undefined; }); }
+  function idbSet(k, v) { return idb().then(function (db) { return new Promise(function (res) { var r = db.transaction('kv', 'readwrite').objectStore('kv').put(v, k); r.onsuccess = function () { res(1); }; r.onerror = function () { res(0); }; }); }).catch(function () { return 0; }); }
+  function idbDel(k) { return idb().then(function (db) { return new Promise(function (res) { var r = db.transaction('kv', 'readwrite').objectStore('kv').delete(k); r.onsuccess = function () { res(1); }; r.onerror = function () { res(0); }; }); }).catch(function () { return 0; }); }
+  /* --- Python: mirror workspace to IndexedDB + restore if local copy lost --- */
+  if (LAB === 'python') {
+    var origSet = localStorage.setItem.bind(localStorage);
+    try {
+      localStorage.setItem = function (k, v) {
+        origSet(k, v);
+        if (MIRROR_KEYS.indexOf(k) >= 0) idbSet('python:' + k, String(v));
+      };
+    } catch (e) {}
+    MIRROR_KEYS.forEach(function (k) { var v = lsGet(k); if (v != null) idbSet('python:' + k, v); });
+    if (lsGet('atheer-python-workspace-v6') == null) {
+      idbGet('python:atheer-python-workspace-v6').then(function (v) {
+        if (v && lsGet('atheer-python-workspace-v6') == null && !sessionStorage.getItem('atheer-idb-restored')) {
+          try { sessionStorage.setItem('atheer-idb-restored', '1'); } catch (e) {}
+          MIRROR_KEYS.forEach(function (k) { idbGet('python:' + k).then(function (x) { if (x != null && lsGet(k) == null) lsSet(k, x); }); });
+          setTimeout(function () { location.reload(); }, 600);
+        }
+      });
+    }
+  }
+  function labKeys() {
+    var out = [], seen = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || seen[k]) continue;
+        if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (p) { return k.indexOf(p) === 0 && k !== 'atheer-cloud-session-v1'; })) { seen[k] = 1; out.push(k); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function editorText() {
+    var cm = document.querySelector('.cm-content');
+    if (cm && cm.innerText && cm.innerText.trim()) return cm.innerText;
+    var tas = document.querySelectorAll('textarea');
+    for (var i = 0; i < tas.length; i++) if (tas[i].value && tas[i].value.trim()) return tas[i].value;
+    var ml = document.querySelector('.view-lines');
+    if (ml && ml.innerText && ml.innerText.trim()) return ml.innerText;
+    return '';
+  }
+  function fmtDate(ts) { try { return new Date(ts).toLocaleString('ar-EG'); } catch (e) { return ''; } }
+  function build() {
+    if (!document.body || document.getElementById('atheerMyData')) return;
+    var log = readJSON(PROGKEY, []); if (!Array.isArray(log)) log = [];
+    var sec = document.createElement('section');
+    sec.id = 'atheerMyData'; sec.setAttribute('dir', 'rtl');
+    sec.style.cssText = 'max-width:1100px;margin:26px auto;padding:20px 18px;border:2px solid ' + ACCENT + ';border-radius:18px;background:rgba(127,127,127,.07);font:600 16px/1.9 system-ui;color:inherit;position:relative;z-index:5';
+    sec.innerHTML =
+      '<h2 style="margin:0 0 6px;font-size:22px">💾 بياناتي وتقدّمي — معمل ' + LABNAME + '</h2>' +
+      '<p style="margin:0 0 12px">بيانات هذا المعمل محفوظة على جهازك فقط ومستقلة عن بقية المعامل، وتُحفظ تلقائيًا بعد كل إجابة/تمرين، دون أي تسجيل.' +
+      '<br>تمارين ومحاولات مسجلة: <b>' + log.length + '</b></p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:#fff;font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
+      '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
+      '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
+      '</div>' +
+      (LAB === 'sql' ? '<div style="margin-top:14px"><b>مشاريعي المحفوظة (IndexedDB):</b> <button type="button" id="amdSaveQ" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:#fff;font:inherit;cursor:pointer">💾 حفظ الاستعلام الحالي</button><div id="amdProjects" style="margin-top:8px"></div></div>' : '') +
+      '<div id="amdBox" style="margin-top:12px"></div>';
+    document.body.appendChild(sec);
+    var box = sec.querySelector('#amdBox');
+    sec.querySelector('#amdResume').onclick = function () {
+      var ed = document.querySelector('.cm-content, textarea, .view-lines');
+      if (ed) { ed.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.innerHTML = 'تم الرجوع إلى المحرر — أكمل من حيث توقفت؛ أكوادك ومسودتك محفوظة تلقائيًا.'; }
+      else box.innerHTML = 'تقدّمك محفوظ على هذا الجهاز ويظهر في سجل المحاولات.';
+    };
+    sec.querySelector('#amdLog').onclick = function () {
+      var l = readJSON(PROGKEY, []); if (!Array.isArray(l)) l = [];
+      if (!l.length) { box.innerHTML = 'لا توجد محاولات مسجلة بعد في هذا المعمل.'; return; }
+      box.innerHTML = '<b>آخر المحاولات في معمل ' + LABNAME + ':</b>' + l.slice(0, 30).map(function (e) {
+        return '<div>• ' + fmtDate(new Date(e.at).getTime()) + ' — ' + String(e.exercise == null ? '' : e.exercise).replace(/[<>&]/g, '') + (e.score != null ? ' — الدرجة: ' + e.score : '') + '</div>';
+      }).join('');
+    };
+    sec.querySelector('#amdExport').onclick = function () {
+      var data = {};
+      labKeys().forEach(function (k) { data[k] = lsGet(k); });
+      var done = function (extra) {
+        var payload = { app: 'ATHEER LABS', kind: 'lab-backup', lab: LAB, exportedAt: new Date().toISOString(), data: data, idb: extra || {} };
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        a.download = 'atheer-' + LAB + '-backup.json'; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      };
+      if (LAB === 'python') {
+        var extra = {}, jobs = MIRROR_KEYS.map(function (k) { return idbGet('python:' + k).then(function (v) { if (v != null) extra[k] = v; }); });
+        Promise.all(jobs).then(function () { done(extra); }, function () { done(extra); });
+      } else if (LAB === 'sql') {
+        idbGet('sql:projects').then(function (v) { done(v ? { 'sql:projects': v } : {}); }, function () { done({}); });
+      } else done({});
+    };
+    sec.querySelector('#amdImport').onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var p = JSON.parse(r.result);
+          if (!p || p.lab !== LAB || !p.data) { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل.'; return; }
+          Object.keys(p.data).forEach(function (k) {
+            if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; })) lsSet(k, p.data[k]);
+          });
+          var jobs = [];
+          if (p.idb) Object.keys(p.idb).forEach(function (k) {
+            if (LAB === 'python' && MIRROR_KEYS.indexOf(k) >= 0) { lsSet(k, p.idb[k]); jobs.push(idbSet('python:' + k, String(p.idb[k]))); }
+            if (LAB === 'sql' && k === 'sql:projects') jobs.push(idbSet('sql:projects', p.idb[k]));
+          });
+          Promise.all(jobs).then(function () { box.innerHTML = '✅ تمت الاستعادة. تُحدّث الصفحة الآن…'; setTimeout(function () { location.reload(); }, 900); });
+        } catch (e) { box.innerHTML = '⚠️ تعذّرت قراءة الملف.'; }
+      };
+      r.readAsText(f);
+    };
+    sec.querySelector('#amdSpace').onclick = function () {
+      var bytes = 0; labKeys().forEach(function (k) { bytes += (k.length + (lsGet(k) || '').length) * 2; });
+      var msg = 'مساحة بيانات معمل ' + LABNAME + ' على هذا الجهاز: نحو ' + Math.max(1, Math.round(bytes / 1024)) + ' كيلوبايت (عدا مشاريع IndexedDB).';
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) { box.innerHTML = msg + '<br>إجمالي ما تستخدمه المنصة على هذا المتصفح: نحو ' + Math.round((e.usage || 0) / 1024) + ' كيلوبايت.'; }, function () { box.innerHTML = msg; });
+      } else box.innerHTML = msg;
+    };
+    sec.querySelector('#amdClear').onclick = function () {
+      if (!window.confirm('سيتم مسح بيانات معمل ' + LABNAME + ' فقط من هذا الجهاز (التقدم وسجل المحاولات والمشاريع). بقية المعامل لن تتأثر. متابعة؟')) return;
+      labKeys().forEach(lsDel);
+      var jobs = [idbDel(LAB + ':projects')];
+      if (LAB === 'python') MIRROR_KEYS.forEach(function (k) { jobs.push(idbDel('python:' + k)); });
+      Promise.all(jobs).then(function () { box.innerHTML = 'تم مسح بيانات هذا المعمل. تُحدّث الصفحة الآن…'; setTimeout(function () { location.reload(); }, 900); });
+    };
+    if (LAB === 'sql') {
+      var listEl = sec.querySelector('#amdProjects');
+      var renderProjects = function () {
+        idbGet('sql:projects').then(function (list) {
+          list = Array.isArray(list) ? list : [];
+          if (!list.length) { listEl.innerHTML = 'لا توجد مشاريع محفوظة بعد.'; return; }
+          listEl.innerHTML = list.map(function (p, i) {
+            return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><span>📄 ' + String(p.name || ('استعلام ' + (i + 1))).replace(/[<>&]/g, '') + ' — ' + fmtDate(p.at) + '</span>' +
+              '<button type="button" data-act="open" data-i="' + i + '" style="min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">فتح في المحرر</button>' +
+              '<button type="button" data-act="copy" data-i="' + i + '" style="min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">نسخ</button>' +
+              '<button type="button" data-act="del" data-i="' + i + '" style="min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">حذف</button></div>';
+          }).join('');
+          listEl.querySelectorAll('button[data-act]').forEach(function (btn) {
+            btn.onclick = function () {
+              var p = list[+btn.getAttribute('data-i')]; if (!p) return;
+              var act = btn.getAttribute('data-act');
+              if (act === 'del') { list.splice(+btn.getAttribute('data-i'), 1); idbSet('sql:projects', list).then(renderProjects); }
+              else if (act === 'copy') { if (navigator.clipboard) navigator.clipboard.writeText(p.sql); box.innerHTML = '📋 نُسخ الاستعلام — الصقه في المحرر.'; }
+              else if (act === 'open') {
+                var cm = document.querySelector('.cm-content');
+                if (cm) { cm.focus(); document.execCommand('selectAll', false, null); var ok = document.execCommand('insertText', false, p.sql); box.innerHTML = ok ? '✅ فُتح المشروع في المحرر.' : 'تعذّر الإدراج المباشر — استخدم «نسخ» ثم الصق في المحرر.'; }
+                else { if (navigator.clipboard) navigator.clipboard.writeText(p.sql); box.innerHTML = '📋 نُسخ الاستعلام — الصقه في المحرر.'; }
+              }
+            };
+          });
+        });
+      };
+      renderProjects();
+      sec.querySelector('#amdSaveQ').onclick = function () {
+        var sql = editorText();
+        if (!sql) { box.innerHTML = '⚠️ لم أجد نص استعلام في المحرر حاليًا.'; return; }
+        idbGet('sql:projects').then(function (list) {
+          list = Array.isArray(list) ? list : [];
+          list.unshift({ name: 'استعلام ' + new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG'), sql: sql, at: Date.now() });
+          idbSet('sql:projects', list.slice(0, 100)).then(function () { box.innerHTML = '✅ حُفظ الاستعلام في مشاريعك (IndexedDB).'; renderProjects(); });
+        });
+      };
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(build, 4000);
+})();
