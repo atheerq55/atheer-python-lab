@@ -2013,7 +2013,7 @@ function openClassroom(mode){
  if(mode!=="teacher"&&!name){showMsg("أدخل اسم الطالب كما سجلته معلمك.");nameEl.focus();return;}
  showMsg("");pending={mode:mode,code:code,name:name};
  overlay.classList.remove("hidden");document.body.classList.add("focus-open");
- if(!frame.getAttribute("src"))frame.src="classroom.html#register";
+ if(!frame.getAttribute("src"))frame.src="classroom.html?lab=tachseeli#register";
  else prefill();
 }
 function prefill(){

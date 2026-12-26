@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فصلي — معمل القدرات الكمي | ATHEER LABS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e3a5f"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<script>/* فصلي داخل المعملين فقط: الفتح المباشر يحوّل إلى بوابة الفصل داخل معمل القدرات */
-if(window.top===window.self){location.replace('qudrat.html#classroom');}</script>
+<script>/* فصلي داخل المعملين فقط: كشف المعمل (قدرات/تحصيلي) من الرابط، والفتح المباشر يحوّل إلى بوابة الفصل داخل المعمل الذي جئت منه */
+window.__ATHEER_LAB__=(function(){try{var q=new URLSearchParams(location.search).get('lab');var h=new URLSearchParams(String(location.hash||'').replace(/^#/,'')).get('lab');var lab=q||h||'';return lab==='tachseeli'?'tachseeli':'qudrat';}catch(e){return 'qudrat';}})();
+try{document.documentElement.setAttribute('data-lab',window.__ATHEER_LAB__);}catch(e){}
+if(window.top===window.self){location.replace(window.__ATHEER_LAB__==='tachseeli'?'tachseeli.html#classroom':'qudrat.html#classroom');}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f7fb;color:#1c2736;line-height:1.8}
 header{background:linear-gradient(135deg,#162c48,#1e3a5f 55%,#2f5d8a);color:#fff;padding:22px 16px;text-align:center}
@@ -76,7 +78,26 @@ html[data-atheer-theme=dark] footer{color:#cbd5e1!important}
 @media(max-width:640px){html{font-size:18.5px}.atheer-panel{left:3vw;width:94vw}}
 @media print{.atheer-tools-bar,.atheer-panel,.atheer-resume,#atheer-explain-btn,#atheer-explain-panel{display:none!important}body{background:#fff!important;color:#000!important;font-size:13pt}button{display:none!important}a{color:#000!important;text-decoration:none}}
 </style>
-</head><body>
+<style id="atheer-tachseeli-class-v1">
+/* ATHEER tachseeli-class v1: golden identity when فصلي is opened from معمل التحصيلي */
+html[data-lab="tachseeli"] body{background:#FDF6E0!important;color:#3A2A00!important}
+html[data-lab="tachseeli"] header{background:linear-gradient(135deg,#6E4500,#8A5A00 55%,#B8860B)!important;color:#fff!important}
+html[data-lab="tachseeli"] header p{color:#F7E3A1!important}
+html[data-lab="tachseeli"] .card{background:#FFFEF8!important;border-color:#DEC96A!important;box-shadow:0 2px 10px rgba(138,90,0,.10)!important}
+html[data-lab="tachseeli"] button{border-color:#8A5A00!important;color:#8A5A00!important}
+html[data-lab="tachseeli"] button:hover{background:#FBF3C4!important}
+html[data-lab="tachseeli"] button.primary{background:#8A5A00!important;border-color:#8A5A00!important;color:#fff!important}
+html[data-lab="tachseeli"] button.chip.on{background:#8A5A00!important;color:#fff!important}
+html[data-lab="tachseeli"] input,html[data-lab="tachseeli"] select,html[data-lab="tachseeli"] textarea{border-color:#DEC96A!important}
+html[data-lab="tachseeli"] th{color:#8A5A00!important}
+html[data-lab="tachseeli"] .bar{background:#F3E5B8!important}
+html[data-lab="tachseeli"] .bar i{background:linear-gradient(90deg,#8A5A00,#F2B705)!important}
+html[data-lab="tachseeli"] .badge{background:#FBF3C4!important;color:#8A5A00!important}
+html[data-lab="tachseeli"] .msg{background:#FDF6E0!important;border-color:#DEC96A!important}
+html[data-lab="tachseeli"] .ex{border-color:#DEC96A!important}
+html[data-lab="tachseeli"] .code{color:#8A5A00!important;background:#FBF3C4!important;border-color:#B8860B!important}
+html[data-lab="tachseeli"] a{color:#8A5A00!important}
+</style></head><body>
 <header><img decoding="async" src="data:image/jpeg;base64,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" alt="شعار ATHEER LABS"><h1>فصلي</h1><p>متابعة تقدم الطلاب في معمل القدرات الكمي — ATHEER LABS</p></header>
 <main>
 <section class="card"><h2>اختر مدخلك</h2><div class="grid">
@@ -537,7 +558,7 @@ function buildCloudParentReport(student,classInfo,assignments,message,date){
   }).filter(s=>s.name&&s.accuracy!=null)
     .sort((a,b)=>b.accuracy-a.accuracy||a.name.localeCompare(b.name,'ar'));
   const lines=[
-    'تقرير ولي الأمر — متابعة الطالب في معمل القدرات الكمي',
+    'تقرير ولي الأمر — متابعة الطالب في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات الكمي'),
     'ATHEER LABS',
     'الطالب: '+String(student.display_name).trim(),
     'الفصل: '+((classInfo&&String(classInfo.name||'').trim())||NO),
@@ -1071,7 +1092,7 @@ $('cloudSaveSim').onclick=()=>{const v=Number($('cloudSimScore').value);
  if($('cloudSimScore').value===''||v<0||v>100)return showBox('cloudStudentResult','أدخل نتيجة بين 0 و100',false);
  cloudAction(()=>cloudApi.recordSimulation(cloudSession.token,Math.round(v)),refreshStudentDashboard,'cloudStudentResult','سُجلت نتيجتك سحابيًا، أحسنت.')};
 $('cloudSaveSkills').onclick=()=>{
- let progress={};try{progress=JSON.parse(localStorage.getItem('atheer-qudrat-progress-v1'))||{}}catch(e){}
+ let progress={};try{progress=JSON.parse(localStorage.getItem(window.__ATHEER_LAB__==='tachseeli'?'atheer-tachseeli-progress-v1':'atheer-qudrat-progress-v1'))||{}}catch(e){}
  cloudAction(()=>cloudApi.saveSkillSummary(cloudSession.token,skillSummaryFromProgress(progress)),refreshStudentDashboard,'cloudStudentResult','حُفظ ملخص مهاراتك سحابيًا.')};
 $('cloudChangeStudentPass').onclick=()=>cloudAction(()=>cloudApi.changeStudentPassword(cloudSession.token,$('cloudStudentCurrent').value,$('cloudStudentNew').value),refreshStudentDashboard,'cloudStudentResult','غُيرت كلمة مرورك.');
 async function cloudLogout(){try{if(cloudSession)await cloudApi.logout(cloudSession.token)}catch(e){}
@@ -1150,7 +1171,7 @@ function ixCertificate(name,stars){
  const w=window.open('','_blank');if(!w)return alert('تعذرت نافذة الشهادة');
  w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>شهادة أسبوعية</title><style>body{font-family:sans-serif;padding:40px;text-align:center}.cert{border:4px double #b8862b;border-radius:20px;padding:40px;background:#fdfaf2}h1{color:#1e3a5f}.name{font-size:2rem;font-weight:800;color:#b8862b}</style></head><body><div class="cert"><p>ATHEER LABS — فصلي</p><h1>🎓 شهادة إنجاز أسبوعية</h1><p>تشهد الأستاذة أثير محمد عبدالله قاسم بأن الطالب</p><p class="name"></p><p class="stars"></p><p>واصلت التدريب وحققت تقدمًا يستحق الفخر. أحسنت وإلى الأمام دائمًا ⭐</p><p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p></div></body></html>');
  w.document.querySelector('.name').textContent=name;
- w.document.querySelector('.stars').textContent='جمعت '+stars+' نجمة في معمل القدرات الكمي';
+ w.document.querySelector('.stars').textContent='جمعت '+stars+' نجمة في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات الكمي');
  w.document.close();w.focus();w.print();
 }
 async function ixAction(fn,refresh,resultId,msg){
@@ -1211,7 +1232,7 @@ $('ixNoteSave').onclick=()=>{const body=$('ixNoteBody').value.trim();if(!body)re
   async()=>{$('ixNoteBody').value='';$('ixNoteTitle').value='';await ixLoadStudent()},'ixStudentResult','حُفظ في دفترك الخاص.')};
 $('ixMistakesImport').onclick=async()=>{
  let mistakes=[];try{mistakes=JSON.parse(localStorage.getItem('atheer-mistakes-v1'))||[]}catch(e){}
- if(!mistakes.length)return showBox('ixStudentResult','لا أخطاء مسجلة من التدريب على هذا الجهاز بعد؛ تدرّب في معمل القدرات وستُحفظ أخطاؤك بحلولها.',false);
+ if(!mistakes.length)return showBox('ixStudentResult','لا أخطاء مسجلة من التدريب على هذا الجهاز بعد؛ تدرّب في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي':'معمل القدرات')+' وستُحفظ أخطاؤك بحلولها.',false);
  let added=0;
  for(const m of mistakes.slice(0,20)){
   await ixCall('save_notebook_entry',{p_session_token:cloudSession.token,p_kind:'غلطة',p_title:m.skill||'غلطة تدريب',p_body:'السؤال: '+m.q+'\nإجابتي: '+m.chosen+'\nالصحيحة: '+m.correct+'\nالحل: '+m.explain},()=>{
@@ -2234,6 +2255,28 @@ function build(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 setTimeout(build,1300);
+})();
+</script>
+
+<script id="atheer-lab-apply-v1">
+/* ATHEER tachseeli-class v1: apply Tachseeli identity/links inside فصلي when opened from معمل التحصيلي */
+(function(){if(window.__ATHEER_LAB__!=='tachseeli')return;
+function apply(){try{
+ document.title='فصلي \u2014 معمل التحصيلي رياضيات | ATHEER LABS';
+ var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content','#8A5A00');
+ var hp=document.querySelector('header p');if(hp)hp.textContent='متابعة تقدم الطلاب في معمل التحصيلي رياضيات \u2014 ATHEER LABS';
+ document.querySelectorAll('a[href^="qudrat.html"]').forEach(function(a){
+   var h=a.getAttribute('href').replace('qudrat.html','tachseeli.html').replace('#training','#lessons').replace('#plan','#ideas2');
+   a.setAttribute('href',h);
+   if(a.textContent.indexOf('القدرات')>-1)a.textContent=a.textContent.replace(/معمل القدرات الكمي/g,'معمل التحصيلي رياضيات');
+ });
+ document.querySelectorAll('p.note').forEach(function(p){
+   if(p.textContent.indexOf('معمل القدرات الكمي')>-1)p.innerHTML=p.innerHTML.replace(/معمل القدرات الكمي/g,'معمل التحصيلي رياضيات');
+ });
+ var cn=document.getElementById('className');if(cn)cn.placeholder='مثال: تحصيلي رياضيات \u2014 ثالث ثانوي';
+ var cs=document.getElementById('cloudSaveSkills');if(cs)cs.textContent='حفظ ملخص مهاراتي من معمل التحصيلي';
+}catch(e){}}
+if(document.readyState!=='loading')apply();else document.addEventListener('DOMContentLoaded',apply);
 })();
 </script>
 </body></html>
