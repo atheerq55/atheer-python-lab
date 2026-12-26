@@ -2164,7 +2164,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
 </script>
 
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
-<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
 <p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
 <button id="atheerInstallBtn" hidden style="background:#FEFAD6;color:#66590C;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #FEF9D2;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
@@ -2176,7 +2176,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
   var closeBtn=document.getElementById('atheerOfflineClose');
   var dismissed=false;
   try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
-  function pad(){try{document.body.style.paddingBottom=(bar&&!bar.hidden)?(bar.offsetHeight+28)+'px':'';}catch(e){}}
+  function pad(){try{document.body.style.paddingBottom=(bar&&!bar.hidden)?(bar.offsetHeight+104)+'px':'';}catch(e){}}
   if(bar&&!dismissed){bar.hidden=false;pad();}
   window.addEventListener('resize',pad);
   if(closeBtn)closeBtn.addEventListener('click',function(){
@@ -2940,7 +2940,7 @@ function banner(s){
  if(document.getElementById('atheerResumeBar'))return;
  var answered=(s.answers||[]).filter(function(a){return a!==null&&a!==undefined}).length;
  var bar=document.createElement('div');bar.id='atheerResumeBar';bar.setAttribute('role','alert');
- bar.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:99999;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
+ bar.style.cssText='position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99999;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
  bar.innerHTML='💾 لديك جلسة اختبار/محاكاة محفوظة على هذا الجهاز ('+answered+' إجابة محفوظة).<br>'+
   '<button type="button" id="atheerResumeGo" style="background:#F0E08A;color:#66590C;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
   '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
