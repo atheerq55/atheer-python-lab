@@ -427,7 +427,7 @@ html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:
 <p>تأسيس قصير واضح، وتمارين أصلية مولّدة بقوالب من منهج رياضيات الثانوي — بخيارات وحل خطوة بخطوة وتغذية فورية ومؤقّت، وتحديد مستوى ومحاكاة بتحليل حسب القسم. مفتوح للجميع دون تسجيل.</p>
 <nav class="top" aria-label="روابط المنصة">
 <a href="https://atheer-labs.com/">🏠 الرئيسية</a>
-<a href="qudrat.html">🧮 معمل القدرات الكمي</a>
+<a href="https://atheer-labs.com/qudrat.html">🧮 معمل القدرات الكمي</a>
 <a href="#lessons">📚 دروس التأسيس</a>
 <a href="#level">🎯 تحديد المستوى</a>
 <a href="#exam">⏱️ المحاكاة</a>
@@ -591,7 +591,12 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>window.__atheerSyncOnly=true;</script><script src="atheer-sync.js" data-lab="tachseeli"></script>
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>window.__atheerSyncOnly=true;<\/script><script src="atheer-sync.js" data-lab="tachseeli"><\/script></body></html>');
+ w.document.close();w.focus();
+};
+window.__ideas2={genShape:genShape,topics:TOPICS};
+})();
+</script>
 <script>
 (function(){function go(id){if(!id)return;var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function fromHash(){try{go(decodeURIComponent((location.hash||'').slice(1)))}catch(e){}}
@@ -599,12 +604,7 @@ window.addEventListener('load',function(){setTimeout(fromHash,60);setTimeout(fro
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);setTimeout(function(){go(id)},80)});})();
 </script>
-</body></html>');
- w.document.close();w.focus();
-};
-window.__ideas2={genShape:genShape,topics:TOPICS};
-})();
-</script>
+
 
 <script>
 /* ===== 🔥 تدريب سريع — ATHEER LABS: تدريب بسلسلة ونقاط ===== */
@@ -3262,9 +3262,9 @@ var CONTENT=`
 <h3>🔗 المنصة وبقية المعامل</h3>
 <p class="ag-links">
 <a href="https://atheer-labs.com/">🏠 منصة ATHEER LABS</a>
-<a href="https://atheerq55.github.io/atheer-python-lab/">🐍 معمل Python</a>
-<a href="https://atheerq55.github.io/atheer-sql-lab/">🗄️ معمل SQL</a>
-<a href="qudrat.html">🧮 معمل القدرات الكمي</a>
+<a href="https://atheer-labs.com/python.html">🐍 معمل Python</a>
+<a href="https://atheer-labs.com/sql.html">🗄️ معمل SQL</a>
+<a href="https://atheer-labs.com/qudrat.html">🧮 معمل القدرات الكمي</a>
 </p>
 `;
 var dlg=null,opener=null;
@@ -3398,6 +3398,45 @@ header{background:#FEF9D2!important}
 html[data-atheer-theme=dark] .live-banner{background:#38330D!important;color:#FEF9D2!important;border-color:#66590C!important}
 html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}
 html[data-atheer-theme=dark] .live-banner p{color:#FEF9D2!important}
+</style>
+<style id="atheer-fix-20261226b">
+/* ===== ATHEER fix 2026-12-26b: guide contrast, nav wrap, logo/graphics size ===== */
+html,body{overflow-x:hidden!important;max-width:100%!important}
+body{padding-bottom:190px!important;box-sizing:border-box}
+header{box-sizing:border-box;max-width:100vw!important;overflow:hidden}
+header img.brand-logo{width:92px!important;height:68px!important;max-width:42vw!important;object-fit:cover!important;object-position:center 10%!important;padding:0!important;background:#fff!important;border-radius:14px!important;display:block;margin:0 auto}
+header .brand,header .logo span{letter-spacing:2px!important;white-space:nowrap!important;overflow:visible!important}
+.lab-hero-icon{margin:6px auto 2px!important;text-align:center}
+.lab-hero-icon .lab3d,.lab3d{width:92px!important;height:auto!important;max-width:38vw!important;object-fit:contain!important}
+.card .icon .lab3d{width:84px!important;max-width:34vw!important}
+h2 .lab3d,h3 .lab3d{width:44px!important;max-width:18vw!important;vertical-align:middle}
+.secnav,nav.top{display:flex!important;flex-wrap:wrap!important;white-space:normal!important;overflow-x:visible!important;overflow-y:visible!important;justify-content:center!important;gap:8px!important;box-sizing:border-box!important;max-width:100vw!important;width:100%!important;padding:10px 12px!important}
+.secnav a,nav.top a{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;text-align:center!important;box-sizing:border-box!important}
+.atheer-tools-bar{max-width:calc(100vw - 24px)!important;flex-wrap:wrap!important;z-index:900!important}
+#atheer-explain-btn{max-width:calc(100vw - 24px)!important;z-index:901!important}
+#atheerGuideDialog{background:var(--ag-bg)!important;color:var(--ag-text)!important;border-color:var(--ag-border)!important;box-sizing:border-box}
+#atheerGuideDialog .ag-head{background:var(--ag-bg)!important;color:var(--ag-text)!important}
+#atheerGuideDialog .ag-head b,#atheerGuideDialog h3{color:var(--ag-head)!important}
+#atheerGuideDialog .ag-body,#atheerGuideDialog p,#atheerGuideDialog li,#atheerGuideDialog b,#atheerGuideDialog span,#atheerGuideDialog small{color:var(--ag-text)!important;background:transparent!important}
+#atheerGuideDialog .ag-links a{background:var(--ag-soft)!important;color:var(--ag-head)!important;border-color:var(--ag-border)!important}
+#atheerGuideDialog .ag-close{background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border-color:var(--ag-btn-border)!important}
+@media(max-width:640px){
+ header img.brand-logo{width:76px!important;height:56px!important}
+ .lab-hero-icon .lab3d,.lab3d{width:76px!important;max-width:34vw!important}
+ .card .icon .lab3d{width:68px!important}
+ .secnav a,nav.top a{flex:1 1 42%!important;padding:10px 8px!important;font-size:.98rem!important}
+ body{padding-bottom:210px!important}
+}
+@media print{body{padding-bottom:0!important}}
+
+header .name{color:#4A3F0A!important}
+header .logo{color:#4A3F0A!important;max-width:100%!important;box-sizing:border-box}
+header .logo span{color:#4A3F0A!important;background:#FEF9D2!important;border-color:#66590C!important}
+nav.top a{background:#FFFFFF!important;color:#66590C!important;border:2px solid #66590C!important}
+html[data-atheer-theme=dark] header{background:#3B360F!important;color:#FEF9D2!important}
+html[data-atheer-theme=dark] header h1,html[data-atheer-theme=dark] header p,html[data-atheer-theme=dark] header .name{color:#FEF9D2!important}
+html[data-atheer-theme=dark] header .logo,html[data-atheer-theme=dark] header .logo span{color:#FEF9D2!important;background:#38330D!important;border-color:#F7EC9B!important}
+html[data-atheer-theme=dark] nav.top a{background:#F7EC9B!important;color:#3F3607!important;border-color:#FEF9D2!important}
 </style>
 </body>
 </html>
