@@ -117,7 +117,7 @@ if (!window.__atheerSyncOnly) {
 /* ATHEER LABS: written + spoken explanation in Python/SQL labs. */
 (function(){
   if(window.__atheerExplain) return; window.__atheerExplain=true;
-  var isSql=((script&&script.getAttribute('data-lab'))||document.documentElement.getAttribute('data-lab-id')||'').toLowerCase()==='sql';
+  var isSql=((document.currentScript&&document.currentScript.getAttribute('data-lab'))||document.documentElement.getAttribute('data-lab-id')||'').toLowerCase()==='sql';
   var topics=isSql?[
     [/select|استعلام|عرض/i,'SELECT تعرض الأعمدة المطلوبة من الجدول. اكتب أسماء الأعمدة بعد SELECT، ثم FROM واسم الجدول.'],
     [/where|شرط|تصفية/i,'WHERE تصفّي الصفوف بشرط، فلا تظهر إلا الصفوف التي تحقق الشرط.'],
@@ -332,7 +332,7 @@ function build(){
    var m2=mistakes(),freq={};m2.forEach(function(x){if(x.skill)freq[x.skill]=(freq[x.skill]||0)+1});
    var weak=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]})[0];
    var key='atheer-daily-check:'+today(),done=read(key,{});
-   var isSql=((script&&script.getAttribute('data-lab'))||document.documentElement.getAttribute('data-lab-id')||'').toLowerCase()==='sql';var tasks=isSql?['شغّل استعلام SELECT واحدًا وراجع نتيجته','جرّب WHERE مع ORDER BY على جدول تدريب','راجع آخر خطأ SQL وافهم سببه','اكتب استعلام JOIN أو GROUP BY واحدًا','صدّر نتيجة أو احفظ استعلامك المفضل']:['شغّل مثال Python واحدًا وغيّر قيمة فيه','جرّب دالة أو حلقة قصيرة بنفسك','راجع آخر خطأ وافهم سببه من الشرح','حلّل بيانات صغيرة بـpandas أو ارسم بـmatplotlib','احفظ مشروعك أو صدّر نتيجتك'];
+   var isSql=((document.currentScript&&document.currentScript.getAttribute('data-lab'))||document.documentElement.getAttribute('data-lab-id')||'').toLowerCase()==='sql';var tasks=isSql?['شغّل استعلام SELECT واحدًا وراجع نتيجته','جرّب WHERE مع ORDER BY على جدول تدريب','راجع آخر خطأ SQL وافهم سببه','اكتب استعلام JOIN أو GROUP BY واحدًا','صدّر نتيجة أو احفظ استعلامك المفضل']:['شغّل مثال Python واحدًا وغيّر قيمة فيه','جرّب دالة أو حلقة قصيرة بنفسك','راجع آخر خطأ وافهم سببه من الشرح','حلّل بيانات صغيرة بـpandas أو ارسم بـmatplotlib','احفظ مشروعك أو صدّر نتيجتك'];
    body.innerHTML='<p><b>خطة اليوم '+today()+'</b> — علّم على ما أنجزته، ويُحفظ تلقائيًا:</p>'
     +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('')
     +'<div>'+(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan')?'<button type="button" class="act" id="atheerGoPlan">📅 افتح خطة المعمل</button>':'')
