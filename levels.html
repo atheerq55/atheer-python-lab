@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التمارين المتدرجة — معمل أثير Python</title>
 <style>
-  :root{--main:#16324F;--main2:#1D4568;--bg:#EDF2F7;--soft:#E3ECF5;--border:#C3D2E0;--text:#12263A;--muted:#5B7A99;--gold:#b8862b;--ok:#177245;--okbg:#e6f4ec;--warn:#9a6a00;--warnbg:#fdf3d7}
+  :root{--main:#16324F;--main2:#1D4568;--bg:#EDF2F7;--soft:#E3ECF5;--border:#C3D2E0;--text:#12263A;--muted:#45657F;--gold:#b8862b;--ok:#177245;--okbg:#e6f4ec;--warn:#9a6a00;--warnbg:#fdf3d7}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s}
   header{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;padding:22px 16px;text-align:center}
@@ -255,15 +255,16 @@ var WORKER_SRC = [
 "  }catch(e){ self.postMessage({id: m.id, ok: false, error: String((e && e.message) || e)}); }",
 "};",
 ""].join("\n");
-function killWorker(){
+function killWorker(errCode){
   if(__worker){ try{ __worker.terminate(); }catch(e){} }
   __worker = null; __workerReady = null; __loadedPkgs = {};
   var pending = __pending; __pending = {};
   Object.keys(pending).forEach(function(k){
     clearTimeout(pending[k].timer);
-    pending[k].reject(engineError("engine", "engine worker was reset"));
+    pending[k].reject(engineError(errCode || "engine", "engine worker was reset"));
   });
 }
+function cancelEngine(){ killWorker("cancelled"); }
 function workerCall(type, payload, timeoutMs){
   return new Promise(function(resolve, reject){
     if(!__worker){ reject(engineError("engine", "engine worker is not running")); return; }
@@ -376,7 +377,7 @@ async function gradeExercise(ex, code, py){
   var missing = [], passed = 0;
   for(var i = 0; i < ex.checks.length; i++){
     var ok = false;
-    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ if(e && (e.code === "timeout" || e.code === "engine")) throw e; ok = false; }
+    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ if(e && (e.code === "timeout" || e.code === "engine" || e.code === "cancelled")) throw e; ok = false; }
     if(ok) passed++; else missing.push(ex.checks[i].label);
   }
   return {ok: passed === ex.checks.length, passed: passed, total: ex.checks.length, missing: missing};
@@ -426,6 +427,9 @@ if (typeof document !== "undefined") {
         checkBtn.className = "check"; checkBtn.textContent = "✓ تحقق";
         var hintBtn = document.createElement("button");
         hintBtn.className = "hintb"; hintBtn.textContent = "💡 تلميح";
+        var cancelBtn = document.createElement("button");
+        cancelBtn.className = "hintb"; cancelBtn.textContent = "⏹ إلغاء التنفيذ"; cancelBtn.hidden = true;
+        cancelBtn.onclick = function(){ cancelEngine(); };
         var msg = document.createElement("div");
         msg.className = "msg";
         hintBtn.onclick = function(){
@@ -434,7 +438,7 @@ if (typeof document !== "undefined") {
         };
         checkBtn.onclick = async function(){
           saveAnswer(storage, answers, ex.id, ta.value);
-          checkBtn.disabled = true;
+          checkBtn.disabled = true; cancelBtn.hidden = false;
           var oldLabel = checkBtn.textContent;
           checkBtn.textContent = "⏳ يُنفَّذ كودك…";
           msg.className = "msg hint";
@@ -459,14 +463,17 @@ if (typeof document !== "undefined") {
             }
           }catch(e){
             msg.className = "msg part";
-            msg.textContent = (e && e.code === "timeout")
+            msg.textContent = (e && e.code === "cancelled")
+              ? "أُلغي التنفيذ. إجابتك محفوظة، واضغط «تحقق» متى أردت إعادة المحاولة."
+              : (e && e.code === "timeout")
               ? "استغرق تنفيذ كودك وقتًا طويلًا فأُوقف لحماية الصفحة — غالبًا حلقة لا نهائية. راجع شرط توقف الحلقة ثم اضغط «تحقق» لإعادة المحاولة؛ إجابتك محفوظة والمحرك سيُعاد تهيئته تلقائيًا."
               : "تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم اضغط «تحقق» لإعادة المحاولة. إجابتك محفوظة.";
           }
-          checkBtn.disabled = false;
+          checkBtn.disabled = false; cancelBtn.hidden = true;
           checkBtn.textContent = oldLabel;
         };
         actions.appendChild(checkBtn);
+        actions.appendChild(cancelBtn);
         actions.appendChild(hintBtn);
         card.appendChild(title); card.appendChild(p); card.appendChild(ta);
         card.appendChild(actions); card.appendChild(msg);

@@ -7,7 +7,7 @@
 <style>
   :root{
     --purple:#16324F; --purple-2:#1D4568; --gold:#b8862b; --gold-soft:#E3ECF5;
-    --bg:#EDF2F7; --card:#ffffff; --ink:#12263A; --muted:#5B7A99; --line:#C3D2E0;
+    --bg:#EDF2F7; --card:#ffffff; --ink:#12263A; --muted:#45657F; --line:#C3D2E0;
     --ok:#1e7a3c; --ok-bg:#e7f4ea; --near:#9a6a00; --near-bg:#fdf3d7; --bad:#A33B3B; --bad-bg:#F9E8E8;
   }
   *{box-sizing:border-box}
@@ -69,7 +69,7 @@
   </div>
   <div id="app"></div>
 </main>
-<footer>إعداد: أثير محمد عبدالله قاسم — <a href="https://atheerq55.github.io/atheer-python-lab/">الرجوع إلى معمل Python</a></footer>
+<footer>إعداد: أثير محمد عبدالله قاسم</footer>
 
 <script>
 /*__HELPERS_START__*/
@@ -203,15 +203,16 @@ var WORKER_SRC = [
 "  }catch(e){ self.postMessage({id: m.id, ok: false, error: String((e && e.message) || e)}); }",
 "};",
 ""].join("\n");
-function killWorker(){
+function killWorker(errCode){
   if(__worker){ try{ __worker.terminate(); }catch(e){} }
   __worker = null; __workerReady = null; __loadedPkgs = {};
   var pending = __pending; __pending = {};
   Object.keys(pending).forEach(function(k){
     clearTimeout(pending[k].timer);
-    pending[k].reject(engineError("engine", "engine worker was reset"));
+    pending[k].reject(engineError(errCode || "engine", "engine worker was reset"));
   });
 }
+function cancelEngine(){ killWorker("cancelled"); }
 function workerCall(type, payload, timeoutMs){
   return new Promise(function(resolve, reject){
     if(!__worker){ reject(engineError("engine", "engine worker is not running")); return; }
@@ -324,7 +325,7 @@ async function gradeExercise(ex, code, py){
   var missing = [], passed = 0;
   for(var i = 0; i < ex.checks.length; i++){
     var ok = false;
-    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ if(e && (e.code === "timeout" || e.code === "engine")) throw e; ok = false; }
+    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ if(e && (e.code === "timeout" || e.code === "engine" || e.code === "cancelled")) throw e; ok = false; }
     if(ok) passed++; else missing.push(ex.checks[i].label);
   }
   var total = ex.checks.length;
@@ -374,13 +375,15 @@ function build(){
     var btns = document.createElement("div"); btns.className = "btns";
     var checkBtn = document.createElement("button"); checkBtn.className = "check"; checkBtn.textContent = "تحقق";
     var hintBtn = document.createElement("button"); hintBtn.className = "hintb"; hintBtn.textContent = "تلميح";
-    btns.appendChild(checkBtn); btns.appendChild(hintBtn); card.appendChild(btns);
+    var cancelBtn = document.createElement("button"); cancelBtn.className = "hintb"; cancelBtn.textContent = "⏹ إلغاء التنفيذ"; cancelBtn.hidden = true;
+    cancelBtn.onclick = function(){ cancelEngine(); };
+    btns.appendChild(checkBtn); btns.appendChild(cancelBtn); btns.appendChild(hintBtn); card.appendChild(btns);
     var fb = document.createElement("div"); fb.className = "feedback"; card.appendChild(fb);
     var hint = document.createElement("div"); hint.className = "hint"; hint.textContent = "💡 " + ex.hint; card.appendChild(hint);
     hintBtn.onclick = function(){ hint.classList.toggle("show"); };
     checkBtn.onclick = async function(){
       state.answers[ex.id] = ta.value; saveState();
-      checkBtn.disabled = true;
+      checkBtn.disabled = true; cancelBtn.hidden = false;
       var oldLabel = checkBtn.textContent;
       checkBtn.textContent = "⏳ يُنفَّذ…";
       try{
@@ -405,11 +408,13 @@ function build(){
         updateProgress();
       }catch(e){
         fb.className = "feedback bad";
-        fb.innerHTML = (e && e.code === "timeout")
+        fb.innerHTML = (e && e.code === "cancelled")
+          ? "⏹ أُلغي التنفيذ. إجابتك محفوظة، واضغط «تحقق» متى أردت إعادة المحاولة."
+          : (e && e.code === "timeout")
           ? "⏱️ استغرق تنفيذ كودك وقتًا طويلًا فأُوقف لحماية الصفحة — غالبًا حلقة لا نهائية. راجع شرط توقف الحلقة ثم اضغط «تحقق» لإعادة المحاولة؛ إجابتك محفوظة والمحرك سيُعاد تهيئته تلقائيًا."
           : "⚠️ تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم اضغط «تحقق» لإعادة المحاولة. إجابتك محفوظة.";
       }
-      checkBtn.disabled = false;
+      checkBtn.disabled = false; cancelBtn.hidden = true;
       checkBtn.textContent = oldLabel;
     };
     app.appendChild(card);
