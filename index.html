@@ -425,7 +425,7 @@ pre{overflow-x:auto!important}
 </style><style id="atheer-labrowfix-v1">@media(max-width:700px){.labrow{display:flex!important;flex-wrap:wrap!important;gap:8px!important;grid-template-columns:none!important}.labrow #modules{flex:1 1 100%!important;width:100%!important;max-width:100%!important;min-height:48px;font-size:15px}.labrow button{flex:1 1 42%!important;white-space:normal!important;min-height:48px;font-size:14px;line-height:1.5;padding:8px 6px}.labrow #suggest{flex:1 1 100%}.filebar{display:flex!important;flex-wrap:wrap!important;gap:8px!important}.filebar>*{flex:1 1 42%;min-width:0;box-sizing:border-box}.filebar button{white-space:normal!important;min-height:46px}.filebar input[type=text]{flex:1 1 100%}}</style></head><body><div aria-describedby="confirmMessage" aria-labelledby="confirmTitle" hidden="" id="confirmBox" role="alertdialog"><div class="confirmCard"><strong id="confirmTitle"></strong><p id="confirmMessage"></p><div><button class="primary" id="confirmYes">متابعة</button><button id="confirmNo">إلغاء</button></div></div></div><header class="signature-header"><svg class="monogram" viewBox="0 0 100 96" role="img" aria-label="شعار ATHEER LABS"><defs><linearGradient id="metal" x2=".65" y2="1"><stop stop-color="#D7E3EE"/><stop offset=".52" stop-color="#EDF2F7"/><stop offset="1" stop-color="#dbb378"/></linearGradient></defs><g fill="#EDF2F7"><path d="M7 84Q16 83 20 73L49 9H52L82 75Q86 83 94 84V86H60V84Q71 84 68 76L47 26L25 76Q22 84 36 84V86H7Z"/><path d="M4 74Q15 51 57 49Q85 47 92 31Q88 52 57 55Q20 56 4 74M78 6Q79 20 90 21Q79 22 78 35Q77 22 66 21Q77 20 78 6"/></g></svg><div class="brand-copy"><h1>ATHEER <span>PYTHON LAB</span></h1><p dir="rtl">المعرفة　·　التطبيق　·　الابتكار</p></div><svg class="orbit" viewBox="0 0 480 100" aria-hidden="true" fill="none"><path d="M0 74 C150 130 275 -75 480 28" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 72 C150 124 275 -65 480 31" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 70 C150 118 275 -55 480 34" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 68 C150 112 275 -45 480 37" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 66 C150 106 275 -35 480 40" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 64 C150 100 275 -25 480 43" stroke="#D7E3EE" stroke-opacity="0.48" stroke-width=".85"/><path d="M0 62 C150 94 275 -15 480 46" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 60 C150 88 275 -5 480 49" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 58 C150 82 275 5 480 52" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 56 C150 76 275 15 480 55" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 54 C150 70 275 25 480 58" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 52 C150 64 275 35 480 61" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 50 C150 58 275 45 480 64" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 48 C150 52 275 55 480 67" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M232 36 l2 8 8 2 -8 2 -2 8 -2 -8 -8 -2 8 -2Z" fill="#D7E3EE"/></svg><div class="signature" dir="ltr"><span>Developed by</span> <em>Atheer Mohammed Qassim</em></div></header><main><div aria-live="polite" id="notice" role="status"></div><div class="intro"><div><h2 id="labTitle">معمل البرمجة وتحليل البيانات</h2><small>كتابة الكود ثم الضغط على ▶ Run أو استخدام Ctrl + Enter</small></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><span class="status" id="status" role="status">ابدأ بكتابة كودك</span>
 <progress hidden aria-label="مراحل تحميل Python" id="bootProgress" max="5" style="width:84px" value="1"></progress>
 <button hidden="" id="retryBoot">إعادة المحاولة</button>
-<button id="guideBtn" type="button">📖 دليل الاستخدام والمميزات</button><button aria-label="تغيير المظهر" id="theme">◐ المظهر</button></div></div><div class="layout"><section class="panel editor" id="editorPanel"><div class="bar"><h2>محرر Python</h2><button class="primary" id="run" title="Run (Ctrl + Enter)" aria-label="Run — تشغيل الكود"><span id="runLabel">▶ Run</span> <small class="run-kbd">Ctrl+Enter</small></button><button disabled="" id="stop">إيقاف</button><button aria-expanded="false" id="toolsToggle">🧰 أدوات المحرر ▾</button><button aria-pressed="false" id="expand">⛶ تكبير</button></div><div class="labrow" role="group" aria-label="أزرار الملفات والمشروع"><select aria-label="ملفات Python" id="modules"></select><button id="quickOpen">فتح ملف</button><button id="quickSave">حفظ مشروع</button><button id="sendProject">مشاركة المشروع</button><button id="newModule">+ ملف Python</button><button id="shareCode">رابط الكود</button><input id="pick" type="file" hidden><span id="suggest"></span></div><div dir="ltr" id="editorInfo">Ln 1 · Col 1</div><div class="code-wrap"><pre aria-hidden="true" id="gutter">1</pre><pre aria-hidden="true" id="syntaxLayer"></pre><textarea aria-label="Python code" autocapitalize="off" autocorrect="off" dir="ltr" id="code" placeholder="# Write your Python code here..." spellcheck="false" wrap="off"></textarea></div><div aria-label="مفاتيح البرمجة" class="keys"> <button data-key="indent" type="button">⇥ Tab</button><button data-key=":" type="button">:</button><button data-key="(" type="button">(</button><button data-key=")" type="button">)</button><button data-key="[" type="button">[</button><button data-key="]" type="button">]</button><button data-key="quote" type="button">"</button><button data-key="=" type="button">=</button></div><div class="quick-actions" role="group" aria-label="المدخلات والبيانات والمخرجات"><button id="jumpInput" type="button">المدخلات</button><label class="upload" for="upload">↑ رفع بيانات</label><button id="jumpOutput" type="button">المخرجات ↓</button></div></section><section class="panel result-panel" id="outputPanel"><div class="bar"><h2>المخرجات</h2><button id="copy">نسخ</button><button id="outsave">حفظ .txt</button><button id="backEditor" type="button">↑ المحرر</button></div><div class="output-state" id="outputState" role="status">ابدأ بكتابة كودك</div><pre aria-live="polite" id="output">نتائج تجربتك ستظهر هنا بعد الضغط على تشغيل.</pre><aside hidden="" id="hintBox" role="status"><strong>مساعد الأخطاء — تلميح تعليمي</strong><div id="hintText"></div><small>تلميح آلي محلي، وليس تشخيصًا نهائيًا.</small></aside><div class="sub"><small>التنفيذ داخل المتصفح. الملفات المرفوعة مؤقتة حتى تحفظ المشروع. لكل تشغيل مجلد جديد؛ تبقى المكتبات وحالة المحرك حتى إعادة تهيئة Python. حمّل الملفات الناتجة من قسم الملفات. استخدم بيانات افتراضية فقط.</small></div><div hidden="" id="plotSection"><div class="bar plots-bar"><h2>الرسوم البيانية</h2><button id="clearPlots">مسح الرسوم</button></div><div aria-live="polite" id="plots"></div></div></section><span id="toolsAnchor"></span><section class="panel tools-panel" hidden="" id="toolsPanel"><div class="bar"><h2>الملفات والأدوات</h2></div><div class="extras"><details id="examplesTools"><summary>الأمثلة البرمجية</summary><div class="learning"><label for="exampleSelect">مختبر الأمثلة</label><select id="exampleSelect"><option value="basic">الطباعة والحلقات</option><option value="condition">الشروط</option><option value="input">المدخلات</option><option value="list">القوائم</option><option value="function">الدوال</option><option value="data">تحليل CSV</option><option value="plot">الرسوم البيانية</option><option value="bigdata">تحليل 100 ألف سجل (Pandas)</option></select><button id="loadExample">تحميل المثال</button></div></details><details id="editTools"><summary>مسح واسترجاع الكود</summary><div class="file-actions"><button id="clear">🗑 مسح المحرر والمسودة</button><button disabled="" id="undoClear">استرجاع</button></div></details><details id="inputTools"><summary>المدخلات</summary><div class="sub"><label for="stdin">المدخلات (input)</label><small> — اكتب الإجابات قبل Run، كل إجابة في سطر مستقل</small><textarea dir="ltr" id="stdin" placeholder="One answer per line" spellcheck="false"></textarea></div></details><details id="dataTools"><summary>ملفات البيانات</summary><div class="sub"><div class="file-actions"><input hidden="" id="upload" multiple="" type="file"/><button id="sample">بيانات CSV نموذجية</button><button id="remove">مسح البيانات</button></div><div class="files" id="files">لا توجد ملفات مرفوعة</div><div aria-live="polite" class="files" id="generated"></div></div><div class="sub"><label for="previewFile">CSV · TSV · Excel (.xlsx) · JSON</label><select id="previewFile"></select><button id="previewData">عرض أول 20 سجلًا</button><button id="analyze">تحليل وإحصاءات</button><button id="chartData">رسم أول 200 صف رقمي</button><div aria-live="polite" id="dataPreview"></div></div></details><details class="project-tools"><summary>حفظ وفتح الكود والمشروع</summary><div class="filebar"><input aria-label="اسم ملف الكود" id="filename" type="text" value="my_code.py"/><input accept=".py,.txt,.ipynb" hidden="" id="codeFile" type="file"/><button id="save">حفظ .py</button><button id="saveNotebook">حفظ .ipynb</button><input accept=".json,.atheer" hidden="" id="projectFile" type="file"/><label><input id="autosave" type="checkbox" checked/> حفظ الكود تلقائيًا على هذا الجهاز (يمكن إيقافه)</label><span class="draft" id="draft" role="status">الحفظ التلقائي للكود مفعّل — تُستعاد مسودتك عند تحديث الصفحة</span><button type="button" id="clearDraft">🗑 مسح المسودة المحفوظة</button></div><div class="sub"><label><input id="workspaceAuto" type="checkbox"/> حفظ تلقائي للمشروع أثناء هذه الجلسة (الكود + المدخلات + البيانات)</label><div class="file-actions"><button id="workspaceSave">حفظ نسخة محلية الآن</button><button id="workspaceRestore">استعادة النسخة المحلية</button><button id="workspaceDelete">حذف النسخة المحلية</button></div><small id="workspaceState" role="status">لا يُعد التخزين المحلي نسخة احتياطية دائمة.</small><hr/><label for="historySelect">سجل آخر 12 نسخة من الكود (عند تفعيل حفظ المشروع)</label><select id="historySelect"></select><button id="historyRestore">استرجاع النسخة</button></div></details><details id="libraryTools"><summary>المكتبات الإضافية</summary><div class="sub"><label for="packages">أسماء مكتبات Pyodide (مفصولة بفواصل)</label><p>يتم تحميل المكتبات عند import تلقائيًا. اختر المكتبات المطلوبة أو اكتب اسم أي حزمة في كتالوج Pyodide.</p><input aria-label="Additional Python packages" autocapitalize="off" dir="ltr" id="packages" placeholder="numpy, pandas, matplotlib" spellcheck="false" type="text"/><p>لا تُحمّل كل المكتبات دفعة واحدة. الاختبار يعرض نتيجة تحميل كل حزمة على حدة؛ بعض الحزم تحتاج ذاكرة إضافية.</p></div><div class="sub"><div class="file-actions"><button id="packData">علم البيانات</button><button id="packMath">الرياضيات</button><button id="packML">تعلم الآلة</button><button id="packExcel">إكسل</button><button id="packImages">الصور</button></div><p><button disabled="" id="checkPackages">اختبار المكتبات المحددة</button> <a href="https://pyodide.org/en/0.29.4/usage/packages-in-pyodide.html" rel="noopener noreferrer" target="_blank">كتالوج المكتبات الكامل</a></p><pre aria-live="polite" id="packageReport">لم تُختبر المكتبات بعد.</pre><details><summary>مكتبات PyPI المتوافقة</summary><p>يمكن تثبيت حزم Python المتوافقة باستخدام micropip في الكود. استخدم مصادر موثوقة فقط. لا يدعم المتصفح كل الحزم.</p><pre dir="ltr">import micropip
+<button id="guideBtn" type="button">📖 دليل الاستخدام والمميزات</button></div></div><div class="layout"><section class="panel editor" id="editorPanel"><div class="bar"><h2>محرر Python</h2><button class="primary" id="run" title="Run (Ctrl + Enter)" aria-label="Run — تشغيل الكود"><span id="runLabel">▶ Run</span> <small class="run-kbd">Ctrl+Enter</small></button><button disabled="" id="stop">إيقاف</button><button aria-expanded="false" id="toolsToggle">🧰 أدوات المحرر ▾</button><details class="btn-menu" id="viewMenu"><summary aria-label="قائمة العرض: تكبير المحرر والمظهر">👁 عرض ▾</summary><div class="btn-menu-panel" role="group" aria-label="خيارات العرض"><button aria-pressed="false" id="expand">⛶ تكبير المحرر</button><button aria-label="تغيير المظهر" id="theme">◐ المظهر نهاري/ليلي</button></div></details></div><div class="labrow" role="group" aria-label="أزرار الملفات والمشروع"><select aria-label="ملفات Python" id="modules"></select><details class="btn-menu" id="fileMenu"><summary aria-label="قائمة الملفات والمشاركة">📁 ملفات ومشاركة ▾</summary><div class="btn-menu-panel" role="group" aria-label="الملفات والمشاركة"><button id="quickOpen">فتح ملف</button><button id="quickSave">حفظ مشروع</button><button id="sendProject">مشاركة المشروع</button><button id="newModule">+ ملف Python</button><button id="shareCode">رابط الكود</button></div></details><input id="pick" type="file" hidden><span id="suggest"></span></div><div dir="ltr" id="editorInfo">Ln 1 · Col 1</div><div class="code-wrap"><pre aria-hidden="true" id="gutter">1</pre><pre aria-hidden="true" id="syntaxLayer"></pre><textarea aria-label="Python code" autocapitalize="off" autocorrect="off" dir="ltr" id="code" placeholder="# Write your Python code here..." spellcheck="false" wrap="off"></textarea></div><details class="keys-menu" id="keysMenu"><summary aria-label="قائمة مفاتيح البرمجة">⌨ مفاتيح البرمجة ▾</summary><div aria-label="مفاتيح البرمجة" class="keys"> <button data-key="indent" type="button">⇥ Tab</button><button data-key=":" type="button">:</button><button data-key="(" type="button">(</button><button data-key=")" type="button">)</button><button data-key="[" type="button">[</button><button data-key="]" type="button">]</button><button data-key="quote" type="button">"</button><button data-key="=" type="button">=</button></div></details><div class="quick-actions" role="group" aria-label="المدخلات والبيانات والمخرجات"><button id="jumpInput" type="button">المدخلات</button><label class="upload" for="upload">↑ رفع بيانات</label><button id="jumpOutput" type="button">المخرجات ↓</button></div></section><section class="panel result-panel" id="outputPanel"><div class="bar"><h2>المخرجات</h2><details class="btn-menu" id="outputMenu"><summary aria-label="قائمة نسخ المخرجات وحفظها">📋 نسخ وحفظ ▾</summary><div class="btn-menu-panel" role="group" aria-label="نسخ المخرجات وحفظها"><button id="copy">نسخ المخرجات</button><button id="outsave">حفظ .txt</button></div></details><button id="backEditor" type="button">↑ المحرر</button></div><div class="output-state" id="outputState" role="status">ابدأ بكتابة كودك</div><pre aria-live="polite" id="output">نتائج تجربتك ستظهر هنا بعد الضغط على تشغيل.</pre><aside hidden="" id="hintBox" role="status"><strong>مساعد الأخطاء — تلميح تعليمي</strong><div id="hintText"></div><small>تلميح آلي محلي، وليس تشخيصًا نهائيًا.</small></aside><div class="sub"><small>التنفيذ داخل المتصفح. الملفات المرفوعة مؤقتة حتى تحفظ المشروع. لكل تشغيل مجلد جديد؛ تبقى المكتبات وحالة المحرك حتى إعادة تهيئة Python. حمّل الملفات الناتجة من قسم الملفات. استخدم بيانات افتراضية فقط.</small></div><div hidden="" id="plotSection"><div class="bar plots-bar"><h2>الرسوم البيانية</h2><button id="clearPlots">مسح الرسوم</button></div><div aria-live="polite" id="plots"></div></div></section><span id="toolsAnchor"></span><section class="panel tools-panel" hidden="" id="toolsPanel"><div class="bar"><h2>الملفات والأدوات</h2></div><div class="extras"><details id="examplesTools"><summary>الأمثلة البرمجية</summary><div class="learning"><label for="exampleSelect">مختبر الأمثلة</label><select id="exampleSelect"><option value="basic">الطباعة والحلقات</option><option value="condition">الشروط</option><option value="input">المدخلات</option><option value="list">القوائم</option><option value="function">الدوال</option><option value="data">تحليل CSV</option><option value="plot">الرسوم البيانية</option><option value="bigdata">تحليل 100 ألف سجل (Pandas)</option></select><button id="loadExample">تحميل المثال</button></div></details><details id="editTools"><summary>مسح واسترجاع الكود</summary><div class="file-actions"><button id="clear">🗑 مسح المحرر والمسودة</button><button disabled="" id="undoClear">استرجاع</button></div></details><details id="inputTools"><summary>المدخلات</summary><div class="sub"><label for="stdin">المدخلات (input)</label><small> — اكتب الإجابات قبل Run، كل إجابة في سطر مستقل</small><textarea dir="ltr" id="stdin" placeholder="One answer per line" spellcheck="false"></textarea></div></details><details id="dataTools"><summary>ملفات البيانات</summary><div class="sub"><div class="file-actions"><input hidden="" id="upload" multiple="" type="file"/><button id="sample">بيانات CSV نموذجية</button><button id="remove">مسح البيانات</button></div><div class="files" id="files">لا توجد ملفات مرفوعة</div><div aria-live="polite" class="files" id="generated"></div></div><div class="sub"><label for="previewFile">CSV · TSV · Excel (.xlsx) · JSON</label><select id="previewFile"></select><button id="previewData">عرض أول 20 سجلًا</button><button id="analyze">تحليل وإحصاءات</button><button id="chartData">رسم أول 200 صف رقمي</button><div aria-live="polite" id="dataPreview"></div></div></details><details class="project-tools"><summary>حفظ وفتح الكود والمشروع</summary><div class="filebar"><input aria-label="اسم ملف الكود" id="filename" type="text" value="my_code.py"/><input accept=".py,.txt,.ipynb" hidden="" id="codeFile" type="file"/><button id="save">حفظ .py</button><button id="saveNotebook">حفظ .ipynb</button><input accept=".json,.atheer" hidden="" id="projectFile" type="file"/><label><input id="autosave" type="checkbox" checked/> حفظ الكود تلقائيًا على هذا الجهاز (يمكن إيقافه)</label><span class="draft" id="draft" role="status">الحفظ التلقائي للكود مفعّل — تُستعاد مسودتك عند تحديث الصفحة</span><button type="button" id="clearDraft">🗑 مسح المسودة المحفوظة</button></div><div class="sub"><label><input id="workspaceAuto" type="checkbox"/> حفظ تلقائي للمشروع أثناء هذه الجلسة (الكود + المدخلات + البيانات)</label><div class="file-actions"><button id="workspaceSave">حفظ نسخة محلية الآن</button><button id="workspaceRestore">استعادة النسخة المحلية</button><button id="workspaceDelete">حذف النسخة المحلية</button></div><small id="workspaceState" role="status">لا يُعد التخزين المحلي نسخة احتياطية دائمة.</small><hr/><label for="historySelect">سجل آخر 12 نسخة من الكود (عند تفعيل حفظ المشروع)</label><select id="historySelect"></select><button id="historyRestore">استرجاع النسخة</button></div></details><details id="libraryTools"><summary>المكتبات الإضافية</summary><div class="sub"><label for="packages">أسماء مكتبات Pyodide (مفصولة بفواصل)</label><p>يتم تحميل المكتبات عند import تلقائيًا. اختر المكتبات المطلوبة أو اكتب اسم أي حزمة في كتالوج Pyodide.</p><input aria-label="Additional Python packages" autocapitalize="off" dir="ltr" id="packages" placeholder="numpy, pandas, matplotlib" spellcheck="false" type="text"/><p>لا تُحمّل كل المكتبات دفعة واحدة. الاختبار يعرض نتيجة تحميل كل حزمة على حدة؛ بعض الحزم تحتاج ذاكرة إضافية.</p></div><div class="sub"><div class="file-actions"><button id="packData">علم البيانات</button><button id="packMath">الرياضيات</button><button id="packML">تعلم الآلة</button><button id="packExcel">إكسل</button><button id="packImages">الصور</button></div><p><button disabled="" id="checkPackages">اختبار المكتبات المحددة</button> <a href="https://pyodide.org/en/0.29.4/usage/packages-in-pyodide.html" rel="noopener noreferrer" target="_blank">كتالوج المكتبات الكامل</a></p><pre aria-live="polite" id="packageReport">لم تُختبر المكتبات بعد.</pre><details><summary>مكتبات PyPI المتوافقة</summary><p>يمكن تثبيت حزم Python المتوافقة باستخدام micropip في الكود. استخدم مصادر موثوقة فقط. لا يدعم المتصفح كل الحزم.</p><pre dir="ltr">import micropip
 await micropip.install("اسم-الحزمة")</pre></details></div></details><details id="diagnostics"><summary>التشخيص — اختبار المحرك</summary><div class="sub file-actions" id="diagActions"><button id="resetEngine">إعادة تهيئة Python</button><button disabled="" id="selfTest">اختبار Python</button><button disabled="" id="testStop">اختبار الإيقاف</button></div></details></div></section></div><footer>ATHEER LABS · Developed by Atheer Mohammed Qassim</footer></main><script>
 'use strict';
 window.__ATHEER_PY_BOOTED=1;
@@ -934,15 +934,15 @@ document.addEventListener('keydown',function(e){
 <ul>
 <li><b>▶ Run</b>: تنفيذ الكود الحالي، وهو الزر الأخضر البارز فوق المحرر. أثناء التنفيذ يتعطّل الزر الرئيسي ويظهر «جارٍ التشغيل…» ثم يعود.</li>
 <li><b>إيقاف</b>: إيقاف التنفيذ وإعادة تهيئة المحرك إذا علق الكود (مثل حلقة لا نهائية)، دون حذف كودك.</li>
-<li><b>تكبير</b>: تكبير مساحة المحرر، والضغط عليه مرة أخرى يعيد التخطيط.</li>
+<li><b>👁 عرض ▾</b>: قائمة تجمع <b>تكبير المحرر</b> (تكبير مساحة المحرر، والضغط عليه مرة أخرى يعيد التخطيط) و<b>◐ المظهر</b> للتبديل بين الوضع النهاري والليلي.</li>
 <li><b>الأدوات ▾</b>: فتح أقسام الأمثلة والمدخلات وملفات البيانات وحفظ/فتح الكود والمشروع والمكتبات الإضافية والتشخيص.</li>
-<li><b>+ ملف Python</b>: إضافة ملف كود جديد ضمن المشروع، و<b>رابط الكود</b> لمشاركة الكود برابط.</li>
+<li><b>📁 ملفات ومشاركة ▾</b>: قائمة فوق المحرر تجمع <b>فتح ملف</b> و<b>حفظ مشروع</b> و<b>مشاركة المشروع</b> و<b>+ ملف Python</b> (إضافة ملف كود جديد ضمن المشروع) و<b>رابط الكود</b> لمشاركة الكود برابط.</li>
 <li><b>المدخلات</b>: كتابة قيم <code>input()</code> قبل التشغيل، كل قيمة في سطر وبالترتيب.</li>
 <li><b>رفع البيانات / بيانات CSV نموذجية</b>: رفع ملف بيانات لقراءته من الكود باسمه في <code>open()</code>، أو تحميل بيانات نموذجية جاهزة.</li>
-<li><b>حفظ .py / حفظ .ipynb</b> داخل «الأدوات» لتنزيل الكود أو دفتر أحادي الخلية، و<b>حفظ مشروع</b> فوق المحرر لتنزيل المشروع كاملًا (الكود والمدخلات والمكتبات المختارة والملفات المرفوعة)، و<b>فتح ملف</b> فوق المحرر لاسترجاع ملف كود أو مشروع أو بيانات.</li>
+<li><b>حفظ .py / حفظ .ipynb</b> داخل «الأدوات» لتنزيل الكود أو دفتر أحادي الخلية، و<b>حفظ مشروع</b> من قائمة «📁 ملفات ومشاركة» فوق المحرر لتنزيل المشروع كاملًا (الكود والمدخلات والمكتبات المختارة والملفات المرفوعة)، و<b>فتح ملف</b> من القائمة نفسها لاسترجاع ملف كود أو مشروع أو بيانات.</li>
 <li><b>المكتبات الإضافية</b>: أزرار «علم البيانات» و«الرياضيات» و«تعلم الآلة» و«إكسل» و«الصور» تعبّئ حقل المكتبات بحزم جاهزة، وتُحمّل المكتبات المدعومة عند التشغيل أو عند استيرادها في الكود؛ وليست كل مكتبات Python مدعومة في المتصفح.</li>
 <li><b>إعادة تهيئة Python</b>: إعادة تشغيل المحرك من الصفر دون حذف الكود أو البيانات المرفوعة.</li>
-<li><b>◐ المظهر</b>: التبديل بين الوضع النهاري والليلي.</li>
+<li><b>📋 نسخ وحفظ ▾</b> في شريط المخرجات: نسخ المخرجات أو حفظها ملفًا نصيًا .txt.</li>
 </ul>
 <h3>التنفيذ والتصحيح</h3>
 <ul>
@@ -1137,4 +1137,150 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
 a{color:#1F4F4B;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-</body></html>
+
+<style id="atheer-python-menus-20261226">
+/* تقليل زحمة أزرار معمل Python (ملاحظات د. عثمان: هوية/تباين، دون تغيير الهوية المعتمدة):
+   تجميع منطقي في قوائم <details> أصلية — ملفات ومشاركة / عرض / نسخ وحفظ —
+   دون حذف أي وظيفة؛ كل زر بمعرّفه ومعالجه كما هو داخل قائمته.
+   ▶ Run يبقى الأبرز دائمًا (أكبر، أخضر مطفي، أول الشريط).
+   ألوان الهوية المعتمدة فقط: كحلي #16324F / كحلي داكن #0F2438 / ذهبي #C2A15C / تركوازي داكن #1F4F4B.
+   تباين محسوب WCAG: كحلي على أبيض 13.10:1، أبيض على كحلي 13.10:1،
+   كريمي #F5EFE0 على كحلي داكن 13.77:1، أبيض على تركوازي Run الداكن #1F4F4B ‏9.22:1 — كلها AA فأعلى. */
+#editorPanel .bar,#outputPanel .bar{align-items:center}
+#run{order:1;flex:1.6 1 180px}
+#stop{order:2}
+#toolsToggle{order:3}
+#viewMenu{order:4}
+details.btn-menu{position:relative;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+details.btn-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:48px;padding:10px 16px;border-radius:12px;font-weight:800;font-size:1rem;line-height:1.5;white-space:nowrap;
+ background:#FFFFFF!important;color:#16324F!important;border:2px solid #1F4F4B!important}
+details.btn-menu>summary::-webkit-details-marker{display:none}
+details.btn-menu[open]>summary{background:#16324F!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+details.btn-menu>summary:focus-visible{outline:3px solid #1F4F4B;outline-offset:3px;box-shadow:0 0 0 6px #E8D9A8}
+.btn-menu-panel{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;direction:rtl;
+ display:flex;flex-direction:column;gap:6px;min-width:min(260px,86vw);padding:10px;border-radius:14px;
+ background:#FFFFFF;border:2px solid #16324F;box-shadow:0 10px 28px rgba(15,36,56,.28)}
+.btn-menu-panel button{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;text-align:right;
+ background:#FFFFFF!important;color:#16324F!important;border:2px solid #1F4F4B!important;font-weight:800;font-size:1rem;cursor:pointer}
+.btn-menu-panel button:hover,.btn-menu-panel button:focus-visible{background:#EEF3F5!important}
+body.theme-dark details.btn-menu>summary,html[data-atheer-theme=dark] details.btn-menu>summary{
+ background:#0F2438!important;color:#F5EFE0!important;border-color:#C2A15C!important}
+body.theme-dark details.btn-menu[open]>summary,html[data-atheer-theme=dark] details.btn-menu[open]>summary{
+ background:#C2A15C!important;color:#0F2438!important;border-color:#E8D9A8!important}
+body.theme-dark .btn-menu-panel,html[data-atheer-theme=dark] .btn-menu-panel{background:#0F2438;border-color:#C2A15C}
+body.theme-dark .btn-menu-panel button,html[data-atheer-theme=dark] .btn-menu-panel button{
+ background:#16324F!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+body.theme-dark .btn-menu-panel button:hover,html[data-atheer-theme=dark] .btn-menu-panel button:hover{background:#0F2438!important}
+/* مفاتيح البرمجة: صف واحد قابل للتمرير بدل الالتفاف لعدة صفوف */
+#editorPanel .keys{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;padding-block:6px}
+#editorPanel .keys button{flex:none;min-height:44px;min-width:48px}
+/* شريط التفاصيل المحقون (الرئيسية/A+/A-/تقدمي): صف واحد مدمج قابل للتمرير */
+#atheer-details-bar{flex-wrap:nowrap!important;overflow-x:auto;max-width:calc(100vw - 16px);scrollbar-width:thin;padding-bottom:4px}
+#atheer-details-bar>*{flex:none}
+@media(max-width:640px){
+ #run{flex:1 1 100%;min-width:0!important}
+ details.btn-menu>summary{min-height:48px;padding:10px 12px}
+ .btn-menu-panel{inset-inline-start:auto;inset-inline-end:0}
+}
+@media print{details.btn-menu{display:none!important}}
+</style>
+
+<style id="atheer-approved-palette-20261226">
+/* الألوان المعتمدة من أثير «تم» — ملاحظات د. عثمان هوية/تباين:
+   كحلي عميق #16324F أساسي، ذهبي مطفي #C2A15C شعار وتمييز،
+   تركوازي مطفي #2F6F6A/#1F4F4B أزرار وRun، خلفية فاتحة دافئة #F7F3E8 ونص داكن #1B2A3A نهارًا،
+   كحلي داكن #0F2438 ونص فاتح #F5EFE0 ليلًا، لون Python المميز الخفيف: التركوازي.
+   لا أزرق صارخ، لا أبيض تحت الشعار، لا فاتح على فاتح.
+   تباين محسوب WCAG AA: أبيض على تركوازي #2F6F6A ‏5.83:1، أبيض على تركوازي داكن #1F4F4B ‏9.22:1،
+   حبر #1B2A3A على دافئ #F7F3E8 ‏13.16:1، كريمي #F5EFE0 على كحلي داكن 13.77:1،
+   ذهبي فاتح #E8D9A8 على كحلي 9.31:1، تركوازي فاتح #A8D8D2 على كحلي داكن 10.09:1. */
+header.signature-header{background:#16324F!important;border-bottom:4px solid #C2A15C!important}
+header.signature-header .monogram,header.signature-header .logo,header .lab3d,.lab-hero-icon img{
+ background:transparent!important;border-color:#C2A15C!important;box-shadow:none!important}
+header.signature-header h1{color:#F5EFE0!important}
+header.signature-header h1 span{color:#E8D9A8!important}
+header.signature-header p,header.signature-header .signature{color:#EAF0F5!important}
+header.signature-header .signature em{color:#E8D9A8!important}
+/* نهارًا: خلفية دافئة ونص داكن */
+html:not([data-atheer-theme=dark]) body:not(.theme-dark){background:#F7F3E8!important;color:#1B2A3A!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) main .panel{background:#FFFDF7!important;border-color:#D8C894!important;color:#1B2A3A!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) .bar,
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) .labrow,
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) .keys,
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) .quick-actions{background:#FFFDF7!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) main h2{color:#16324F!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) .intro small{color:#1B2A3A!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) #code,
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) #output,
+html:not([data-atheer-theme=dark]) body:not(.theme-dark) #stdin{background:#FFFDF7!important;color:#1B2A3A!important}
+html:not([data-atheer-theme=dark]) body:not(.theme-dark){--syn-key:#16324F;--syn-str:#1F4F4B;--syn-num:#7A5A14;--syn-comment:#3D5468;--syn-call:#1F4F4B}
+/* أزرار تركوازية مطفية، وRun الأبرز: تركوازي داكن بإطار ذهبي وحجم أكبر */
+main button,main .upload,#guideBtn{background:#2F6F6A!important;color:#FFFFFF!important;border:2px solid #1F4F4B!important}
+main button:hover:not(:disabled),main .upload:hover,#guideBtn:hover{background:#1F4F4B!important}
+#guideBtn{border-color:#C2A15C!important}
+#stop{background:#16324F!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+#run{background:#1F4F4B!important;color:#FFFFFF!important;border:3px solid #C2A15C!important;
+ font-size:1.3rem!important;font-weight:900!important;min-height:60px!important}
+#run:hover:not(:disabled){background:#2F6F6A!important}
+#run:active:not(:disabled){background:#16324F!important}
+#run:focus-visible{outline:4px solid #C2A15C!important;outline-offset:3px}
+#run:disabled{background:#16324F!important;color:#F5EFE0!important;border-color:#C2A15C!important;opacity:.85}
+details.btn-menu>summary{background:#2F6F6A!important;color:#FFFFFF!important;border-color:#1F4F4B!important}
+details.btn-menu[open]>summary{background:#16324F!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+.btn-menu-panel{background:#FFFDF7!important;border-color:#C2A15C!important}
+.btn-menu-panel button{background:#FFFDF7!important;color:#16324F!important;border-color:#2F6F6A!important}
+.btn-menu-panel button:hover{background:#F7F3E8!important}
+#editorPanel .keys button{background:#FFFDF7!important;color:#16324F!important;border-color:#2F6F6A!important}
+#editorPanel{border-top:6px solid #2F6F6A!important}
+a{color:#1F4F4B!important}
+#guideDialog{background:#FFFDF7!important;color:#1B2A3A!important;border-color:#C2A15C!important}
+.guide-body a{color:#1F4F4B!important}
+.guide-body h3{color:#16324F!important}
+.atheer-tools-bar button,#atheer-details-bar button,#atheer-explain-btn{
+ background:#2F6F6A!important;color:#FFFFFF!important;border:2px solid #C2A15C!important}
+#atheer-details-bar span{background:#FFFDF7!important;color:#16324F!important;border:2px solid #C2A15C!important}
+/* ليلًا: كحلي داكن ونص فاتح، وRun تركوازي بإطار ذهبي يبرز فوق الكحلي */
+html[data-atheer-theme=dark] body,body.theme-dark{background:#0F2438!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] main .panel,body.theme-dark main .panel{background:#16324F!important;border-color:#C2A15C!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] .bar,html[data-atheer-theme=dark] .labrow,html[data-atheer-theme=dark] .keys,
+html[data-atheer-theme=dark] .quick-actions,body.theme-dark .bar,body.theme-dark .labrow,
+body.theme-dark .keys,body.theme-dark .quick-actions{background:#16324F!important}
+html[data-atheer-theme=dark] main h2,body.theme-dark main h2{color:#A8D8D2!important}
+html[data-atheer-theme=dark] .intro small,body.theme-dark .intro small{color:#F5EFE0!important}
+html[data-atheer-theme=dark] #code,html[data-atheer-theme=dark] #output,html[data-atheer-theme=dark] #stdin,
+body.theme-dark #code,body.theme-dark #output,body.theme-dark #stdin{background:#0F2438!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] body,body.theme-dark{--syn-key:#E8D9A8;--syn-str:#A8D8D2;--syn-num:#E8D9A8;--syn-comment:#C9D8E6;--syn-call:#A8D8D2}
+html[data-atheer-theme=dark] main button,html[data-atheer-theme=dark] main .upload,html[data-atheer-theme=dark] #guideBtn,
+body.theme-dark main button,body.theme-dark main .upload,body.theme-dark #guideBtn{
+ background:#0F2438!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] #run,body.theme-dark #run{background:#2F6F6A!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+html[data-atheer-theme=dark] #run:hover:not(:disabled),body.theme-dark #run:hover:not(:disabled){background:#1F4F4B!important}
+html[data-atheer-theme=dark] #stop,body.theme-dark #stop{background:#0F2438!important;color:#E8D9A8!important;border-color:#C2A15C!important}
+html[data-atheer-theme=dark] details.btn-menu>summary,body.theme-dark details.btn-menu>summary{
+ background:#2F6F6A!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+html[data-atheer-theme=dark] .btn-menu-panel,body.theme-dark .btn-menu-panel{background:#0F2438!important;border-color:#C2A15C!important}
+html[data-atheer-theme=dark] .btn-menu-panel button,body.theme-dark .btn-menu-panel button{
+ background:#16324F!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] #editorPanel .keys button,body.theme-dark #editorPanel .keys button{
+ background:#0F2438!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] a,body.theme-dark a{color:#A8D8D2!important}
+html[data-atheer-theme=dark] #guideDialog,body.theme-dark #guideDialog{background:#0F2438!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] .guide-body a,body.theme-dark .guide-body a{color:#A8D8D2!important}
+html[data-atheer-theme=dark] .guide-body h3,body.theme-dark .guide-body h3{color:#E8D9A8!important}
+html[data-atheer-theme=dark] #atheer-details-bar span,body.theme-dark #atheer-details-bar span{
+ background:#0F2438!important;color:#F5EFE0!important;border-color:#C2A15C!important}
+:focus-visible{outline-color:#1F4F4B!important}
+html[data-atheer-theme=dark] :focus-visible,body.theme-dark :focus-visible{outline-color:#E8D9A8!important}
+details.keys-menu{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+details.keys-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;
+ padding:8px 14px;margin:6px 12px;border-radius:10px;font-weight:800;font-size:.98rem;
+ background:#FFFDF7!important;color:#16324F!important;border:2px solid #2F6F6A!important}
+details.keys-menu>summary::-webkit-details-marker{display:none}
+details.keys-menu[open]>summary{background:#2F6F6A!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+html[data-atheer-theme=dark] details.keys-menu>summary,body.theme-dark details.keys-menu>summary{
+ background:#0F2438!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] details.keys-menu[open]>summary,body.theme-dark details.keys-menu[open]>summary{
+ background:#2F6F6A!important;color:#FFFFFF!important;border-color:#C2A15C!important}
+</style>
+</html>
