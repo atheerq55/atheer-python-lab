@@ -176,7 +176,7 @@ html[data-atheer-theme=dark] footer{color:#cbd5e1!important}
 </section>
 
 <section class="card">
-<p class="steps"><b>طريقك في 3 خطوات:</b> 1 حدّد مستواك ← 2 راجع درس التأسيس لمهارتك الضعفة ← 3 تدرّب وراقب زمنك ونجومك ⭐</p>
+<p class="steps"><b>طريقك في 3 خطوات:</b> 1 حدّد مستواك ← 2 راجع درس التأسيس لمهارتك الضعيفة ← 3 تدرّب وراقب زمنك ونجومك ⭐</p>
 <h2 id="plan">📅 خطتي اليومية الذكية</h2>
 <label>موعد اختبارك: <input type="date" id="examDate" style="font:inherit;padding:8px;border-radius:10px;border:1px solid #1e3a5f"></label>
 <div id="dailyPlan" class="feedback no" style="display:block;margin-top:10px"></div>
@@ -185,7 +185,7 @@ html[data-atheer-theme=dark] footer{color:#cbd5e1!important}
 </section>
 <section class="card">
 <h2 id="level">⭐ ابدأ هنا: تحديد المستوى</h2>
-<p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات الستة، يعطيك مستواك وخطة بداية مرتبطة بدروس التأسيس ومهاراتك الضعفة.</p>
+<p>اختبار تحديد مستوى قصير من 15 سؤالًا من كل الموضوعات الستة، يعطيك مستواك وخطة بداية مرتبطة بدروس التأسيس ومهاراتك الضعيفة.</p>
 <button class="gold" id="startLevel" type="button">اختبار تحديد المستوى</button>
 <button id="retakeLevel" type="button">إعادة تحديد المستوى</button>
 <button class="primary" id="adaptive" type="button">سؤال يناسب مستواي</button>
@@ -391,73 +391,7 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><div id="atheer-details-bar" dir="rtl" style="position:fixed;top:8px;inset-inline-start:8px;z-index:9998;display:flex;gap:6px;flex-wrap:wrap">
-<a href="https://atheer-labs.com/" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px">🏠 الرئيسية</a>
-<button onclick="alert('اختر درسًا أو تمرينًا، حلّ، اقرأ الشرح المكتوب، راجع أخطاءك، ثم أعد التدريب أو ادخل المحاكاة. تقدمك محفوظ على هذا الجهاز ويمكنك الاستكمال من حيث وقفت.')" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px">❓ كيف أستخدم المعمل؟</button>
-<button onclick="atheerFont(0.1)" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button>
-<button onclick="atheerFont(-0.1)" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button>
-<span id="atheer-progress-chip" style="background:#fdfaf3;color:#1e3a5f;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;font-size:14px">📈 تقدمي على هذا الجهاز</span></div>
-<script>(function(){var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';window.atheerFont=function(d){fs=Math.min(1.4,Math.max(0.85,fs+d));localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'};var done=0;try{for(var i=0;i<localStorage.length;i++){if(/progress|attempt|score|completed|done/i.test(localStorage.key(i)))done++}}catch(e){}var c=document.getElementById('atheer-progress-chip');if(c)c.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين')})();</script><section dir="rtl" style="max-width:900px;margin:24px auto;padding:18px;background:#fdfaf3;border:2px solid #c9a227;border-radius:16px;color:#1e3a5f;line-height:1.9"><h2>المصداقية العلمية</h2><p>محتوى الكتاب من تأليف أثير محمد عبدالله قاسم ومميز بعبارة «من كتاب أثير». بقية الأسئلة أصلية مولّدة برمجيًا بقوالب من إعداد المنصة، وليست من اختبارات رسمية أو تجميعات. محاكاة قياس تدريبية غير رسمية، ودرجتها تقديرية وليست درجة قياس الرسمية. © 2026 أثير محمد عبدالله قاسم — ATHEER LABS، جميع الحقوق محفوظة.</p></section>
-<!-- ATHEER SESSION RESUME v1 -->
-<script>
-(function(){
-if(window.__atheerQudratResume)return;window.__atheerQudratResume=true;
-var KEY='atheer-qudrat-active-session-v1',MODES={level:1,sim:1,exam:1,hard:1},restoring=false,wasActive=false;
-function active(){try{return MODES[mode]&&queue&&queue.length&&!$('quiz').classList.contains('hidden')}catch(e){return false}}
-function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
-function save(){
- if(restoring)return;
- try{
-  if($('result')&&!$('result').classList.contains('hidden')){clear();return}
-  if(!active()){if(wasActive){wasActive=false;clear()}return}
-  wasActive=true;
-  localStorage.setItem(KEY,JSON.stringify({v:1,savedAt:Date.now(),mode:mode,queue:queue,idx:idx,
-   examAnswers:examAnswers,qTimes:qTimes,queueLabel:queueLabel,secondsLeft:secondsLeft,
-   deadline:secondsLeft>0?Date.now()+secondsLeft*1000:0,simSections:simSections,simSec:simSec,
-   simFlags:(typeof simFlags!=='undefined'&&simFlags)?Array.from(simFlags):[]}));
- }catch(e){}
-}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1&&MODES[s.mode]&&Array.isArray(s.queue)&&s.queue.length?s:null}catch(e){return null}}
-function banner(s){
- if(document.getElementById('atheerResumeBar'))return;
- var answered=(s.examAnswers||[]).filter(function(a){return a!=null}).length;
- var bar=document.createElement('div');bar.id='atheerResumeBar';bar.setAttribute('role','alert');
- bar.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
- bar.innerHTML='💾 لديك جلسة اختبار/محاكاة محفوظة على هذا الجهاز ('+answered+' إجابة محفوظة).<br>'+
-  '<button type="button" id="atheerResumeGo" style="background:#d9a441;color:#12355b;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
-  '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
- document.body.appendChild(bar);
- document.getElementById('atheerResumeDrop').onclick=function(){clear();bar.remove()};
- document.getElementById('atheerResumeGo').onclick=function(){bar.remove();resume(s)};
-}
-function resume(s){
- restoring=true;
- try{
-  mode=s.mode;examAnswers=s.examAnswers||[];qTimes=s.qTimes||[];queueLabel=s.queueLabel||'جلسة مستأنفة';
-  simSections=s.simSections||null;simSec=s.simSec||0;
-  if(typeof simFlags!=='undefined')simFlags=new Set(s.simFlags||[]);
-  queue=(mode==='sim'&&simSections&&simSections[simSec])?simSections[simSec]:s.queue;
-  idx=Math.min(Math.max(0,s.idx||0),queue.length-1);
-  secondsLeft=s.deadline?Math.ceil((s.deadline-Date.now())/1000):(s.secondsLeft||0);
-  show('quiz');clearInterval(timerId);
-  if(secondsLeft>0){tick();timerId=setInterval(function(){secondsLeft--;tick();save();
-   if(secondsLeft<=0){clearInterval(timerId);if(mode==='sim')advanceSection(true);else finishExam()}},1000)}
-  else if(s.deadline){ /* انتهت المهلة أثناء الغياب: تسليم بالإجابات المحفوظة دون كشف مسبق */
-   restoring=false;if(mode==='sim')advanceSection(true);else finishExam();return}
-  else $('timer').textContent='';
-  renderQ();
- }catch(e){clear()}
- restoring=false;save();
-}
-function init(){var s=load();if(s&&!active())banner(s)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-setInterval(save,500);
-window.addEventListener('pagehide',save);
-document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
-})();
-</script>
-
-</body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+(window.__arDigits?window.__arDigitsHtml(body+keyHtml):body+keyHtml)+'<p>© ٢٠٢٦ أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
@@ -1690,7 +1624,7 @@ const w=weakness().slice(0,3);
 if(!progress.level){el.innerHTML='<b>لم تحدد مستواك بعد.</b> ابدأ باختبار تحديد المستوى بالأعلى، وستظهر هنا خطتك مرتبطة بدروس التأسيس.';return}
 el.innerHTML='<b>مستواك الحالي: '+progress.level+'</b>'+(w.length?'<br>خطة بدايتك: راجع دروس أضعف مهاراتك ثم تدرب عليها: '
 +w.map(x=>x.skill+' ('+Math.round(x.acc*100)+'%) <button type="button" data-lesson="'+x.skill+'">درس التأسيس</button>').join(' • ')
-:'<br>أكمل تدريبًا قصيرًا لتظهر مهاراتك الضعفة وخطتك هنا.');
+:'<br>أكمل تدريبًا قصيرًا لتظهر مهاراتك الضعيفة وخطتك هنا.');
 [...el.querySelectorAll('[data-lesson]')].forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson));}
 function renderDiagnosis(){const w=weakness();
 $('diagnosis').innerHTML=(w.length?'<b>أضعف مهاراتك حاليًا:</b> '+w.slice(0,3).map(x=>x.skill+' ('+Math.round(x.acc*100)+'%)').join('، ')+'<br>':'')+
@@ -2793,4 +2727,71 @@ setTimeout(build,1300);
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfmLWEpFYng74PyprCIosic6tGOwONxQQQKO4GBvPZ3vxKb-g/viewform" target="_blank" rel="noopener" style="background:#d9a441;color:#12355b;border:2px solid #12355b;border-radius:999px;padding:12px 22px;font:700 17px system-ui;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">⭐ قيّم تجربتك</a>
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWdUsWNTLD7cZsQrUNhcI9ItoeFKHpCIb0ivrY433_2s7qdA/viewform" target="_blank" rel="noopener" style="background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 22px;font:700 17px system-ui;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">🛠️ الإبلاغ عن مشكلة أو تقديم اقتراح</a>
 </div>
+<div id="atheer-details-bar" dir="rtl" style="position:sticky;top:8px;z-index:999;margin:12px auto;max-width:980px;justify-content:center;display:flex;gap:6px;flex-wrap:wrap">
+<a href="https://atheer-labs.com/" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px">🏠 الرئيسية</a>
+<button onclick="alert('اختر درسًا أو تمرينًا، حلّ، اقرأ الشرح المكتوب، راجع أخطاءك، ثم أعد التدريب أو ادخل المحاكاة. تقدمك محفوظ على هذا الجهاز ويمكنك الاستكمال من حيث وقفت.')" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px">❓ كيف أستخدم المعمل؟</button>
+<button onclick="atheerFont(0.1)" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button>
+<button onclick="atheerFont(-0.1)" style="background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button>
+<span id="atheer-progress-chip" style="background:#fdfaf3;color:#1e3a5f;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;font-size:14px">📈 تقدمي على هذا الجهاز</span></div>
+<script>(function(){var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';window.atheerFont=function(d){fs=Math.min(1.4,Math.max(0.85,fs+d));localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'};var done=0;try{for(var i=0;i<localStorage.length;i++){if(/progress|attempt|score|completed|done/i.test(localStorage.key(i)))done++}}catch(e){}var c=document.getElementById('atheer-progress-chip');if(c)c.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين')})();</script><section dir="rtl" style="max-width:900px;margin:24px auto;padding:18px;background:#fdfaf3;border:2px solid #c9a227;border-radius:16px;color:#1e3a5f;line-height:1.9"><h2>المصداقية العلمية</h2><p>محتوى الكتاب من تأليف أثير محمد عبدالله قاسم ومميز بعبارة «من كتاب أثير». بقية الأسئلة أصلية مولّدة برمجيًا بقوالب من إعداد المنصة، وليست من اختبارات رسمية أو تجميعات. محاكاة قياس تدريبية غير رسمية، ودرجتها تقديرية وليست درجة قياس الرسمية. © 2026 أثير محمد عبدالله قاسم — ATHEER LABS، جميع الحقوق محفوظة.</p></section>
+<!-- ATHEER SESSION RESUME v1 -->
+<script>
+(function(){
+if(window.__atheerQudratResume)return;window.__atheerQudratResume=true;
+var KEY='atheer-qudrat-active-session-v1',MODES={level:1,sim:1,exam:1,hard:1},restoring=false,wasActive=false;
+function active(){try{return MODES[mode]&&queue&&queue.length&&!$('quiz').classList.contains('hidden')}catch(e){return false}}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function save(){
+ if(restoring)return;
+ try{
+  if($('result')&&!$('result').classList.contains('hidden')){clear();return}
+  if(!active()){if(wasActive){wasActive=false;clear()}return}
+  wasActive=true;
+  localStorage.setItem(KEY,JSON.stringify({v:1,savedAt:Date.now(),mode:mode,queue:queue,idx:idx,
+   examAnswers:examAnswers,qTimes:qTimes,queueLabel:queueLabel,secondsLeft:secondsLeft,
+   deadline:secondsLeft>0?Date.now()+secondsLeft*1000:0,simSections:simSections,simSec:simSec,
+   simFlags:(typeof simFlags!=='undefined'&&simFlags)?Array.from(simFlags):[]}));
+ }catch(e){}
+}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1&&MODES[s.mode]&&Array.isArray(s.queue)&&s.queue.length?s:null}catch(e){return null}}
+function banner(s){
+ if(document.getElementById('atheerResumeBar'))return;
+ var answered=(s.examAnswers||[]).filter(function(a){return a!=null}).length;
+ var bar=document.createElement('div');bar.id='atheerResumeBar';bar.setAttribute('role','alert');
+ bar.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
+ bar.innerHTML='💾 لديك جلسة اختبار/محاكاة محفوظة على هذا الجهاز ('+answered+' إجابة محفوظة).<br>'+
+  '<button type="button" id="atheerResumeGo" style="background:#d9a441;color:#12355b;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
+  '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
+ document.body.appendChild(bar);
+ document.getElementById('atheerResumeDrop').onclick=function(){clear();bar.remove()};
+ document.getElementById('atheerResumeGo').onclick=function(){bar.remove();resume(s)};
+}
+function resume(s){
+ restoring=true;
+ try{
+  mode=s.mode;examAnswers=s.examAnswers||[];qTimes=s.qTimes||[];queueLabel=s.queueLabel||'جلسة مستأنفة';
+  simSections=s.simSections||null;simSec=s.simSec||0;
+  if(typeof simFlags!=='undefined')simFlags=new Set(s.simFlags||[]);
+  queue=(mode==='sim'&&simSections&&simSections[simSec])?simSections[simSec]:s.queue;
+  idx=Math.min(Math.max(0,s.idx||0),queue.length-1);
+  secondsLeft=s.deadline?Math.ceil((s.deadline-Date.now())/1000):(s.secondsLeft||0);
+  show('quiz');clearInterval(timerId);
+  if(secondsLeft>0){tick();timerId=setInterval(function(){secondsLeft--;tick();save();
+   if(secondsLeft<=0){clearInterval(timerId);if(mode==='sim')advanceSection(true);else finishExam()}},1000)}
+  else if(s.deadline){ /* انتهت المهلة أثناء الغياب: تسليم بالإجابات المحفوظة دون كشف مسبق */
+   restoring=false;if(mode==='sim')advanceSection(true);else finishExam();return}
+  else $('timer').textContent='';
+  renderQ();
+ }catch(e){clear()}
+ restoring=false;save();
+}
+function init(){var s=load();if(s&&!active())banner(s)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setInterval(save,500);
+window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+})();
+</script>
+
+
 </body></html>
