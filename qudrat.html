@@ -466,7 +466,7 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 </section>
 <section class="card">
 <h2 id="lessons" style="margin-top:24px">📚 دروس التأسيس — 46 درسًا</h2>
-<p>كل دروس مهارات القدرات الكمي الـ46 ظاهرة أمامك مرتبة بموضوعاتها الستة. اضغط «افتح الدرس» فيغطي الشاشة كاملة: فكرة المهارة ومثال محلول وحيلة سريعة، ثم تدرب فورًا.</p>
+<p>كل دروس مهارات القدرات الكمي الـ46 ظاهرة أمامك مرتبة بموضوعاتها الستة. اضغط «افتح الدرس» فيغطي الشاشة كاملة بترتيب ثابت: شرح الفكرة والقاعدة وطريقة التطبيق، ثم أمثلة محلولة من كتاب أثير أو بنك المهارة في المعمل، ثم خطأ شائع وحيلة سريعة، وبعدها التمارين.</p>
 <div id="lessonGrid"></div>
 
 </section>
@@ -553,11 +553,13 @@ html[data-atheer-theme=dark] .lesson-full .lf-block{background:#E6F7EF!important
 <p>المعمل كله عام ومفتوح للجميع باسم أثير، والتدريب بالأقسام والدروس دون تسجيل. «فصلي» وحده لطلاب أثير المسجلين: بوابة الدخول والتسجيل هنا داخل هذا القسم، برمز الفصل الذي تعطيك إياه معلمك.</p>
 <div class="gate" id="classGate">
 <h3 style="margin:0;color:#046C4E">🔑 بوابة فصلي — الدخول والتسجيل برمز الفصل</h3>
-<label>رمز الفصل</label>
+<label for="gateCode">رمز الفصل</label>
 <input id="gateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
-<label>اسم الطالب (لدخول الطالب أو انضمامه)</label>
+<label for="gateName">اسم الطالب (لدخول الطالب أو انضمامه)</label>
 <input id="gateName" placeholder="مثال: محمد أحمد" autocomplete="name">
-<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم. إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي؛ ودون جلسة فصلي يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</p>
+<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول. إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي؛ ودون جلسة فصلي يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</p>
+<div class="p23-privacy" id="privacyQudrat"><b>خصوصية «فصلي» باختصار:</b> التدريب العام في هذا المعمل دون تسجيل وتقدمه على جهازك فقط. «فصلي» وحده يجمع: رمز الفصل، واسم العرض الذي تكتبه، وكلمة مرور مجزأة في قاعدة البيانات، ونتائج الأنشطة والمحاكاة وملخص المهارات والرسائل أثناء جلستك، وتستضيفها خدمة Supabase السحابية لتصل إلى معلمك فقط. لا نطلب بريدًا أو جوالًا أو صورة، ويكفي اسم أول وحرف من العائلة. تُحتفظ البيانات ما دامت عضويتك في الفصل قائمة حتى يحذفها المعلم أو تطلب حذفها عبر <a href="mailto:support@atheer-labs.com">support@atheer-labs.com</a> أو من معلمك مباشرة؛ ولا حذف آلي مفعّل خادميًا حتى الآن، فالحذف يدوي بطلب أو من لوحة المعلم، ومدة الاحتفاظ المقترحة ما زالت قيد الاعتماد وغير منفذة. كذلك إنشاء فصل جديد لا يُقيَّد خادميًا بعد برمز إنشاء المعلم حتى يفعّله أثير في Supabase، فلا تنشئ فصلًا ولا تشارك رمزًا لم يصدر عن أثير. التفاصيل الكاملة في <a href="https://atheer-labs.com/home.html#privacy">سياسة خصوصية المنصة</a>. هذا التوثيق وصف لما يحدث فعلًا وليس ادعاء امتثال قانوني كامل ولا ادعاء تفعيل خادمي.</div>
+<label class="p23-consent" for="gateConsent"><input type="checkbox" id="gateConsent"><span>للانضمام الجديد فقط: أوافق على إنشاء حساب «فصلي» بالبيانات أعلاه، وإن كنت دون السن القانونية فموافقة ولي أمري حاصلة. (لا يلزم هذا الإقرار للتدريب العام ولا لدخول طالب مسجل)</span></label>
 <div class="gate-actions">
 <button class="gold" id="gateStudentLogin" type="button">🎓 دخول الطالب</button>
 <button class="primary" id="gateStudentJoin" type="button">✍️ انضمام طالب جديد</button>
@@ -1674,19 +1676,56 @@ function commonMistakeFor(name){
  for(const r of rules)if(r[0].test(s))return r[1];
  return 'البدء بالحساب قبل تحديد المطلوب؛ اقرأ آخر السؤال أولًا ثم اجمع المعطيات اللازمة فقط.';
 }
-function simpleLessonHtml(title,idea,example,trick){
+function solvedExamplesHtml(list){
+ if(!list||!list.length)return '';
+ return list.map(function(x,n){
+  var opts=(x.options&&x.options.length)?'<ol>'+x.options.map(function(o,k){
+    return '<li>'+escHtml(o)+(k===x.answer?' <span class="ok-mark">✓ الإجابة الصحيحة</span>':'')+'</li>'}).join('')+'</ol>':'';
+  return '<div class="lesson-solved"><p><b>مثال محلول '+(n+2)+' — '+escHtml(x.source||'من بنك المهارة في المعمل')+':</b> '+escHtml(x.q)+'</p>'+opts
+   +(x.explain?'<p><b>الحل خطوة بخطوة:</b> '+escHtml(x.explain)+'</p>':'')
+   +(x.hint?'<p><b>تلميح:</b> '+escHtml(x.hint)+'</p>':'')+'</div>'}).join('');
+}
+function skillSolvedExamples(skill){
+ /* أمثلة محلولة من الموجود فقط: أسئلة كتاب أثير لهذه المهارة أولًا،
+    فإن نقصت أُكملت من بنك أسئلة المهارة نفسه في المعمل، دون محتوى مختلق. */
+ var out=[];
+ if(typeof BOOK_QUESTIONS!=='undefined'){
+  BOOK_QUESTIONS.filter(function(q){return q.skill===skill}).slice(0,2).forEach(function(q){
+   out.push({q:q.q,options:q.options,answer:q.answer,explain:q.explain,hint:q.hint,source:'من كتاب أثير «أساسيات الرياضيات ومهارات اختبار القدرات»'});});
+ }
+ if(out.length<2&&typeof sampleQuestions==='function'){
+  var seed=0;for(var c=0;c<skill.length;c++)seed=(seed*31+skill.charCodeAt(c))%2147483647;
+  try{sampleQuestions({skill:skill,n:2,seed:seed}).forEach(function(q){
+   if(out.length<2&&!out.some(function(x){return x.q===q.q}))
+    out.push({q:q.q,options:q.options,answer:q.answer,explain:q.explain,hint:q.hint,source:'من بنك مهارة «'+skill+'» في المعمل'});});}catch(e){}
+ }
+ return out;
+}
+function bookSolvedExamples(title,part){
+ var pool=(part==='v'&&typeof BOOK_VERBAL!=='undefined')?BOOK_VERBAL:((typeof BOOK_QUESTIONS!=='undefined')?BOOK_QUESTIONS:[]);
+ var alias={'الأسس':'الأسس والجذور','الجذور':'الأسس والجذور','النسبة':'النسبة والتناسب','النسبة المئوية':'النسب المئوية','المعدل (الوسط الحسابي)':'المتوسطات','المتتابعات':'المتتابعات الحسابية','السرعة والزمن':'السرعة والمسافة','المساحة والمحيط':'المساحات والمحيطات','أساسيات الهندسة':'الزوايا والمثلثات','أفكار كمية: التناسب':'النسبة والتناسب','الارتباط والاختلاف (التصنيف)':'الارتباط والاختلاف'};
+ var skill=alias[title]||title;
+ return pool.filter(function(q){return q.skill===skill}).slice(0,2).map(function(q){
+  return {q:q.q,options:q.options,answer:q.answer,explain:q.explain,hint:q.hint,source:'من كتاب أثير «أساسيات الرياضيات ومهارات اختبار القدرات»'};});
+}
+function simpleLessonHtml(title,idea,example,trick,extra){
  const lawLabel=/تناظر|إكمال|سياقي|مفردة|ارتباط|مقروء|استيعاب|قرون|عقود/.test(String(title||''))?'📐 القاعدة بالعربية':'📐 القانون بالعربية';
- return '<div class="lf-block"><h3>🧩 الفكرة ببساطة</h3><p>'+escHtml(idea)+'</p></div>'
- +'<div class="lf-block"><h3>'+lawLabel+'</h3><p><b>'+escHtml(title)+':</b> '+escHtml(idea)+'</p></div>'
- +'<div class="lf-block"><h3>⚡ طريقة أسهل</h3><p>'+escHtml(trick)+'</p></div>'
- +'<div class="lf-block"><h3>👣 خطوات الحل القصيرة</h3><ol>'
+ return '<div class="lf-block"><h3>١) 🧩 الشرح: الفكرة ببساطة</h3><p>'+escHtml(idea)+'</p>'
+ +'<p><b>'+lawLabel+':</b> '+escHtml(title)+' — '+escHtml(idea)+'</p>'
+ +'<p><b>⚡ طريقة التطبيق الأسهل:</b> '+escHtml(trick)+'</p></div>'
+ +'<div class="lf-block"><h3>٢) ✏️ أمثلة محلولة</h3>'
+ +'<div class="lesson-solved"><p><b>مثال محلول ١:</b> '+escHtml(example)+'</p></div>'
+ +solvedExamplesHtml(extra)
+ +'</div>'
+ +'<div class="lf-block"><h3>٣) 👣 خطوات الحل القصيرة</h3><ol>'
  +'<li>اقرأ المطلوب في «'+escHtml(title)+'» وحدّده بكلماتك قبل أي حساب.</li>'
  +'<li>اكتب المعطيات اللازمة فقط، ووحّد الوحدات إن وجدت.</li>'
  +'<li>طبّق الفكرة بخطوة واحدة صغيرة في كل مرة، ولا تجمع خطوتين في ذهنك.</li>'
- +'<li>قارن ناتجك بالاختيارات، واستبعد البعيد منها، ثم تأكد بالتعويض أو التقدير.</li></ol></div>'
- +'<div class="lf-block"><h3>✏️ مثال محلول</h3><p>'+escHtml(example)+'</p></div>'
- +'<div class="lf-block"><h3>⚠️ خطأ شائع</h3><p>'+escHtml(commonMistakeFor(title))+'</p></div>';
+ +'<li>قارن ناتجك بالاختيارات، واستبعد البعيد منها، ثم تأكد بالتعويض أو التقدير.</li></ol>'
+ +'<p><b>⚠️ خطأ شائع:</b> '+escHtml(commonMistakeFor(title))+'</p></div>'
+ +'<div class="lf-block"><h3>٤) 🎯 الآن التمارين</h3><p>بعد الشرح والأمثلة المحلولة أعلاه، طبّق بنفسك على التمارين التالية، وستجد شرحًا خطوة بخطوة بعد كل إجابة.</p></div>';
 }
+
 function simpleQuestionHtml(q,answered){
  const L=lessonFor(q);
  let h='<h4>🧩 اشرح لي ببساطة — '+escHtml(q.skill)+'</h4><ol>'
@@ -1715,7 +1754,7 @@ function openLesson(skill){const L=LESSONS[skill]||['ركّز على فكرة ا
 const v=$('lessonView');
 v.innerHTML='<div class="focus-bar"><b>📚 درس: '+escHtml(skill)+'</b><button class="focus-close" id="lessonClose" type="button">✕ إغلاق الدرس والرجوع</button></div>'
 +'<div class="lesson-full"><p class="note">موضوع المهارة: '+escHtml(skillTopic(skill))+' — درس تأسيس من معمل القدرات الكمي مع أثير محمد عبدالله قاسم</p>'
-+simpleLessonHtml(skill,L[0],L[1],L[2])
++simpleLessonHtml(skill,L[0],L[1],L[2],skillSolvedExamples(skill))
 +'<div class="row" style="justify-content:flex-start"><button class="gold" id="lessonTrainNow" type="button" style="font-size:1.1rem;padding:14px 26px">🎯 تدرب الآن على '+escHtml(skill)+' (10 أسئلة)</button>'
 +'</div></div>';
 captureLessonReturn();show('lessonView');
@@ -1731,9 +1770,16 @@ el.innerHTML=h+'</div>';
 const v=$('lessonView');
 v.innerHTML='<div class="focus-bar"><b>📖 درس من كتاب أثير: '+escHtml(L.title)+'</b><button class="focus-close" id="lessonClose" type="button">✕ إغلاق الدرس والرجوع</button></div>'
 +'<div class="lesson-full"><p class="note">من كتاب «أساسيات الرياضيات ومهارات اختبار القدرات (لفظي – كمي)» تأليف أثير محمد عبدالله قاسم — شرحها وطريقتها</p>'
-+simpleLessonHtml(L.title,L.idea,L.example,L.trick)
-+'</div>';
-captureLessonReturn();show('lessonView');$('lessonClose').onclick=closeLesson;$('lessonClose').focus({preventScroll:true});});}
++simpleLessonHtml(L.title,L.idea,L.example,L.trick,bookSolvedExamples(L.title,part))
++'<div class="row" style="justify-content:flex-start"><button class="gold" id="bookLessonTrain" type="button" style="font-size:1.1rem;padding:14px 26px">🎯 تمارين هذا الدرس من كتاب أثير (10 أسئلة)</button></div></div>';
+captureLessonReturn();show('lessonView');$('lessonClose').onclick=closeLesson;$('lessonClose').focus({preventScroll:true});
+var bt=$('bookLessonTrain');if(bt)bt.onclick=function(){
+ var alias={'الأسس':'الأسس والجذور','الجذور':'الأسس والجذور','النسبة':'النسبة والتناسب','النسبة المئوية':'النسب المئوية','المعدل (الوسط الحسابي)':'المتوسطات','المتتابعات':'المتتابعات الحسابية','السرعة والزمن':'السرعة والمسافة','المساحة والمحيط':'المساحات والمحيطات','أساسيات الهندسة':'الزوايا والمثلثات','أفكار كمية: التناسب':'النسبة والتناسب'};
+ var sk=alias[L.title]||L.title;
+ if(part==='q'&&typeof LESSONS!=='undefined'&&LESSONS[sk]){startQueue(sampleQuestions({skill:sk,n:10}),'train','تمارين درس: '+L.title);}
+ else if(part==='v'){startQueue(bookQueue(BOOK_VERBAL,10),'train','تمارين لفظي من كتاب أثير: '+L.title);}
+ else{startQueue(bookQueue(BOOK_QUESTIONS,10),'train','تمارين كمي من كتاب أثير: '+L.title);}
+};});}
 renderBookLessons('bookLessonGridQ',BOOK_LESSONS_Q,'q');
 renderBookLessons('bookLessonGridV',BOOK_LESSONS_V,'v');
 function bookQueue(list,n){return shuffle(list.map(q=>Object.assign({},q))).slice(0,n)}
@@ -2328,6 +2374,7 @@ function showClassroom(){overlay.classList.remove('hidden');overlay.hidden=false
 hideClassroom();
 function openClassroom(mode){
  var code=(codeEl.value||'').trim().toUpperCase(),name=(nameEl.value||'').trim();
+ if(mode==='join'){var consent=document.getElementById('gateConsent');if(consent&&!consent.checked){msg.textContent='للانضمام الجديد: اقرأ خصوصية «فصلي» وفعّل إقرار الموافقة (وموافقة ولي الأمر عند الحاجة) أولًا.';msg.classList.add('no');consent.focus();return}}
  if(!code){msg.textContent='أدخل رمز الفصل أولًا — تعطيك إياه معلمك أثير.';msg.classList.add('no');codeEl.focus();return}
  if(mode!=='teacher'&&!name){msg.textContent='أدخل اسم الطالب كما سجلته معلمك.';msg.classList.add('no');nameEl.focus();return}
  msg.textContent='';pending={mode:mode,code:code,name:name};
@@ -3937,4 +3984,120 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<style id="atheer-identity-v2">
+/* هوية ATHEER LABS الرسمية المعتمدة (ملاحظات د. عثمان): كحلي/ذهبي/تركوازي مطفي فقط،
+   شعار وشريط وخط وأزرار موحدة، ولون مميز لكل معمل ضمن الهوية، تباين WCAG AA نهارًا وليلًا.
+   لا لون خارج الهوية المعتمدة، ولا تغيير لها. */
+:root{--id-navy:#16324F;--id-navy2:#0F2438;--id-gold:#C2A15C;--id-gold-text:#7A5A14;--id-gold-dark:#8A6D1A;--id-turq:#2F6F6A;--id-turq-dark:#1F4F4B;--id-ink:#1B2A3A;--id-paper:#F7F3E8;--id-accent:#2F6F6A}
+html,body,main{background:var(--id-paper)!important;background-image:none!important;color:var(--id-ink)!important;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
+body button,body input,body select,body textarea,body a{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
+/* الشريط والترويسة والشعار موحدة */
+body header,body .hero,body nav[aria-label="تنقل المنصة"],body nav.top,body .secnav,body .p23-tabs,body .focus-bar{background:var(--id-navy)!important;background-image:none!important;color:#FFFFFF!important;border-bottom:4px solid var(--id-gold)!important}
+body header h1,body .hero h1,body header h2,body .focus-bar b{color:#FFFFFF!important}
+body header .brand,body header .name,body .hero .name,body header .logo,body header .logo span{color:#E8D9A8!important;background:transparent!important;border-color:var(--id-gold)!important}
+body header p,body header p b,body .hero .tag,body .hero .motto,body header .note{color:#EAF0F5!important}
+body header img.brand-logo,body .hero img,body header .logo img{width:122px!important;height:122px!important;max-width:42vw!important;object-fit:contain!important;background:#FFFFFF!important;border:3px solid var(--id-gold)!important;border-radius:18px!important;padding:8px!important;box-shadow:none!important;filter:none!important}
+body nav[aria-label="تنقل المنصة"] a,body nav.top a,body .secnav a,body .p23-tabs button{background:transparent!important;color:#FFFFFF!important;border:2px solid var(--id-gold)!important;border-radius:999px!important;min-height:48px!important;font-weight:800!important;text-decoration:none!important}
+body nav[aria-label="تنقل المنصة"] a:hover,body nav.top a:hover,body .secnav a:hover,body .secnav a:focus,body .p23-tabs button[aria-current="true"]{background:var(--id-gold)!important;color:var(--id-navy2)!important}
+/* العناوين والنصوص: تباين واضح وكتابات مقروءة */
+body h1,body h2,body h3,body h4,body .sec,body .sec small,body .topic-head{color:var(--id-navy)!important;opacity:1!important}
+body header h1,body .hero h1{color:#FFFFFF!important}
+body p,body li,body label,body td,body summary,body .note,body small,body .small,body .muted,body .hint,body .level-note,body .qmeta,body .qtext,body .lab-desc,body .branch-motto{color:var(--id-ink)!important;opacity:1!important;line-height:1.9!important}
+body .note,body small,body .small,body .muted,body .hint{font-size:.98rem!important;font-weight:600!important}
+body header p,body .hero .tag,body .hero .motto{color:#EAF0F5!important}
+body a{color:var(--id-turq-dark)!important;text-decoration:underline!important;text-underline-offset:3px!important;opacity:1!important}
+body header a,body nav a{color:#FFFFFF!important}
+/* الأسطح والبطاقات */
+body main section,body section.card,body .card,body .about,body .home-sec,body details,body .gate,body .simple-box,body .ex,body article,body #quizBox,body #resultBox,body .p23-domain,body .p23-mastery,body .lesson-card,body .number-card,body .feature-card,body .lf-block,body .atheer-panel,body .p23-menu{background:#FFFFFF!important;background-image:none!important;color:var(--id-ink)!important;border-color:#D8C894!important}
+body .card,body section.card{border-top:8px solid var(--id-accent)!important}
+body .lf-block{border:2px solid var(--id-turq)!important;border-inline-start:8px solid var(--id-accent)!important;border-radius:14px!important;padding:14px 18px!important;margin:14px 0!important;text-align:right!important}
+body .lf-block h3{color:var(--id-navy)!important;margin-top:0!important}
+body .lesson-solved{background:#EEF3F5!important;border:2px solid var(--id-gold)!important;border-radius:12px!important;padding:12px 16px!important;margin:12px 0!important;color:var(--id-ink)!important}
+body .lesson-solved .ok-mark{color:var(--id-turq-dark)!important;font-weight:900!important}
+body .p23-privacy{background:#EEF3F5!important;border:2px solid var(--id-turq)!important;border-radius:14px!important;padding:14px 16px!important;margin:14px 0!important;line-height:1.95!important;color:var(--id-ink)!important;font-size:1rem!important}
+body .p23-consent{display:flex!important;gap:10px!important;align-items:flex-start!important;margin:12px 0!important;font-weight:700!important;color:var(--id-ink)!important}
+body .p23-consent input{width:26px!important;height:26px!important;flex:none!important;margin-top:5px!important}
+/* الأزرار موحدة */
+body button,body .btn,body .act,body .entry,body .support-actions a,body .links a{background:var(--id-navy)!important;background-image:none!important;color:#FFFFFF!important;border:2px solid var(--id-navy)!important;border-radius:12px!important;min-height:52px!important;font-weight:800!important;opacity:1!important;text-decoration:none!important}
+body button *,body .btn *,body .entry *{color:inherit!important;opacity:1!important}
+body button.gold,body .gold,body button.primary.gold,body .entry.gold-e,body #startLevel,body #startSim,body #liveStart{background:var(--id-accent)!important;color:#FFFFFF!important;border-color:var(--id-accent)!important}
+body button.primary,body .primary{background:var(--id-navy)!important;color:#FFFFFF!important;border-color:var(--id-gold)!important}
+body button.ghost,body .ghost,body .links a,body .chip,body .levels button,body .skill-grid button,body .p23-menu button,body .p23-menu a{background:#FFFFFF!important;color:var(--id-navy)!important;border:2px solid var(--id-turq)!important}
+body .chip.on,body .levels button.on,body .atheer-tabs button.on{background:var(--id-navy)!important;color:#FFFFFF!important;border-color:var(--id-gold)!important}
+body button:disabled{opacity:.65!important}
+body .atheer-tools-bar button,body .p23-fab,body #atheerOfflineBar,body .atheer-resume,body .atheer-toast{background:var(--id-navy)!important;color:#FFFFFF!important;border:2px solid var(--id-gold)!important}
+body #atheerOfflineBar p,body .atheer-toast{color:#FFFFFF!important}
+body .badge,body .pill,body .stat{background:#EEF3F5!important;color:var(--id-navy)!important;border:1.5px solid var(--id-gold)!important;opacity:1!important}
+body .hero .stat,body header .stat{background:var(--id-navy2)!important;color:#FFFFFF!important}
+body .stat b{color:var(--id-navy)!important}body .hero .stat b,body header .stat b{color:#E8D9A8!important}
+body .stat span{color:inherit!important}
+/* الخيارات والمدخلات والجداول */
+body .opt,body .choice,body .fr-opt,body .live-opt,body input,body select,body textarea{background:#FFFFFF!important;color:var(--id-ink)!important;border:2px solid var(--id-turq-dark)!important;opacity:1!important}
+body .opt:hover,body .fr-opt:hover,body .live-opt:hover{background:#EEF3F5!important;border-color:var(--id-turq)!important}
+body .opt.sel,body .opt.selected{background:#EEF3F5!important;color:var(--id-navy)!important;border-color:var(--id-turq-dark)!important;box-shadow:inset 0 0 0 2px var(--id-turq-dark)!important}
+body th{background:var(--id-navy)!important;color:#FFFFFF!important}
+body td{background:#FFFFFF!important}
+body :focus-visible{outline:3px solid var(--id-turq-dark)!important;outline-offset:3px!important;box-shadow:0 0 0 6px #E8D9A8!important}
+/* الصح والخطأ: علامة نصية ولون معًا، بتباين عالٍ */
+body .opt.right,body .choice.right,body .fr-opt.right,body .live-opt.right,body button.right,body #feedback.ok,body .live-fb.ok,body .feedback.ok{background:#CDEEDD!important;color:#0B3D22!important;border-color:#1E7D46!important}
+body .opt.wrong,body .choice.wrong,body .fr-opt.wrong,body .live-opt.wrong,body button.wrong,body #feedback.no,body .live-fb.no,body .feedback.wrong-answer{background:#FDECEC!important;color:#7A1610!important;border-color:#B3261E!important}
+body .feedback.no{background:#EEF3F5!important;color:var(--id-ink)!important;border:2px solid var(--id-turq)!important}
+body footer,body .home-footer{background:var(--id-paper)!important;color:var(--id-navy)!important}
+
+/* القدرات: لونه المميز التركوازي ضمن الهوية؛ عنوانه وشارة نسخته بتباين AA */
+body header h1{{color:#FFFFFF!important}}
+body header .brand{{color:#E8D9A8!important}}
+body .p2-badge{{background:var(--id-gold)!important;color:var(--id-navy2)!important;border:2px solid #E8D9A8!important;font-weight:900!important}}
+body section[id],body #askExplain,body #atheerSuggest,body #atheerFriends,body .atheer-smart,body .atheer-level,body .atheer-path,body .atheer-lpc,body .atheer-found,body .atheer-benefit,body .p2-progress .p2-num{{background:#FFFFFF!important;color:var(--id-ink)!important;border-color:var(--id-gold)!important}}
+body section[id] h2,body section[id] h3,body .p2-progress .p2-num b{{color:var(--id-navy)!important}}
+body section[id] p,body section[id] li,body section[id] span,body .atheer-btn-hint{{color:var(--id-ink)!important;opacity:1!important}}
+body .gate h3{{color:var(--id-turq-dark)!important}}
+body .classroom-overlay{{background:var(--id-paper)!important}}
+body .classroom-overlay .focus-bar b{{color:#FFFFFF!important}}
+body .bar,body .p2-progress .bar{{background:#EEF3F5!important}}
+body .bar i,body .p2-progress .bar i{{background:var(--id-turq)!important;background-image:none!important}}
+body .live-banner{{background:var(--id-navy)!important;color:#FFFFFF!important;border:3px solid var(--id-gold)!important}}
+body .live-banner h2{{color:#E8D9A8!important}}body .live-banner p{{color:#EAF0F5!important}}
+
+/* الليل: نفس الهوية المعتمدة بدرجاتها الداكنة */
+html[data-atheer-theme=dark] body,html[data-atheer-theme=dark] main{background:var(--id-navy2)!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] body header,html[data-atheer-theme=dark] body .hero,html[data-atheer-theme=dark] body nav[aria-label="تنقل المنصة"],html[data-atheer-theme=dark] body nav.top,html[data-atheer-theme=dark] body .secnav,html[data-atheer-theme=dark] body .p23-tabs,html[data-atheer-theme=dark] body .focus-bar{background:var(--id-navy2)!important;color:#FFFFFF!important}
+html[data-atheer-theme=dark] body h1,html[data-atheer-theme=dark] body h2,html[data-atheer-theme=dark] body h3,html[data-atheer-theme=dark] body h4,html[data-atheer-theme=dark] body .sec,html[data-atheer-theme=dark] body .sec small,html[data-atheer-theme=dark] body .topic-head,html[data-atheer-theme=dark] body .lf-block h3{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body header h1,html[data-atheer-theme=dark] body .hero h1{color:#FFFFFF!important}
+html[data-atheer-theme=dark] body p,html[data-atheer-theme=dark] body li,html[data-atheer-theme=dark] body label,html[data-atheer-theme=dark] body td,html[data-atheer-theme=dark] body summary,html[data-atheer-theme=dark] body .note,html[data-atheer-theme=dark] body small,html[data-atheer-theme=dark] body .small,html[data-atheer-theme=dark] body .muted,html[data-atheer-theme=dark] body .hint,html[data-atheer-theme=dark] body .level-note,html[data-atheer-theme=dark] body .qmeta,html[data-atheer-theme=dark] body .qtext,html[data-atheer-theme=dark] body .lab-desc,html[data-atheer-theme=dark] body .branch-motto,html[data-atheer-theme=dark] body .p23-consent{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body main section,html[data-atheer-theme=dark] body section.card,html[data-atheer-theme=dark] body .card,html[data-atheer-theme=dark] body .about,html[data-atheer-theme=dark] body .home-sec,html[data-atheer-theme=dark] body details,html[data-atheer-theme=dark] body .gate,html[data-atheer-theme=dark] body .simple-box,html[data-atheer-theme=dark] body .ex,html[data-atheer-theme=dark] body article,html[data-atheer-theme=dark] body #quizBox,html[data-atheer-theme=dark] body #resultBox,html[data-atheer-theme=dark] body .p23-domain,html[data-atheer-theme=dark] body .p23-mastery,html[data-atheer-theme=dark] body .lesson-card,html[data-atheer-theme=dark] body .number-card,html[data-atheer-theme=dark] body .feature-card,html[data-atheer-theme=dark] body .lf-block,html[data-atheer-theme=dark] body .atheer-panel,html[data-atheer-theme=dark] body .p23-menu,html[data-atheer-theme=dark] body .lesson-solved,html[data-atheer-theme=dark] body .p23-privacy{background:var(--id-navy)!important;color:#F5EFE0!important;border-color:var(--id-gold)!important}
+html[data-atheer-theme=dark] body .lesson-solved .ok-mark{color:#A8D8D2!important}
+html[data-atheer-theme=dark] body a{color:#A8D8D2!important}
+html[data-atheer-theme=dark] body header a,html[data-atheer-theme=dark] body nav a{color:#FFFFFF!important}
+html[data-atheer-theme=dark] body button,html[data-atheer-theme=dark] body .btn,html[data-atheer-theme=dark] body .act,html[data-atheer-theme=dark] body .entry,html[data-atheer-theme=dark] body .support-actions a{background:var(--id-gold)!important;color:var(--id-navy2)!important;border-color:#E8D9A8!important}
+html[data-atheer-theme=dark] body button.gold,html[data-atheer-theme=dark] body .gold,html[data-atheer-theme=dark] body .entry.gold-e{background:#E8D9A8!important;color:var(--id-navy2)!important;border-color:var(--id-gold)!important}
+html[data-atheer-theme=dark] body button.ghost,html[data-atheer-theme=dark] body .ghost,html[data-atheer-theme=dark] body .links a,html[data-atheer-theme=dark] body .chip,html[data-atheer-theme=dark] body .levels button,html[data-atheer-theme=dark] body .skill-grid button,html[data-atheer-theme=dark] body .p23-menu button,html[data-atheer-theme=dark] body .p23-menu a{background:var(--id-navy2)!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] body .chip.on,html[data-atheer-theme=dark] body .levels button.on{background:var(--id-gold)!important;color:var(--id-navy2)!important}
+html[data-atheer-theme=dark] body .opt,html[data-atheer-theme=dark] body .choice,html[data-atheer-theme=dark] body .fr-opt,html[data-atheer-theme=dark] body .live-opt,html[data-atheer-theme=dark] body input,html[data-atheer-theme=dark] body select,html[data-atheer-theme=dark] body textarea,html[data-atheer-theme=dark] body td{background:var(--id-navy2)!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] body .opt.right,html[data-atheer-theme=dark] body .fr-opt.right,html[data-atheer-theme=dark] body .live-opt.right,html[data-atheer-theme=dark] body #feedback.ok,html[data-atheer-theme=dark] body .feedback.ok{background:#CDEEDD!important;color:#0B3D22!important}
+html[data-atheer-theme=dark] body .opt.wrong,html[data-atheer-theme=dark] body .fr-opt.wrong,html[data-atheer-theme=dark] body .live-opt.wrong,html[data-atheer-theme=dark] body #feedback.no,html[data-atheer-theme=dark] body .feedback.wrong-answer{background:#FDECEC!important;color:#7A1610!important}
+html[data-atheer-theme=dark] body .feedback.no{background:var(--id-navy2)!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] body .badge,html[data-atheer-theme=dark] body .pill,html[data-atheer-theme=dark] body .stat{background:var(--id-navy2)!important;color:#F5EFE0!important;border-color:var(--id-gold)!important}
+html[data-atheer-theme=dark] body .stat b{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body footer,html[data-atheer-theme=dark] body .home-footer{background:var(--id-navy2)!important;color:#E8D9A8!important}
+html[data-atheer-theme=dark] body :focus-visible{outline-color:#E8D9A8!important;box-shadow:0 0 0 6px var(--id-turq-dark)!important}
+
+html[data-atheer-theme=dark] body header h1{{color:#FFFFFF!important}}
+html[data-atheer-theme=dark] body .p2-badge{{background:var(--id-gold)!important;color:var(--id-navy2)!important;border-color:#E8D9A8!important}}
+html[data-atheer-theme=dark] body section[id],html[data-atheer-theme=dark] body #askExplain,html[data-atheer-theme=dark] body #atheerSuggest,html[data-atheer-theme=dark] body #atheerFriends,html[data-atheer-theme=dark] body .atheer-smart,html[data-atheer-theme=dark] body .atheer-level,html[data-atheer-theme=dark] body .atheer-path,html[data-atheer-theme=dark] body .atheer-lpc,html[data-atheer-theme=dark] body .atheer-found,html[data-atheer-theme=dark] body .atheer-benefit,html[data-atheer-theme=dark] body .p2-progress .p2-num{{background:var(--id-navy)!important;color:#F5EFE0!important}}
+html[data-atheer-theme=dark] body section[id] h2,html[data-atheer-theme=dark] body section[id] h3,html[data-atheer-theme=dark] body .p2-progress .p2-num b{{color:#E8D9A8!important}}
+html[data-atheer-theme=dark] body section[id] p,html[data-atheer-theme=dark] body section[id] li,html[data-atheer-theme=dark] body section[id] span,html[data-atheer-theme=dark] body .atheer-btn-hint{{color:#F5EFE0!important}}
+html[data-atheer-theme=dark] body .gate h3{{color:#E8D9A8!important}}
+html[data-atheer-theme=dark] body .classroom-overlay{{background:var(--id-navy2)!important}}
+
+
+body header button,body .hero button,body nav button,body .focus-bar button{background:var(--id-gold)!important;color:var(--id-navy2)!important;border:2px solid #E8D9A8!important}
+html[data-atheer-theme=dark] body .p23-tabs button{background:transparent!important;color:#FFFFFF!important;border-color:var(--id-gold)!important}
+html[data-atheer-theme=dark] body .p23-tabs button[aria-current="true"]{background:var(--id-gold)!important;color:var(--id-navy2)!important}
+html[data-atheer-theme=dark] body header button,html[data-atheer-theme=dark] body .hero button,html[data-atheer-theme=dark] body nav button,html[data-atheer-theme=dark] body .focus-bar button{background:var(--id-gold)!important;color:var(--id-navy2)!important;border-color:#E8D9A8!important}
+@media(max-width:640px){body header img.brand-logo,body .hero img,body header .logo img{width:92px!important;height:92px!important}}
+@media print{body,main{background:#FFFFFF!important}}
+</style>
+
 </body></html>
