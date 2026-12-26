@@ -259,6 +259,85 @@ img,video,iframe{max-width:100%;height:auto}
  input,select,textarea{background:var(--lab-dark2);color:#fff}
 }
 @media print{.atheer-tools-bar,#atheer-explain-btn,.atheer-panel{display:none!important}}
+</style><style id="atheer-touch-v1">
+/* ATHEER touch buttons: iPhone/mobile/iPad widths, first tap, no overlap */
+html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+button,.btn,[role=button],summary,input,select,textarea,label,
+nav a,footer a,.links a,.chips button,.chips a,[class*=tab] button{
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.btn,[role=button]{min-height:52px!important;min-width:48px;max-width:100%;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+summary{min-height:52px!important;display:flex;align-items:center;gap:8px;cursor:pointer}
+nav a,footer a,.links a{display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:48px!important;padding:10px 16px!important;line-height:1.5}
+input,select{min-height:52px!important;font-size:max(16px,1rem)!important}
+textarea{font-size:max(16px,1rem)!important}
+input[type=checkbox],input[type=radio]{width:26px!important;height:26px!important;min-height:26px!important;flex:none}
+label{min-height:44px}
+.atheer-item button,.atheer-tabs button,.atheer-panel .act,
+#atheer-explain-panel button,.grid.atheer-branch>.card .links a,
+.grid.atheer-branch>.card .links a:not(:first-child){
+ min-height:48px!important;padding:10px 16px!important}
+.focus-close,[class*=close],[aria-label*="إغلاق"],[aria-label*="اغلاق"]{
+ min-width:48px!important;min-height:48px!important}
+/* floating stack: tools bottom, explain above it, panels above both */
+.atheer-tools-bar{position:fixed!important;top:auto!important;
+ bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px!important;
+ z-index:900!important;display:flex;flex-wrap:wrap;gap:8px;
+ max-width:calc(100vw - 24px)!important}
+.atheer-tools-bar button{min-height:52px!important}
+#atheer-explain-btn{bottom:calc(76px + env(safe-area-inset-bottom))!important;
+ left:12px!important;z-index:901!important;min-height:52px!important;
+ max-width:calc(100vw - 24px)!important}
+.atheer-panel{top:auto!important;
+ bottom:calc(140px + env(safe-area-inset-bottom))!important;left:12px!important;
+ z-index:902!important;width:min(94vw,430px)!important;
+ max-height:calc(100dvh - 164px)!important;overflow:auto!important;
+ overscroll-behavior:contain}
+#atheer-explain-panel{bottom:calc(140px + env(safe-area-inset-bottom))!important;
+ left:12px!important;z-index:903!important;width:min(94vw,430px)!important;
+ max-height:calc(100dvh - 164px)!important;overflow:auto!important;
+ overscroll-behavior:contain}
+.atheer-resume{bottom:calc(140px + env(safe-area-inset-bottom))!important;
+ right:12px!important;z-index:900!important;min-height:52px!important;
+ max-width:calc(100vw - 24px)!important}
+.atheer-toast{bottom:calc(140px + env(safe-area-inset-bottom))!important;
+ max-width:calc(100vw - 24px)!important;text-align:center}
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+/* windows / overlays fit small screens, close stays reachable */
+.classroom-overlay,.live-overlay,.focus-mode{max-width:100vw;overflow:auto;
+ overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#confirmBox{padding:12px!important}
+#confirmBox>*{max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto}
+dialog{max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important}
+/* sticky bars do not cover anchors; nav scrolls instead of wrapping tall */
+.secnav{scroll-padding-inline:12px;-webkit-overflow-scrolling:touch}
+.secnav a,.secnav button{flex:none}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+img,video,iframe{max-width:100%}
+@media(hover:none){
+ button:hover,.btn:hover,a:hover{transform:none!important}
+ button:active,.btn:active{filter:brightness(1.15)}
+}
+@media(max-width:1024px){
+ /* iPad + mobile */
+ button,.btn,[role=button]{min-height:52px!important}
+ nav a,footer a,.links a{min-height:48px!important}
+ .bar,.filebar,.project-tools,.focus-bar{flex-wrap:wrap!important;gap:8px!important}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:120px}
+ button,.btn,[role=button]{padding-inline:16px!important}
+ .atheer-tools-bar button{padding:12px 16px!important}
+ #atheer-explain-btn{padding:12px 16px!important}
+ .atheer-panel,#atheer-explain-panel{left:3vw!important;width:94vw!important}
+}
+@media print{
+ body{padding-bottom:0!important}
+ .atheer-tools-bar,#atheer-explain-btn,.atheer-panel,#atheer-explain-panel,
+ .atheer-resume,.atheer-toast{display:none!important}
+}
 </style></head><body><div aria-describedby="confirmMessage" aria-labelledby="confirmTitle" hidden="" id="confirmBox" role="alertdialog"><div class="confirmCard"><strong id="confirmTitle"></strong><p id="confirmMessage"></p><div><button class="primary" id="confirmYes">متابعة</button><button id="confirmNo">إلغاء</button></div></div></div><header class="signature-header"><svg class="monogram" viewBox="0 0 100 96" role="img" aria-label="Atheer"><defs><linearGradient id="metal" x2=".65" y2="1"><stop stop-color="#D7E3EE"/><stop offset=".52" stop-color="#EDF2F7"/><stop offset="1" stop-color="#dbb378"/></linearGradient></defs><g fill="url(#metal)"><path d="M7 84Q16 83 20 73L49 9H52L82 75Q86 83 94 84V86H60V84Q71 84 68 76L47 26L25 76Q22 84 36 84V86H7Z"/><path d="M4 74Q15 51 57 49Q85 47 92 31Q88 52 57 55Q20 56 4 74M78 6Q79 20 90 21Q79 22 78 35Q77 22 66 21Q77 20 78 6"/></g></svg><div class="brand-copy"><h1>ATHEER <span>PYTHON LAB</span></h1><p dir="rtl">المعرفة　·　التطبيق　·　الابتكار</p></div><svg class="orbit" viewBox="0 0 480 100" aria-hidden="true" fill="none"><path d="M0 74 C150 130 275 -75 480 28" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 72 C150 124 275 -65 480 31" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 70 C150 118 275 -55 480 34" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 68 C150 112 275 -45 480 37" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 66 C150 106 275 -35 480 40" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 64 C150 100 275 -25 480 43" stroke="#D7E3EE" stroke-opacity="0.48" stroke-width=".85"/><path d="M0 62 C150 94 275 -15 480 46" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 60 C150 88 275 -5 480 49" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 58 C150 82 275 5 480 52" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 56 C150 76 275 15 480 55" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 54 C150 70 275 25 480 58" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 52 C150 64 275 35 480 61" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 50 C150 58 275 45 480 64" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 48 C150 52 275 55 480 67" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M232 36 l2 8 8 2 -8 2 -2 8 -2 -8 -8 -2 8 -2Z" fill="#D7E3EE"/></svg><div class="signature" dir="ltr"><span>Developed by</span> <em>Atheer Mohammed Qassem</em></div></header><main><div aria-live="polite" id="notice" role="status"></div><div class="intro"><div><h2>معمل البرمجة وتحليل البيانات</h2><small>معمل متاح لجميع الطلاب — كتابة الكود ثم الضغط على تشغيل أو استخدام Ctrl + Enter</small></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><span class="status" id="status" role="status">ابدأ بكتابة كودك</span>
 <progress hidden aria-label="مراحل تحميل Python" id="bootProgress" max="5" style="width:84px" value="1"></progress>
 <button hidden="" id="retryBoot">إعادة المحاولة</button>
