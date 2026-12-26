@@ -2,8 +2,8 @@
 <html data-lab-id="tachseeli" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>معمل التحصيلي رياضيات — ATHEER LABS</title><meta property="og:type" content="website"><meta property="og:title" content="ATHEER LABS"><meta property="og:description" content="منصة أثير محمد عبدالله قاسم التعليمية التفاعلية: Python وSQL والقدرات والتحصيلي"><meta property="og:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F0E08A"><link rel="icon" type="image/png" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png"><link rel="apple-touch-icon" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>معمل التحصيلي رياضيات — ATHEER LABS</title><meta property="og:type" content="website"><meta property="og:title" content="ATHEER LABS"><meta property="og:description" content="منصة أثير محمد عبدالله قاسم التعليمية التفاعلية: Python وSQL والقدرات والتحصيلي"><meta property="og:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://atheerq55.github.io/atheer-python-lab/icon-512.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#16324F"><link rel="icon" type="image/png" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png"><link rel="apple-touch-icon" href="https://atheerq55.github.io/atheer-python-lab/icon-192.png">
 <meta name="description" content="معمل التحصيلي رياضيات من ATHEER LABS لأثير محمد عبدالله قاسم: تأسيس وتدريب أصلي مولّد في الجبر والهندسة وحساب المثلثات والتفاضل والتكامل والإحصاء والاحتمال، مع تحديد مستوى ومحاكاة وتحليل حسب القسم، دون تسجيل.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -493,6 +493,8 @@ html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:
 <label for="tGateName">اسم الطالب (لدخول الطالب أو انضمامه)</label>
 <input id="tGateName" placeholder="مثال: محمد أحمد" autocomplete="name">
 <p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول. إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي؛ ودون جلسة فصلي يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</p>
+<div class="p23-privacy" id="privacyTach"><b>خصوصية «فصلي» باختصار:</b> التدريب العام في هذا المعمل دون تسجيل وتقدمه على جهازك فقط. «فصلي» وحده يجمع: رمز الفصل، واسم العرض الذي تكتبه، وكلمة مرور مجزأة في قاعدة البيانات، ونتائج الأنشطة والمحاكاة وملخص المهارات والرسائل أثناء جلستك، وتستضيفها خدمة Supabase السحابية لتصل إلى معلمك فقط. لا نطلب بريدًا أو جوالًا أو صورة، ويكفي اسم أول وحرف من العائلة. تُحتفظ البيانات ما دامت عضويتك في الفصل قائمة حتى يحذفها المعلم أو تطلب حذفها عبر <a href="mailto:support@atheer-labs.com">support@atheer-labs.com</a> أو من معلمك مباشرة. التفاصيل الكاملة في <a href="https://atheer-labs.com/home.html#privacy">سياسة خصوصية المنصة</a>. هذا التوثيق وصف لما يحدث فعلًا وليس ادعاء امتثال قانوني كامل.</div>
+<label class="p23-consent" for="tGateConsent"><input type="checkbox" id="tGateConsent"><span>للانضمام الجديد فقط: أوافق على إنشاء حساب «فصلي» بالبيانات أعلاه، وإن كنت دون السن القانونية فموافقة ولي أمري حاصلة. (لا يلزم هذا الإقرار للتدريب العام ولا لدخول طالب مسجل)</span></label>
 <div class="gate-actions">
 <button class="gold" id="tGateStudentLogin" type="button">🎓 دخول الطالب</button>
 <button id="tGateStudentJoin" type="button">✍️ انضمام طالب جديد</button>
@@ -559,8 +561,10 @@ function renderShape(){
  box.innerHTML='<p><b>سؤال '+(idx+1)+' من '+session.length+':</b> '+it.q+'</p>'+it.svg+'<div>'+it.options.map(function(o,i){return '<button type="button" data-o="'+o+'" style="margin:4px">'+o+'</button>'}).join('')+'</div><div id="shapeFb"></div>';
  box.querySelectorAll('button[data-o]').forEach(function(btn){btn.onclick=function(){
    var ok=btn.getAttribute('data-o')===it.answer;if(ok)score++;
-   document.getElementById('shapeFb').innerHTML='<p>'+(ok?'✅ صحيحة':'❌ الصحيحة: '+it.answer)+'</p><p>🧩 اشرح لي ببساطة: '+it.exp+'</p><button type="button" id="shapeNext">التالي</button>';
-   box.querySelectorAll('button[data-o]').forEach(function(b){b.disabled=true});
+   box.querySelectorAll('button[data-o]').forEach(function(b){b.disabled=true;
+     if(b.getAttribute('data-o')===it.answer){b.classList.add('right');b.insertAdjacentHTML('afterbegin','<span class="p23-mark" aria-hidden="true">✓</span>');b.setAttribute('aria-label','الإجابة الصحيحة: '+it.answer)}
+     else if(b===btn&&!ok){b.classList.add('wrong');b.insertAdjacentHTML('afterbegin','<span class="p23-mark" aria-hidden="true">✗</span>');b.setAttribute('aria-label','إجابتك غير الصحيحة: '+btn.getAttribute('data-o'))}});
+   document.getElementById('shapeFb').innerHTML='<p role="status">'+(ok?'✓ صحيحة':'✗ ليست الإجابة الصحيحة — الصحيحة: '+it.answer)+'</p>'+(ok?'':'<div class="p23-why"><b>لماذا ليست إجابتك؟</b> اخترت «'+btn.getAttribute('data-o')+'»؛ الصواب يأتي من قاعدة الشكل في الشرح التالي.</div>')+'<p>🧩 الحل خطوة بخطوة: '+it.exp+'</p><button type="button" id="shapeNext">التالي</button>';
    document.getElementById('shapeNext').onclick=function(){idx++;renderShape()};
  }});
 }
@@ -758,7 +762,9 @@ function answerLive(i,btn){
  var q=S.qs[S.idx],sec=(Date.now()-S.qStart)/1000,ok=i===q.answer;
  S.answered++;
  var opts=document.getElementById("liveOpts").children;
- for(var j=0;j<opts.length;j++){opts[j].disabled=true;if(j===q.answer)opts[j].classList.add("right")}
+ for(var j=0;j<opts.length;j++){opts[j].disabled=true;
+   if(j===q.answer){opts[j].classList.add("right");opts[j].insertAdjacentHTML("afterbegin",'<span class="p23-mark" aria-hidden="true">✓</span>');opts[j].setAttribute("aria-label","الإجابة الصحيحة: "+q.options[j])}
+   else if(j===i&&!ok){opts[j].setAttribute("aria-label","إجابتك غير الصحيحة: "+q.options[j])}}
  var fb=document.getElementById("liveFb"),gain=0;
  if(ok){
   S.correct++;S.streak++;if(S.streak>S.bestStreak)S.bestStreak=S.streak;
@@ -772,11 +778,11 @@ function answerLive(i,btn){
    +(q.explain?"<br><span>الحل: "+esc(q.explain)+"</span>":"");
   if(S.streak===3||S.streak===5||S.streak===8)confetti(50);
  }else{
-  btn.classList.add("wrong");S.streak=0;sndBad();
-  fb.className="live-fb no";
-  fb.innerHTML="<b>"+esc(TRYAGAIN[Math.floor(Math.random()*TRYAGAIN.length)])+"</b>"
-   +"<br>الإجابة الصحيحة: <b>"+esc(q.options[q.answer])+"</b>"
-   +(q.explain?"<br><span>الحل: "+esc(q.explain)+"</span>":"");
+  btn.classList.add("wrong");btn.insertAdjacentHTML("afterbegin",'<span class="p23-mark" aria-hidden="true">✗</span>');S.streak=0;sndBad();
+  fb.className="live-fb no";fb.setAttribute("role","status");fb.setAttribute("aria-live","polite");
+  fb.innerHTML="<b>✗ "+esc(TRYAGAIN[Math.floor(Math.random()*TRYAGAIN.length)])+"</b>"
+   +"<div class='p23-why'><b>لماذا ليست إجابتك؟</b> اخترت «"+esc(q.options[i])+"»، والصواب «"+esc(q.options[q.answer])+"» — السبب في الخطوة الأولى من الحل أدناه.</div>"
+   +(q.explain?"<br><span>الحل خطوة بخطوة:</span><ol>"+q.explain.split(" ← ").map(function(st){return "<li>"+esc(st)+"</li>"}).join("")+"</ol>":"");
  }
  paintHud();
  var nx=document.getElementById("liveNext");
@@ -1895,6 +1901,14 @@ const GRADE_NOTES={
 1:"المستوى الأول — أول ثانوي: أساسيات الجبر والهندسة والمثلثات الأولية والإحصاء الأساسي.",
 2:"المستوى الثاني — ثاني ثانوي: الدوال واللوغاريتمات والمتتابعات والهندسة والمثلثات المتقدمة والإحصاء.",
 3:"المستوى الثالث — ثالث ثانوي: التفاضل والتكامل والنهايات والاحتمالات المتقدمة."};
+function masteryHtml(name){
+  var at={};try{at=(JSON.parse(localStorage.getItem("atheer-tachseeli-progress-v1")||"{}").attempts)||{}}catch(e){}
+  var v=at[name]||{},total=v.total||0,pct=total?Math.round((v.correct||0)/total*100):0;
+  var state=!total?"لم تبدأ بعد":pct>=85?"إتقان":pct>=60?"في الطريق":"يحتاج تدريبًا";
+  var cls=pct>=85?"high":pct>=60?"mid":"low";
+  return "<div class='p23-mrow'><div class='p23-mlabel'><span>إتقان القسم</span><span>"+state+" — "+pct+"٪</span></div>"+
+   "<div class='p23-mbar' role='progressbar' aria-label='إتقان قسم "+name+"' aria-valuemin='0' aria-valuemax='100' aria-valuenow='"+pct+"'><i class='"+cls+"' style='width:"+pct+"%'></i></div></div>";
+}
 function renderSections(){
   grid.innerHTML="";
   const counts=gradeCounts();
@@ -1915,7 +1929,7 @@ function renderSections(){
     card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#EBD67F'>"+sec.icon+"</div>"+
      "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
      "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
-     "<span class='badge'>"+n+" قالب سؤال</span>"+
+     "<span class='badge'>"+n+" قالب سؤال</span>"+masteryHtml(sec.name)+
      "<details><summary>درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)</summary><ul class='law-en' lang='en' dir='ltr'>"+
      pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
      "</ul><div class='formula' lang='en' dir='ltr'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
@@ -1987,13 +2001,15 @@ function renderQ(){
   $("qText").textContent=q.text;
   const box=$("qOpts");box.innerHTML="";
   q.options.forEach(function(opt,i){
-    const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=opt;
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    b.setAttribute("aria-label","الخيار "+["أ","ب","ج","د","هـ"][i]+": "+opt);
     if(S.answers[S.idx]===i)b.classList.add("sel");
     if(S.revealed[S.idx]){
-      if(i===q.correctIndex)b.classList.add("right");
-      else if(S.answers[S.idx]===i)b.classList.add("wrong");
+      if(i===q.correctIndex){b.classList.add("right");b.innerHTML='<span class="p23-mark" aria-hidden="true">✓</span>';b.setAttribute("aria-label","الإجابة الصحيحة: "+opt);}
+      else if(S.answers[S.idx]===i){b.classList.add("wrong");b.innerHTML='<span class="p23-mark" aria-hidden="true">✗</span>';b.setAttribute("aria-label","إجابتك غير الصحيحة: "+opt);}
+      b.appendChild(document.createTextNode(opt));
       b.disabled=true;
-    }
+    }else b.textContent=opt;
     b.addEventListener("click",function(){choose(i);});
     box.appendChild(b);
   });
@@ -2003,7 +2019,10 @@ function renderQ(){
   if(S.revealed[S.idx]){
     const ok=S.answers[S.idx]===q.correctIndex;
     fb.className=ok?"ok":"no";fb.style.display="block";
-    fb.innerHTML="<b>"+(ok?"✅ أحسنت، إجابة صحيحة!":"❌ ليست الإجابة الصحيحة — الصحيحة: "+q.answer)+"</b><br>الحل خطوة بخطوة:<ol>"+
+    fb.setAttribute("role","status");fb.setAttribute("aria-live","polite");
+    fb.innerHTML="<b>"+(ok?"✓ أحسنت، إجابة صحيحة!":"✗ ليست الإجابة الصحيحة — الصحيحة: "+q.answer)+"</b>"+
+      (ok?"":"<div class='p23-why'><b>لماذا ليست إجابتك؟</b> اخترت «"+q.options[S.answers[S.idx]]+"»، والصواب «"+q.answer+"» لأن الخطوة الأولى في الحل تحدد القاعدة الصحيحة قبل التعويض — راجعها ثم أكمل الخطوات.</div>")+
+      "<br>الحل خطوة بخطوة:<ol>"+
       q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>";
   }else{fb.style.display="none";fb.innerHTML="";}
   $("prevBtn").disabled=S.mode==="training"||S.idx===0;
@@ -2117,6 +2136,7 @@ function finish(timedOut){
     const ok=S.answers[i]===q.correctIndex;
     html+="<div class='review'><b>"+(i+1)+". ["+sectionName(q.section)+" — "+q.topic+"] "+(ok?"✅":"❌")+"</b><br>"+
      q.text.replace(/\n/g,"<br>")+"<br>إجابتك: <b>"+(S.answers[i]===null?"لم تُجب":q.options[S.answers[i]])+"</b> — الصحيحة: <b>"+q.answer+"</b>"+
+     (ok?"":"<div class='p23-why'><b>سبب الخطأ:</b> إجابتك لا تحقق قاعدة السؤال في «"+q.topic+"»؛ الصواب يبدأ من الخطوة الأولى أدناه لا من التعويض المباشر.</div>")+
      "<ol>"+q.steps.map(function(st){return "<li>"+st+"</li>";}).join("")+"</ol>"+simpleQuestionHtml(q,true)+"</div>";
   });
   html+="<div class='controls'><button type='button' class='gold' id='againBtn'>إعادة بنفس النوع</button>"+
@@ -2143,6 +2163,7 @@ var pending=null;
 function showMsg(t){msg.textContent=t;msg.style.display=t?"block":"none";}
 function openClassroom(mode){
  var code=(codeEl.value||"").trim().toUpperCase(),name=(nameEl.value||"").trim();
+ if(mode==="join"){var consent=document.getElementById("tGateConsent");if(consent&&!consent.checked){showMsg("للانضمام الجديد: اقرأ خصوصية «فصلي» وفعّل إقرار الموافقة (وموافقة ولي الأمر عند الحاجة) أولًا.");consent.focus();return;}}
  if(!code){showMsg("أدخل رمز الفصل أولًا — تعطيك إياه معلمك أثير.");codeEl.focus();return;}
  if(mode!=="teacher"&&!name){showMsg("أدخل اسم الطالب كما سجلته معلمك.");nameEl.focus();return;}
  showMsg("");pending={mode:mode,code:code,name:name};
@@ -2172,7 +2193,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
 
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
 <div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
-<p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
+<p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. «فصلي» والمزامنة تحتاج إنترنت عند استخدامها.</p>
 <button id="atheerInstallBtn" hidden style="background:#FEFAD6;color:#66590C;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #FEF9D2;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
 </div>
@@ -2344,11 +2365,11 @@ function answer(i,btn){
  var q=S.qs[S.idx],ok=i===q.answer;
  if(ok){S.correct++;S.points+=100}
  var opts=$("frPlay").querySelectorAll(".fr-opt");
- opts.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add("right")});
- if(!ok)btn.classList.add("wrong");
- var fb=$("frFb");fb.style.display="block";
- fb.innerHTML=(ok?"✅ إجابة صحيحة! +100 نقطة":"❌ الصحيحة: <b>"+esc(q.options[q.answer])+"</b>")
-  +(q.explain?"<br>الحل: "+esc(q.explain):"")
+ opts.forEach(function(b,j){b.disabled=true;if(j===q.answer){b.classList.add("right");b.insertAdjacentHTML("afterbegin",'<span class="p23-mark" aria-hidden="true">✓</span>');b.setAttribute("aria-label","الإجابة الصحيحة: "+q.options[j])}});
+ if(!ok){btn.classList.add("wrong");btn.insertAdjacentHTML("afterbegin",'<span class="p23-mark" aria-hidden="true">✗</span>');btn.setAttribute("aria-label","إجابتك غير الصحيحة: "+q.options[i])}
+ var fb=$("frFb");fb.style.display="block";fb.setAttribute("role","status");
+ fb.innerHTML=(ok?"✓ إجابة صحيحة! +100 نقطة":"✗ ليست الإجابة الصحيحة — الصحيحة: <b>"+esc(q.options[q.answer])+"</b><div class='p23-why'><b>لماذا ليست إجابتك؟</b> اخترت «"+esc(q.options[i])+"»؛ راجع الخطوة الأولى في الحل.</div>")
+  +(q.explain?"<br>الحل خطوة بخطوة:<ol>"+q.explain.split(" ← ").map(function(st){return "<li>"+esc(st)+"</li>"}).join("")+"</ol>":"")
   +"<div class=\"fr-row\"><button type=\"button\" id=\"frNext\">"+(S.idx+1>=S.qs.length?"🏁 عرض النتيجة":"السؤال التالي ➡")+"</button></div>";
  $("frNext").onclick=function(){if(S.idx+1>=S.qs.length)finish();else{S.idx++;renderQ()}};
 }
@@ -2409,7 +2430,8 @@ function renderMap(){
  var weak=null;
  tried.forEach(function(r){r.pct=Math.round(r.correct/r.total*100);if(r.total>=3&&(!weak||r.pct<weak.pct))weak=r});
  if(!weak&&tried.length)weak=tried.slice().sort(function(a,b){return a.pct-b.pct})[0];
- $("frMapSummary").innerHTML=tot?("أجبت عن <b>"+tot+"</b> سؤالًا بدقة عامة <b>"+Math.round(ok/tot*100)+"%</b>"+(weak?" — أضعف مهارة الآن: <b>"+esc(weak.name)+"</b> ("+weak.pct+"%)، ابدأ بها اليوم.":"")):"لا توجد بيانات تدريب بعد على هذا الجهاز؛ تدرّب قليلًا وستتلون خريطتك هنا.";
+ var mastered=tried.filter(function(r){return r.pct>=85}).length,progressing=tried.filter(function(r){return r.pct>=60&&r.pct<85}).length;
+  $("frMapSummary").innerHTML=tot?("إتقان الأقسام: <b>"+mastered+"</b> قسم متقن، و<b>"+progressing+"</b> في الطريق، من <b>"+tried.length+"</b> قسم بدأته"+(weak?" — أضعف قسم الآن: <b>"+esc(weak.name)+"</b> ("+weak.pct+"٪)، ابدأ به اليوم.":"")):"لا توجد بيانات تدريب بعد على هذا الجهاز؛ تدرّب قليلًا وستظهر مؤشرات إتقان أقسامه هنا.";
  $("frMap").innerHTML=rows.map(function(r){
   var pct=r.total?Math.round(r.correct/r.total*100):0;
   var color=!r.total?"#FEFAD6":pct>=85?"#1e7d46":pct>=60?"#EBD67F":"#b3261e";
@@ -3040,8 +3062,12 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
   var ACCENT = '#8A6D00', ACCENT_TX = '#FFFDE7';
   var P = 'atheer-' + LAB + '-';
   var EXACT = [P + 'progress-v1', P + 'progress-v2', P + 'mistakes-v1', P + 'favorites-v1',
-    P + 'laws-v1', P + 'path-v1', P + 'active-session-v1', P + 'attempts-v1', P + 'grade'];
+    P + 'laws-v1', P + 'path-v1', P + 'active-session-v1', P + 'attempts-v1', P + 'grade',
+    P + 'results-v1', P + 'progress-log-v1', 'atheer-friends-best-' + LAB, 'atheer-live-best-' + LAB];
   var PREFIXES = ['atheer-plan-' + LAB];
+  /* لا تُصدَّر ولا تُستورد أبدًا: جلسات أو كلمات مرور أو رموز */
+  var DENY = /session|token|password|passwd|secret|cloud/i;
+  function allowedKey(k){return !DENY.test(k)&&(EXACT.indexOf(k)>=0||PREFIXES.some(function(x){return k.indexOf(x)===0}))}
   var LEGACY = { 'atheer-mistakes-v1': P + 'mistakes-v1', 'atheer-favorites-v1': P + 'favorites-v1',
     'atheer-laws-v1': P + 'laws-v1', 'atheer-path-v1': P + 'path-v1' };
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -3097,12 +3123,12 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
     sec.innerHTML =
       '<h2 style="margin:0 0 6px;font-size:22px">💾 بياناتي وتقدّمي — ' + LABNAME + '</h2>' +
       '<p style="margin:0 0 12px">بيانات هذا المعمل محفوظة على جهازك فقط، ومستقلة تمامًا عن بقية المعامل. تُحفظ تلقائيًا بعد كل إجابة، ولا تحتاج أي تسجيل.' +
-      '<br>إجمالي المحاولات: <b>' + t.total + '</b> · الصحيحة: <b>' + t.correct + '</b> · أخطاء محفوظة: <b>' + mk.length + '</b> · عناصر مفضلة: <b>' + fv.length + '</b></p>' +
+      '<br>أخطاء محفوظة للمراجعة: <b>' + mk.length + '</b> · عناصر مفضلة: <b>' + fv.length + '</b> · مؤشرات إتقان الأقسام في قسم «إتقاني حسب القسم» أعلاه.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:' + ACCENT_TX + ';font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
       '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
-      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
-      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تصدير تقدّمي (لنقله بين النطاق وGitHub)</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استيراد تقدّمي<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
       '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
       '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
       '</div><div id="amdBox" style="margin-top:12px"></div>';
@@ -3125,7 +3151,7 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
     sec.querySelector('#amdExport').onclick = function () {
       var data = {};
       labKeys().forEach(function (k) { data[k] = lsGet(k); });
-      var payload = { app: 'ATHEER LABS', kind: 'lab-backup', lab: LAB, exportedAt: new Date().toISOString(), data: data };
+      var payload = { app: 'ATHEER LABS', kind: 'lab-backup', version: 2, lab: LAB, exportedAt: new Date().toISOString(), sourceOrigin: location.origin, note: 'نسخة تقدم هذا المعمل فقط لنقلها بين atheer-labs.com وروابط GitHub القديمة؛ لا تحتوي كلمة مرور ولا جلسة فصلي.', data: data };
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = 'atheer-' + LAB + '-backup.json'; a.click();
@@ -3136,12 +3162,15 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
       var r = new FileReader();
       r.onload = function () {
         try {
+          if (f.size > 2097152) { box.innerHTML = '⚠️ الملف أكبر من حد الاستيراد الآمن (2 ميغابايت).'; return; }
           var p = JSON.parse(r.result);
-          if (!p || p.lab !== LAB || !p.data) { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل.'; return; }
-          Object.keys(p.data).forEach(function (k) {
-            if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; })) lsSet(k, p.data[k]);
-          });
-          box.innerHTML = '✅ تمت الاستعادة. تُحدّث الصفحة الآن…';
+          if (!p || p.app !== 'ATHEER LABS' || p.lab !== LAB || !p.data || typeof p.data !== 'object') { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل؛ لم يُستورد شيء ولم تختلط بيانات معمل آخر.'; return; }
+          var keys = Object.keys(p.data).filter(function (k) { return allowedKey(k) && typeof p.data[k] === 'string' && p.data[k].length < 1048576; });
+          var skipped = Object.keys(p.data).length - keys.length;
+          if (!keys.length) { box.innerHTML = '⚠️ لا مفاتيح صالحة لهذا المعمل في الملف.'; return; }
+          if (!window.confirm('استيراد ' + keys.length + ' عنصرًا من تقدم هذا المعمل فقط' + (p.sourceOrigin ? ' (صُدّرت من ' + p.sourceOrigin + ')' : '') + '؟ سيُستبدل تقدم هذا المعمل على هذا الجهاز، وبقية المعامل وجلسة فصلي لن تتأثر.')) { box.innerHTML = 'أُلغي الاستيراد؛ لم يتغير شيء.'; return; }
+          keys.forEach(function (k) { lsSet(k, p.data[k]); });
+          box.innerHTML = '✅ تمت الاستعادة (' + keys.length + ' عنصرًا' + (skipped ? '، وتُجوهل ' + skipped + ' عنصر غير مسموح' : '') + '). تُحدّث الصفحة الآن…';
           setTimeout(function () { location.reload(); }, 900);
         } catch (e) { box.innerHTML = '⚠️ تعذّرت قراءة الملف.'; }
       };
@@ -3503,5 +3532,174 @@ html[data-atheer-theme=dark] .fr-skill small{color:#F7EC9B!important}
 html[data-atheer-theme=dark] .fr-skill.weak{background:#3A1512!important}
 #atheerFeedbackBtns a{color:#2E2A06!important}
 </style>
+<!-- ATHEER phase23: هوية معتمدة كحلي/ذهبي/تركوازي مطفي + لون مميز ذهبي داكن للتحصيلي، تباين AA، قائمة عائمة واحدة، تبويبات تنقل، إتقان أقسام -->
+<style id="atheer-phase23-tachseeli">
+:root{--p23-navy:#16324F;--p23-navy2:#0F2438;--p23-gold:#C2A15C;--p23-gold-text:#7A5A14;--p23-gold-dark:#8A6D1A;--p23-turq:#2F6F6A;--p23-turq-dark:#1F4F4B;--p23-ink:#1B2A3A;--p23-paper:#F7F3E8;--lab-primary:#16324F!important;--lab-btn:#16324F!important;--lab-accent:#C2A15C!important;--lab-soft:#EEF3F5!important;--lab-bg:#F7F3E8!important;--lab-text:#1B2A3A!important;--lab-border:#C9B37E!important;--lab-dark:#0F2438!important;--lab-dark2:#16324F!important;--lab-darktext:#F5EFE0!important}
+html{scroll-padding-top:84px}
+body{background:var(--p23-paper)!important;color:var(--p23-ink)!important;padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+header{background:var(--p23-navy)!important;color:#fff!important;border-bottom:4px solid var(--p23-gold)}
+header h1{color:#fff!important}
+header .name{color:#E8D9A8!important}
+header p{color:#EAF0F5!important}
+header .logo,header .logo span{color:#E8D9A8!important;background:transparent!important;border-color:var(--p23-gold)!important}
+nav.top a{background:#fff!important;color:var(--p23-navy)!important;border:2px solid var(--p23-gold)!important}
+h1,h2,h3,h4,.sec{color:var(--p23-navy)!important}
+h2.sec{border-inline-start:7px solid var(--p23-gold-dark)}
+a{color:var(--p23-turq-dark)!important;text-decoration:underline;text-underline-offset:3px}
+main section,main .card,.card,.gate,.simple-box,#quizBox,#resultBox{background:#fff!important;color:var(--p23-ink)!important;border-color:#D8C894!important}
+.card{border-top:8px solid var(--p23-gold-dark)!important}
+button,.btn,.act{background:var(--p23-navy)!important;color:#fff!important;border:2px solid var(--p23-navy)!important}
+button.gold,#startLevel,#startSim,#liveStart{background:var(--p23-gold-dark)!important;color:#fff!important;border-color:#5C4A0E!important}
+button.ghost{background:#fff!important;color:var(--p23-navy)!important;border:2px solid var(--p23-turq)!important}
+button:disabled{opacity:.65!important}
+.opt,.choice,.fr-opt,.live-opt{background:#fff!important;color:var(--p23-navy)!important;border:2px solid #8FA6B8!important;text-align:right}
+.opt:hover,.fr-opt:hover,.live-opt:hover{border-color:var(--p23-turq)!important;background:#EAF2F1!important}
+.opt.sel,.opt.selected{border-color:var(--p23-turq-dark)!important;background:#DDECEA!important;color:var(--p23-navy)!important;box-shadow:inset 0 0 0 2px var(--p23-turq-dark)}
+.opt.right,.choice.right,.fr-opt.right,.live-opt.right,button.right{background:#CDEEDD!important;border-color:#1E7D46!important;color:#0B3D22!important;box-shadow:inset 0 0 0 2px #1E7D46}
+.opt.wrong,.choice.wrong,.fr-opt.wrong,.live-opt.wrong,button.wrong{background:#FDECEC!important;border-color:#B3261E!important;color:#7A1610!important;box-shadow:inset 0 0 0 2px #B3261E}
+.p23-mark{font-weight:900;margin-inline-end:8px}
+.right .p23-mark{color:#0B3D22}.wrong .p23-mark{color:#7A1610}
+#feedback.ok,.live-fb.ok,.fr-fb{background:#E6F5EC!important;color:#0B3D22!important;border:2px solid #1E7D46!important;border-radius:14px;padding:12px 16px}
+#feedback.no,.live-fb.no{background:#FDECEC!important;color:#7A1610!important;border:2px solid #B3261E!important;border-radius:14px;padding:12px 16px}
+.p23-why{background:#fff!important;color:var(--p23-ink)!important;border-inline-start:6px solid var(--p23-gold-dark);border-radius:10px;padding:8px 12px;margin:10px 0;text-align:right}
+:focus-visible{outline:3px solid var(--p23-turq-dark)!important;outline-offset:3px!important;box-shadow:0 0 0 6px #E8D9A8!important}
+input,select,textarea{background:#fff!important;color:var(--p23-ink)!important;border:2px solid #8FA6B8!important}
+th{background:var(--p23-navy)!important;color:#fff!important}
+.badge{background:#EEF3F5!important;color:var(--p23-navy)!important;border:1.5px solid var(--p23-gold)!important}
+.live-banner{background:var(--p23-navy)!important;color:#fff!important;border:3px solid var(--p23-gold)!important}
+.live-banner h2{color:#E8D9A8!important}.live-banner p{color:#EAF0F5!important}
+.live-btn{background:var(--p23-gold)!important;color:var(--p23-navy2)!important;border-color:#5C4A0E!important}
+.live-btn.ghost{background:#fff!important;color:var(--p23-navy)!important;border-color:var(--p23-turq)!important}
+.atheer-tools-bar.p23-original-hidden{display:none!important}
+.p23-skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:100001;background:var(--p23-navy);color:#fff!important;padding:12px 18px;border-radius:0 0 14px 14px;font-weight:900}
+.p23-skip:focus{top:0}
+.p23-tabs{position:sticky;top:0;z-index:850;display:flex;gap:8px;overflow-x:auto;padding:10px max(12px,env(safe-area-inset-left)) 10px max(12px,env(safe-area-inset-right));background:var(--p23-paper);border-bottom:3px solid var(--p23-gold);scrollbar-width:none}
+.p23-tabs button{flex:0 0 auto;min-height:52px;padding:10px 18px;border-radius:999px;background:#fff!important;color:var(--p23-navy)!important;border:2px solid var(--p23-turq)!important}
+.p23-tabs button[aria-current="true"]{background:var(--p23-navy)!important;color:#fff!important;border-color:var(--p23-gold)!important}
+.p23-fab{position:fixed;inset-inline-end:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:99995;min-height:56px;padding:13px 22px;border-radius:999px;background:var(--p23-navy)!important;color:#fff!important;border:3px solid var(--p23-gold)!important;font-weight:900;box-shadow:0 8px 24px rgba(15,36,56,.35)}
+.p23-menu{position:fixed;inset-inline-end:calc(14px + env(safe-area-inset-right));bottom:calc(82px + env(safe-area-inset-bottom));z-index:99996;width:min(92vw,340px);max-height:min(70dvh,560px);overflow:auto;background:#fff;color:var(--p23-ink);border:3px solid var(--p23-gold);border-radius:18px;padding:12px;box-shadow:0 14px 36px rgba(15,36,56,.35)}
+.p23-menu[hidden]{display:none!important}
+.p23-menu h2{font-size:1.1rem;margin:4px 6px 10px}
+.p23-menu button,.p23-menu a{display:flex;align-items:center;width:100%;box-sizing:border-box;min-height:52px;margin:6px 0;padding:11px 16px;border-radius:13px;background:#EEF3F5!important;color:var(--p23-navy)!important;border:2px solid var(--p23-turq)!important;font-weight:800;text-decoration:none;text-align:right}
+.p23-mastery{max-width:980px;margin:22px auto;padding:20px;background:#fff;border:2px solid var(--p23-gold);border-top:8px solid var(--p23-turq);border-radius:20px;color:var(--p23-ink)}
+.p23-mrow{margin:14px 0}
+.p23-mrow .p23-mlabel{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--p23-navy)}
+.p23-mbar{height:16px;background:#E3EAF0;border:1.5px solid #8FA6B8;border-radius:999px;overflow:hidden;margin-top:6px}
+.p23-mbar i{display:block;height:100%;background:var(--p23-turq)}
+.p23-mbar i.low{background:#B3261E}.p23-mbar i.mid{background:var(--p23-gold-dark)}.p23-mbar i.high{background:#1E7D46}
+.p23-privacy{background:#EEF3F5;border:2px solid var(--p23-turq);border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.95;color:var(--p23-ink)}
+.p23-consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-weight:700}
+.p23-consent input{width:26px;height:26px;flex:none;margin-top:5px}
+html[data-atheer-theme=dark] body{background:var(--p23-navy2)!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] header{background:var(--p23-navy2)!important}
+html[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer-theme=dark] h3,html[data-atheer-theme=dark] h4,html[data-atheer-theme=dark] .sec{color:#E8D9A8!important}
+html[data-atheer-theme=dark] main section,html[data-atheer-theme=dark] main .card,html[data-atheer-theme=dark] .card,html[data-atheer-theme=dark] .gate,html[data-atheer-theme=dark] .simple-box,html[data-atheer-theme=dark] #quizBox,html[data-atheer-theme=dark] #resultBox,html[data-atheer-theme=dark] .p23-mastery{background:var(--p23-navy)!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] p,html[data-atheer-theme=dark] li,html[data-atheer-theme=dark] label,html[data-atheer-theme=dark] td,html[data-atheer-theme=dark] small,html[data-atheer-theme=dark] .note{color:#F5EFE0!important}
+html[data-atheer-theme=dark] a{color:#A8D8D2!important}
+html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{background:var(--p23-gold)!important;color:var(--p23-navy2)!important;border-color:#E8D9A8!important}
+html[data-atheer-theme=dark] button.ghost{background:transparent!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] .opt,html[data-atheer-theme=dark] .fr-opt,html[data-atheer-theme=dark] .live-opt{background:var(--p23-navy2)!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] .opt.right,html[data-atheer-theme=dark] .fr-opt.right,html[data-atheer-theme=dark] .live-opt.right{background:#CDEEDD!important;color:#0B3D22!important}
+html[data-atheer-theme=dark] .opt.wrong,html[data-atheer-theme=dark] .fr-opt.wrong,html[data-atheer-theme=dark] .live-opt.wrong{background:#FDECEC!important;color:#7A1610!important}
+html[data-atheer-theme=dark] input,html[data-atheer-theme=dark] select,html[data-atheer-theme=dark] textarea{background:var(--p23-navy2)!important;color:#F5EFE0!important;border-color:#A8D8D2!important}
+html[data-atheer-theme=dark] .p23-tabs{background:var(--p23-navy2)}
+html[data-atheer-theme=dark] .p23-tabs button{background:var(--p23-navy)!important;color:#F5EFE0!important}
+html[data-atheer-theme=dark] .p23-tabs button[aria-current="true"]{background:var(--p23-gold)!important;color:var(--p23-navy2)!important}
+html[data-atheer-theme=dark] .p23-menu{background:var(--p23-navy);color:#F5EFE0}
+html[data-atheer-theme=dark] .p23-privacy{background:var(--p23-navy2);color:#F5EFE0}
+html[data-atheer-theme=dark] .p23-mrow .p23-mlabel{color:#E8D9A8}
+@media(max-width:640px){.p23-fab{inset-inline:calc(12px + env(safe-area-inset-left)) calc(12px + env(safe-area-inset-right));width:auto}.p23-menu{inset-inline:12px;width:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.p23-fab,.p23-menu,.p23-tabs,.p23-skip{display:none!important}body{padding-bottom:0!important;background:#fff!important}}
+</style>
+<script>
+(function(){
+if(window.__atheerPhase23Tach)return;window.__atheerPhase23Tach=true;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn()}
+ready(function(){
+ var main=document.querySelector('main');if(main&&!main.id)main.id='p23Main';
+ var skip=el('a','p23-skip','تخطَّ إلى محتوى المعمل');skip.href='#p23Main';document.body.insertBefore(skip,document.body.firstChild);
+ /* تبويبات تنقل: تجميع الأقسام دون إخفاء أو حذف أي محتوى */
+ var tabsData=[['lessons','📚 الدروس'],['level','🎯 تحديد المستوى'],['exam','⏱️ المحاكاة'],['askExplain','💬 اسأل واشرح'],['atheerFriends','🗺️ تقدّمي'],['classroom','🚪 فصلي']];
+ var nav=el('nav','p23-tabs');nav.setAttribute('aria-label','تبويبات أقسام معمل التحصيلي');
+ tabsData.forEach(function(t,i){
+  var b=el('button','',t[1]);b.type='button';b.setAttribute('data-target',t[0]);b.setAttribute('aria-current',i===0?'true':'false');
+  b.onclick=function(){nav.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-current','false')});b.setAttribute('aria-current','true');
+   var s=document.getElementById(t[0]);if(s){s.scrollIntoView({behavior:'smooth',block:'start'});s.setAttribute('tabindex','-1');s.focus({preventScroll:true});}};
+  nav.appendChild(b);
+ });
+ nav.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
+  var btns=[].slice.call(nav.querySelectorAll('button'));var i=btns.indexOf(document.activeElement);if(i<0)return;
+  e.preventDefault();
+  var n=e.key==='Home'?0:e.key==='End'?btns.length-1:(i+(e.key==='ArrowLeft'?1:-1)+btns.length)%btns.length;
+  btns[n].focus();
+ });
+ var header=document.querySelector('header');
+ if(header&&header.parentNode)header.parentNode.insertBefore(nav,header.nextSibling);
+ /* قائمة عائمة واحدة تجمع الأدوات والمظهر والدليل والشرح والاستئناف */
+ var fab=el('button','p23-fab','☰ قائمة المعمل');fab.type='button';fab.id='p23Fab';
+ fab.setAttribute('aria-haspopup','true');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','p23Menu');
+ var menu=el('div','p23-menu');menu.id='p23Menu';menu.hidden=true;menu.setAttribute('role','menu');menu.setAttribute('aria-label','قائمة المعمل');
+ menu.appendChild(el('h2','','قائمة المعمل'));
+ document.body.appendChild(menu);document.body.appendChild(fab);
+ function closeMenu(focusFab){menu.hidden=true;fab.setAttribute('aria-expanded','false');if(focusFab)fab.focus()}
+ function proxyItem(label,id,after){
+  var b=el('button','',label);b.type='button';b.setAttribute('role','menuitem');
+  b.onclick=function(){closeMenu(false);var t=document.getElementById(id);if(t){t.click();if(after)after(t)}};
+  menu.appendChild(b);return b;
+ }
+ proxyItem('🔍 أدواتي','atheerToolsBtn',function(){setTimeout(function(){var p=document.getElementById('atheerToolsPanel');if(p){p.scrollIntoView({behavior:'smooth',block:'start'});var f=p.querySelector('button,input,a');if(f)f.focus()}},60)});
+ proxyItem('🌙 الوضع الليلي / النهاري','atheerThemeBtn');
+ proxyItem('📖 دليل الاستخدام','atheerGuideBtn');
+ proxyItem('💡 اشرح لي','atheer-explain-btn',function(){setTimeout(function(){var p=document.getElementById('atheer-explain-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},60)});
+ proxyItem('↩ أكمل من حيث وقفت','atheerResume');
+ [['🏠 بوابة ATHEER LABS','https://atheer-labs.com/'],['🔒 الخصوصية وبيانات فصلي','https://atheer-labs.com/home.html#privacy']].forEach(function(l){
+  var a=el('a','',l[0]);a.href=l[1];a.setAttribute('role','menuitem');menu.appendChild(a);
+ });
+ fab.onclick=function(){var open=menu.hidden;menu.hidden=!open;fab.setAttribute('aria-expanded',String(open));if(open){var f=menu.querySelector('button,a');if(f)f.focus()}};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)closeMenu(true)});
+ document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==fab)closeMenu(false)});
+ function hideOriginal(){var bar=document.getElementById('atheerToolsBar');if(bar)bar.classList.add('p23-original-hidden')}
+ hideOriginal();setTimeout(hideOriginal,900);setTimeout(hideOriginal,2500);
+ /* مؤشرات إتقان الأقسام من بيانات الجهاز فقط */
+ var sec=el('section','p23-mastery');sec.id='p23Mastery';sec.setAttribute('aria-labelledby','p23MasteryH');
+ sec.innerHTML='<h2 id="p23MasteryH">🎯 إتقاني حسب القسم</h2><p>مؤشر لكل قسم من محاولاتك على هذا الجهاز فقط، دون تسجيل. الإتقان يُقرأ من دقة القسم لا من إجمالي عدد الأسئلة.</p><div id="p23MasteryRows"></div>';
+ if(main)main.appendChild(sec);
+ function mastery(){
+  var rows=document.getElementById('p23MasteryRows');if(!rows)return;
+  var at={};try{at=(JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}').attempts)||{}}catch(e){}
+  var names=Object.keys(at);
+  if(!names.length){rows.innerHTML='<p>لم تبدأ التدريب بعد على هذا الجهاز — تدرّب على قسم وسيظهر مؤشر إتقانه هنا.</p>';return}
+  rows.innerHTML=names.map(function(n){
+   var v=at[n]||{},total=v.total||0,correct=v.correct||0,pct=total?Math.round(correct/total*100):0;
+   var state=!total?'لم تبدأ':pct>=85?'إتقان':pct>=60?'في الطريق':'يحتاج تدريبًا';
+   var cls=pct>=85?'high':pct>=60?'mid':'low';
+   return '<div class="p23-mrow"><div class="p23-mlabel"><span>'+String(n).replace(/[<>&]/g,'')+'</span><span>'+state+' — '+pct+'٪</span></div>'+
+    '<div class="p23-mbar" role="progressbar" aria-label="إتقان '+String(n).replace(/[<>&"]/g,'')+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i class="'+cls+'" style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+ }
+ mastery();setInterval(function(){if(!document.hidden)mastery()},6000);
+ window.addEventListener('storage',mastery);
+ document.addEventListener('click',function(){setTimeout(mastery,350)});
+ /* لوحة مفاتيح: أرقام 1-5 لاختيار إجابة ظاهرة، دون اعتراض الكتابة */
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+  var n=parseInt(e.key,10);if(!(n>=1&&n<=5))return;
+  var scopes=['quizBox','liveOpts','frPlay','shapesBox'];
+  for(var i=0;i<scopes.length;i++){
+   var box=document.getElementById(scopes[i]);if(!box)continue;var cs=window.getComputedStyle?getComputedStyle(box):null;if(cs&&(cs.display==='none'||cs.visibility==='hidden'))continue;
+   var opts=box.querySelectorAll('.opt:not(:disabled),.live-opt:not(:disabled),.fr-opt:not(:disabled),button[data-o]:not(:disabled)');
+   if(opts.length&&opts[n-1]){e.preventDefault();opts[n-1].click();return}
+  }
+ });
+ /* تسميات وصول لصناديق التغذية الراجعة */
+ ['feedback','liveFb','frFb','shapeFb'].forEach(function(id){var f=document.getElementById(id);if(f){f.setAttribute('role','status');f.setAttribute('aria-live','polite')}});
+});
+})();
+</script>
+
 </body>
 </html>

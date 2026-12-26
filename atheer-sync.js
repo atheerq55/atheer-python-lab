@@ -47,10 +47,10 @@
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         p_session_token: session.token,
-        p_event: (score != null && score < 100 ? 'محاولة تمرين ' : 'إكمال تمرين ') + lab,
-        p_detail: (score != null && score < 100
-          ? 'حاول تمرين «' + exercise + '» بنتيجة ' + score + '%'
-          : 'أكملت تمرين «' + exercise + '»' + (score != null ? ' بنتيجة ' + score + '%' : ''))
+        /* تقليل البيانات: يصل المعلمَ المعملُ والنتيجة والوقت فقط،
+           دون عنوان التمرين أو أي محتوى كتبه الطالب. */
+        p_event: (score != null && score < 100 ? 'محاولة في معمل ' : 'إكمال في معمل ') + lab,
+        p_detail: 'نشاط في معمل ' + lab + (score != null ? ' بنتيجة ' + score + '%' : '')
       })
     }).catch(function () {});
   };
@@ -575,13 +575,18 @@ document.head.appendChild(st);})();
       });
     }
   }
+  /* لا تُصدَّر ولا تُستورد أبدًا: جلسات أو كلمات مرور أو رموز */
+  var DENY = /session|token|password|passwd|secret|cloud/i;
+  function allowedKey(k) {
+    return !DENY.test(k) && (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; }));
+  }
   function labKeys() {
     var out = [], seen = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k || seen[k]) continue;
-        if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (p) { return k.indexOf(p) === 0 && k !== 'atheer-cloud-session-v1'; })) { seen[k] = 1; out.push(k); }
+        if (allowedKey(k)) { seen[k] = 1; out.push(k); }
       }
     } catch (e) {}
     return out;
@@ -617,8 +622,8 @@ document.head.appendChild(st);})();
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:#fff;font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
       '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
-      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
-      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تصدير تقدّمي (لنقله بين النطاق وGitHub)</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استيراد تقدّمي<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
       '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
       '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
       '</div>' +
@@ -655,7 +660,7 @@ document.head.appendChild(st);})();
       var data = {};
       labKeys().forEach(function (k) { data[k] = lsGet(k); });
       var done = function (extra) {
-        var payload = { app: 'ATHEER LABS', kind: 'lab-backup', lab: LAB, exportedAt: new Date().toISOString(), data: data, idb: extra || {} };
+        var payload = { app: 'ATHEER LABS', kind: 'lab-backup', version: 2, lab: LAB, exportedAt: new Date().toISOString(), sourceOrigin: location.origin, note: 'نسخة تقدم هذا المعمل فقط لنقلها بين atheer-labs.com وروابط GitHub القديمة؛ لا تحتوي كلمة مرور ولا جلسة فصلي.', data: data, idb: extra || {} };
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
         a.download = 'atheer-' + LAB + '-backup.json'; a.click();
@@ -673,17 +678,20 @@ document.head.appendChild(st);})();
       var r = new FileReader();
       r.onload = function () {
         try {
+          if (f.size > 2097152) { box.innerHTML = '⚠️ الملف أكبر من حد الاستيراد الآمن (2 ميغابايت).'; return; }
           var p = JSON.parse(r.result);
-          if (!p || p.lab !== LAB || !p.data) { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل.'; return; }
-          Object.keys(p.data).forEach(function (k) {
-            if (EXACT.indexOf(k) >= 0 || PREFIXES.some(function (x) { return k.indexOf(x) === 0; })) lsSet(k, p.data[k]);
-          });
+          if (!p || p.app !== 'ATHEER LABS' || p.lab !== LAB || !p.data || typeof p.data !== 'object') { box.innerHTML = '⚠️ هذا الملف ليس نسخة احتياطية لهذا المعمل؛ لم يُستورد شيء ولم تختلط بيانات معمل آخر.'; return; }
+          var keys = Object.keys(p.data).filter(function (k) { return allowedKey(k) && typeof p.data[k] === 'string' && p.data[k].length < 1048576; });
+          var skipped = Object.keys(p.data).length - keys.length;
+          if (!keys.length && !p.idb) { box.innerHTML = '⚠️ لا مفاتيح صالحة لهذا المعمل في الملف.'; return; }
+          if (!window.confirm('استيراد ' + keys.length + ' عنصرًا من تقدم معمل ' + LABNAME + ' فقط' + (p.sourceOrigin ? ' (صُدّرت من ' + p.sourceOrigin + ')' : '') + '؟ سيُستبدل تقدم هذا المعمل على هذا الجهاز، وبقية المعامل وجلسة فصلي لن تتأثر.')) { box.innerHTML = 'أُلغي الاستيراد؛ لم يتغير شيء.'; return; }
+          keys.forEach(function (k) { lsSet(k, p.data[k]); });
           var jobs = [];
           if (p.idb) Object.keys(p.idb).forEach(function (k) {
             if (LAB === 'python' && MIRROR_KEYS.indexOf(k) >= 0) { lsSet(k, p.idb[k]); jobs.push(idbSet('python:' + k, String(p.idb[k]))); }
             if (LAB === 'sql' && k === 'sql:projects') jobs.push(idbSet('sql:projects', p.idb[k]));
           });
-          Promise.all(jobs).then(function () { box.innerHTML = '✅ تمت الاستعادة. تُحدّث الصفحة الآن…'; setTimeout(function () { location.reload(); }, 900); });
+          Promise.all(jobs).then(function () { box.innerHTML = '✅ تمت الاستعادة (' + keys.length + ' عنصرًا' + (skipped ? '، وتُجوهل ' + skipped + ' عنصر غير مسموح' : '') + '). تُحدّث الصفحة الآن…'; setTimeout(function () { location.reload(); }, 900); });
         } catch (e) { box.innerHTML = '⚠️ تعذّرت قراءة الملف.'; }
       };
       r.readAsText(f);
