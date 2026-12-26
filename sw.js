@@ -5,19 +5,43 @@
 'use strict';
 
 var CACHE = 'atheer-labs-v35';
-var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
-var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
+var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html'];
+var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js']);
 var ENGINE_CACHE = 'atheer-engine-v1';
 var ENGINE_CORE = [
   'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js',
   'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.asm.js',
   'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.asm.wasm',
   'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/python_stdlib.zip',
-  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide-lock.json'
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide-lock.json',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/kiwisolver-1.4.8-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/matplotlib-3.8.4-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pandas-2.3.3-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pillow-11.3.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/micropip-0.11.1-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyparsing-3.2.1-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/sympy-1.13.3-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/contourpy-1.3.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/packaging-26.2-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/python_dateutil-2.9.0.post0-py2.py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/mpmath-1.3.0-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/joblib-1.4.2-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/six-1.17.0-py2.py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/cycler-0.12.1-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/statsmodels-0.14.4-cp313-cp313-pyemscripten_2025_0_wasm32.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pytz-2025.2-py2.py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/threadpoolctl-3.5.0-py3-none-any.whl',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/fonttools-4.56.0-py3-none-any.whl',
+  'https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl',
+  'https://files.pythonhosted.org/packages/83/11/00d3c3dfc25ad54e731d91449895a79e4bf2384dc3ac01809010ba88f6d5/seaborn-0.13.2-py3-none-any.whl',
+  'https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl'
 ];
 function isEngine(url) {
-  return (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'cdn.jsdelivr.net') &&
-         (url.pathname.indexOf('/pyodide/') >= 0 || url.pathname.indexOf('pyodide@') >= 0);
+  return (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'files.pythonhosted.org' || url.hostname === 'pypi.org') &&
+         (url.pathname.indexOf('/pyodide/') >= 0 || url.pathname.indexOf('pyodide@') >= 0 || url.pathname.indexOf('.whl') >= 0);
 }
 function cacheEngine(event) {
   event.respondWith(
@@ -33,7 +57,7 @@ function cacheEngine(event) {
   );
 }
 var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
-var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1, 'atheer-sync.js': 1 };
+var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1, 'atheer-sync.js': 1, 'CURRICULUM.md': 1, 'EXERCISES.md': 1, 'autocomplete.js': 1 };
 
 function fileName(url) {
   var parts = url.pathname.split('/');
@@ -103,7 +127,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  if (ASSET_NAMES[name]) {
+  if (ASSET_NAMES[name] || /\.(png|jpe?g|webp|svg|gif|ico|css|js|json|md|woff2?|ttf)$/.test(name)) {
     /* المخزّن أولًا مع تحديث في الخلفية عند عودة الإنترنت */
     event.respondWith(
       caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {

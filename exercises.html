@@ -125,6 +125,56 @@ body{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 .atheer-panel,#atheer-explain-panel{bottom:calc(126px + env(safe-area-inset-bottom))!important}
 .atheer-resume{bottom:calc(126px + env(safe-area-inset-bottom))!important}
 main,section,article,.qbox,.question{scroll-margin-bottom:210px}
+</style><style id="atheer-clarity-wide-v1">
+/* ATHEER clarity+wide v1: big readable fonts, contrast >=4.5, full-width screens, no horizontal scroll */
+html{font-size:18px;overflow-x:clip}
+body{font-size:1.09rem!important;line-height:1.95!important;overflow-x:clip}
+p,li,td,label{font-size:1.07rem;line-height:1.95}
+small,.small,.hint,.note,.muted,[class*=hint],[class*=note],[class*=muted],[class*=desc],[class*=sub],[class*=caption]{
+ font-size:.99rem!important;line-height:1.85!important;opacity:1!important}
+h1{font-size:clamp(1.95rem,4.6vw,3rem)!important;line-height:1.35}
+h2{font-size:clamp(1.55rem,3.4vw,2.25rem)!important;line-height:1.45}
+h3{font-size:clamp(1.28rem,2.4vw,1.65rem)!important;line-height:1.55}
+button,.btn,[role=button],input,select,textarea{font-size:1.06rem!important}
+code,pre,.CodeMirror,.cm-editor{font-size:1.03rem!important;line-height:1.9!important}
+th,td{font-size:1.05rem!important}
+.q-text,.question,[class*=question]{font-size:1.22rem!important;line-height:2!important;font-weight:700}
+.opt,.choice,[class*=option]{font-size:1.14rem!important;line-height:1.9!important}
+.output,#output,.result,#result,pre{font-weight:600}
+/* muted text: strong readable tones, never faint grey */
+[class*=muted],[class*=hint],.note,.small{color:#3E3A34}
+body.theme-dark [class*=muted],body.theme-dark [class*=hint],body.theme-dark .note,body.theme-dark .small,
+[data-theme=dark] [class*=muted],[data-theme=dark] [class*=hint],[data-theme=dark] .note,[data-theme=dark] .small,
+body.dark [class*=muted],body.dark [class*=hint],body.dark .note,body.dark .small{color:#EFE9DA!important}
+@media(prefers-color-scheme:dark){
+ [class*=muted],[class*=hint],.note,.small{color:#EFE9DA}
+}
+/* widen: use the full screen, no narrow margins */
+main,.container,.wrap,.wrapper,.inner,.content,.page,[class*=container],[class*=inner]{
+ max-width:min(1440px,100%)!important}
+main,.container,.wrap,.wrapper,.content,.page{width:100%!important;margin-inline:auto!important;
+ padding-inline:clamp(10px,2.2vw,30px)!important}
+section,header,footer,nav{max-width:100%!important}
+img,video,iframe,svg,table{max-width:100%!important}
+pre{overflow-x:auto!important}
+.flex,.row,[class*=flex],[class*=grid]{min-width:0}
+.flex>*,.row>*,[class*=flex]>*,[class*=grid]>*{min-width:0}
+@media(min-width:1025px){ /* laptop */
+ body{font-size:1.1rem!important}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:clamp(18px,3vw,44px)!important}
+}
+@media(min-width:641px) and (max-width:1024px){ /* tablet / iPad */
+ html{font-size:17.5px}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:16px!important}
+}
+@media(max-width:640px){ /* phone */
+ html{font-size:17px}
+ body{font-size:1.06rem!important;line-height:1.9!important}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:10px!important}
+ h1{font-size:1.85rem!important} h2{font-size:1.5rem!important} h3{font-size:1.24rem!important}
+ .q-text,.question,[class*=question]{font-size:1.16rem!important}
+}
+@media print{body{font-size:12pt!important}}
 </style></head>
 <body><main><p><a class="btn" href="./">← العودة إلى معمل Python</a></p>
 <div id="doc" role="status">جارٍ تحميل المحتوى…</div>

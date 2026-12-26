@@ -372,6 +372,56 @@ body{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 .atheer-panel,#atheer-explain-panel{bottom:calc(126px + env(safe-area-inset-bottom))!important}
 .atheer-resume{bottom:calc(126px + env(safe-area-inset-bottom))!important}
 main,section,article,.qbox,.question{scroll-margin-bottom:210px}
+</style><style id="atheer-clarity-wide-v1">
+/* ATHEER clarity+wide v1: big readable fonts, contrast >=4.5, full-width screens, no horizontal scroll */
+html{font-size:18px;overflow-x:clip}
+body{font-size:1.09rem!important;line-height:1.95!important;overflow-x:clip}
+p,li,td,label{font-size:1.07rem;line-height:1.95}
+small,.small,.hint,.note,.muted,[class*=hint],[class*=note],[class*=muted],[class*=desc],[class*=sub],[class*=caption]{
+ font-size:.99rem!important;line-height:1.85!important;opacity:1!important}
+h1{font-size:clamp(1.95rem,4.6vw,3rem)!important;line-height:1.35}
+h2{font-size:clamp(1.55rem,3.4vw,2.25rem)!important;line-height:1.45}
+h3{font-size:clamp(1.28rem,2.4vw,1.65rem)!important;line-height:1.55}
+button,.btn,[role=button],input,select,textarea{font-size:1.06rem!important}
+code,pre,.CodeMirror,.cm-editor{font-size:1.03rem!important;line-height:1.9!important}
+th,td{font-size:1.05rem!important}
+.q-text,.question,[class*=question]{font-size:1.22rem!important;line-height:2!important;font-weight:700}
+.opt,.choice,[class*=option]{font-size:1.14rem!important;line-height:1.9!important}
+.output,#output,.result,#result,pre{font-weight:600}
+/* muted text: strong readable tones, never faint grey */
+[class*=muted],[class*=hint],.note,.small{color:#3E3A34}
+body.theme-dark [class*=muted],body.theme-dark [class*=hint],body.theme-dark .note,body.theme-dark .small,
+[data-theme=dark] [class*=muted],[data-theme=dark] [class*=hint],[data-theme=dark] .note,[data-theme=dark] .small,
+body.dark [class*=muted],body.dark [class*=hint],body.dark .note,body.dark .small{color:#EFE9DA!important}
+@media(prefers-color-scheme:dark){
+ [class*=muted],[class*=hint],.note,.small{color:#EFE9DA}
+}
+/* widen: use the full screen, no narrow margins */
+main,.container,.wrap,.wrapper,.inner,.content,.page,[class*=container],[class*=inner]{
+ max-width:min(1440px,100%)!important}
+main,.container,.wrap,.wrapper,.content,.page{width:100%!important;margin-inline:auto!important;
+ padding-inline:clamp(10px,2.2vw,30px)!important}
+section,header,footer,nav{max-width:100%!important}
+img,video,iframe,svg,table{max-width:100%!important}
+pre{overflow-x:auto!important}
+.flex,.row,[class*=flex],[class*=grid]{min-width:0}
+.flex>*,.row>*,[class*=flex]>*,[class*=grid]>*{min-width:0}
+@media(min-width:1025px){ /* laptop */
+ body{font-size:1.1rem!important}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:clamp(18px,3vw,44px)!important}
+}
+@media(min-width:641px) and (max-width:1024px){ /* tablet / iPad */
+ html{font-size:17.5px}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:16px!important}
+}
+@media(max-width:640px){ /* phone */
+ html{font-size:17px}
+ body{font-size:1.06rem!important;line-height:1.9!important}
+ main,.container,.wrap,.wrapper,.content,.page{padding-inline:10px!important}
+ h1{font-size:1.85rem!important} h2{font-size:1.5rem!important} h3{font-size:1.24rem!important}
+ .q-text,.question,[class*=question]{font-size:1.16rem!important}
+}
+@media print{body{font-size:12pt!important}}
 </style></head><body><div aria-describedby="confirmMessage" aria-labelledby="confirmTitle" hidden="" id="confirmBox" role="alertdialog"><div class="confirmCard"><strong id="confirmTitle"></strong><p id="confirmMessage"></p><div><button class="primary" id="confirmYes">متابعة</button><button id="confirmNo">إلغاء</button></div></div></div><header class="signature-header"><svg class="monogram" viewBox="0 0 100 96" role="img" aria-label="Atheer"><defs><linearGradient id="metal" x2=".65" y2="1"><stop stop-color="#D7E3EE"/><stop offset=".52" stop-color="#EDF2F7"/><stop offset="1" stop-color="#dbb378"/></linearGradient></defs><g fill="url(#metal)"><path d="M7 84Q16 83 20 73L49 9H52L82 75Q86 83 94 84V86H60V84Q71 84 68 76L47 26L25 76Q22 84 36 84V86H7Z"/><path d="M4 74Q15 51 57 49Q85 47 92 31Q88 52 57 55Q20 56 4 74M78 6Q79 20 90 21Q79 22 78 35Q77 22 66 21Q77 20 78 6"/></g></svg><div class="brand-copy"><h1>ATHEER <span>PYTHON LAB</span></h1><p dir="rtl">المعرفة　·　التطبيق　·　الابتكار</p></div><svg class="orbit" viewBox="0 0 480 100" aria-hidden="true" fill="none"><path d="M0 74 C150 130 275 -75 480 28" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 72 C150 124 275 -65 480 31" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 70 C150 118 275 -55 480 34" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 68 C150 112 275 -45 480 37" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 66 C150 106 275 -35 480 40" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 64 C150 100 275 -25 480 43" stroke="#D7E3EE" stroke-opacity="0.48" stroke-width=".85"/><path d="M0 62 C150 94 275 -15 480 46" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 60 C150 88 275 -5 480 49" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 58 C150 82 275 5 480 52" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 56 C150 76 275 15 480 55" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 54 C150 70 275 25 480 58" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 52 C150 64 275 35 480 61" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 50 C150 58 275 45 480 64" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M0 48 C150 52 275 55 480 67" stroke="#D7E3EE" stroke-opacity="0.15" stroke-width=".85"/><path d="M232 36 l2 8 8 2 -8 2 -2 8 -2 -8 -8 -2 8 -2Z" fill="#D7E3EE"/></svg><div class="signature" dir="ltr"><span>Developed by</span> <em>Atheer Mohammed Qassem</em></div></header><main><div aria-live="polite" id="notice" role="status"></div><div class="intro"><div><h2>معمل البرمجة وتحليل البيانات</h2><small>كتابة الكود ثم الضغط على تشغيل أو استخدام Ctrl + Enter</small></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><span class="status" id="status" role="status">ابدأ بكتابة كودك</span>
 <progress hidden aria-label="مراحل تحميل Python" id="bootProgress" max="5" style="width:84px" value="1"></progress>
 <button hidden="" id="retryBoot">إعادة المحاولة</button>
