@@ -128,13 +128,21 @@
       "direction:rtl;padding:10px 12px;background:#ffffff !important;border-bottom:2px solid #16324F !important;" +
       "box-shadow:0 2px 10px rgba(22,50,79,.16);" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
-      "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 30%;min-width:100px;min-height:46px;display:inline-flex;" +
-      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #16324F !important;" +
-      "background:#EDF2F7 !important;color:#16324F !important;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
-      "font-family:inherit;text-align:center}" +
+      "#atheerLabToolbar .alt-tools-btn{flex:0 0 auto;min-height:48px;display:inline-flex;align-items:center;justify-content:center;" +
+      "padding:10px 22px;border-radius:12px;border:2px solid #16324F !important;background:#16324F !important;color:#fff !important;" +
+      "font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}" +
+      "#atheerLabToolsMenu{display:none;direction:rtl;background:#ffffff;border-bottom:2px solid #16324F;" +
+      "padding:10px 12px;box-shadow:0 12px 26px rgba(22,50,79,.18);" +
+      "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
+      "#atheerLabToolsMenu.open{display:block}" +
+      "#atheerLabToolsMenu a,#atheerLabToolsMenu button{display:flex;width:100%;box-sizing:border-box;align-items:center;" +
+      "justify-content:flex-start;min-height:52px;margin:0 0 8px;padding:10px 16px;border-radius:12px;" +
+      "border:2px solid #16324F;background:#EDF2F7;color:#16324F;font-size:16px;font-weight:700;" +
+      "text-decoration:none;cursor:pointer;font-family:inherit;text-align:right}" +
+      "#atheerLabToolsMenu .alt-feedback{background:#16324F;color:#fff}" +
       "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#1D4568 !important;color:#fff !important}" +
       "#atheerLabToolbar .alt-feedback{background:#16324F !important;color:#fff !important;border-color:#16324F !important}" +
-      "#atheerLabToolbar .alt-brand{flex:1 1 100%;display:flex;align-items:center;gap:10px;direction:rtl}" +
+      "#atheerLabToolbar .alt-brand{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;direction:rtl}" +
       "#atheerLabToolbar .alt-brand img{height:46px;width:auto;border-radius:10px;display:block}" +
       "#atheerLabToolbar .alt-brand .alt-name{font-size:19px;font-weight:800;letter-spacing:.04em;color:#12263A;direction:ltr}" +
       "#atheerLabToolbar .alt-brand .alt-sub{font-size:14px;font-weight:700;color:#16324F}" +
@@ -219,15 +227,38 @@
       a.textContent = text;
       return a;
     }
-    bar.appendChild(howto);
-    bar.appendChild(navLink("curriculum.html", "المنهج الشامل"));
-    bar.appendChild(exercises);
-    bar.appendChild(feedback);
-    bar.appendChild(navLink("errors.html", "شرح الأخطاء"));
-    bar.appendChild(navLink("levels.html", "التمارين المتدرجة"));
-    bar.appendChild(navLink("datasets/", "بيانات التدريب"));
+    var toolsBtn = document.createElement("button");
+    toolsBtn.type = "button";
+    toolsBtn.className = "alt-tools-btn";
+    toolsBtn.textContent = "🧰 أدوات ▾";
+    toolsBtn.setAttribute("aria-expanded", "false");
+    var menu = document.createElement("div");
+    menu.id = "atheerLabToolsMenu";
+    menu.setAttribute("aria-label", "أدوات المعمل");
+    function closeMenu() {
+      menu.classList.remove("open");
+      toolsBtn.setAttribute("aria-expanded", "false");
+      toolsBtn.textContent = "🧰 أدوات ▾";
+    }
+    toolsBtn.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      toolsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      toolsBtn.textContent = open ? "🧰 أدوات ▴" : "🧰 أدوات ▾";
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && (e.target.closest("a") || e.target.closest("button"))) closeMenu();
+    });
+    menu.appendChild(howto);
+    menu.appendChild(navLink("curriculum.html", "المنهج الشامل"));
+    menu.appendChild(exercises);
+    menu.appendChild(feedback);
+    menu.appendChild(navLink("errors.html", "شرح الأخطاء"));
+    menu.appendChild(navLink("levels.html", "التمارين المتدرجة"));
+    menu.appendChild(navLink("datasets/", "بيانات التدريب"));
+    bar.appendChild(toolsBtn);
     document.body.insertBefore(bar, document.body.firstChild);
-    bar.parentNode.insertBefore(help, bar.nextSibling);
+    bar.parentNode.insertBefore(menu, bar.nextSibling);
+    bar.parentNode.insertBefore(help, menu.nextSibling);
   }
 
   function attach() {
