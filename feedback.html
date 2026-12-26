@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التصحيح الفوري — معمل أثير Python</title>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js"></script>
 <style>
   :root{
     --purple:#16324F; --purple-2:#1D4568; --gold:#b8862b; --gold-soft:#E3ECF5;
@@ -165,35 +164,149 @@ var HARNESS = [
 "    except BaseException as e:",
 "        return json.dumps({'ok': False, 'error': type(e).__name__ + ': ' + str(e)})",
 ""].join("\n");
-var __py = null, __pyPromise = null, __loadedPkgs = {};
-function ensureEngine(needs){
-  if(!__pyPromise){
-    __pyPromise = (async function(){
-      if(typeof loadPyodide === "undefined") throw new Error("no-engine");
-      __py = await loadPyodide({indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/"});
-      __py.runPython(HARNESS);
-      return __py;
-    })();
-  }
-  return __pyPromise.then(async function(py){
-    var want = (needs || []).filter(function(p){ return !__loadedPkgs[p]; });
-    if(want.length){
-      await py.loadPackage(want);
-      want.forEach(function(p){ __loadedPkgs[p] = 1; });
-    }
-    return py;
+/* Engine runs in a Web Worker (same importScripts route as the main lab,
+   which works live) instead of the main thread, where loadPyodide failed
+   and a student infinite loop froze the page. A run/probe that exceeds
+   the timeout terminates the worker; the next check recreates it, so the
+   page always recovers without a reload. A failed load is not cached:
+   pressing check again retries from scratch. */
+var ENGINE_RUN_TIMEOUT_MS = 20000;
+var ENGINE_LOAD_TIMEOUT_MS = 120000;
+var __worker = null, __workerReady = null, __loadedPkgs = {}, __pending = {}, __msgSeq = 0, __seq = 0;
+var __mainPy = null, __mainPyPromise = null;
+function engineError(code, message){ var e = new Error(message || code); e.code = code; return e; }
+var WORKER_SRC = [
+"var py = null;",
+"var bases = ['https://cdn.jsdelivr.net/pyodide/v0.29.4/full/', 'https://cdn.jsdelivr.net/npm/pyodide@0.29.4/'];",
+"async function initEngine(harness){",
+"  var last = null;",
+"  for(var i = 0; i < bases.length; i++){",
+"    try{",
+"      importScripts(bases[i] + 'pyodide.js');",
+"      py = await loadPyodide({indexURL: bases[i], packageBaseUrl: 'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/'});",
+"      py.runPython(harness);",
+"      if(py.runPython('sum([2,3,4])') !== 9) throw new Error('startup check failed');",
+"      return;",
+"    }catch(e){ last = e; py = null; }",
+"  }",
+"  throw last || new Error('no-engine');",
+"}",
+"self.onmessage = async function(ev){",
+"  var m = ev.data;",
+"  try{",
+"    var result = null;",
+"    if(m.type === 'init'){ await initEngine(m.harness); }",
+"    else if(m.type === 'packages'){ await py.loadPackage(m.names); }",
+"    else if(m.type === 'run'){ result = JSON.parse(py.runPython('__atheer_run(' + JSON.stringify(m.rid) + ', ' + JSON.stringify(m.code) + ', ' + JSON.stringify(m.prelude || '') + ')')); }",
+"    else if(m.type === 'probe'){ result = JSON.parse(py.runPython('__atheer_probe(' + JSON.stringify(m.rid) + ', ' + JSON.stringify(m.expr) + ')')); }",
+"    self.postMessage({id: m.id, ok: true, result: result});",
+"  }catch(e){ self.postMessage({id: m.id, ok: false, error: String((e && e.message) || e)}); }",
+"};",
+""].join("\n");
+function killWorker(){
+  if(__worker){ try{ __worker.terminate(); }catch(e){} }
+  __worker = null; __workerReady = null; __loadedPkgs = {};
+  var pending = __pending; __pending = {};
+  Object.keys(pending).forEach(function(k){
+    clearTimeout(pending[k].timer);
+    pending[k].reject(engineError("engine", "engine worker was reset"));
   });
 }
-var __seq = 0;
+function workerCall(type, payload, timeoutMs){
+  return new Promise(function(resolve, reject){
+    if(!__worker){ reject(engineError("engine", "engine worker is not running")); return; }
+    var id = ++__msgSeq;
+    var timer = setTimeout(function(){
+      delete __pending[id];
+      killWorker();
+      reject(engineError("timeout", "engine timed out"));
+    }, timeoutMs);
+    __pending[id] = {resolve: resolve, reject: reject, timer: timer};
+    var msg = {id: id, type: type};
+    Object.keys(payload || {}).forEach(function(k){ msg[k] = payload[k]; });
+    __worker.postMessage(msg);
+  });
+}
+function startWorker(){
+  if(__workerReady) return __workerReady;
+  var url = URL.createObjectURL(new Blob([WORKER_SRC], {type: "text/javascript"}));
+  __worker = new Worker(url);
+  __worker.onmessage = function(ev){
+    var m = ev.data, p = __pending[m.id];
+    if(!p) return;
+    delete __pending[m.id];
+    clearTimeout(p.timer);
+    if(m.ok) p.resolve(m.result);
+    else p.reject(engineError("engine", m.error || "engine error"));
+  };
+  __worker.onerror = function(){
+    killWorker();
+  };
+  __workerReady = workerCall("init", {harness: HARNESS}, ENGINE_LOAD_TIMEOUT_MS)
+    .catch(function(e){ killWorker(); throw e; });
+  return __workerReady;
+}
+function loadMainThreadEngine(){
+  /* Last resort only where Web Workers are unavailable. */
+  if(!__mainPyPromise){
+    __mainPyPromise = new Promise(function(resolve, reject){
+      var bases = ["https://cdn.jsdelivr.net/pyodide/v0.29.4/full/", "https://cdn.jsdelivr.net/npm/pyodide@0.29.4/"];
+      var i = 0;
+      function attempt(){
+        if(i >= bases.length){ reject(engineError("engine", "no-engine")); return; }
+        var base = bases[i++];
+        var s = document.createElement("script");
+        s.src = base + "pyodide.js";
+        s.onload = function(){
+          loadPyodide({indexURL: base, packageBaseUrl: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/"})
+            .then(function(py){ py.runPython(HARNESS); __mainPy = py; resolve(py); })
+            .catch(attempt);
+        };
+        s.onerror = attempt;
+        document.head.appendChild(s);
+      }
+      attempt();
+    }).catch(function(e){ __mainPyPromise = null; throw e; });
+  }
+  return __mainPyPromise;
+}
+function ensureEngine(needs){
+  var want = (needs || []).filter(function(p){ return !__loadedPkgs[p]; });
+  if(typeof Worker === "undefined" || typeof Blob === "undefined"){
+    return loadMainThreadEngine().then(async function(py){
+      if(want.length){
+        await py.loadPackage(want);
+        want.forEach(function(p){ __loadedPkgs[p] = 1; });
+      }
+      return py;
+    });
+  }
+  return startWorker().then(function(){
+    if(!want.length) return null;
+    return workerCall("packages", {names: want}, ENGINE_LOAD_TIMEOUT_MS).then(function(){
+      want.forEach(function(p){ __loadedPkgs[p] = 1; });
+      return null;
+    });
+  });
+}
 async function runCode(py, code, opts){
   opts = opts || {};
   var rid = "r" + (++__seq);
-  var raw = py.runPython("__atheer_run(" + JSON.stringify(rid) + ", " + JSON.stringify(code) + ", " + JSON.stringify(opts.prelude || "") + ")");
-  var res = JSON.parse(raw);
+  if(py && py.runPython){
+    var raw = py.runPython("__atheer_run(" + JSON.stringify(rid) + ", " + JSON.stringify(code) + ", " + JSON.stringify(opts.prelude || "") + ")");
+    var res0 = JSON.parse(raw);
+    return {
+      out: res0.out, err: res0.err,
+      probe: function(expr){
+        return JSON.parse(py.runPython("__atheer_probe(" + JSON.stringify(rid) + ", " + JSON.stringify(expr) + ")"));
+      }
+    };
+  }
+  var res = await workerCall("run", {rid: rid, code: code, prelude: opts.prelude || ""}, ENGINE_RUN_TIMEOUT_MS);
   return {
     out: res.out, err: res.err,
     probe: function(expr){
-      return JSON.parse(py.runPython("__atheer_probe(" + JSON.stringify(rid) + ", " + JSON.stringify(expr) + ")"));
+      return workerCall("probe", {rid: rid, expr: expr}, ENGINE_RUN_TIMEOUT_MS);
     }
   };
 }
@@ -211,7 +324,7 @@ async function gradeExercise(ex, code, py){
   var missing = [], passed = 0;
   for(var i = 0; i < ex.checks.length; i++){
     var ok = false;
-    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ ok = false; }
+    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ if(e && (e.code === "timeout" || e.code === "engine")) throw e; ok = false; }
     if(ok) passed++; else missing.push(ex.checks[i].label);
   }
   var total = ex.checks.length;
@@ -292,7 +405,9 @@ function build(){
         updateProgress();
       }catch(e){
         fb.className = "feedback bad";
-        fb.innerHTML = "⚠️ تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم أعد المحاولة. إجابتك محفوظة.";
+        fb.innerHTML = (e && e.code === "timeout")
+          ? "⏱️ استغرق تنفيذ كودك وقتًا طويلًا فأُوقف لحماية الصفحة — غالبًا حلقة لا نهائية. راجع شرط توقف الحلقة ثم اضغط «تحقق» لإعادة المحاولة؛ إجابتك محفوظة والمحرك سيُعاد تهيئته تلقائيًا."
+          : "⚠️ تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم اضغط «تحقق» لإعادة المحاولة. إجابتك محفوظة.";
       }
       checkBtn.disabled = false;
       checkBtn.textContent = oldLabel;
@@ -304,5 +419,20 @@ function build(){
 if(typeof document !== "undefined"){ build(); }
 </script>
 <script src="atheer-sync.js" data-lab="Python"></script>
+<style id="atheer-panel-fix">
+#atheer-details-bar>*:nth-child(1){order:1}#atheer-details-bar>*:nth-child(2){order:2}
+#atheer-details-bar>*:nth-child(4){order:3}#atheer-details-bar>*:nth-child(3){order:4}
+#atheer-details-bar>*:nth-child(5){order:5}
+.atheer-panel{max-height:min(55dvh,520px)!important;width:min(92vw,400px)!important;overflow:auto!important}
+</style>
+<script>
+/* Escape closes the tools/explain panels (created by atheer-sync.js) */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var closed=false;
+ document.querySelectorAll('.atheer-panel.open,#atheer-explain-panel.open').forEach(function(p){p.classList.remove('open');closed=true;});
+ if(closed){var b=document.getElementById('atheerToolsBtn');if(b)b.focus();}
+});
+</script>
 </body>
 </html>
