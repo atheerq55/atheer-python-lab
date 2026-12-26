@@ -854,7 +854,7 @@ print("نجحت الاختبارات")
 import re, json
 from datetime import date
 
-raw = "  الطالبة: سارة، البريد: Sara@Example.com، الدرجة: 92  "
+raw = "  الاسم: سارة، البريد: Sara@Example.com، الدرجة: 92  "
 email = re.search(r"[\w.]+@[\w.]+\.\w+", raw).group().lower()
 score = int(re.search(r"الدرجة:\s*(\d+)", raw).group(1))
 print(email, score)

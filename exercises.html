@@ -180,7 +180,72 @@ pre{overflow-x:auto!important}
 <div id="doc" role="status">جارٍ تحميل المحتوى…</div>
 <p id="err" hidden>تعذّر تحميل المحتوى. تحقق من الاتصال ثم <button id="retry">إعادة المحاولة</button></p>
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer></main>
-<script>window.__LAB__='Python';</script><script>
+<script>window.__LAB__='Python';</script><script type="text/markdown" id="atheer-embedded-md">
+# تمارين تطبيقية — معمل Python
+
+تمارين عربية قصيرة تُحل مباشرة داخل [معمل أثير لتعليم Python وتحليل البيانات](https://atheerq55.github.io/atheer-python-lab/)، مرتبة من الأساسيات إلى تحليل البيانات. انسخ كل تمرين في المحرر، أكمل الكود، ثم شغّله وتحقق من النتيجة.
+
+## المستوى الأول: الأساسيات
+
+### 1. المتغيرات والطباعة
+عرّف متغيرًا لاسمك وآخر لمعدلك، ثم اطبع جملة تجمعهما.
+```python
+name = "أثير"
+gpa = 4.13
+print(...)
+```
+
+### 2. الشروط
+اكتب برنامجًا يطبع «ناجح» إذا كانت الدرجة 60 فأكثر، و«راسب» في غير ذلك.
+```python
+score = 75
+if score >= 60:
+    print(...)
+else:
+    print(...)
+```
+
+### 3. الحلقات
+اطبع الأعداد من 1 إلى 10، ثم اطبع مجموعها.
+
+### 4. القوائم
+لديك درجات `[80, 92, 67, 88, 95]`. احسب المتوسط وأعلى درجة وأقل درجة دون استخدام مكتبات.
+
+### 5. الدوال
+اكتب دالة `grade(score)` تعيد التقدير: A من 90، B من 80، C من 70، D من 60، وF أقل من ذلك. جرّبها على ثلاث درجات.
+
+## المستوى الثاني: البيانات
+
+### 6. القواميس
+مثّل طالبًا بقاموس فيه الاسم والمعدل والتخصص، ثم اطبع كل مفتاح وقيمته في سطر.
+
+### 7. قراءة ملف CSV
+ارفع ملف CSV فيه عمودا `name` و`score`، واقرأه بوحدة `csv` واطبع عدد الصفوف ومتوسط الدرجات.
+
+### 8. pandas: الاستكشاف
+```python
+import pandas as pd
+df = pd.DataFrame({"name": ["سارة", "نورة", "ريم"], "score": [88, 95, 72]})
+print(df.describe())
+print(df.sort_values("score", ascending=False))
+```
+جرّب ثم أضف عمودًا جديدًا `passed` قيمته True إذا كانت الدرجة 60 فأكثر.
+
+### 9. pandas: التجميع
+أنشئ DataFrame فيه `city` و`sales` لستة صفوف، ثم احسب مجموع المبيعات لكل مدينة بـ`groupby`.
+
+### 10. الرسم بـmatplotlib
+ارسم أعمدة لمبيعات خمسة أشهر، مع عنوان للمحورين وعنوان للرسم، ولاحظ ظهور الرسم في قسم Plots.
+
+## تحدٍّ أخير
+
+ارفع ملف بيانات من عندك (بيانات افتراضية فقط)، ونظّفه من القيم الناقصة، واحسب مؤشرين، وارسم رسمًا واحدًا يلخص النتيجة، ثم احفظ مشروعك وشاركه.
+
+---
+
+إعداد: **أثير محمد عبدالله قاسم** — جزء من مشروع ATHEER LABS.
+</script>
+<script>
 /* atheer-mdrender-v2: full markdown rendering — tables, clean link buttons, open-in-lab */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function inline(s){return esc(s)
@@ -224,7 +289,11 @@ document.addEventListener('click',function(e){
  if(ex){openInLab(window.__LAB__==='SQL'?('-- تمرين: '+ex+'\n'):('# تمرين: '+ex+'\n'));return}
  var pre=b.parentElement.querySelector('pre'); if(pre)openInLab(pre.textContent);
 });
-function load(){document.getElementById('err').hidden=true;var d=document.getElementById('doc');d.textContent='جارٍ تحميل المحتوى…';
+function load(){document.getElementById('err').hidden=true;var d=document.getElementById('doc');
+ /* atheer-inline-md-v1: embedded content first (always works, even offline / on fetch failure); fetch stays as fallback */
+ var emb=document.getElementById('atheer-embedded-md');
+ if(emb&&emb.textContent&&emb.textContent.trim().length>50){try{d.innerHTML=render(emb.textContent);return}catch(e){}}
+ d.textContent='جارٍ تحميل المحتوى…';
  fetch('EXERCISES.md').then(function(r){if(!r.ok)throw 0;return r.text()})
  .then(function(t){d.innerHTML=render(t)})
  .catch(function(){d.textContent='';document.getElementById('err').hidden=false})}

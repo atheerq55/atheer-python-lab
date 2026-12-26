@@ -59,7 +59,7 @@
 <header>
   <div class="brand">ATHEER LABS</div>
   <h1>معمل أثير Python: التصحيح الفوري للتمارين</h1>
-  <p>اكتبي الحل واضغطي «تحقق» لتصلك تغذية راجعة فورية دون إظهار الحل كاملًا</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#efebf4;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
+  <p>اكتب الحل واضغط «تحقق» لتصلك تغذية راجعة فورية دون إظهار الحل كاملًا</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#efebf4;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
 </header>
 <main>
   <div class="progress">
@@ -77,9 +77,9 @@ function low(s){return norm(s).toLowerCase();}
 
 var EXERCISES=[
  {id:"py1",section:"تمارين Python",title:"1. الشروط",
-  q:"اكتبي برنامجًا يطبع «ناجح» إذا كانت الدرجة <code>score</code> تساوي 60 فأكثر، و«راسب» في غير ذلك.",
+  q:"اكتب برنامجًا يطبع «ناجح» إذا كانت الدرجة <code>score</code> تساوي 60 فأكثر، و«راسب» في غير ذلك.",
   starter:"score = 75\n",
-  hint:"استخدمي if مع مقارنة الدرجة بالحد 60، وفرعًا آخر للحالة المقابلة، واطبعي النتيجة في كل فرع.",
+  hint:"استخدم if مع مقارنة الدرجة بالحد 60، وفرعًا آخر للحالة المقابلة، واطبع النتيجة في كل فرع.",
   checks:[
    {label:"شرط if يقارن الدرجة بـ60 فأكثر",test:function(c){return /if\s+score\s*>=\s*60\s*:/.test(low(c));}},
    {label:"طباعة «ناجح» داخل فرع الشرط",test:function(c){return /print\s*\(\s*["']ناجح["']\s*\)/.test(c);}},
@@ -87,7 +87,7 @@ var EXERCISES=[
    {label:"طباعة «راسب» في فرع else",test:function(c){return /print\s*\(\s*["']راسب["']\s*\)/.test(c);}}
   ]},
  {id:"py2",section:"تمارين Python",title:"2. القوائم",
-  q:"لديك درجات <code>[80, 92, 67, 88, 95]</code>. احسبي المتوسط وأعلى درجة وأقل درجة دون استخدام مكتبات، واطبعي النتائج.",
+  q:"لديك درجات <code>[80, 92, 67, 88, 95]</code>. احسب المتوسط وأعلى درجة وأقل درجة دون استخدام مكتبات، واطبع النتائج.",
   starter:"grades = [80, 92, 67, 88, 95]\n",
   hint:"المتوسط هو مجموع القائمة مقسومًا على عدد عناصرها، ولأعلى وأقل درجة توجد دالتان جاهزتان في Python.",
   checks:[
@@ -97,9 +97,9 @@ var EXERCISES=[
    {label:"طباعة النتائج بـprint",test:function(c){return /print\s*\(/.test(low(c));}}
   ]},
  {id:"py3",section:"تمارين Python",title:"3. الدوال",
-  q:"اكتبي دالة <code>grade(score)</code> تعيد التقدير: A من 90، B من 80، C من 70، D من 60، وF أقل من ذلك.",
+  q:"اكتب دالة <code>grade(score)</code> تعيد التقدير: A من 90، B من 80، C من 70، D من 60، وF أقل من ذلك.",
   starter:"",
-  hint:"عرّفي الدالة بـdef، وافحصي الحدود من الأعلى إلى الأدنى، وأعيدي الحرف بـreturn لا بالطباعة.",
+  hint:"عرّف الدالة بـdef، وافحص الحدود من الأعلى إلى الأدنى، وأعد الحرف بـreturn لا بالطباعة.",
   checks:[
    {label:"تعريف الدالة grade بوسيط score",test:function(c){return /def\s+grade\s*\(\s*score\s*\)\s*:/.test(low(c));}},
    {label:"حد A عند 90 وإعادته بـreturn",test:function(c){var s=low(c);return />=\s*90/.test(s)&&/return\s*["']a["']/.test(s);}},
@@ -156,7 +156,7 @@ function build(){
       }else{
         var head=r.status==="near"
           ? "🟡 <b>قريب!</b> أنجزتِ "+r.passed+" من "+r.total+" عناصر. باقي عليك:"
-          : "🔴 <b>لسا ما اكتمل الحل</b> ("+r.passed+" من "+r.total+"). ركّزي على:";
+          : "🔴 <b>لسا ما اكتمل الحل</b> ("+r.passed+" من "+r.total+"). ركّز على:";
         fb.innerHTML=head+"<ul>"+r.missing.map(function(m){return "<li>"+m+"</li>";}).join("")+"</ul>";
         solved[ex.id]=false;card.classList.remove("solved");
       }
