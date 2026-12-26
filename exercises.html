@@ -1,0 +1,30 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التمارين — Python — ATHEER LABS</title>
+<style>body{font-family:system-ui,sans-serif;background:#EFF6FF;color:#222;margin:0;line-height:1.9}
+main{max-width:860px;margin:auto;padding:20px}h1,h2,h3{color:#16324F}
+a.btn,button{display:inline-block;background:#16324F;color:#fff;border:0;border-radius:999px;padding:10px 18px;text-decoration:none;font:700 16px system-ui;cursor:pointer}
+pre{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;padding:14px;border-radius:12px;overflow:auto}
+code{direction:ltr;unicode-bidi:embed}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}</style></head>
+<body><main><p><a class="btn" href="./">← العودة إلى معمل Python</a></p>
+<div id="doc" role="status">جارٍ تحميل المحتوى…</div>
+<p id="err" hidden>تعذّر تحميل المحتوى. تحقق من الاتصال ثم <button id="retry">إعادة المحاولة</button></p>
+<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer></main>
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function render(md){var out=[],code=false,buf=[];
+ md.split(/\n/).forEach(function(l){
+  if(l.trim().startsWith('```')){if(code){out.push('<pre>'+esc(buf.join('\n'))+'</pre>');buf=[]}code=!code;return}
+  if(code){buf.push(l);return}
+  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');return}
+  if(/^\s*[-*]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');return}
+  if(/^\s*\d+[.)]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*\d+[.)]\s+/,''))+'</li>');return}
+  if(l.trim())out.push('<p>'+inline(l)+'</p>')});
+ return out.join('')}
+function load(){document.getElementById('err').hidden=true;
+ fetch('EXERCISES.md').then(function(r){if(!r.ok)throw 0;return r.text()})
+ .then(function(t){document.getElementById('doc').innerHTML=render(t)})
+ .catch(function(){document.getElementById('doc').textContent='';document.getElementById('err').hidden=false})}
+document.getElementById('retry').onclick=load;load();
+</script></body></html>
