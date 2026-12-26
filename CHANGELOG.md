@@ -13,7 +13,7 @@
 
 ### جودة وإمكانية وصول
 
-- إضافة `scripts/check.py` لفحص وجود الملفات الأساسية (`index.html` و`home.html` و`CURRICULUM.md` و`EXERCISES.md` و`CITATION.cff` و`LICENSE`) والروابط الداخلية، ويُشغَّل محليًا. أما الفحص الآلي (CI) في `.github/workflows/ci.yml` فلم يُضف بعد: رُفضت محاولة إضافته بـ403 لأن تطبيق GitHub يفتقد صلاحية Workflows على المستودع؛ يُضاف يدويًا أو بعد منح الصلاحية، وعندها يشغّل `scripts/check.py` ويفحص صلاحية ملفات JavaScript بـ`node --check` عند كل دفع إلى `main`.
+- إضافة `scripts/check.py` لفحص وجود الملفات الأساسية (`index.html` و`home.html` و`CURRICULUM.md` و`EXERCISES.md` و`CITATION.cff` و`LICENSE`) والروابط الداخلية، ويُشغَّل محليًا. وأُضيف الفحص الآلي (CI) في `.github/workflows/ci.yml` بتاريخ 2026-12-26 ونجح أول تشغيل له (CI run 1)؛ يشغّل `scripts/check.py` ويفحص صلاحية ملفات JavaScript بـ`node --check` عند كل دفع إلى `main`.
 - تحسين إمكانية الوصول في `home.html`: تسميات `aria-label` لروابط كل معمل، وربط الأقسام بعناوينها (`aria-labelledby`)، وإخفاء الأيقونات الزخرفية عن قارئات الشاشة (`aria-hidden`)، وإبراز تركيز الروابط عند التنقل بلوحة المفاتيح (`:focus-visible`)، مع بقاء `lang="ar"` و`dir="rtl"` والنص البديل للصورة.
 
 ### سابقًا ضمن 0.9.0
