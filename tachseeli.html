@@ -320,6 +320,21 @@ img,video,iframe{max-width:100%}
  .atheer-tools-bar,#atheer-explain-btn,.atheer-panel,#atheer-explain-panel,
  .atheer-resume,.atheer-toast{display:none!important}
 }
+</style><style id="atheer-darkfix-v1">
+/* ATHEER darkfix v1: dark-mode output/table text is white and clear on every lab */
+html[data-atheer-theme=dark] table td,html[data-atheer-theme=dark] table th,
+html[data-atheer-theme=dark] pre,html[data-atheer-theme=dark] .output,
+html[data-atheer-theme=dark] #output,html[data-atheer-theme=dark] .result,
+html[data-atheer-theme=dark] #result{color:#FFFFFF!important}
+html[data-atheer-theme=dark] table th{background:var(--lab-primary)!important;color:#FFFFFF!important}
+body.theme-dark #output,body.theme-dark #code,body.theme-dark #stdin,
+body.theme-dark pre,body.theme-dark #dataPreview,body.theme-dark .files,
+body.theme-dark td,body.theme-dark th,body.theme-dark .output-state,
+body.theme-dark #hintText,body.theme-dark .status{color:#FFFFFF!important}
+body.theme-dark #output,body.theme-dark pre,body.theme-dark #dataPreview{background:#0B2440!important}
+body.theme-dark{--syn-comment:#A9C6DE!important;--syn-str:#A7F3C9}
+body.theme-dark table th{background:#16324F!important;color:#FFFFFF!important}
+body.theme-dark table td{background:#0B2440!important}
 </style></head>
 <body>
 <header>

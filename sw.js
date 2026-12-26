@@ -4,9 +4,34 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v32';
+var CACHE = 'atheer-labs-v33';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
+var ENGINE_CACHE = 'atheer-engine-v1';
+var ENGINE_CORE = [
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.asm.js',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.asm.wasm',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/python_stdlib.zip',
+  'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide-lock.json'
+];
+function isEngine(url) {
+  return (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'cdn.jsdelivr.net') &&
+         (url.pathname.indexOf('/pyodide/') >= 0 || url.pathname.indexOf('pyodide@') >= 0);
+}
+function cacheEngine(event) {
+  event.respondWith(
+    caches.open(ENGINE_CACHE).then(function (cache) {
+      return cache.match(event.request).then(function (hit) {
+        if (hit) return hit;
+        return fetch(event.request).then(function (res) {
+          if (res && (res.ok || res.type === 'opaque')) cache.put(event.request, res.clone());
+          return res;
+        });
+      });
+    })
+  );
+}
 var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
 var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1, 'atheer-sync.js': 1 };
 
@@ -27,6 +52,12 @@ self.addEventListener('install', function (event) {
       return Promise.all(ASSETS.map(function (asset) {
         return fetch(asset, {cache:'reload'}).then(function(res){return res&&res.ok?cache.put(asset,res):null;}).catch(function () { /* يُخزّن لاحقًا عند أول فتح */ });
       }));
+    }).then(function () {
+      return caches.open(ENGINE_CACHE).then(function (cache) {
+        return Promise.all(ENGINE_CORE.map(function (u) {
+          return fetch(u).then(function (res) { return res && res.ok ? cache.put(u, res) : null; }).catch(function () {});
+        }));
+      });
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -36,7 +67,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(names.map(function (name) {
-        return name === CACHE ? null : caches.delete(name);
+        return (name === CACHE || name === ENGINE_CACHE) ? null : caches.delete(name);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -47,6 +78,7 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;               /* الدخول والمزامنة: شبكة فقط */
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
+  if (isEngine(url)) { cacheEngine(event); return; }  /* محرك Python: يُخزّن عند أول تحميل ليعمل دون إنترنت */
   if (url.origin !== self.location.origin) return; /* Supabase وZoom وغيرها: شبكة فقط، لا تخزين */
 
   var name = fileName(url);

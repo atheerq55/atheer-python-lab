@@ -84,26 +84,83 @@ img,video,iframe{max-width:100%}
  .atheer-tools-bar,#atheer-explain-btn,.atheer-panel,#atheer-explain-panel,
  .atheer-resume,.atheer-toast{display:none!important}
 }
+</style><style id="atheer-darkfix-v1">
+/* ATHEER darkfix v1: dark-mode output/table text is white and clear on every lab */
+html[data-atheer-theme=dark] table td,html[data-atheer-theme=dark] table th,
+html[data-atheer-theme=dark] pre,html[data-atheer-theme=dark] .output,
+html[data-atheer-theme=dark] #output,html[data-atheer-theme=dark] .result,
+html[data-atheer-theme=dark] #result{color:#FFFFFF!important}
+html[data-atheer-theme=dark] table th{background:var(--lab-primary)!important;color:#FFFFFF!important}
+body.theme-dark #output,body.theme-dark #code,body.theme-dark #stdin,
+body.theme-dark pre,body.theme-dark #dataPreview,body.theme-dark .files,
+body.theme-dark td,body.theme-dark th,body.theme-dark .output-state,
+body.theme-dark #hintText,body.theme-dark .status{color:#FFFFFF!important}
+body.theme-dark #output,body.theme-dark pre,body.theme-dark #dataPreview{background:#0B2440!important}
+body.theme-dark{--syn-comment:#A9C6DE!important;--syn-str:#A7F3C9}
+body.theme-dark table th{background:#16324F!important;color:#FFFFFF!important}
+body.theme-dark table td{background:#0B2440!important}
+</style><style>
+/* atheer-mdrender-v2 doc pages: lab identity, large and clear, real tables */
+body{font-size:19px!important;line-height:2!important}
+main{max-width:920px!important}
+.twrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:#fff}
+th{color:#fff!important;padding:12px;font-size:1.02rem}
+td{border:1px solid #ccc;padding:11px;color:#222!important}
+.codebox{margin:14px 0}
+.codebox pre{margin:0;border-radius:12px 12px 0 0}
+.openlab{border-radius:0 0 12px 12px!important;width:100%;padding:13px!important;font-size:1.05rem!important}
+a.linkbtn{margin:4px 2px}
+code{background:rgba(127,127,127,.16);padding:1px 7px;border-radius:6px}
+pre code{background:none;padding:0}
+
+th{background:#16324F}
 </style></head>
 <body><main><p><a class="btn" href="./">← العودة إلى معمل Python</a></p>
 <div id="doc" role="status">جارٍ تحميل المحتوى…</div>
 <p id="err" hidden>تعذّر تحميل المحتوى. تحقق من الاتصال ثم <button id="retry">إعادة المحاولة</button></p>
 <footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer></main>
-<script>
+<script>window.__LAB__='Python';</script><script>
+/* atheer-mdrender-v2: full markdown rendering — tables, clean link buttons, open-in-lab */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')}
-function render(md){var out=[],code=false,buf=[];
- md.split(/\n/).forEach(function(l){
-  if(l.trim().startsWith('```')){if(code){out.push('<pre>'+esc(buf.join('\n'))+'</pre>');buf=[]}code=!code;return}
-  if(code){buf.push(l);return}
-  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');return}
-  if(/^\s*[-*]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');return}
-  if(/^\s*\d+[.)]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*\d+[.)]\s+/,''))+'</li>');return}
-  if(l.trim())out.push('<p>'+inline(l)+'</p>')});
+function inline(s){return esc(s)
+ .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+ .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a class="btn linkbtn" href="$2" target="_blank" rel="noopener">$1</a>')
+ .replace(/`([^`]+)`/g,'<code>$1</code>')}
+function openInLab(code){
+ if(window.__LAB__==='SQL'){
+  var bytes=new TextEncoder().encode(code);
+  var bin=''; bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+  var b64=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  location.href='./#q='+b64;
+ }else{
+  location.href='./#py='+encodeURIComponent(code);
+ }}
+function render(md){var out=[],code=false,buf=[],lines=md.split(/\n/),i=0;
+ function flushCode(){out.push('<div class="codebox"><pre>'+esc(buf.join('\n'))+'</pre><button type="button" class="btn openlab">▶ افتح في المعمل</button></div>');buf=[]}
+ while(i<lines.length){var l=lines[i];
+  if(l.trim().startsWith('```')){if(code){flushCode()}code=!code;i++;continue}
+  if(code){buf.push(l);i++;continue}
+  if(/^\s*\|.*\|\s*$/.test(l)){
+   var rows=[];
+   while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){
+     var cells=lines[i].trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()});
+     if(!cells.every(function(c){return /^:?-{2,}:?$/.test(c)})) rows.push(cells);
+     i++;}
+   if(rows.length){
+     out.push('<div class="twrap"><table><thead><tr>'+rows[0].map(function(c){return '<th>'+inline(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+       rows.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>');}
+   continue}
+  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');i++;continue}
+  if(/^\s*[-*]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');i++;continue}
+  if(/^\s*\d+[.)]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*\d+[.)]\s+/,''))+'</li>');i++;continue}
+  if(l.trim())out.push('<p>'+inline(l)+'</p>');
+  i++}
+ if(code&&buf.length)flushCode();
  return out.join('')}
-function load(){document.getElementById('err').hidden=true;
- fetch('CURRICULUM.md').then(function(r){if(!r.ok)throw 0;return r.text()})
- .then(function(t){document.getElementById('doc').innerHTML=render(t)})
- .catch(function(){document.getElementById('doc').textContent='';document.getElementById('err').hidden=false})}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('.openlab'); if(!b)return;
+ var pre=b.parentElement.querySelector('pre'); if(pre)openInLab(pre.textContent);
+});
 document.getElementById('retry').onclick=load;load();
 </script></body></html>
