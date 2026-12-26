@@ -387,9 +387,9 @@ document.body.appendChild(bar)})})();
 /* ATHEER acceptance guard: errors, accessibility, editor autosave */
 (function(){if(window.__atheerAcceptance)return;window.__atheerAcceptance=1;
 var st=document.createElement('style');st.textContent=':focus-visible{outline:3px solid var(--lab-accent)!important;outline-offset:2px}html{scroll-padding-bottom:45vh}textarea,input,select{font-size:max(16px,1em)}@media(max-width:640px){textarea:focus,input:focus{scroll-margin-bottom:45vh}}';document.head.appendChild(st);
-var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:100000;display:none;background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+var live=document.createElement('div');live.setAttribute('aria-live','polite');live.setAttribute('role','status');live.style.cssText='position:fixed;inset-inline:12px;bottom:calc(148px + env(safe-area-inset-bottom));max-height:35dvh;overflow:auto;z-index:100000;display:none;background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:14px;padding:12px 14px;font:700 16px system-ui;line-height:1.7;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)';
 function show(msg,retry){live.innerHTML='';var s=document.createElement('span');s.textContent=msg;live.appendChild(s);
- if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){location.reload()};live.appendChild(b)}
+ if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔄 إعادة المحاولة';b.style.cssText='margin-inline-start:10px;min-height:44px;border:0;border-radius:999px;padding:8px 16px;font:800 15px system-ui;cursor:pointer';b.onclick=function(){if(window.__ATHEER_PY_RETRY&&!window.__ATHEER_PY_READY){live.style.display='none';window.__ATHEER_PY_RETRY()}else location.reload()};live.appendChild(b)}
  var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق التنبيه');x.textContent='✕';x.style.cssText='margin-inline-start:8px;min-height:44px;min-width:44px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;cursor:pointer';x.onclick=function(){live.style.display='none'};live.appendChild(x);live.style.display='block'}
 function ready(){document.body.appendChild(live);
  window.addEventListener('error',function(e){if(e&&e.message&&/ResizeObserver loop/.test(e.message))return;show('حدث خطأ غير متوقع. عملك المحفوظ على هذا الجهاز لم يُحذف؛ جرّب إعادة المحاولة، وإن تكرر أبلغنا من زر الإبلاغ.',true)});
@@ -403,7 +403,7 @@ function ready(){document.body.appendChild(live);
    try{var v=localStorage.getItem(k);if(v&&v.indexOf('atheer_audit_test.csv')<0&&v!==el.value){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
    el.addEventListener('input',function(){try{localStorage.setItem(k,el.value.slice(0,200000))}catch(e){show('تعذّر الحفظ التلقائي على هذا الجهاز. انسخ عملك أو صدّره حتى لا يضيع.',false)}})})}
  bind();new MutationObserver(function(){bind()}).observe(document.body,{childList:true,subtree:true});
- setTimeout(function(){var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
+ setTimeout(function(){if(window.__ATHEER_PY_BOOTED)return;var t=(document.body&&document.body.innerText)||'';if(/جارٍ التحميل|جاري التحميل|Loading\.\.\./i.test(t))show('طال التحميل أكثر من المعتاد. تحقق من الاتصال ثم أعد المحاولة؛ لن تُحذف بياناتك المحفوظة.',true)},25000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
 /* /ATHEER acceptance guard */

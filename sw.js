@@ -4,7 +4,7 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v44';
+var CACHE = 'atheer-labs-v45';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js', './levels.html', './feedback.html']);
 var ENGINE_CACHE = 'atheer-engine-v1';
@@ -77,12 +77,10 @@ self.addEventListener('install', function (event) {
         return fetch(asset, {cache:'reload'}).then(function(res){return res&&res.ok?cache.put(asset,res):null;}).catch(function () { /* يُخزّن لاحقًا عند أول فتح */ });
       }));
     }).then(function () {
-      return caches.open(ENGINE_CACHE).then(function (cache) {
-        return Promise.all(ENGINE_CORE.map(function (u) {
-          return fetch(u).then(function (res) { return res && res.ok ? cache.put(u, res) : null; }).catch(function () {});
-        }));
-      });
-    }).then(function () { return self.skipWaiting(); })
+      /* لا نخزّن حزم المحرك الثقيلة عند التثبيت: كانت تزاحم تحميل Pyodide نفسه
+         على الشبكات البطيئة حتى تنتهي مهلته. تُخزَّن عند أول استخدام فعلي (cacheEngine). */
+      return self.skipWaiting();
+    })
   );
 });
 

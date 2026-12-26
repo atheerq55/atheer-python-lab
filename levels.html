@@ -228,13 +228,13 @@ var HARNESS = [
    page always recovers without a reload. A failed load is not cached:
    pressing check again retries from scratch. */
 var ENGINE_RUN_TIMEOUT_MS = 20000;
-var ENGINE_LOAD_TIMEOUT_MS = 120000;
+var ENGINE_LOAD_TIMEOUT_MS = 300000;
 var __worker = null, __workerReady = null, __loadedPkgs = {}, __pending = {}, __msgSeq = 0, __seq = 0;
 var __mainPy = null, __mainPyPromise = null;
 function engineError(code, message){ var e = new Error(message || code); e.code = code; return e; }
 var WORKER_SRC = [
 "var py = null;",
-"var bases = ['https://cdn.jsdelivr.net/pyodide/v0.29.4/full/', 'https://cdn.jsdelivr.net/npm/pyodide@0.29.4/'];",
+"var bases = ['https://cdn.jsdelivr.net/pyodide/v0.29.4/full/', 'https://cdn.jsdelivr.net/npm/pyodide@0.29.4/', 'https://unpkg.com/pyodide@0.29.4/'];",
 "async function initEngine(harness){",
 "  var last = null;",
 "  for(var i = 0; i < bases.length; i++){",
@@ -308,7 +308,7 @@ function loadMainThreadEngine(){
   /* Last resort only where Web Workers are unavailable. */
   if(!__mainPyPromise){
     __mainPyPromise = new Promise(function(resolve, reject){
-      var bases = ["https://cdn.jsdelivr.net/pyodide/v0.29.4/full/", "https://cdn.jsdelivr.net/npm/pyodide@0.29.4/"];
+      var bases = ["https://cdn.jsdelivr.net/pyodide/v0.29.4/full/", "https://cdn.jsdelivr.net/npm/pyodide@0.29.4/", "https://unpkg.com/pyodide@0.29.4/"];
       var i = 0;
       function attempt(){
         if(i >= bases.length){ reject(engineError("engine", "no-engine")); return; }
