@@ -9,21 +9,32 @@
     try {
       var progKey = 'atheer-' + String(lab).toLowerCase() + '-progress-log-v1';
       var log = JSON.parse(localStorage.getItem(progKey)) || [];
-      /* One completion can be reported twice within moments (an explicit call
+      /* One attempt can be reported twice within moments (an explicit call
          from the exercise page plus this file's DOM observer). Only that exact
-         duplicate — same lab AND same exercise within 4 seconds — is skipped.
-         A different exercise is never merged, and the same exercise completed
-         again later is a new attempt and is always recorded. */
+         duplicate — same lab AND same exercise AND a compatible score within
+         4 seconds — is skipped. Scores are compatible when they are equal or
+         either report carries no score (the observer often has none). A failed
+         attempt (score < 100) followed by a success (100) — or the reverse —
+         carries different known scores, so BOTH are recorded: failed attempts
+         are attempts too and are logged with their actual score. A different
+         exercise is never merged, and the same exercise attempted again later
+         is a new attempt and is always recorded. */
       var last = log[0];
       if (last && last.lab === rec.lab && last.exercise === rec.exercise &&
+          (last.score == null || rec.score == null || last.score === rec.score) &&
           (Date.now() - new Date(last.at).getTime()) < 4000) return;
       log.unshift(rec);
       localStorage.setItem(progKey, JSON.stringify(log.slice(0, 200)));
     } catch (e) {}
-    /* Keep the «بياناتي وتقدّمي» attempts counter current without a reload. */
+    /* Keep the «بياناتي وتقدّمي» attempts counter current without a reload,
+       and notify any open attempts list so it re-renders in place. */
     try {
+      var newCount = (JSON.parse(localStorage.getItem(progKey)) || []).length;
       var cntEl = document.getElementById('amdCount');
-      if (cntEl) cntEl.textContent = (JSON.parse(localStorage.getItem(progKey)) || []).length;
+      if (cntEl) cntEl.textContent = newCount;
+      var cntEls = document.querySelectorAll('[data-atheer-progress-count]');
+      for (var ci = 0; ci < cntEls.length; ci++) cntEls[ci].textContent = String(newCount);
+      window.dispatchEvent(new CustomEvent('atheer-progress-updated', { detail: { lab: lab, count: newCount } }));
     } catch (e) {}
     var session = null;
     try { session = JSON.parse(sessionStorage.getItem('atheer-cloud-session-v1')); } catch (e) {}
@@ -33,8 +44,10 @@
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         p_session_token: session.token,
-        p_event: 'إكمال تمرين ' + lab,
-        p_detail: 'أكملت تمرين «' + exercise + '»' + (score != null ? ' بنتيجة ' + score + '%' : '')
+        p_event: (score != null && score < 100 ? 'محاولة تمرين ' : 'إكمال تمرين ') + lab,
+        p_detail: (score != null && score < 100
+          ? 'حاول تمرين «' + exercise + '» بنتيجة ' + score + '%'
+          : 'أكملت تمرين «' + exercise + '»' + (score != null ? ' بنتيجة ' + score + '%' : ''))
       })
     }).catch(function () {});
   };
@@ -549,13 +562,26 @@ document.head.appendChild(st);})();
       if (ed) { ed.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.innerHTML = 'تم الرجوع إلى المحرر — أكمل من حيث توقفت؛ أكوادك ومسودتك محفوظة تلقائيًا.'; }
       else box.innerHTML = 'تقدّمك محفوظ على هذا الجهاز ويظهر في سجل المحاولات.';
     };
-    sec.querySelector('#amdLog').onclick = function () {
+    var renderLog = function () {
       var l = readJSON(PROGKEY, []); if (!Array.isArray(l)) l = [];
       if (!l.length) { box.innerHTML = 'لا توجد محاولات مسجلة بعد في هذا المعمل.'; return; }
-      box.innerHTML = '<b>آخر المحاولات في معمل ' + LABNAME + ':</b>' + l.slice(0, 30).map(function (e) {
-        return '<div>• ' + fmtDate(new Date(e.at).getTime()) + ' — ' + String(e.exercise == null ? '' : e.exercise).replace(/[<>&]/g, '') + (e.score != null ? ' — الدرجة: ' + e.score : '') + '</div>';
-      }).join('');
+      box.innerHTML = '<div data-atheer-log-view="1"><b>آخر المحاولات في معمل ' + LABNAME + ':</b>' + l.slice(0, 30).map(function (e) {
+        return '<div>• ' + fmtDate(new Date(e.at).getTime()) + ' — ' + String(e.exercise == null ? '' : e.exercise).replace(/[<>&]/g, '') + (e.score != null ? ' — الدرجة: ' + e.score + (e.score < 100 ? ' ❌' : '') : '') + '</div>';
+      }).join('') + '</div>';
     };
+    sec.querySelector('#amdLog').onclick = renderLog;
+    /* Live open list (unified with the SQL lab): while the attempts list is
+       open in the box, re-render it in place the moment a new attempt —
+       passed or failed — is recorded: same tab via the
+       'atheer-progress-updated' event that drives the live counter, other
+       tabs via 'storage'. The rendered list carries a marker element; any
+       other box content (resume/space/clear messages) has no marker and is
+       never overwritten. Display only: no data is written here. */
+    var refreshOpenLog = function () {
+      if (box.querySelector('[data-atheer-log-view]')) renderLog();
+    };
+    window.addEventListener('atheer-progress-updated', refreshOpenLog);
+    window.addEventListener('storage', function (ev) { if (ev && ev.key === PROGKEY) refreshOpenLog(); });
     sec.querySelector('#amdExport').onclick = function () {
       var data = {};
       labKeys().forEach(function (k) { data[k] = lsGet(k); });

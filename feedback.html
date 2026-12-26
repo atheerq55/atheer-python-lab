@@ -279,6 +279,9 @@ function build(){
           solved[ex.id] = true; card.classList.add("solved");
           if(window.atheerSyncProgress) window.atheerSyncProgress("Python", ex.title, 100);
         } else {
+          /* Failed attempts are logged too, with the ACTUAL score
+             (passed/total), never a fake 100. */
+          if(window.atheerSyncProgress) window.atheerSyncProgress("Python", ex.title, r.total ? Math.round(100 * r.passed / r.total) : 0);
           var head = r.status === "near"
             ? "🟡 <b>قريب!</b> أُنجز " + r.passed + " من " + r.total + " عناصر. باقي عليك:"
             : "🔴 <b>لسا ما اكتمل الحل</b> (" + r.passed + " من " + r.total + "). ركّز على:";

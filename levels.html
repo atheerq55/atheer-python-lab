@@ -338,6 +338,9 @@ if (typeof document !== "undefined") {
               badge.textContent = "⭐";
               renderStats();
             } else {
+              /* Failed attempts are logged too, with the ACTUAL score
+                 (passed/total), never a fake 100. */
+              if(window.atheerSyncProgress) window.atheerSyncProgress("Python", ex.title, r.total ? Math.round(100 * r.passed / r.total) : 0);
               msg.className = "msg part";
               msg.textContent = "لسا ما اكتمل الحل (" + r.passed + " من " + r.total + "). ركّز على: " + r.missing.join("، ") + ".";
             }
