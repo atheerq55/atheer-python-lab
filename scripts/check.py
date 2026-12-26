@@ -36,6 +36,16 @@ BLOB_PREFIX = "https://github.com/atheerq55/atheer-python-lab/blob/main/"
 
 LINK_RE = re.compile(r'(?:href|src)="([^"]+)"|\]\(([^)\s]+)\)')
 
+# Values built at runtime are not literal links and cannot be resolved
+# statically: JS template interpolations (href="${esc(m.link)}", where the
+# URL comes from stored meeting/session data) and String.replace
+# substitution tokens (href="$2", filled from the matched content link).
+DYNAMIC_RE = re.compile(r"\$\{|\$\d+|\$&|\$`|\$'")
+
+
+def is_dynamic(url: str) -> bool:
+    return bool(DYNAMIC_RE.search(url))
+
 
 def local_target(url: str, source: Path):
     """Return the repo-relative path a link points to, or None to skip it."""
@@ -71,12 +81,16 @@ def main() -> int:
             problems.append(f"missing required file: {name}")
 
     checked = 0
+    dynamic = 0
     sources = [p for p in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("*.md"))
                if p.name not in EXCLUDED_SOURCES]
     for source in sources:
         text = source.read_text(encoding="utf-8", errors="replace")
         for match in LINK_RE.finditer(text):
             url = match.group(1) or match.group(2)
+            if is_dynamic(url):
+                dynamic += 1
+                continue
             rel = local_target(url, source)
             if rel is None or rel in PENDING_FILES:
                 continue
@@ -90,7 +104,8 @@ def main() -> int:
             print(f"  - {problem}")
         return 1
     print(f"OK: {len(REQUIRED_FILES)} required files present, "
-          f"{checked} internal links checked.")
+          f"{checked} internal links checked, "
+          f"{dynamic} dynamic links recognized (runtime-built, not static).")
     return 0
 
 
