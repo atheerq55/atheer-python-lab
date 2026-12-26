@@ -137,6 +137,8 @@ html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFF
 <label>رمز الفصل</label><input id="regCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
 <label>اسمك</label><input id="regName" placeholder="مثال: محمد أحمد" autocomplete="name">
 <label>كلمة المرور</label><input id="regPass" type="password" placeholder="6 أحرف على الأقل، للمعمل فقط" autocomplete="current-password">
+<p class="note">تقليل البيانات: يكفي اسم أول وحرف من العائلة في خانة الاسم، ولا يُطلب بريد أو جوال أو صورة. بيانات «فصلي» (رمز الفصل واسم العرض وكلمة مرور مجزأة ونتائج الأنشطة والرسائل) مستضافة لدى Supabase وتصل إلى معلمك فقط، وتُحتفظ ما دامت عضويتك قائمة حتى يحذفها المعلم أو تطلب حذفها عبر معلمك أو support@atheer-labs.com. التفاصيل في <a href="https://atheer-labs.com/home.html#privacy">سياسة خصوصية المنصة</a>.</p>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:700"><input type="checkbox" id="regConsent" style="width:26px;height:26px;flex:none;margin-top:4px"><span>أوافق على إنشاء حساب «فصلي» بالبيانات أعلاه، وإن كنت دون السن القانونية فموافقة ولي أمري حاصلة. (للانضمام الجديد فقط؛ التدريب العام دون تسجيل)</span></label>
 <div class="row" style="justify-content:flex-start">
 <button type="button" class="gold" id="registerBtn">انضم للفصل سحابيًا</button>
 <button type="button" class="primary" id="loginBtn">سجّل الدخول</button></div>
@@ -147,7 +149,7 @@ html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFF
 
 <section class="card" id="publicViewsCard"><h2>👀 مشاهدات المعمل العام</h2>
 <p class="note">التدريب العام مفتوح للجميع دون تسجيل. عند فتح فصلي تُحسب مشاهدة عامة مجهولة مرة واحدة في جلسة المتصفح. تسجيل اسمك هنا اختياري ويرسل الاسم والمشاهدة فقط إلى عدّاد المشاهدات، ولا يرسل تقدمك ولا يجعل المعلم يرى نتائجك؛ متابعة التقدم تكون فقط لطالب فصلي مسجل يتمّ نشاطًا أثناء جلسته.</p>
-<div class="grid"><div><label>اسمك (اختياري)</label><input id="publicName" placeholder="مثال: محمد أحمد" autocomplete="name"></div></div>
+<div class="grid"><div><label>اسمك (اختياري — يكفي الاسم الأول)</label><input id="publicName" placeholder="مثال: محمد" autocomplete="off"></div></div>
 <button type="button" class="gold" id="publicNameSave">سجّل اسمي في عدّاد المشاهدات (اختياري)</button>
 <p class="note" id="publicViewsCount"></p></section>
 
@@ -924,7 +926,7 @@ function enterAsStudent(student,cls,verb){
 }
 $('createClass').onclick=()=>cloudCreateClass();
 $('teacherLogin').onclick=()=>cloudTeacherLogin();
-$('registerBtn').onclick=()=>cloudJoinClass();
+$('registerBtn').onclick=()=>{var c=$('regConsent');if(c&&!c.checked){showBox('regResult','للانضمام الجديد: اقرأ خصوصية «فصلي» وفعّل إقرار الموافقة (وموافقة ولي الأمر عند الحاجة) أولًا.',false);c.focus();return}cloudJoinClass()};
 $('loginBtn').onclick=()=>cloudStudentLogin();
 function currentStudent(){return state.students.find(s=>s.id===$('studentPick').value)}
 function render(){
@@ -2288,6 +2290,23 @@ function apply(){try{
  var cs=document.getElementById('cloudSaveSkills');if(cs)cs.textContent='حفظ ملخص مهاراتي من معمل التحصيلي';
 }catch(e){}}
 if(document.readyState!=='loading')apply();else document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- ATHEER phase23: إخفاء المميزات المحلية غير المكتملة عن المستخدم العام دون حذف كودها أو بياناتها -->
+<style id="atheer-phase23-classroom">
+/* أنشطة/حصص/تحديات محلية على جهاز المعلم فقط ولا تصل للطالب: مخفية من الواجهة،
+   وكودها وبياناتها المحلية باقية كما هي لإكمالها لاحقًا في مرحلة معتمدة. */
+#activityCard,#liveCard,#weeklyCard{display:none!important}
+:focus-visible{outline:3px solid #1F4F4B!important;outline-offset:3px!important;box-shadow:0 0 0 6px #E8D9A8!important}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+@media print{#activityCard,#liveCard,#weeklyCard{display:none!important}}
+</style>
+<script>
+(function(){
+if(window.__atheerPhase23Classroom)return;window.__atheerPhase23Classroom=true;
+['activityCard','liveCard','weeklyCard'].forEach(function(id){
+ var e=document.getElementById(id);if(e){e.setAttribute('aria-hidden','true');e.setAttribute('data-atheer-unfinished','hidden-from-public')}
+});
 })();
 </script>
 </body></html>
