@@ -2796,7 +2796,15 @@ function build(){
   var w=open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
   w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانيني — ATHEER LABS</title><style>body{font-family:system-ui;line-height:2;font-size:15pt}</style></head><body><h1>📐 قوانيني — ATHEER LABS</h1><ul>'
    +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
-   +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script><style id="atheer-font-unify-v1">
+   +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer><script>onload=function(){print()}<\/script></body></html>');
+  w.document.close();
+ };
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,900);
+})();
+</script>
+<style id="atheer-font-unify-v1">
 /* ===== توحيد الخطوط والأحجام — ATHEER LABS (ملاحظات د. عثمان: توحيد خطوط، تباين AA،
    هوية معتمدة كحلي #16324F / ذهبي #C2A15C / تركوازي مطفي #2F6F6A-#1F4F4B، ألوان أثير «تم»).
    خط عربي واحد واضح بتكديس نظام موحد، وكود بخط أحادي واضح، دون تغيير الهوية أو حذف وظائف.
@@ -2861,14 +2869,6 @@ html body #atheerLabHelp h3{font-size:1.1875rem!important}
 }
 @media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
 </style>
-</body></html>');
-  w.document.close();
- };
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
-setTimeout(build,900);
-})();
-</script>
 <!-- ATHEER BENEFITS v1 -->
 <style>.atheer-benefit{border:2px dashed #F0E08A;border-radius:14px;padding:12px 16px;margin:12px 0;background:#FEFDE9;color:#66590C;line-height:1.9;font-size:1.02rem}html[data-atheer-theme=dark] .atheer-benefit{background:#3B360F;color:#FEF9D2}</style>
 <script>
