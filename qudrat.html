@@ -892,7 +892,7 @@ function closeLive(){
  var ov=document.getElementById("liveOverlay");if(ov)ov.remove();
  document.body.style.overflow="";
 }
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("liveOverlay"))closeLive()});
+document.addEventListener("keydown",function(e){var lv=document.getElementById("lessonView");if(e.key==="Escape"&&document.getElementById("liveOverlay")&&!(lv&&lv.classList.contains("focus-mode")&&!lv.classList.contains("hidden")))closeLive()});
 
 /* بانر بارز أعلى المعمل */
 var banner=document.createElement("section");banner.className="live-banner";banner.id="liveBanner";
@@ -1703,6 +1703,13 @@ function simpleQuestionHtml(q,answered){
  return h;
 }
 
+let lessonReturn=null;
+function captureLessonReturn(){const s=document.querySelector('section.card.focus-mode:not(#lessonView)');lessonReturn=s?{id:s.id,top:s.scrollTop||0}:null}
+function closeLesson(){const r=lessonReturn;lessonReturn=null;
+ if(r&&(r.id==='result'||r.id==='quiz')){show(r.id);return}
+ show('home');
+ if(r){const s=$(r.id);if(s){s.classList.add('focus-mode');s.classList.remove('hidden');document.body.classList.add('focus-open');s.scrollTop=r.top||0;const cb=s.querySelector(':scope > .focus-bar .focus-close');if(cb)cb.focus({preventScroll:true});return}}
+ if(!document.querySelector('.card.focus-mode:not(.hidden)'))document.body.classList.remove('focus-open')}
 function showLesson(skill){openLesson(skill)}
 function openLesson(skill){const L=LESSONS[skill]||['ركّز على فكرة المهارة وحدّد المعطيات والمطلوب.','تدرّب على أسئلة المهارة واقرأ شرح كل حل.','ابدأ بالخطوة الأبسط.'];
 const v=$('lessonView');
@@ -1711,8 +1718,8 @@ v.innerHTML='<div class="focus-bar"><b>📚 درس: '+escHtml(skill)+'</b><butto
 +simpleLessonHtml(skill,L[0],L[1],L[2])
 +'<div class="row" style="justify-content:flex-start"><button class="gold" id="lessonTrainNow" type="button" style="font-size:1.1rem;padding:14px 26px">🎯 تدرب الآن على '+escHtml(skill)+' (10 أسئلة)</button>'
 +'</div></div>';
-show('lessonView');
-$('lessonClose').onclick=()=>show('home');
+captureLessonReturn();show('lessonView');
+$('lessonClose').onclick=closeLesson;$('lessonClose').focus({preventScroll:true});
 $('lessonTrainNow').onclick=()=>startQueue(sampleQuestions({skill,n:10}),'train','تدريب مهارة: '+skill);}
 
 // دروس وأسئلة كتاب أثير المنشور (كمي ولفظي) منسوبة لها
@@ -1726,7 +1733,7 @@ v.innerHTML='<div class="focus-bar"><b>📖 درس من كتاب أثير: '+esc
 +'<div class="lesson-full"><p class="note">من كتاب «أساسيات الرياضيات ومهارات اختبار القدرات (لفظي – كمي)» تأليف أثير محمد عبدالله قاسم — شرحها وطريقتها</p>'
 +simpleLessonHtml(L.title,L.idea,L.example,L.trick)
 +'</div>';
-show('lessonView');$('lessonClose').onclick=()=>show('home');});}
+captureLessonReturn();show('lessonView');$('lessonClose').onclick=closeLesson;$('lessonClose').focus({preventScroll:true});});}
 renderBookLessons('bookLessonGridQ',BOOK_LESSONS_Q,'q');
 renderBookLessons('bookLessonGridV',BOOK_LESSONS_V,'v');
 function bookQueue(list,n){return shuffle(list.map(q=>Object.assign({},q))).slice(0,n)}
@@ -2183,7 +2190,7 @@ function openSection(id){
  var target=document.getElementById(id);if(!target)return;
  var card=target.closest?target.closest('section.card'):null;
  if(!card)card=target;
- document.querySelectorAll('section.card.focus-mode').forEach(function(c){if(c!==card)c.classList.remove('focus-mode')});
+ document.querySelectorAll('section.card.focus-mode:not(#quiz):not(#lessonView):not(#result)').forEach(function(c){if(c!==card)c.classList.remove('focus-mode')});
  card.classList.add('focus-mode');card.classList.remove('hidden');
  document.body.classList.add('focus-open');card.scrollTop=0;
  if(!card.querySelector(':scope > .focus-bar')){
@@ -2207,6 +2214,23 @@ document.querySelectorAll('.secnav a[href^="#"], .entries a[href^="#"]').forEach
   if(a.getAttribute('onclick'))return; // بطاقات تبدأ تمرينًا بملء الشاشة أصلًا
   e.preventDefault();openSection(id);
  });
+});
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape')return;
+ var zoom=document.getElementById('bookCoverZoom');if(zoom&&!zoom.hidden)return;
+ var dlg=document.getElementById('atheerGuideDialog');if(dlg&&dlg.open)return;
+ var lv=document.getElementById('lessonView');
+ if(lv&&lv.classList.contains('focus-mode')&&!lv.classList.contains('hidden')){e.preventDefault();closeLesson();return}
+ var q=document.getElementById('quiz');
+ if(q&&q.classList.contains('focus-mode')&&!q.classList.contains('hidden')){e.preventDefault();var qc=document.getElementById('quizClose');if(qc)qc.click();return}
+ var rs=document.getElementById('result');
+ if(rs&&rs.classList.contains('focus-mode')&&!rs.classList.contains('hidden')){e.preventDefault();show('home');return}
+ if(document.getElementById('liveOverlay'))return;
+ var co=document.getElementById('classroomOverlay');if(co&&!co.hidden)return;
+ var sec=document.querySelector('section.card.focus-mode');
+ if(sec){e.preventDefault();sec.classList.remove('focus-mode');
+  if(!document.querySelector('.card.focus-mode:not(.hidden)'))document.body.classList.remove('focus-open');
+  sec.scrollIntoView({behavior:'smooth'})}
 });
 
 (function(){
@@ -3550,5 +3574,26 @@ html[data-atheer-theme=dark] .secnav{background:#06231B!important}
 html[data-atheer-theme=dark] .secnav a{background:#E6F7EF!important;color:#046C4E!important;border-color:#A7E8C8!important}
 html[data-atheer-theme=dark] header p,html[data-atheer-theme=dark] header p b{color:#E6F7EF!important}
 header .brand{color:#E6F7EF!important}
+</style>
+<style id="atheer-book-lesson-fix-20261226c">
+/* كتاب أثير: لوحة الدرس/التمرين/النتيجة فوق طبقة القسم، وشريط التنقل لا يغطي العناوين */
+.secnav{position:static!important;top:auto!important}
+html{scroll-padding-top:16px!important}
+section[id],h2[id],h3[id],div[id]{scroll-margin-top:16px!important}
+section.card.focus-mode{z-index:200}
+#quiz.focus-mode,#lessonView.focus-mode,#result.focus-mode{position:fixed!important;inset:0!important;z-index:450!important;overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-top:96px;padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+.focus-mode{scroll-padding-top:96px}
+.focus-mode h2,.focus-mode h3,.focus-mode h4{scroll-margin-top:96px}
+section.card.focus-mode>.focus-bar,#quiz>.focus-bar,#lessonView>.focus-bar,#result>.focus-bar{position:sticky;top:0;z-index:10;background:#F6FBF8;box-sizing:border-box}
+#book [data-book-lesson],#verbal [data-book-lesson]{position:relative;z-index:1;pointer-events:auto;min-height:52px}
+#book .lesson-grid,#verbal .lesson-grid{position:relative}
+html[data-atheer-theme=dark] #quiz.focus-mode,html[data-atheer-theme=dark] #lessonView.focus-mode,html[data-atheer-theme=dark] #result.focus-mode{background:#06231B!important;color:#E6F7EF!important}
+html[data-atheer-theme=dark] section.card.focus-mode>.focus-bar,html[data-atheer-theme=dark] #quiz>.focus-bar,html[data-atheer-theme=dark] #lessonView>.focus-bar,html[data-atheer-theme=dark] #result>.focus-bar{background:#06231B!important;color:#E6F7EF!important}
+html[data-atheer-theme=dark] .focus-bar b{color:#A7E8C8!important}
+@media(max-width:640px){
+ #quiz.focus-mode,#lessonView.focus-mode,#result.focus-mode{padding-inline:12px!important}
+ .focus-bar{flex-wrap:wrap!important}
+ .focus-bar .focus-close{min-height:52px!important;flex:1 1 auto}
+}
 </style>
 </body></html>
