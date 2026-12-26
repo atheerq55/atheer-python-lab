@@ -3599,4 +3599,17 @@ html[data-atheer-theme=dark] .focus-bar b{color:#A7E8C8!important}
  .focus-bar .focus-close{min-height:52px!important;flex:1 1 auto}
 }
 </style>
+<style id="atheer-book-scroll-fix-20261226d">
+/* إصلاح تمرير طبقة الكتاب/اللفظي: الشريط العائم «دون إنترنت» (z9999) وأدوات عائمة
+   كانت تغطي أسفل الطبقة وتسرق سحب اللمس/العجلة فيمرَّر ما خلفها ولا تصل البطاقات.
+   أثناء فتح أي طبقة تركيز تُخفى العوائم، وتُقفل خلفية الصفحة، وتأخذ الطبقة ارتفاع
+   الشاشة الفعلي dvh مع تمرير لمسي عمودي صريح. تعود العوائم عند الإغلاق. */
+html:has(body.focus-open){overflow:hidden!important}
+body.focus-open{overflow:hidden!important}
+body.focus-open #atheerOfflineBar,body.focus-open .atheer-tools-bar,body.focus-open #atheerToolsBar,body.focus-open #atheer-explain-btn,body.focus-open .atheer-resume{display:none!important}
+section.card.focus-mode{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box;padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}
+#quiz.focus-mode,#lessonView.focus-mode,#result.focus-mode{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+#book.focus-mode,#verbal.focus-mode{scroll-padding-top:16px}
+html[data-atheer-theme=dark] #book.focus-mode,html[data-atheer-theme=dark] #verbal.focus-mode{background:#06231B!important;color:#E6F7EF!important}
+</style>
 </body></html>
