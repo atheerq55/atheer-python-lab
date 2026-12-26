@@ -200,6 +200,47 @@ nav a,[class*=tab] button,[class*=menu] a,[class*=menu] button{min-height:52px;f
 body{padding-bottom:96px}
 @media(max-width:640px){html{font-size:19px}body{font-size:1.08rem}p,li,label,td,th{font-size:1.05rem}button,.btn{min-height:52px!important;padding:13px 18px!important}.card,section.card,.panel,.box,.ex,.simple-box,article{padding:18px!important;border-radius:18px!important}.opt,.choice,.fr-opt{font-size:1.14rem!important;padding:16px!important}th,td{padding:11px!important}}
 @media print{body{padding-bottom:0}}
+</style><style id="atheer-inside-v2">
+/* ATHEER inside v2: renewed clear unified per-lab interior */
+html{scroll-padding-top:96px}
+::selection{background:var(--lab-accent);color:#fff}
+:focus-visible{outline:3px solid var(--lab-accent)!important;outline-offset:3px}
+h1,h2,h3{color:var(--lab-primary)}
+h2{border-inline-start:7px solid var(--lab-accent);padding-inline-start:14px}
+a{color:var(--lab-primary);text-underline-offset:4px}
+nav a,nav button,[class*=tab] button,[class*=menu] a,[class*=menu] button,summary{
+ background:var(--lab-soft)!important;color:var(--lab-primary)!important;
+ border:2px solid var(--lab-border)!important;border-radius:16px!important;
+ min-height:56px;padding:14px 18px!important;font-size:1.12rem!important;font-weight:800!important;line-height:1.6}
+summary{cursor:pointer;display:flex;align-items:center}
+details{border:2px solid var(--lab-border);border-radius:18px;padding:14px;margin:14px 0;background:var(--lab-bg)}
+button,.btn,[role=button]{background:var(--lab-btn);color:#fff;border:2px solid var(--lab-btn)}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button:disabled,.btn:disabled{opacity:.55;filter:grayscale(.25)}
+[aria-pressed=true],.opt.selected,.choice.selected,.opt.active,.choice.active{
+ background:var(--lab-primary)!important;color:#fff!important;border-color:var(--lab-accent)!important}
+input,select,textarea{border:2px solid var(--lab-border)!important;background:#fff;color:var(--lab-text)}
+textarea,.CodeMirror,[contenteditable=true]{font-size:1.08rem!important;line-height:1.9!important}
+.CodeMirror{border:2px solid var(--lab-border)!important;border-radius:16px!important;min-height:220px}
+pre,.output,#output,.result,#result,.console{border:2px solid var(--lab-border)!important;border-radius:16px!important;padding:18px!important;overflow:auto}
+th{background:var(--lab-primary)!important;color:#fff!important}
+td{border-color:var(--lab-border)!important}
+img,video,iframe{max-width:100%;height:auto}
+.card,section.card,.panel,.box,article{overflow-wrap:anywhere}
+.atheer-tools-bar{z-index:900!important;max-width:calc(100vw - 28px)}
+#atheer-explain-btn{z-index:901!important;max-width:calc(100vw - 28px)}
+.atheer-panel{z-index:902!important;max-height:calc(100dvh - 130px);overflow:auto}
+@media(max-width:640px){
+ h2{border-inline-start-width:5px;padding-inline-start:10px}
+ nav a,nav button,summary{min-height:54px;padding:12px 14px!important;font-size:1.06rem!important}
+ .CodeMirror{min-height:190px}
+ pre,.output,#output,.result,#result{padding:14px!important}
+}
+@media(prefers-color-scheme:dark){
+ details{background:var(--lab-dark2)}
+ input,select,textarea{background:var(--lab-dark2);color:#fff}
+}
+@media print{.atheer-tools-bar,#atheer-explain-btn,.atheer-panel{display:none!important}}
 </style></head>
 <body>
 <header>
