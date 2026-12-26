@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="canonical" href="https://atheer-labs.com/profile.html" />
+<meta name="description" content="أثير محمد عبدالله قاسم — مؤسسة ومطوّرة ATHEER LABS | Atheer Mohammed Abdullah Qassim, Founder & Developer of ATHEER LABS" />
+<title>أثير محمد عبدالله قاسم — ATHEER LABS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#16283f; --navy-2:#1d3554; --navy-deep:#101e31;
+    --gold:#a8842c; --gold-soft:#c2a15c; --gold-text:#7d6116;
+    --teal:#2e7d74; --teal-text:#1e655c; --teal-soft:#dcebe8;
+    --bg:#eef1f3; --surface:#ffffff; --surface-2:#f4f6f7;
+    --ink:#1a2735; --ink-2:#4a5a6b; --line:#d7dee4;
+    --hero-ink:#eef2f6; --hero-ink-2:#b9c7d6;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1725; --surface:#152437; --surface-2:#1a2c44;
+      --ink:#e8edf3; --ink-2:#a9b8c9; --line:#2a3d57;
+      --gold-text:#cfa95e; --teal-text:#6fb8ad; --teal-soft:#1c3833;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.85;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1120px; margin-inline:auto; padding-inline:20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--navy-deep); color:var(--hero-ink); border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:10px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px}
+  .brand-mark{width:38px;height:38px;flex:0 0 auto}
+  .brand-name{font-family:"IBM Plex Serif",serif; font-weight:700; letter-spacing:.14em; font-size:1.02rem; direction:ltr}
+  .brand-sub{font-size:.8rem; color:var(--hero-ink-2); line-height:1.4}
+  .lang-toggle{display:flex; border:1px solid rgba(255,255,255,.35); border-radius:999px; overflow:hidden}
+  .lang-toggle button{
+    background:transparent; color:var(--hero-ink-2); border:0; padding:8px 20px;
+    font-weight:600; font-size:.95rem; min-width:76px;
+  }
+  .lang-toggle button[aria-pressed="true"]{background:var(--gold); color:#fff}
+
+  /* ---------- hero / profile ---------- */
+  .hero{background:var(--navy); color:var(--hero-ink); position:relative; overflow:hidden}
+  .hero-motif{position:absolute; inset-inline-end:-70px; top:50%; transform:translateY(-50%); width:420px; height:420px; opacity:.16; pointer-events:none}
+  .hero .wrap{position:relative; padding-block:52px 44px}
+  .hero-eyebrow{color:var(--gold-soft); font-weight:600; font-size:.98rem; margin:0 0 6px}
+  h1{font-size:clamp(2rem,5.4vw,3.3rem); line-height:1.35; margin:0; font-weight:700}
+  html[lang="en"] h1{font-family:"IBM Plex Serif",serif; line-height:1.2}
+  .hero-role{font-size:clamp(1.02rem,2.4vw,1.22rem); color:var(--hero-ink); font-weight:600; margin:14px 0 0; max-width:52em}
+  .hero-rule{width:84px; height:3px; background:var(--gold); border:0; margin:22px 0}
+  .hero-bio{max-width:62em; color:var(--hero-ink-2); margin:0 0 12px; font-size:1.04rem}
+  .hero-bio strong{color:var(--hero-ink); font-weight:600}
+  .socials{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .social{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    border:1px solid rgba(255,255,255,.32); border-radius:999px; padding:8px 16px 8px 14px;
+    min-height:44px; font-weight:600; font-size:.94rem; color:var(--hero-ink); background:rgba(255,255,255,.04);
+  }
+  html[dir="rtl"] .social{padding:8px 14px 8px 16px}
+  .social:hover{border-color:var(--gold-soft); color:#fff}
+  .social svg{width:21px;height:21px;flex:0 0 auto}
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:36px;
+    border-top:1px solid rgba(255,255,255,.16);
+  }
+  .stat{padding:18px 14px 4px; text-align:start}
+  .stat + .stat{border-inline-start:1px solid rgba(255,255,255,.12)}
+  .stat-num{font-family:"IBM Plex Serif",serif; font-size:1.7rem; font-weight:700; color:var(--gold-soft); line-height:1.2; direction:ltr; unicode-bidi:embed}
+  .stat-label{font-size:.88rem; color:var(--hero-ink-2); line-height:1.55}
+
+  /* ---------- sections ---------- */
+  section.block{padding-block:48px 8px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px; flex-wrap:wrap}
+  h2{font-size:clamp(1.45rem,3.4vw,1.9rem); margin:0; font-weight:700; color:var(--ink)}
+  html[lang="en"] h2{font-family:"IBM Plex Serif",serif}
+  .sec-bar{width:52px;height:3px;background:var(--gold);border-radius:2px;margin:10px 0 22px}
+  .sec-note{color:var(--ink-2); max-width:64em; margin:-8px 0 22px}
+
+  /* achievements */
+  .ach-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; margin:0; padding:0; list-style:none}
+  .ach{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; display:flex; gap:13px; align-items:flex-start;
+  }
+  .ach-mark{flex:0 0 auto; width:26px; height:26px; margin-top:4px}
+  .ach p{margin:0; font-size:1rem; line-height:1.8}
+
+  /* labs */
+  .labs-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .lab{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 20px; display:flex; flex-direction:column; gap:10px;
+  }
+  .lab-top{display:flex; align-items:center; justify-content:space-between}
+  .lab-num{font-family:"IBM Plex Serif",serif; font-weight:700; color:var(--gold-text); font-size:1.05rem; direction:ltr}
+  .lab-icon{width:44px;height:44px}
+  .lab h3{margin:2px 0 0; font-size:1.16rem; line-height:1.55; font-weight:700}
+  .lab p{margin:0; color:var(--ink-2); font-size:.96rem; line-height:1.8; flex:1}
+  .lab-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--navy-2); color:#fff; text-decoration:none; font-weight:600;
+    border-radius:10px; padding:11px 18px; min-height:48px; margin-top:6px;
+  }
+  .lab-btn:hover{background:var(--teal-text)}
+  @media (prefers-color-scheme: dark){ .lab-btn{background:var(--teal)} .lab-btn:hover{background:var(--teal-text); color:#0d1725} }
+  .official{
+    margin-top:16px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .official p{margin:0; font-weight:600}
+  .official a{color:var(--teal-text); font-weight:700; text-decoration:none; direction:ltr; unicode-bidi:embed; padding-block:8px}
+  .official a:hover{text-decoration:underline}
+
+  /* research */
+  .res-list{display:grid; gap:16px}
+  .res{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 24px 20px;
+  }
+  .res-kind{display:inline-block; font-size:.85rem; font-weight:700; color:var(--teal-text); background:var(--teal-soft); border-radius:999px; padding:3px 14px; margin-bottom:10px}
+  .res-kind.prep{color:var(--gold-text); background:transparent; border:1px solid var(--gold)}
+  .res h3{margin:0 0 6px; font-size:1.22rem; line-height:1.6; font-weight:700}
+  .res h3.latin{font-family:"IBM Plex Serif",serif; direction:ltr; text-align:left}
+  html[dir="rtl"] .res h3.latin{text-align:right}
+  .res .venue{margin:0 0 4px; color:var(--ink-2); font-style:italic}
+  .res .venue.latin{direction:ltr; text-align:left}
+  html[dir="rtl"] .res .venue.latin{text-align:right}
+  .res p.desc{margin:0 0 14px; color:var(--ink-2)}
+  .res-links{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .doi-badge{
+    display:inline-flex; align-items:stretch; text-decoration:none; border-radius:8px; overflow:hidden;
+    border:1px solid var(--navy-2); font-size:.92rem; min-height:44px; direction:ltr;
+  }
+  .doi-badge .doi-tag{background:var(--gold); color:#fff; font-weight:700; padding:9px 12px; display:flex; align-items:center; letter-spacing:.04em}
+  .doi-badge .doi-id{background:var(--navy-2); color:#fff; padding:9px 14px; display:flex; align-items:center; font-weight:600}
+  .doi-badge:hover .doi-id{background:var(--teal-text)}
+  .res-link{
+    display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 14px;
+    border:1px solid var(--line); border-radius:8px; text-decoration:none; font-weight:600; color:var(--teal-text); background:var(--surface-2);
+  }
+  .res-link:hover{border-color:var(--teal)}
+  .edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .edu{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px}
+  .edu h3{margin:0 0 6px; font-size:1.1rem; font-weight:700; line-height:1.6}
+  .edu p{margin:0; color:var(--ink-2); font-size:.97rem}
+
+  .chip-grid{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem}
+  .plain-list{margin:0;padding-inline-start:22px;color:var(--ink-2)}
+  .plain-list li{margin-bottom:8px}
+  /* vision + footer */
+  .vision{margin-top:52px; background:var(--navy); color:var(--hero-ink)}
+  .vision .wrap{padding-block:44px; text-align:center}
+  .vision h2{color:var(--hero-ink)}
+  .vision .sec-bar{margin-inline:auto}
+  .vision p{max-width:52em; margin:0 auto; color:var(--hero-ink-2); font-size:1.08rem}
+  .identity{margin-top:26px; font-weight:700; font-size:1.15rem; color:var(--gold-soft)}
+  .identity .latin{display:block; font-family:"IBM Plex Serif",serif; font-weight:600; font-size:1rem; letter-spacing:.06em; color:var(--hero-ink-2); margin-top:4px; direction:ltr}
+  footer{background:var(--navy-deep); color:var(--hero-ink-2)}
+  footer .wrap{padding-block:26px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
+  footer p{margin:0; font-size:.95rem}
+  footer strong{color:var(--hero-ink)}
+  footer a{color:var(--gold-soft); text-decoration:none; font-weight:600; padding-block:8px}
+  footer a:hover{text-decoration:underline}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .labs-grid{grid-template-columns:1fr 1fr}
+    .hero-motif{width:300px;height:300px; inset-inline-end:-110px}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .ach-grid,.edu-grid{grid-template-columns:1fr}
+    .labs-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-inline-start:0}
+    .stat{border-top:1px solid rgba(255,255,255,.08)}
+    .hero .wrap{padding-block:38px 34px}
+    section.block{padding-block:38px 4px}
+    .brand-sub{display:none}
+    .res{padding:20px 18px 16px}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://atheer-labs.com" target="_blank" rel="noopener" aria-label="ATHEER LABS">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="9" y="9" width="30" height="30" fill="none" stroke="#c2a15c" stroke-width="2.4"/>
+        <rect x="9" y="9" width="30" height="30" fill="none" stroke="#2e7d74" stroke-width="2.4" transform="rotate(45 24 24)"/>
+        <circle cx="24" cy="24" r="4.5" fill="#c2a15c"/>
+      </svg>
+      <span>
+        <span class="brand-name">ATHEER LABS</span><br />
+        <span class="brand-sub" id="brandSub"></span>
+      </span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" id="btnAr" aria-pressed="true">العربية</button>
+      <button type="button" id="btnEn" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Independent founder & developer profile section ===== -->
+  <section class="hero" aria-labelledby="profileName">
+    <svg class="hero-motif" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="#c2a15c" stroke-width="1.2">
+        <rect x="35" y="35" width="130" height="130"/>
+        <rect x="35" y="35" width="130" height="130" transform="rotate(45 100 100)"/>
+        <rect x="58" y="58" width="84" height="84"/>
+        <rect x="58" y="58" width="84" height="84" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="26"/>
+        <circle cx="100" cy="100" r="7" fill="#2e7d74" stroke="none"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <p class="hero-eyebrow" id="heroEyebrow"></p>
+      <h1 id="profileName"></h1>
+      <p class="hero-role" id="heroRole"></p>
+      <hr class="hero-rule" />
+      <p class="hero-bio" id="heroBio1"></p>
+      <p class="hero-bio" id="heroBio2"></p>
+      <nav class="socials" id="socials" aria-label="Academic and professional profiles"></nav>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <!-- ===== Achievements ===== -->
+  <section class="block" aria-labelledby="achTitle">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="achTitle"></h2></div>
+      <div class="sec-bar"></div>
+      <ul class="ach-grid" id="achList"></ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="qualTitle"><div class="wrap">
+    <div class="sec-head"><h2 id="qualTitle"></h2></div><div class="sec-bar"></div>
+    <ul class="ach-grid" id="qualList"></ul>
+    <div class="sec-head" style="margin-top:36px"><h2 id="expTitle"></h2></div><div class="sec-bar"></div>
+    <ul class="ach-grid" id="expList"></ul>
+  </div></section>
+
+  <!-- ===== Labs ===== -->
+  <section class="block" aria-labelledby="labsTitle">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="labsTitle"></h2></div>
+      <div class="sec-bar"></div>
+      <p class="sec-note" id="labsNote"></p>
+      <div class="labs-grid" id="labsGrid"></div>
+      <div class="official">
+        <p id="officialLabel"></p>
+        <a href="https://atheer-labs.com" target="_blank" rel="noopener">atheer-labs.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Research & scholarly / software production (updatable) ===== -->
+  <section class="block" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="resTitle"></h2></div>
+      <div class="sec-bar"></div>
+      <div class="res-list" id="resList"></div>
+      <div class="sec-head" style="margin-top:36px"><h2 id="eduTitle" style="font-size:1.35rem"></h2></div>
+      <div class="sec-bar"></div>
+      <div class="edu-grid" id="eduGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="certTitle"><div class="wrap">
+    <div class="sec-head"><h2 id="certTitle"></h2></div><div class="sec-bar"></div>
+    <ul class="ach-grid" id="certList"></ul>
+    <div class="sec-head" style="margin-top:36px"><h2 id="skillTitle"></h2></div><div class="sec-bar"></div>
+    <ul class="chip-grid" id="skillList"></ul>
+    <div class="sec-head" style="margin-top:36px"><h2 id="acctTitle"></h2></div><div class="sec-bar"></div>
+    <nav class="socials" id="acctList" style="margin-top:0"></nav>
+  </div></section>
+
+  <!-- ===== Vision ===== -->
+  <section class="vision" aria-labelledby="visionTitle">
+    <div class="wrap">
+      <h2 id="visionTitle"></h2>
+      <div class="sec-bar"></div>
+      <p id="visionText"></p>
+      <p class="identity"><span id="identityMain"></span><span class="latin" id="identityAlt"></span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footerCredit"></p><p id="footerCopy" dir="ltr"></p>
+    <a href="https://atheer-labs.com" target="_blank" rel="noopener">atheer-labs.com</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   المحتوى قابل للتحديث: لإضافة بحث أو إنتاج جديد مستقبلًا، أضف عنصرًا
+   جديدًا إلى مصفوفة research أو education باللغتين، وسيظهر تلقائيًا.
+   Updatable content: add a new item to the research / education arrays
+   in both languages and it will render automatically.
+   ===================================================================== */
+var SOCIALS = [
+  { key:"scholar", url:"https://scholar.google.com/citations?user=ELkkLroAAAAJ&hl=ar" },
+  { key:"orcid",   url:"https://orcid.org/0009-0007-0847-578X" },
+  { key:"github",  url:"https://github.com/atheerq55" },
+  { key:"linkedin",url:"https://www.linkedin.com/in/atheer-qassem-61ba911a9" }
+];
+
+var ICONS = {
+  scholar:'<svg viewBox="0 0 24 24" fill="none" stroke="#c2a15c" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 L22 9 L12 14 L2 9 Z" fill="#c2a15c" stroke="none"/><path d="M6 11.2 V16 c0 1.7 2.7 3 6 3 s6 -1.3 6 -3 v-4.8"/><path d="M22 9 v5"/></svg>',
+  orcid:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#a6ce39"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Arial,sans-serif">iD</text></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="#eef2f6" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.93.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#2e7d74"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial,sans-serif">in</text></svg>',
+  check:'<svg class="ach-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="4" width="18" height="18" fill="none" stroke="#a8842c" stroke-width="1.6"/><rect x="4" y="4" width="18" height="18" fill="none" stroke="#2e7d74" stroke-width="1.6" transform="rotate(45 13 13)"/><circle cx="13" cy="13" r="2.6" fill="#a8842c"/></svg>',
+  arrow:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  arrowRtl:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  ext:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>'
+};
+
+var LAB_ICONS = [
+  /* Python */
+  '<svg class="lab-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="10" fill="#16283f"/><path d="M17 15 L9 24 L17 33" fill="none" stroke="#c2a15c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 15 L39 24 L31 33" fill="none" stroke="#2e7d74" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 13 L21 35" stroke="#eef2f6" stroke-width="3" stroke-linecap="round"/></svg>',
+  /* SQL */
+  '<svg class="lab-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="10" fill="#16283f"/><ellipse cx="24" cy="14" rx="11" ry="4.6" fill="none" stroke="#c2a15c" stroke-width="2.8"/><path d="M13 14 v20 c0 2.5 4.9 4.6 11 4.6 s11 -2.1 11 -4.6 V14" fill="none" stroke="#2e7d74" stroke-width="2.8"/><path d="M13 24 c0 2.5 4.9 4.6 11 4.6 s11 -2.1 11 -4.6" fill="none" stroke="#eef2f6" stroke-width="2.4"/></svg>',
+  /* Qudrat */
+  '<svg class="lab-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="10" fill="#16283f"/><circle cx="24" cy="24" r="13" fill="none" stroke="#c2a15c" stroke-width="2.8"/><circle cx="24" cy="24" r="7" fill="none" stroke="#2e7d74" stroke-width="2.6"/><circle cx="24" cy="24" r="2.6" fill="#eef2f6"/></svg>',
+  /* Tachseeli */
+  '<svg class="lab-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="10" fill="#16283f"/><path d="M11 37 L24 12 L37 37" fill="none" stroke="#c2a15c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 28 H30.5" stroke="#2e7d74" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="12" r="2.6" fill="#eef2f6"/></svg>'
+];
+
+var CONTENT = {
+  ar: {
+    dir:"rtl", title:"أثير محمد عبدالله قاسم — ATHEER LABS",
+    brandSub:"المعرفة • التطبيق • الابتكار",
+    eyebrow:"المؤسسة والمطوّرة",
+    name:"أثير محمد عبدالله قاسم",
+    role:"مؤسسة ومطوّرة ATHEER LABS | محاضرة جامعية | باحثة | متخصصة في تحليل بيانات الأعمال",
+    bio1:"حاصلة على <strong>ماجستير تحليل بيانات الأعمال وبكالوريوس الرياضيات من جامعة الملك خالد</strong>، وتمتلك خبرة سبع سنوات في التعليم والقيادة الأكاديمية.",
+    bio2:"محاضرة في برامج دبلوم <strong>جامعة حفر الباطن</strong>، ورئيسة قسم الرياضيات، ومتخصصة في تحليل البيانات والذكاء الاصطناعي والتعلم الآلي وتطوير البيئات التعليمية الرقمية والتفاعلية.",
+    socialLabels:{scholar:"Google Scholar — الباحث العلمي", orcid:"ORCID — المعرّف الدولي للباحث", github:"GitHub — المشاريع البرمجية", linkedin:"LinkedIn — الملف المهني"},
+    stats:[
+      {num:"7", label:"سنوات خبرة في التعليم والقيادة الأكاديمية"},
+      {num:"4", label:"معامل تعليمية تفاعلية في المنصة"},
+      {num:"473", label:"تمرينًا في ملزمة تحصيلي الرياضيات"},
+      {num:"50,000", label:"سجل تعليمي في مشروع التحليل البحثي"}
+    ],
+    achTitle:"الإنجازات العلمية والمهنية",
+    achievements:[
+      "تأسيس وتطوير منصة ATHEER LABS ومعاملها التعليمية التفاعلية الأربعة.",
+      "نشر بحث علمي محكّم عام 2025 حول توظيف الذكاء الاصطناعي في التوصية بمسارات التعلم المخصصة.",
+      "توثيق الإنتاج العلمي والبرمجي لمنصة ATHEER LABS عبر مستودع Zenodo.",
+      "تأليف كتاب «أساسيات الرياضيات ومهارات اختبار القدرات»، المفهرس في مكتبة الملك فهد الوطنية.",
+      "إعداد ملزمة تحصيلي رياضيات تضم 473 تمرينًا.",
+      "تنفيذ مشروع بحثي لتحليل 50,000 سجل تعليمي باستخدام خوارزميات التعلم الآلي والذكاء الاصطناعي القابل للتفسير.",
+      "محترف أعمال معتمد (CBP) في إدارة المشاريع والقيادة الإدارية.",
+      "تقديم برامج تدريبية في القدرات العامة والتحصيلي ونافس.",
+      "تطوير العروض التعليمية التفاعلية والمحاكاة الرقمية والمعامل الافتراضية.",
+      "العمل حاليًا على إعداد دراسة علمية لتقييم منصة ATHEER LABS ومعاملها التعليمية التفاعلية وتجربة المستخدمين."
+    ],
+    labsTitle:"المشاريع والمعامل التعليمية",
+    labsNote:"منصة ATHEER LABS التعليمية الرقمية، من تأسيس وتطوير أثير محمد عبدالله قاسم، وتضم أربعة معامل تعليمية تفاعلية، لكل منها رابط مستقل.",
+    enterLab:"دخول المعمل",
+    labs:[
+      {title:"معمل البرمجة بلغة Python", url:"https://atheer-labs.com/python.html",
+       desc:"بيئة برمجة وتحليل بيانات تعمل داخل المتصفح: محرر وتنفيذ فوري، ومكتبات pandas وNumPy وMatplotlib، ومنهج شامل من 12 وحدة و141 مهارة دقيقة، وتمارين بتصحيح فوري وشرح للأخطاء بالعربية. الدخول مفتوح دون تسجيل."},
+      {title:"معمل قواعد البيانات SQL", url:"https://atheer-labs.com/sql.html",
+       desc:"قاعدة بيانات PostgreSQL تعمل داخل المتصفح مع سبعة جداول تعليمية جاهزة، ومنهج شامل من 12 وحدة و120 مهارة دقيقة، وتمارين ومخطط جداول وشرح للأخطاء بالعربية. الدخول مفتوح دون تسجيل."},
+      {title:"معمل القدرات العامة (الكمي واللفظي)", url:"https://atheer-labs.com/qudrat.html",
+       desc:"تدريب تفاعلي على القسمين الكمي واللفظي: 121 قالب سؤال و46 مهارة، ودروس تأسيس، وتحديد مستوى، ومحاكاة للاختبار بمؤقّت وشرح للإجابات."},
+      {title:"معمل التحصيلي (الرياضيات)", url:"https://atheer-labs.com/tachseeli.html",
+       desc:"تدريب تفاعلي على رياضيات التحصيلي: 120 قالب سؤال في خمسة أقسام، وتدريب على الفروع كالجبر، ودروس تأسيس، ومحاكاة للاختبار بمؤقّت وشرح للإجابات."}
+    ],
+    officialLabel:"الموقع الرسمي للمنصة",
+    resTitle:"الأبحاث والإنتاج العلمي والبرمجي",
+    research:[
+      {kind:"بحث علمي محكّم — 2025", prep:false,
+       title:"Leveraging Artificial Intelligence to Recommend Personalized Learning Pathways", latin:true,
+       venue:"Journal of Mathematics and Statistics Studies", venueLatin:true,
+       desc:"بحث منشور في مجلة علمية محكّمة حول توظيف الذكاء الاصطناعي في التوصية بمسارات تعلم مخصصة للمتعلمين.",
+       doi:"10.32996/jmss.2025.6.4.1", doiUrl:"https://doi.org/10.32996/jmss.2025.6.4.1", links:[]},
+      {kind:"مشروع الماجستير البحثي", prep:false,
+       title:"تحليل 50,000 سجل تعليمي بالتعلم الآلي والذكاء الاصطناعي القابل للتفسير", latin:false,
+       venue:"", venueLatin:false,
+       desc:"تحليل 50,000 سجل تعليمي باستخدام خوارزميات التعلم الآلي والذكاء الاصطناعي القابل للتفسير، وتطوير نماذج تنبؤية لدعم تخصيص مسارات التعلم.",
+       doi:null, doiUrl:null, links:[]},
+      {kind:"الإنتاج البرمجي والمشاريع التقنية — 2026", prep:false,
+       title:"ATHEER LABS", latin:true,
+       venue:"", venueLatin:false,
+       desc:"تأسيس وتطوير منصة تعليمية رقمية تفاعلية تجمع بين المعرفة النظرية والتطبيق العملي والتدريب والمحاكاة الرقمية. الموقع الرسمي: atheer-labs.com",
+       doi:"10.5281/zenodo.25617623", doiUrl:"https://doi.org/10.5281/zenodo.25617623", links:[]},
+      {kind:"قيد الإعداد", prep:true,
+       title:"الدراسة العلمية لتقييم منصة ATHEER LABS", latin:false,
+       venue:"", venueLatin:false,
+       desc:"دراسة علمية قيد الإعداد، تهدف إلى تقييم المنصة ومعاملها التعليمية التفاعلية وتجربة المستخدمين.",
+       doi:null, doiUrl:null, links:[]}
+    ],
+    eduTitle:"الإنتاج التعليمي",
+    education:[
+      {title:"كتاب «أساسيات الرياضيات ومهارات اختبار القدرات»", desc:"كتاب مؤلَّف ومفهرس في مكتبة الملك فهد الوطنية."},
+      {title:"ملزمة تحصيلي رياضيات", desc:"ملزمة تدريبية تضم 473 تمرينًا في رياضيات التحصيلي."},
+      {title:"العروض التعليمية التفاعلية", desc:"تطوير العروض التعليمية التفاعلية."},
+      {title:"المحاكاة والمعامل الافتراضية", desc:"تطوير المحاكاة والمعامل الافتراضية."},
+      {title:"بنوك الأسئلة والاختبارات الإلكترونية", desc:"إعداد بنوك الأسئلة والاختبارات الإلكترونية."},
+      {title:"البرامج التدريبية والخطط التعليمية والإثرائية", desc:"تصميم البرامج التدريبية والخطط التعليمية والإثرائية."}
+    ],
+    visionTitle:"الرؤية",
+    vision:"تطوير بيئات تعليمية رقمية مبتكرة تجمع بين المعرفة والتطبيق العملي والذكاء الاصطناعي، وتسهم في تعزيز جودة التعليم وتنمية المهارات التقنية والتحليلية، ودعم اتخاذ القرارات المبنية على البيانات.",
+    identityMain:"المعرفة • التطبيق • الابتكار",
+    identityAlt:"Knowledge • Practice • Innovation",
+    footerCredit:"تأسيس وتطوير: <strong>أثير محمد عبدالله قاسم</strong>"
+  },
+  en: {
+    dir:"ltr", title:"Atheer Mohammed Abdullah Qassim — ATHEER LABS",
+    brandSub:"Knowledge • Practice • Innovation",
+    eyebrow:"Founder & Developer",
+    name:"Atheer Mohammed Abdullah Qassim",
+    role:"Founder & Developer of ATHEER LABS | University Lecturer | Researcher | Business Data Analytics Specialist",
+    bio1:"Holds a <strong>Master's degree in Business Data Analytics from King Khalid University</strong> and a Bachelor's degree in Mathematics, with seven years of experience in education and academic leadership.",
+    bio2:"Lecturer in the diploma programs at the <strong>University of Hafr Al Batin</strong> and Head of the Mathematics Department, specializing in data analytics, artificial intelligence, machine learning, and the development of interactive digital learning environments.",
+    socialLabels:{scholar:"Google Scholar", orcid:"ORCID", github:"GitHub", linkedin:"LinkedIn"},
+    stats:[
+      {num:"7", label:"Years of experience in education and academic leadership"},
+      {num:"4", label:"Interactive learning labs on the platform"},
+      {num:"473", label:"Exercises in the mathematics achievement booklet"},
+      {num:"50,000", label:"Educational records in the research analytics project"}
+    ],
+    achTitle:"Scientific & Professional Achievements",
+    achievements:[
+      "Founded and developed the ATHEER LABS platform and its four interactive learning labs.",
+      "Published a peer-reviewed paper in 2025 on leveraging artificial intelligence to recommend personalized learning pathways.",
+      "Documented the platform's scientific and software output through the Zenodo repository.",
+      "Authored the book “Fundamentals of Mathematics and Aptitude Test Skills”, catalogued at the King Fahd National Library.",
+      "Prepared a mathematics achievement (Tahsili) booklet comprising 473 exercises.",
+      "Carried out a research project analysing 50,000 educational records using machine-learning algorithms and explainable artificial intelligence.",
+      "Certified Business Professional (CBP) in project management and administrative leadership.",
+      "Delivered training programs for the General Aptitude Test, the Achievement Test, and Nafes assessments.",
+      "Developed interactive educational presentations, digital simulations, and virtual labs.",
+      "Currently preparing a scientific study to evaluate the ATHEER LABS platform, its interactive learning labs, and the user experience."
+    ],
+    labsTitle:"Projects & Learning Labs",
+    labsNote:"ATHEER LABS is a digital learning platform founded and developed by Atheer Mohammed Abdullah Qassim, comprising four interactive learning labs, each with its own dedicated link.",
+    enterLab:"Enter the Lab",
+    labs:[
+      {title:"Python Programming Lab", url:"https://atheer-labs.com/python.html",
+       desc:"An in-browser programming and data-analytics environment: code editor with instant execution, pandas, NumPy and Matplotlib libraries, a comprehensive 12-unit curriculum covering 141 micro-skills, exercises with instant feedback, and error explanations in Arabic. Open access, no registration."},
+      {title:"SQL Database Lab", url:"https://atheer-labs.com/sql.html",
+       desc:"A PostgreSQL database running in the browser with seven ready-made educational tables, a comprehensive 12-unit curriculum covering 120 micro-skills, exercises, a table schema view, and error explanations in Arabic. Open access, no registration."},
+      {title:"General Aptitude Lab (Quantitative & Verbal)", url:"https://atheer-labs.com/qudrat.html",
+       desc:"Interactive training for the quantitative and verbal sections: 121 question templates across 46 skills, foundation lessons, level placement, and a timed test simulation with answer explanations."},
+      {title:"Achievement Lab (Mathematics)", url:"https://atheer-labs.com/tachseeli.html",
+       desc:"Interactive training for achievement-test mathematics: 120 question templates across five sections, branch-based practice such as algebra, foundation lessons, and a timed test simulation with answer explanations."}
+    ],
+    officialLabel:"Official platform website",
+    resTitle:"Research & Scientific / Software Production",
+    research:[
+      {kind:"Peer-Reviewed Paper — 2025", prep:false,
+       title:"Leveraging Artificial Intelligence to Recommend Personalized Learning Pathways", latin:true,
+       venue:"Journal of Mathematics and Statistics Studies", venueLatin:true,
+       desc:"A paper published in a peer-reviewed journal on leveraging artificial intelligence to recommend personalized learning pathways for learners.",
+       doi:"10.32996/jmss.2025.6.4.1", doiUrl:"https://doi.org/10.32996/jmss.2025.6.4.1", links:[]},
+      {kind:"Master's Research Project", prep:false,
+       title:"Analysing 50,000 Educational Records with Machine Learning and Explainable AI", latin:false,
+       venue:"", venueLatin:false,
+       desc:"Analysis of 50,000 educational records using machine-learning algorithms and explainable artificial intelligence, developing predictive models to support the personalization of learning pathways.",
+       doi:null, doiUrl:null, links:[]},
+      {kind:"Software Production & Technical Projects — 2026", prep:false,
+       title:"ATHEER LABS", latin:true,
+       venue:"", venueLatin:false,
+       desc:"Founded and developed an interactive digital learning platform combining theoretical knowledge, practical application, training, and digital simulation. Official website: atheer-labs.com",
+       doi:"10.5281/zenodo.25617623", doiUrl:"https://doi.org/10.5281/zenodo.25617623", links:[]},
+      {kind:"In Preparation", prep:true,
+       title:"Scientific Study Evaluating the ATHEER LABS Platform", latin:false,
+       venue:"", venueLatin:false,
+       desc:"A scientific study currently in preparation, aimed at evaluating the platform, its interactive learning labs, and the user experience.",
+       doi:null, doiUrl:null, links:[]}
+    ],
+    eduTitle:"Educational Production",
+    education:[
+      {title:"“Fundamentals of Mathematics and Aptitude Test Skills”", desc:"An authored book catalogued at the King Fahd National Library."},
+      {title:"Mathematics Achievement Booklet", desc:"A training booklet comprising 473 exercises in achievement-test mathematics."},
+      {title:"Interactive Educational Presentations", desc:"Development of interactive educational presentations."},
+      {title:"Simulations & Virtual Labs", desc:"Development of simulations and virtual labs."},
+      {title:"Question Banks & E-Assessments", desc:"Preparation of question banks and electronic assessments."},
+      {title:"Training Programs & Enrichment Plans", desc:"Design of training programs and educational and enrichment plans."}
+    ],
+    visionTitle:"Vision",
+    vision:"Developing innovative digital learning environments that bring together knowledge, practical application, and artificial intelligence, contributing to higher-quality education, strengthening technical and analytical skills, and supporting data-driven decision-making.",
+    identityMain:"Knowledge • Practice • Innovation",
+    identityAlt:"المعرفة • التطبيق • الابتكار",
+    footerCredit:"Founded & Developed by <strong>Atheer Mohammed Abdullah Qassim</strong>"
+  }
+};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function setText(id, txt){document.getElementById(id).textContent = txt;}
+function setHTML(id, html){document.getElementById(id).innerHTML = html;}
+
+function render(lang){
+  var c = CONTENT[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = c.dir;
+  document.title = c.title;
+  
+
+document.getElementById("btnAr").setAttribute("aria-pressed", lang==="ar" ? "true" : "false");
+  document.getElementById("btnEn").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
+
+  setText("brandSub", c.brandSub);
+  setText("heroEyebrow", c.eyebrow);
+  setText("profileName", c.name);
+  setText("heroRole", c.role);
+  setHTML("heroBio1", c.bio1);
+  setHTML("heroBio2", c.bio2);
+
+  setHTML("socials", SOCIALS.map(function(s){
+    return '<a class="social" href="'+s.url+'" target="_blank" rel="noopener" aria-label="'+esc(c.socialLabels[s.key])+'">'
+      + ICONS[s.key] + '<span>'+esc(c.socialLabels[s.key])+'</span></a>';
+  }).join(""));
+
+  setHTML("stats", c.stats.map(function(s){
+    return '<div class="stat"><div class="stat-num">'+s.num+'</div><div class="stat-label">'+esc(s.label)+'</div></div>';
+  }).join(""));
+
+  setText("achTitle", c.achTitle);
+  setHTML("achList", c.achievements.map(function(a){
+    return '<li class="ach">'+ICONS.check+'<p>'+esc(a)+'</p></li>';
+  }).join(""));
+
+  setText("labsTitle", c.labsTitle);
+  setText("labsNote", c.labsNote);
+  var arrow = (lang==="ar") ? ICONS.arrowRtl : ICONS.arrow;
+  setHTML("labsGrid", c.labs.map(function(l, i){
+    var n = ("0"+(i+1)).slice(-2);
+    return '<article class="lab"><div class="lab-top"><span class="lab-num">'+n+'</span>'+LAB_ICONS[i]+'</div>'
+      + '<h3>'+esc(l.title)+'</h3><p>'+esc(l.desc)+'</p>'
+      + '<a class="lab-btn" href="'+l.url+'" target="_blank" rel="noopener">'+esc(c.enterLab)+' '+arrow+'</a></article>';
+  }).join(""));
+  setText("officialLabel", c.officialLabel);
+
+  setText("resTitle", c.resTitle);
+  setHTML("resList", c.research.map(function(r){
+    var h = '<article class="res"><span class="res-kind'+(r.prep?" prep":"")+'">'+esc(r.kind)+'</span>'
+      + '<h3'+(r.latin?' class="latin"':'')+'>'+esc(r.title)+'</h3>';
+    if(r.venue) h += '<p class="venue'+(r.venueLatin?" latin":"")+'">'+esc(r.venue)+'</p>';
+    h += '<p class="desc">'+esc(r.desc)+'</p>';
+    if(r.doi || r.links.length){
+      h += '<div class="res-links">';
+      if(r.doi) h += '<a class="doi-badge" href="'+r.doiUrl+'" target="_blank" rel="noopener" aria-label="DOI '+r.doi+'"><span class="doi-tag">DOI</span><span class="doi-id">'+r.doi+'</span></a>';
+      h += r.links.map(function(l){
+        return '<a class="res-link" href="'+l.url+'" target="_blank" rel="noopener">'+esc(l.label)+' '+ICONS.ext+'</a>';
+      }).join("");
+      h += '</div>';
+    }
+    return h + '</article>';
+  }).join(""));
+
+  setText("eduTitle", c.eduTitle);
+  setHTML("eduGrid", c.education.map(function(e){
+    return '<article class="edu"><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p></article>';
+  }).join(""));
+
+  setText("visionTitle", c.visionTitle);
+  setText("visionText", c.vision);
+  setText("identityMain", c.identityMain);
+  setText("identityAlt", c.identityAlt);
+  setHTML("footerCredit", c.footerCredit);
+}
+
+
+
+var EXTRA={
+ ar:{qualTitle:"المؤهلات العلمية",qual:["ماجستير تحليل بيانات الأعمال – جامعة الملك خالد، 2025.","بكالوريوس الرياضيات – جامعة الملك خالد."],
+ expTitle:"الخبرات المهنية",exp:["محاضرة في برامج دبلوم جامعة حفر الباطن.","رئيسة قسم الرياضيات.","معلمة رياضيات.","وكيلة مرحلة ابتدائية سابقًا.","مدربة القدرات العامة والتحصيلي ونافس.","تطوير المعامل الافتراضية والمحاكاة التعليمية.","تحليل الأداء الأكاديمي وإعداد تقارير مؤشرات الأداء.","تطوير المحتوى التعليمي الرقمي والتقييمات الإلكترونية."],
+ certTitle:"الشهادات المهنية والتدريبية",cert:["محترف أعمال معتمد CBP في إدارة المشاريع.","محترف أعمال معتمد CBP في القيادة الإدارية.","تدريب المدربين TOT.","خوارزميات الذكاء الاصطناعي والتعلم الآلي.","تحليل البيانات.","إعداد مدربي اختبار القدرات العامة.","إدخال البيانات ومعالجة النصوص."],
+ skillTitle:"المهارات التقنية والمهنية",skills:["تحليل بيانات الأعمال","الذكاء الاصطناعي والتعلم الآلي","الذكاء الاصطناعي القابل للتفسير","التحليل الإحصائي والنمذجة التنبؤية","تحليل مؤشرات الأداء ودعم اتخاذ القرار","Python","SQL","Power BI","Tableau","Microsoft Excel","Pandas","NumPy","Matplotlib","Seaborn","Scikit-learn","XGBoost","SHAP","GridSearchCV","Gradio","HTML","GitHub","Learning Management Systems (LMS)"],
+ acctTitle:"الحسابات العلمية والمهنية"},
+ en:{qualTitle:"Academic Qualifications",qual:["Master's in Business Data Analytics – King Khalid University, 2025.","Bachelor's in Mathematics – King Khalid University."],
+ expTitle:"Professional Experience",exp:["Lecturer in the diploma programs at the University of Hafr Al Batin.","Head of the Mathematics Department.","Mathematics teacher.","Former primary-stage vice principal.","Trainer for the General Aptitude Test, the Achievement Test, and Nafes assessments.","Development of virtual labs and educational simulations.","Academic performance analysis and KPI reporting.","Development of digital learning content and electronic assessments."],
+ certTitle:"Professional & Training Certifications",cert:["Certified Business Professional (CBP) in Project Management.","Certified Business Professional (CBP) in Administrative Leadership.","Training of Trainers (TOT).","Artificial intelligence and machine-learning algorithms.","Data analytics.","Preparation of General Aptitude Test trainers.","Data entry and text processing."],
+ skillTitle:"Technical & Professional Skills",skills:["Business data analytics","Artificial intelligence and machine learning","Explainable artificial intelligence (XAI)","Statistical analysis and predictive modelling","KPI analysis and decision support","Python","SQL","Power BI","Tableau","Microsoft Excel","Pandas","NumPy","Matplotlib","Seaborn","Scikit-learn","XGBoost","SHAP","GridSearchCV","Gradio","HTML","GitHub","Learning Management Systems (LMS)"],
+ acctTitle:"Academic & Professional Profiles"}
+};
+function renderExtra(lang){var x=EXTRA[lang],c=CONTENT[lang];
+ setText("qualTitle",x.qualTitle);setText("expTitle",x.expTitle);setText("certTitle",x.certTitle);setText("skillTitle",x.skillTitle);setText("acctTitle",x.acctTitle);
+ var li=function(a){return a.map(function(t){return '<li class="ach">'+ICONS.check+'<p>'+esc(t)+'</p></li>';}).join("");};
+ setHTML("qualList",li(x.qual));setHTML("expList",li(x.exp));setHTML("certList",li(x.cert));
+ setHTML("skillList",x.skills.map(function(t){return '<li class="chip" dir="auto">'+esc(t)+'</li>';}).join(""));
+ setHTML("acctList",SOCIALS.map(function(s){return '<a class="social" style="background:var(--navy-2)" href="'+s.url+'" target="_blank" rel="noopener">'+ICONS[s.key]+'<span>'+esc(c.socialLabels[s.key])+'</span></a>';}).join(""));
+ setText("footerCopy","© 2026 ATHEER LABS. All Rights Reserved.");
+}
+var _render=render; render=function(lang){_render(lang);renderExtra(lang);};
+document.getElementById("btnAr").addEventListener("click", function(){ render("ar"); });
+document.getElementById("btnEn").addEventListener("click", function(){ render("en"); });
+render("ar");
+</script>
+</body>
+</html>
