@@ -9,8 +9,21 @@
     try {
       var progKey = 'atheer-' + String(lab).toLowerCase() + '-progress-log-v1';
       var log = JSON.parse(localStorage.getItem(progKey)) || [];
+      /* One completion can be reported twice within moments (an explicit call
+         from the exercise page plus this file's DOM observer). Only that exact
+         duplicate — same lab AND same exercise within 4 seconds — is skipped.
+         A different exercise is never merged, and the same exercise completed
+         again later is a new attempt and is always recorded. */
+      var last = log[0];
+      if (last && last.lab === rec.lab && last.exercise === rec.exercise &&
+          (Date.now() - new Date(last.at).getTime()) < 4000) return;
       log.unshift(rec);
       localStorage.setItem(progKey, JSON.stringify(log.slice(0, 200)));
+    } catch (e) {}
+    /* Keep the «بياناتي وتقدّمي» attempts counter current without a reload. */
+    try {
+      var cntEl = document.getElementById('amdCount');
+      if (cntEl) cntEl.textContent = (JSON.parse(localStorage.getItem(progKey)) || []).length;
     } catch (e) {}
     var session = null;
     try { session = JSON.parse(sessionStorage.getItem('atheer-cloud-session-v1')); } catch (e) {}
@@ -36,10 +49,22 @@
   }, true);
   var success = /أحسنت|إجابة صحيحة|الإجابة صحيحة|تم إكمال|اكتمل التمرين|نجحت|Correct|Well done/i;
   function exerciseName(node) {
-    var el = node && node.closest && node.closest('section,article,main,div');
-    var h = el && el.querySelector && el.querySelector('h1,h2,h3');
-    var name = h && h.textContent.trim();
-    return (name && name.length <= 120 ? name : document.title) || ('تمرين ' + lab);
+    /* Climb from the feedback node to the SMALLEST ancestor that carries a
+       heading, so each exercise is logged under its own title. The old code
+       stopped at the nearest div (the feedback box itself, which has no
+       heading) and fell back to the page title — merging every exercise on
+       the page into one identical log identity. Star/tick decorations inside
+       the heading are stripped so the name matches the explicit report. */
+    var cur = (node && node.nodeType === 1) ? node : (node && node.parentElement);
+    while (cur && cur !== document.body) {
+      var h = cur.querySelector && cur.querySelector('h1,h2,h3');
+      if (h) {
+        var name = h.textContent.replace(/[⭐☆✓✔]/g, '').trim();
+        if (name && name.length <= 120) return name;
+      }
+      cur = cur.parentElement;
+    }
+    return document.title || ('تمرين ' + lab);
   }
   function check(node) {
     if (Date.now() > armedUntil || !node) return;
@@ -49,7 +74,7 @@
     var score = m ? Number(m[1]) : null;
     var name = exerciseName(node);
     var key = lab + '|' + name + '|' + text.slice(0, 80);
-    if (key === lastKey && Date.now() - lastAt < 60000) return;
+    if (key === lastKey && Date.now() - lastAt < 8000) return;
     lastKey = key; lastAt = Date.now(); armedUntil = 0;
     window.atheerSyncProgress(lab, name, score);
   }
@@ -490,7 +515,15 @@ document.head.appendChild(st);})();
   }
   function fmtDate(ts) { try { return new Date(ts).toLocaleString('ar-EG'); } catch (e) { return ''; } }
   function build() {
-    if (!document.body || document.getElementById('atheerMyData')) return;
+    if (!document.body) return;
+    var existing = document.getElementById('atheerMyData');
+    if (existing) {
+      /* Section already built: refresh the attempts counter in place so it
+         stays current without a page reload (build re-runs on an interval). */
+      var cnt = existing.querySelector('#amdCount');
+      if (cnt) { var l0 = readJSON(PROGKEY, []); cnt.textContent = Array.isArray(l0) ? l0.length : 0; }
+      return;
+    }
     var log = readJSON(PROGKEY, []); if (!Array.isArray(log)) log = [];
     var sec = document.createElement('section');
     sec.id = 'atheerMyData'; sec.setAttribute('dir', 'rtl');
@@ -498,7 +531,7 @@ document.head.appendChild(st);})();
     sec.innerHTML =
       '<h2 style="margin:0 0 6px;font-size:22px">💾 بياناتي وتقدّمي — معمل ' + LABNAME + '</h2>' +
       '<p style="margin:0 0 12px">بيانات هذا المعمل محفوظة على جهازك فقط ومستقلة عن بقية المعامل، وتُحفظ تلقائيًا بعد كل إجابة/تمرين، دون أي تسجيل.' +
-      '<br>تمارين ومحاولات مسجلة: <b>' + log.length + '</b></p>' +
+      '<br>تمارين ومحاولات مسجلة: <b id="amdCount">' + log.length + '</b></p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:#fff;font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
       '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +

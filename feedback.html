@@ -277,6 +277,7 @@ function build(){
         if(r.status === "ok"){
           fb.innerHTML = "✅ <b>صح، أحسنت!</b> نُفّذ كودك ونجح في كل الاختبارات (" + r.passed + " من " + r.total + "). تقدّمك محفوظ.";
           solved[ex.id] = true; card.classList.add("solved");
+          if(window.atheerSyncProgress) window.atheerSyncProgress("Python", ex.title, 100);
         } else {
           var head = r.status === "near"
             ? "🟡 <b>قريب!</b> أُنجز " + r.passed + " من " + r.total + " عناصر. باقي عليك:"
@@ -299,5 +300,6 @@ function build(){
 }
 if(typeof document !== "undefined"){ build(); }
 </script>
+<script src="atheer-sync.js" data-lab="Python"></script>
 </body>
 </html>

@@ -331,6 +331,7 @@ if (typeof document !== "undefined") {
             var r = await gradeExercise(ex, ta.value, py);
             if(r.ok){
               progress = markDone(storage, ex.id);
+              if(window.atheerSyncProgress) window.atheerSyncProgress("Python", ex.title, 100);
               msg.className = "msg ok";
               msg.textContent = "أحسنت! إجابة صحيحة ⭐ نُفّذ كودك ونجح في كل الاختبارات (" + r.passed + " من " + r.total + "). تقدّمك وإجابتك محفوظان.";
               card.className = "card done";
@@ -363,5 +364,6 @@ if (typeof document !== "undefined") {
   render();
 }
 </script>
+<script src="atheer-sync.js" data-lab="Python"></script>
 </body>
 </html>
