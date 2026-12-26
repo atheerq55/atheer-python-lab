@@ -3375,5 +3375,29 @@ body{padding-bottom:112px!important}
 }
 @media print{body{padding-bottom:0!important}}
 </style>
+
+<!-- ATHEER MATTE v1: calm matte flat surfaces, no shine/gradients/glossy shadows -->
+<style id="atheer-matte">
+/* أسطح مسطحة مطفية: لا تدرجات لامعة ولا ظلال براقة ولا لمعة عند المرور */
+*,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+.lab3d,header img.brand-logo{filter:none!important}
+button:hover,.btn:hover,.entry:hover,.live-opt:hover{filter:none!important;transform:none!important}
+.card,section.card,.panel,.box,.ex,.simple-box,.entry,.lesson-card,.atheer-smart,.atheer-path,.atheer-lpc,.next-step,.gate,.live-banner,.live-card,#atheerGuideDialog{box-shadow:none!important}
+.bar i,[class*=fill]{background:var(--lab-accent)!important}
+/* أزرار البدء/التدريب: الأبرز بلون مطفي مميز عالي التباين */
+#startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan,.entries .entry.gold-e{border-width:3px!important}
+#atheerGuideBtn{box-shadow:none!important}
+</style>
+
+<style id="atheer-matte-tachseeli">
+:root{--lab-accent:#D9C766!important;--lab-border:#E3D48F!important}
+header{background:#FEF9D2!important}
+.live-banner{background:#FEF9D2!important;color:#2E2A06!important;border:3px solid #B7A521!important}
+.live-banner h2{color:#66590C!important}.live-banner p{color:#2E2A06!important}
+#startLevel,#startSim,#liveStart{background:#66590C!important;color:#FFFFFF!important;border-color:#4A3F0A!important}
+html[data-atheer-theme=dark] .live-banner{background:#38330D!important;color:#FEF9D2!important;border-color:#66590C!important}
+html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}
+html[data-atheer-theme=dark] .live-banner p{color:#FEF9D2!important}
+</style>
 </body>
 </html>
