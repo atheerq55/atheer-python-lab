@@ -4,9 +4,9 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v41';
+var CACHE = 'atheer-labs-v42';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html'];
-var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js']);
+var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js', './levels.html', './feedback.html']);
 var ENGINE_CACHE = 'atheer-engine-v1';
 var ENGINE_CORE = [
   'https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js',

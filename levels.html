@@ -3,19 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التمارين المتدرجة — معامل أثير</title>
+<title>التمارين المتدرجة — معمل أثير Python</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js"></script>
 <style>
   :root{--main:#16324F;--main2:#1D4568;--bg:#EDF2F7;--soft:#E3ECF5;--border:#C3D2E0;--text:#12263A;--muted:#5B7A99;--gold:#b8862b;--ok:#177245;--okbg:#e6f4ec;--warn:#9a6a00;--warnbg:#fdf3d7}
-  body.sql{--main:#6d1220;--main2:#8a1c2e;--bg:#faf1f2;--soft:#f6e3e6;--border:#e8ccd1;--text:#38121a;--muted:#8a5a63}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s}
   header{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;padding:22px 16px;text-align:center}
   header h1{margin:0 0 6px;font-size:26px}
   header p{margin:0;opacity:.92;font-size:15px}
   main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
-  .tracks{display:flex;gap:10px;margin:6px 0 14px}
-  .tracks button{flex:1;padding:14px;font-size:18px;font-weight:700;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--text);cursor:pointer}
-  .tracks button.active{background:var(--main);border-color:var(--main);color:#fff}
   .progress{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:16px}
   .progress .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .stars{font-size:20px;color:var(--gold);letter-spacing:2px;word-break:break-all}
@@ -32,6 +29,7 @@
   .actions{display:flex;gap:10px;margin-top:10px}
   .actions button{flex:1;padding:12px;font-size:16px;font-weight:700;border-radius:12px;cursor:pointer;border:2px solid var(--main)}
   .check{background:var(--main);color:#fff}
+  .check[disabled]{opacity:.6;cursor:wait}
   .hintb{background:#fff;color:var(--main)}
   .msg{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.8;font-size:15px}
   .msg.ok{display:block;background:var(--okbg);color:var(--ok)}
@@ -42,15 +40,11 @@
 <style>.backlink{display:inline-block;margin:14px 16px 0;padding:10px 18px;border:2px solid #16324F;border-radius:12px;color:#16324F;background:#fff;font-weight:700;text-decoration:none;font-size:16px}</style></head>
 <body>
 <header>
-  <h1>التمارين المتدرجة ⭐</h1>
-  <p>معامل أثير ATHEER LABS — تدرّب مستوى بعد مستوى، وتقدّمك محفوظ في متصفحك</p>
+  <h1>التمارين المتدرجة ⭐ — Python</h1>
+  <p>معمل أثير Python ATHEER LABS — تدرّب مستوى بعد مستوى، وإجاباتك وتقدّمك محفوظة في متصفحك</p>
 </header>
 <a class="backlink" href="./">→ الرجوع إلى معمل Python</a>
 <main>
-  <div class="tracks">
-    <button id="tab-python" class="active">🐍 Python</button>
-    <button id="tab-sql">🗄️ SQL</button>
-  </div>
   <section class="progress">
     <div class="row">
       <strong id="progress-text">تقدّمك: 0 من 12</strong>
@@ -61,52 +55,104 @@
   </section>
   <div id="levels"></div>
 </main>
-<footer>التحقق يفحص عناصر الكود المطلوبة، وتقدّمك يُحفظ على هذا الجهاز فقط.<br>ATHEER LABS · Developed by Atheer Mohammed Qassim<br>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
+<footer>التحقق يُنفّذ كودك فعليًا ويختبر نتيجته بقيم متعددة وحدّية، وإجاباتك وتقدّمك يُحفظان على هذا الجهاز فقط.<br>ATHEER LABS · Developed by Atheer Mohammed Qassim<br>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>
 
 <script>
-// ===== LOGIC START (pure, testable in Node) =====
+// ===== LOGIC START (pure helpers, testable in Node) =====
+function injectValue(code, varName, value){
+  var re = new RegExp("(^|\\n)([ \\t]*" + varName + "[ \\t]*=[ \\t]*)-?\\d+(\\.\\d+)?");
+  if(!re.test(code)) return null;
+  return code.replace(re, function(m, p1, p2){ return p1 + p2 + value; });
+}
+function hasToken(out, tok){
+  var esc = String(tok).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|[^0-9.])" + esc + "(?![0-9.])").test(out || "");
+}
+function hasNum(out, n){
+  return new RegExp("(^|[^0-9])" + n + "(\\.0+)?([^0-9]|$)").test(out || "");
+}
+function branchCheck(varName, threshold, pairs){
+  return async function(ctx, code){
+    for(var i = 0; i < pairs.length; i++){
+      var injected = injectValue(code, varName, pairs[i][0]);
+      if(injected === null){
+        var rr = await ctx.run({});
+        if(rr.err) return false;
+        var g = await rr.probe(varName);
+        if(!g.ok || typeof g.value !== "number") return false;
+        var expect = (g.value >= threshold) ? pairs[0][1] : null;
+        // fallback: derive expected word from the pair whose value matches sign
+        expect = (g.value >= threshold) ? "ناجح" : "راسب";
+        if(rr.out.indexOf(expect) < 0) return false;
+        return true;
+      }
+      var r2 = await ctx.run({codeOverride: injected});
+      if(r2.err || r2.out.indexOf(pairs[i][1]) < 0) return false;
+    }
+    return true;
+  };
+}
+var CSV_PRELUDE = "with open('students.csv','w',encoding='utf-8') as f:\n    f.write('name,grade,class\\nسارة,80,A\\nمحمد,90,A\\nنورة,70,B\\nخالد,80,B\\nليان,60,B\\n')\n";
+var DF_PRELUDE = CSV_PRELUDE + "import pandas as pd\ndf = pd.read_csv('students.csv')\n";
+// ===== LOGIC END =====
+
 var LEVELS = ["مبتدئ", "متوسط", "متقدم"];
 var EXERCISES = [
- // ---- Python: مبتدئ ----
- {id:"py-b1",track:"python",level:0,title:"اطبع اسمك",prompt:"اكتب أمرًا يطبع اسمك على الشاشة.",starter:"# اكتب كودك هنا\n",hint:"استخدم print وضع النص بين علامتي تنصيص.",checks:[["print\\s*\\(","أمر الطباعة print"],["[\"'][^\"']+[\"']","نص بين علامتي تنصيص"]]},
- {id:"py-b2",track:"python",level:0,title:"متغير ودرجة",prompt:"عرّف متغيرًا اسمه score وقيمته 95 ثم اطبعه.",starter:"",hint:"الإسناد بعلامة = ثم print(score).",checks:[["score\\s*=\\s*95","تعريف score بقيمة 95"],["print\\s*\\(\\s*score\\s*\\)","طباعة المتغير score"]]},
- {id:"py-b3",track:"python",level:0,title:"جمع عددين",prompt:"اجمع العددين 7 و 5 وخزّن الناتج في total ثم اطبعه.",starter:"",hint:"total = 7 + 5",checks:[["total\\s*=\\s*7\\s*\\+\\s*5","جمع 7 و 5 في total"],["print\\s*\\(\\s*total","طباعة total"]]},
- {id:"py-b4",track:"python",level:0,title:"إدخال من المستخدم",prompt:"اطلب اسم الطالب من المستخدم وخزّنه في name ثم اطبع تحية فيها الاسم.",starter:"",hint:"name = input(...) ثم print مع name.",checks:[["name\\s*=\\s*input\\s*\\(","قراءة الإدخال بـ input"],["print\\s*\\([^)]*name","طباعة تحية فيها name"]]},
- // ---- Python: متوسط ----
- {id:"py-m1",track:"python",level:1,title:"ناجح أم راسب",prompt:"إذا كانت grade أكبر من أو تساوي 60 اطبع «ناجح» وإلا اطبع «راسب».",starter:"grade = 72\n",hint:"if grade >= 60: ثم else:",checks:[["if\\s+grade\\s*>=\\s*60\\s*:","شرط if بحد 60"],["else\\s*:","فرع else"],["print","أمر طباعة"]]},
- {id:"py-m2",track:"python",level:1,title:"حلقة عدّ",prompt:"استخدم حلقة for لطباعة الأعداد من 1 إلى 5.",starter:"",hint:"for i in range(1, 6):",checks:[["for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)","حلقة for مع range(1, 6)"],["print\\s*\\(","طباعة العدد"]]},
- {id:"py-m3",track:"python",level:1,title:"قائمة درجات",prompt:"أنشئ قائمة scores فيها ثلاث درجات، واطبع أكبر درجة باستخدام max.",starter:"",hint:"scores = [80, 95, 70] ثم print(max(scores)).",checks:[["scores\\s*=\\s*\\[[^\\]]*,[^\\]]*,","قائمة فيها ثلاث درجات"],["max\\s*\\(\\s*scores\\s*\\)","استخدام max على القائمة"]]},
- {id:"py-m4",track:"python",level:1,title:"دالة ترحيب",prompt:"عرّف دالة greet تأخذ name وتعيد نص تحية، ثم استدعها واطبع الناتج.",starter:"",hint:"def greet(name): ثم return ثم print(greet(...)).",checks:[["def\\s+greet\\s*\\(\\s*name\\s*\\)\\s*:","تعريف الدالة greet"],["return","إعادة قيمة بـ return"],["greet\\s*\\(","استدعاء الدالة"]]},
- // ---- Python: متقدم ----
- {id:"py-a1",track:"python",level:2,title:"قراءة ملف بيانات",prompt:"استورد pandas باسم pd واقرأ ملف students.csv في df واعرض أول خمسة صفوف.",starter:"",hint:"import pandas as pd ثم pd.read_csv ثم df.head().",checks:[["import\\s+pandas\\s+as\\s+pd","استيراد pandas باسم pd"],["read_csv\\s*\\(\\s*[\"']students\\.csv[\"']","قراءة students.csv"],["\\.head\\s*\\(\\s*\\)","عرض أول الصفوف بـ head"]]},
- {id:"py-a2",track:"python",level:2,title:"متوسط الدرجات",prompt:"احسب متوسط عمود grade في df وخزّنه في avg واطبعه.",starter:"",hint:"avg = df['grade'].mean()",checks:[["avg\\s*=\\s*df\\s*\\[\\s*[\"']grade[\"']\\s*\\]\\s*\\.mean\\s*\\(","متوسط عمود grade"],["print\\s*\\(\\s*avg","طباعة المتوسط"]]},
- {id:"py-a3",track:"python",level:2,title:"تجميع حسب الفصل",prompt:"جمّع df حسب عمود class واحسب متوسط grade لكل فصل.",starter:"",hint:"df.groupby('class')['grade'].mean()",checks:[["groupby\\s*\\(\\s*[\"']class[\"']\\s*\\)","التجميع حسب class"],["mean\\s*\\(","حساب المتوسط"]]},
- {id:"py-a4",track:"python",level:2,title:"رسم بياني",prompt:"استورد matplotlib.pyplot باسم plt وارسم أعمدة من قائمتين ثم اعرض الرسم.",starter:"",hint:"plt.bar(...) ثم plt.show().",checks:[["import\\s+matplotlib\\.pyplot\\s+as\\s+plt","استيراد pyplot باسم plt"],["plt\\.bar\\s*\\(","رسم أعمدة بـ bar"],["plt\\.show\\s*\\(","عرض الرسم بـ show"]]},
- // ---- SQL: مبتدئ ----
- {id:"sql-b1",track:"sql",level:0,title:"عرض كل الطلاب",prompt:"اكتب استعلامًا يعرض كل أعمدة جدول students.",starter:"",hint:"SELECT * FROM students;",checks:[["select\\s+\\*","اختيار كل الأعمدة بـ *"],["from\\s+students","من جدول students"]]},
- {id:"sql-b2",track:"sql",level:0,title:"أعمدة محددة",prompt:"اعرض عمودي name و grade فقط من جدول students.",starter:"",hint:"اذكر العمودين بعد SELECT مفصولين بفاصلة.",checks:[["select\\s+name\\s*,\\s*grade","اختيار name و grade"],["from\\s+students","من جدول students"]]},
- {id:"sql-b3",track:"sql",level:0,title:"تصفية الناجحين",prompt:"اعرض كل الطلاب الذين درجتهم grade أكبر من أو تساوي 60.",starter:"",hint:"أضف WHERE grade >= 60.",checks:[["from\\s+students","من جدول students"],["where\\s+grade\\s*>=\\s*60","شرط الدرجة 60 فأكثر"]]},
- {id:"sql-b4",track:"sql",level:0,title:"ترتيب تنازلي",prompt:"اعرض الطلاب مرتبين من الأعلى درجة إلى الأقل.",starter:"",hint:"ORDER BY grade DESC.",checks:[["order\\s+by\\s+grade\\s+desc","الترتيب التنازلي حسب grade"]]},
- // ---- SQL: متوسط ----
- {id:"sql-m1",track:"sql",level:1,title:"عدّ الطلاب",prompt:"احسب عدد الطلاب في جدول students.",starter:"",hint:"استخدم COUNT(*).",checks:[["count\\s*\\(\\s*\\*\\s*\\)","استخدام COUNT(*)"],["from\\s+students","من جدول students"]]},
- {id:"sql-m2",track:"sql",level:1,title:"متوسط الدرجات",prompt:"احسب متوسط درجات الطلاب وسمِّ الناتج avg_grade.",starter:"",hint:"AVG(grade) AS avg_grade.",checks:[["avg\\s*\\(\\s*grade\\s*\\)","متوسط grade"],["as\\s+avg_grade","تسمية الناتج avg_grade"]]},
- {id:"sql-m3",track:"sql",level:1,title:"عدد كل فصل",prompt:"اعرض كل فصل class وعدد طلابه.",starter:"",hint:"GROUP BY class مع COUNT(*).",checks:[["count\\s*\\(","عدّ الطلاب"],["group\\s+by\\s+class","التجميع حسب class"]]},
- {id:"sql-m4",track:"sql",level:1,title:"أعلى خمسة",prompt:"اعرض أعلى خمسة طلاب درجة.",starter:"",hint:"ORDER BY grade DESC ثم LIMIT 5.",checks:[["order\\s+by\\s+grade\\s+desc","الترتيب التنازلي"],["limit\\s+5","تحديد خمسة صفوف"]]},
- // ---- SQL: متقدم ----
- {id:"sql-a1",track:"sql",level:2,title:"ربط جدولين",prompt:"اعرض اسم الطالب واسم فصله بربط students مع classes على class_id.",starter:"",hint:"JOIN classes ON students.class_id = classes.id.",checks:[["join\\s+classes","ربط جدول classes"],["on\\s+\\w+\\.class_id\\s*=\\s*\\w+\\.id","شرط الربط على class_id"]]},
- {id:"sql-a2",track:"sql",level:2,title:"فصول متفوقة",prompt:"اعرض الفصول التي متوسط درجاتها أعلى من 80.",starter:"",hint:"GROUP BY class ثم HAVING AVG(grade) > 80.",checks:[["group\\s+by\\s+class","التجميع حسب class"],["having\\s+avg\\s*\\(\\s*grade\\s*\\)\\s*>\\s*80","شرط HAVING على المتوسط"]]},
- {id:"sql-a3",track:"sql",level:2,title:"فوق المتوسط",prompt:"اعرض الطلاب الذين درجتهم أعلى من متوسط كل الدرجات باستخدام استعلام فرعي.",starter:"",hint:"WHERE grade > (SELECT AVG(grade) FROM students).",checks:[["where\\s+grade\\s*>\\s*\\(\\s*select\\s+avg\\s*\\(\\s*grade\\s*\\)","مقارنة بمتوسط استعلام فرعي"]]},
- {id:"sql-a4",track:"sql",level:2,title:"تصنيف الدرجات",prompt:"اعرض الاسم وتصنيفًا: «ممتاز» لمن درجته 90 فأكثر وإلا «جيد» باستخدام CASE.",starter:"",hint:"CASE WHEN grade >= 90 THEN 'ممتاز' ELSE 'جيد' END.",checks:[["case\\s+when\\s+grade\\s*>=\\s*90","بداية CASE بشرط 90"],["then","فرع THEN"],["else","فرع ELSE"],["end","إغلاق CASE بـ END"]]}
+ // ---- مبتدئ ----
+ {id:"py-b1",level:0,title:"اطبع اسمك",prompt:"اكتب أمرًا يطبع اسمك على الشاشة.",starter:"# اكتب كودك هنا\n",hint:"استخدم print وضع النص بين علامتي تنصيص.",needs:[],checks:[
+   {label:"تنفيذ الكود دون خطأ",run:async function(ctx){ var r=await ctx.run({}); return !r.err; }},
+   {label:"طباعة نص على الشاشة",run:async function(ctx){ var r=await ctx.run({}); return r.out.trim().length >= 1; }}
+ ]},
+ {id:"py-b2",level:0,title:"متغير ودرجة",prompt:"عرّف متغيرًا اسمه score وقيمته 95 ثم اطبعه.",starter:"",hint:"الإسناد بعلامة = ثم print(score).",needs:[],checks:[
+   {label:"قيمة score تساوي 95 تمامًا بعد التنفيذ",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("score"); return p.ok && p.value === 95; }},
+   {label:"طباعة القيمة 95",run:async function(ctx){ var r=await ctx.run({}); return !r.err && hasToken(r.out, "95"); }}
+ ]},
+ {id:"py-b3",level:0,title:"جمع عددين",prompt:"اجمع العددين 7 و 5 وخزّن الناتج في total ثم اطبعه.",starter:"",hint:"total = 7 + 5",needs:[],checks:[
+   {label:"قيمة total تساوي 12 تمامًا بعد التنفيذ",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("total"); return p.ok && p.value === 12; }},
+   {label:"طباعة الناتج 12",run:async function(ctx){ var r=await ctx.run({}); return !r.err && hasToken(r.out, "12"); }}
+ ]},
+ {id:"py-b4",level:0,title:"إدخال من المستخدم",prompt:"اطلب اسم الطالب من المستخدم وخزّنه في name ثم اطبع تحية فيها الاسم.",starter:"",hint:"name = input(...) ثم print مع name.",needs:[],checks:[
+   {label:"التحية تستخدم الاسم المُدخل (سارة)",run:async function(ctx){ var r=await ctx.run({prelude:"input = lambda prompt='': 'سارة'\n"}); return !r.err && r.out.indexOf("سارة") >= 0; }},
+   {label:"التحية تتغير بتغيّر الاسم المُدخل (محمد)",run:async function(ctx){ var r=await ctx.run({prelude:"input = lambda prompt='': 'محمد'\n"}); return !r.err && r.out.indexOf("محمد") >= 0; }}
+ ]},
+ // ---- متوسط ----
+ {id:"py-m1",level:1,title:"ناجح أم راسب",prompt:"إذا كانت grade أكبر من أو تساوي 60 اطبع «ناجح» وإلا اطبع «راسب».",starter:"grade = 72\n",hint:"if grade >= 60: ثم else:",needs:[],checks:[
+   {label:"الحدّ 60 تمامًا: 60 ناجح و59 راسب",run:branchCheck("grade", 60, [[60,"ناجح"],[59,"راسب"]])},
+   {label:"قيم أخرى: 72 و100 ناجح و0 راسب",run:branchCheck("grade", 60, [[72,"ناجح"],[100,"ناجح"],[0,"راسب"]])}
+ ]},
+ {id:"py-m2",level:1,title:"حلقة عدّ",prompt:"استخدم حلقة for لطباعة الأعداد من 1 إلى 5.",starter:"",hint:"for i in range(1, 6):",needs:[],checks:[
+   {label:"تنفيذ الكود دون خطأ",run:async function(ctx){ var r=await ctx.run({}); return !r.err; }},
+   {label:"المخرجات هي 1 ثم 2 ثم 3 ثم 4 ثم 5 كلٌّ في سطر",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var lines=r.out.split("\n").map(function(s){return s.trim();}).filter(function(s){return s.length;}); return lines.join(",") === "1,2,3,4,5"; }}
+ ]},
+ {id:"py-m3",level:1,title:"قائمة درجات",prompt:"أنشئ قائمة scores فيها ثلاث درجات، واطبع أكبر درجة باستخدام max.",starter:"",hint:"scores = [80, 95, 70] ثم print(max(scores)).",needs:[],checks:[
+   {label:"قائمة scores فيها ثلاث درجات على الأقل بعد التنفيذ",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("len(scores)"); return p.ok && typeof p.value === "number" && p.value >= 3; }},
+   {label:"طباعة أكبر درجة فعليًا من قائمتك",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("max(scores)"); return p.ok && hasToken(r.out, p.value); }}
+ ]},
+ {id:"py-m4",level:1,title:"دالة ترحيب",prompt:"عرّف دالة greet تأخذ name وتعيد نص تحية، ثم استدعها واطبع الناتج.",starter:"",hint:"def greet(name): ثم return ثم print(greet(...)).",needs:[],checks:[
+   {label:"الدالة greet تعيد تحية فيها الاسم عند استدعائها",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("greet('سارة')"); return p.ok && typeof p.value === "string" && p.value.indexOf("سارة") >= 0; }},
+   {label:"استدعاء الدالة وطباعة نتيجتها",run:async function(ctx){ var r=await ctx.run({}); return !r.err && r.out.trim().length >= 1; }}
+ ]},
+ // ---- متقدم ----
+ {id:"py-a1",level:2,title:"قراءة ملف بيانات",prompt:"استورد pandas باسم pd واقرأ ملف students.csv في df واعرض أول خمسة صفوف.",starter:"",hint:"import pandas as pd ثم pd.read_csv ثم df.head().",needs:["pandas"],checks:[
+   {label:"قراءة students.csv في df دون خطأ (5 صفوف)",run:async function(ctx){ var r=await ctx.run({prelude:CSV_PRELUDE}); if(r.err) return false; var p=await r.probe("len(df)"); return p.ok && p.value === 5; }},
+   {label:"عرض أول الصفوف مطبوعة على الشاشة",run:async function(ctx){ var r=await ctx.run({prelude:CSV_PRELUDE}); return !r.err && (r.out.indexOf("سارة") >= 0 || r.out.indexOf("grade") >= 0); }}
+ ]},
+ {id:"py-a2",level:2,title:"متوسط الدرجات",prompt:"احسب متوسط عمود grade في df وخزّنه في avg واطبعه.",starter:"",hint:"avg = df['grade'].mean()",needs:["pandas"],checks:[
+   {label:"قيمة avg تساوي متوسط grade تمامًا بعد التنفيذ",run:async function(ctx){ var r=await ctx.run({prelude:DF_PRELUDE}); if(r.err) return false; var p=await r.probe("bool(abs(avg - df['grade'].mean()) < 1e-9)"); return p.ok && p.value === true; }},
+   {label:"طباعة المتوسط",run:async function(ctx){ var r=await ctx.run({prelude:DF_PRELUDE}); return !r.err && hasNum(r.out, 76); }}
+ ]},
+ {id:"py-a3",level:2,title:"تجميع حسب الفصل",prompt:"جمّع df حسب عمود class واحسب متوسط grade لكل فصل.",starter:"",hint:"df.groupby('class')['grade'].mean()",needs:["pandas"],checks:[
+   {label:"المخرجات فيها متوسط الفصل A وهو 85",run:async function(ctx){ var r=await ctx.run({prelude:DF_PRELUDE}); return !r.err && hasNum(r.out, 85); }},
+   {label:"المخرجات فيها متوسط الفصل B وهو 70",run:async function(ctx){ var r=await ctx.run({prelude:DF_PRELUDE}); return !r.err && hasNum(r.out, 70); }}
+ ]},
+ {id:"py-a4",level:2,title:"رسم بياني",prompt:"استورد matplotlib.pyplot باسم plt وارسم أعمدة من قائمتين ثم اعرض الرسم.",starter:"",hint:"plt.bar(...) ثم plt.show().",needs:["matplotlib"],checks:[
+   {label:"تنفيذ الكود دون خطأ",run:async function(ctx){ var r=await ctx.run({}); return !r.err; }},
+   {label:"إنشاء شكل بياني فعليًا",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("len(__import__('sys').modules['matplotlib.pyplot'].get_fignums()) >= 1"); return p.ok && p.value === true; }}
+ ]}
 ];
-function checkAnswer(ex, code){
-  var missing = [];
-  if(!code || !code.trim()) return {ok:false, missing:["اكتب إجابتك أولًا"]};
-  ex.checks.forEach(function(c){
-    if(!new RegExp(c[0], "i").test(code)) missing.push(c[1]);
-  });
-  return {ok: missing.length === 0, missing: missing};
-}
+
 var STORAGE_KEY = "atheer-leveled-progress-v1";
+var ANSWERS_KEY = "atheer-python-levels-answers-v1";
 function loadProgress(storage){
   try{
     var raw = storage.getItem(STORAGE_KEY);
@@ -122,32 +168,121 @@ function saveProgress(storage, progress){
 function markDone(storage, id){
   var p = loadProgress(storage); p[id] = true; saveProgress(storage, p); return p;
 }
+function loadAnswers(storage){
+  try{
+    var raw = storage.getItem(ANSWERS_KEY);
+    if(!raw) return {};
+    var data = JSON.parse(raw);
+    return (data && typeof data === "object") ? data : {};
+  }catch(e){ return {}; }
+}
+function saveAnswer(storage, answers, id, text){
+  answers[id] = text;
+  try{ storage.setItem(ANSWERS_KEY, JSON.stringify(answers)); }catch(e){}
+}
 function resetProgress(storage){
-  try{ storage.removeItem(STORAGE_KEY); }catch(e){}
+  try{ storage.removeItem(STORAGE_KEY); storage.removeItem(ANSWERS_KEY); }catch(e){}
   return {};
 }
-function trackStats(progress, track){
-  var list = EXERCISES.filter(function(e){ return e.track === track; });
-  var done = list.filter(function(e){ return progress[e.id]; }).length;
-  return {done: done, total: list.length, stars: done};
+function trackStats(progress){
+  var done = EXERCISES.filter(function(e){ return progress[e.id]; }).length;
+  return {done: done, total: EXERCISES.length, stars: done};
 }
-// ===== LOGIC END =====
+
+// ===== Execution engine (Pyodide) =====
+var HARNESS = [
+"import io, sys, json",
+"__atheer_runs = {}",
+"def __atheer_run(rid, code, prelude):",
+"    ns = {'__name__': '__main__'}",
+"    buf = io.StringIO()",
+"    old = sys.stdout",
+"    sys.stdout = buf",
+"    err = ''",
+"    try:",
+"        if prelude:",
+"            exec(prelude, ns)",
+"        exec(code, ns)",
+"    except BaseException as e:",
+"        err = type(e).__name__ + ': ' + str(e)",
+"    finally:",
+"        sys.stdout = old",
+"    __atheer_runs[rid] = ns",
+"    return json.dumps({'out': buf.getvalue(), 'err': err})",
+"def __atheer_probe(rid, expr):",
+"    ns = __atheer_runs.get(rid, {})",
+"    try:",
+"        v = eval(expr, ns)",
+"        return json.dumps({'ok': True, 'value': v}, default=lambda o: None)",
+"    except BaseException as e:",
+"        return json.dumps({'ok': False, 'error': type(e).__name__ + ': ' + str(e)})",
+""].join("\n");
+var __py = null, __pyPromise = null, __loadedPkgs = {};
+function ensureEngine(needs){
+  if(!__pyPromise){
+    __pyPromise = (async function(){
+      if(typeof loadPyodide === "undefined") throw new Error("no-engine");
+      __py = await loadPyodide({indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/"});
+      __py.runPython(HARNESS);
+      return __py;
+    })();
+  }
+  return __pyPromise.then(async function(py){
+    var want = (needs || []).filter(function(p){ return !__loadedPkgs[p]; });
+    if(want.length){
+      await py.loadPackage(want);
+      want.forEach(function(p){ __loadedPkgs[p] = 1; });
+    }
+    return py;
+  });
+}
+var __seq = 0;
+async function runCode(py, code, opts){
+  opts = opts || {};
+  var rid = "r" + (++__seq);
+  var raw = py.runPython("__atheer_run(" + JSON.stringify(rid) + ", " + JSON.stringify(code) + ", " + JSON.stringify(opts.prelude || "") + ")");
+  var res = JSON.parse(raw);
+  return {
+    out: res.out, err: res.err,
+    probe: function(expr){
+      return JSON.parse(py.runPython("__atheer_probe(" + JSON.stringify(rid) + ", " + JSON.stringify(expr) + ")"));
+    }
+  };
+}
+function makeCtx(py, code){
+  var cache = {};
+  return {run: function(opts){
+    opts = opts || {};
+    var key = JSON.stringify(opts);
+    if(!cache[key]) cache[key] = runCode(py, opts.codeOverride || code, opts);
+    return cache[key];
+  }};
+}
+async function gradeExercise(ex, code, py){
+  var ctx = makeCtx(py, code);
+  var missing = [], passed = 0;
+  for(var i = 0; i < ex.checks.length; i++){
+    var ok = false;
+    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ ok = false; }
+    if(ok) passed++; else missing.push(ex.checks[i].label);
+  }
+  return {ok: passed === ex.checks.length, passed: passed, total: ex.checks.length, missing: missing};
+}
 
 if (typeof document !== "undefined") {
-  var track = "python";
   var storage = window.localStorage;
   var progress = loadProgress(storage);
+  var answers = loadAnswers(storage);
 
-  function render(){
-    document.body.className = track === "sql" ? "sql" : "";
-    document.getElementById("tab-python").className = track === "python" ? "active" : "";
-    document.getElementById("tab-sql").className = track === "sql" ? "active" : "";
-    var st = trackStats(progress, track);
-    document.getElementById("progress-text").textContent =
-      "تقدّمك في " + (track === "python" ? "Python" : "SQL") + ": " + st.done + " من " + st.total;
+  function renderStats(){
+    var st = trackStats(progress);
+    document.getElementById("progress-text").textContent = "تقدّمك في Python: " + st.done + " من " + st.total;
     document.getElementById("stars").textContent = "⭐".repeat(st.stars);
     document.getElementById("bar-fill").style.width = (st.total ? st.done * 100 / st.total : 0) + "%";
+  }
 
+  function render(){
+    renderStats();
     var host = document.getElementById("levels");
     host.innerHTML = "";
     LEVELS.forEach(function(levelName, li){
@@ -155,7 +290,7 @@ if (typeof document !== "undefined") {
       h.className = "level";
       h.textContent = "المستوى " + levelName;
       host.appendChild(h);
-      EXERCISES.filter(function(e){ return e.track === track && e.level === li; })
+      EXERCISES.filter(function(e){ return e.level === li; })
       .forEach(function(ex){
         var card = document.createElement("section");
         card.className = "card" + (progress[ex.id] ? " done" : "");
@@ -168,9 +303,10 @@ if (typeof document !== "undefined") {
         var p = document.createElement("p");
         p.textContent = ex.prompt;
         var ta = document.createElement("textarea");
-        ta.value = ex.starter || "";
+        ta.value = (answers[ex.id] !== undefined) ? answers[ex.id] : (ex.starter || "");
         ta.setAttribute("spellcheck", "false");
         ta.setAttribute("autocapitalize", "off");
+        ta.addEventListener("input", function(){ saveAnswer(storage, answers, ex.id, ta.value); });
         var actions = document.createElement("div");
         actions.className = "actions";
         var checkBtn = document.createElement("button");
@@ -183,23 +319,33 @@ if (typeof document !== "undefined") {
           msg.className = "msg hint";
           msg.textContent = "تلميح: " + ex.hint;
         };
-        checkBtn.onclick = function(){
-          var r = checkAnswer(ex, ta.value);
-          if(r.ok){
-            progress = markDone(storage, ex.id);
-            msg.className = "msg ok";
-            msg.textContent = "أحسنت! إجابة صحيحة ⭐ تقدّمك محفوظ.";
-            card.className = "card done";
-            badge.textContent = "⭐";
-            var st2 = trackStats(progress, track);
-            document.getElementById("progress-text").textContent =
-              "تقدّمك في " + (track === "python" ? "Python" : "SQL") + ": " + st2.done + " من " + st2.total;
-            document.getElementById("stars").textContent = "⭐".repeat(st2.stars);
-            document.getElementById("bar-fill").style.width = (st2.done * 100 / st2.total) + "%";
-          } else {
+        checkBtn.onclick = async function(){
+          saveAnswer(storage, answers, ex.id, ta.value);
+          checkBtn.disabled = true;
+          var oldLabel = checkBtn.textContent;
+          checkBtn.textContent = "⏳ يُنفَّذ كودك…";
+          msg.className = "msg hint";
+          msg.textContent = "جارٍ تنفيذ كودك واختباره فعليًا… (أول تحقق قد يستغرق ثواني لتحميل المحرك)";
+          try{
+            var py = await ensureEngine(ex.needs);
+            var r = await gradeExercise(ex, ta.value, py);
+            if(r.ok){
+              progress = markDone(storage, ex.id);
+              msg.className = "msg ok";
+              msg.textContent = "أحسنت! إجابة صحيحة ⭐ نُفّذ كودك ونجح في كل الاختبارات (" + r.passed + " من " + r.total + "). تقدّمك وإجابتك محفوظان.";
+              card.className = "card done";
+              badge.textContent = "⭐";
+              renderStats();
+            } else {
+              msg.className = "msg part";
+              msg.textContent = "لسا ما اكتمل الحل (" + r.passed + " من " + r.total + "). ركّز على: " + r.missing.join("، ") + ".";
+            }
+          }catch(e){
             msg.className = "msg part";
-            msg.textContent = "قريب! ينقصك: " + r.missing.join("، ") + ".";
+            msg.textContent = "تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم أعد المحاولة. إجابتك محفوظة.";
           }
+          checkBtn.disabled = false;
+          checkBtn.textContent = oldLabel;
         };
         actions.appendChild(checkBtn);
         actions.appendChild(hintBtn);
@@ -209,10 +355,10 @@ if (typeof document !== "undefined") {
       });
     });
   }
-  document.getElementById("tab-python").onclick = function(){ track = "python"; render(); };
-  document.getElementById("tab-sql").onclick = function(){ track = "sql"; render(); };
   document.getElementById("reset").onclick = function(){
-    progress = resetProgress(storage); render();
+    progress = resetProgress(storage);
+    answers = {};
+    render();
   };
   render();
 }

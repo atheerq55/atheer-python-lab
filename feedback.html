@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التصحيح الفوري — معمل أثير Python</title>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js"></script>
 <style>
   :root{
     --purple:#16324F; --purple-2:#1D4568; --gold:#b8862b; --gold-soft:#E3ECF5;
@@ -41,6 +42,7 @@
   textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
   button{font:inherit;font-weight:700;border-radius:11px;padding:9px 26px;cursor:pointer;border:1.5px solid var(--purple)}
+  button[disabled]{opacity:.6;cursor:wait}
   .check{background:var(--purple);color:#fff}
   .check:hover{background:var(--purple-2)}
   .hintb{background:#fff;color:var(--purple)}
@@ -59,7 +61,7 @@
 <header>
   <div class="brand">ATHEER LABS</div>
   <h1>معمل أثير Python: التصحيح الفوري للتمارين</h1>
-  <p>اكتب الحل واضغط «تحقق» لتصلك تغذية راجعة فورية دون إظهار الحل كاملًا</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#E3ECF5;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
+  <p>اكتب الحل واضغط «تحقق» — يُنفَّذ كودك فعليًا ويُختبر بقيم متعددة وحدّية، وتقدّمك وإجاباتك محفوظة في متصفحك</p><p style="margin-top:10px"><a href="https://atheerq55.github.io/atheer-python-lab/" style="color:#E3ECF5;font-weight:700">↩ الرجوع إلى معمل Python</a></p>
 </header>
 <main>
   <div class="progress">
@@ -71,102 +73,231 @@
 <footer>إعداد: أثير محمد عبدالله قاسم — <a href="https://atheerq55.github.io/atheer-python-lab/">الرجوع إلى معمل Python</a></footer>
 
 <script>
-/*__CHECKER_START__*/
-function norm(s){return (s||"").replace(/\s+/g," ").trim();}
-function low(s){return norm(s).toLowerCase();}
+/*__HELPERS_START__*/
+function injectValue(code, varName, value){
+  var re = new RegExp("(^|\\n)([ \\t]*" + varName + "[ \\t]*=[ \\t]*)-?\\d+(\\.\\d+)?");
+  if(!re.test(code)) return null;
+  return code.replace(re, function(m, p1, p2){ return p1 + p2 + value; });
+}
+function hasToken(out, tok){
+  var esc = String(tok).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(^|[^0-9.])" + esc + "(?![0-9.])").test(out || "");
+}
+function branchCheck(varName, threshold, pairs){
+  return async function(ctx, code){
+    for(var i = 0; i < pairs.length; i++){
+      var injected = injectValue(code, varName, pairs[i][0]);
+      if(injected === null){
+        var rr = await ctx.run({});
+        if(rr.err) return false;
+        var g = await rr.probe(varName);
+        if(!g.ok || typeof g.value !== "number") return false;
+        var expect = (g.value >= threshold) ? "ناجح" : "راسب";
+        return rr.out.indexOf(expect) >= 0;
+      }
+      var r2 = await ctx.run({codeOverride: injected});
+      if(r2.err || r2.out.indexOf(pairs[i][1]) < 0) return false;
+    }
+    return true;
+  };
+}
+/*__HELPERS_END__*/
 
+/*__CHECKER_START__*/
 var EXERCISES=[
  {id:"py1",section:"تمارين Python",title:"1. الشروط",
   q:"اكتب برنامجًا يطبع «ناجح» إذا كانت الدرجة <code>score</code> تساوي 60 فأكثر، و«راسب» في غير ذلك.",
   starter:"score = 75\n",
   hint:"استخدم if مع مقارنة الدرجة بالحد 60، وفرعًا آخر للحالة المقابلة، واطبع النتيجة في كل فرع.",
+  needs:[],
   checks:[
-   {label:"شرط if يقارن الدرجة بـ60 فأكثر",test:function(c){return /if\s+score\s*>=\s*60/.test(low(c));}},
-   {label:"طباعة «ناجح» داخل فرع الشرط",test:function(c){return /print\s*\([^)]*["']ناجح["']/.test(c);}},
-   {label:"فرع else للحالة المقابلة",test:function(c){return /\belse\b/.test(c);}},
-   {label:"طباعة «راسب» في فرع else",test:function(c){return /print\s*\([^)]*["']راسب["']/.test(c);}}
+   {label:"الحدّ 60 تمامًا: درجة 60 ناجح و59 راسب",run:branchCheck("score", 60, [[60,"ناجح"],[59,"راسب"]])},
+   {label:"قيم أخرى: 75 و100 ناجح و0 راسب",run:branchCheck("score", 60, [[75,"ناجح"],[100,"ناجح"],[0,"راسب"]])}
   ]},
  {id:"py2",section:"تمارين Python",title:"2. القوائم",
   q:"لديك درجات <code>[80, 92, 67, 88, 95]</code>. احسب المتوسط وأعلى درجة وأقل درجة دون استخدام مكتبات، واطبع النتائج.",
   starter:"grades = [80, 92, 67, 88, 95]\n",
   hint:"المتوسط هو مجموع القائمة مقسومًا على عدد عناصرها، ولأعلى وأقل درجة توجد دالتان جاهزتان في Python.",
+  needs:[],
   checks:[
-   {label:"حساب المتوسط من مجموع الدرجات وعددها",test:function(c){var s=low(c);return /sum\s*\(\s*grades\s*\)\s*\/\s*len\s*\(\s*grades\s*\)/.test(s)||/sum\s*\(\s*grades\s*\)\s*\/\s*5/.test(s)||(/\+=/.test(s)&&/\/\s*(len\s*\(\s*grades\s*\)|5(?!\d))/.test(s));}},
-   {label:"أعلى درجة بدالة max",test:function(c){return /max\s*\(\s*grades\s*\)/.test(low(c));}},
-   {label:"أقل درجة بدالة min",test:function(c){return /min\s*\(\s*grades\s*\)/.test(low(c));}},
-   {label:"طباعة النتائج بـprint",test:function(c){return /print\s*\(/.test(low(c));}}
+   {label:"المتوسط الصحيح 84.4 مطبوع",run:async function(ctx){ var r=await ctx.run({}); return !r.err && hasToken(r.out, "84.4"); }},
+   {label:"أعلى درجة 95 مطبوعة",run:async function(ctx){ var r=await ctx.run({}); return !r.err && hasToken(r.out, "95"); }},
+   {label:"أقل درجة 67 مطبوعة",run:async function(ctx){ var r=await ctx.run({}); return !r.err && hasToken(r.out, "67"); }}
   ]},
  {id:"py3",section:"تمارين Python",title:"3. الدوال",
   q:"اكتب دالة <code>grade(score)</code> تعيد التقدير: A من 90، B من 80، C من 70، D من 60، وF أقل من ذلك.",
   starter:"",
   hint:"عرّف الدالة بـdef، وافحص الحدود من الأعلى إلى الأدنى، وأعد الحرف بـreturn لا بالطباعة.",
+  needs:[],
   checks:[
-   {label:"تعريف الدالة grade بوسيط score",test:function(c){return /def\s+grade\s*\(\s*score\s*\)\s*:/.test(low(c));}},
-   {label:"حد A عند 90 وإعادته بـreturn",test:function(c){var s=low(c);return />=\s*90/.test(s)&&/return\s*["']a["']/.test(s);}},
-   {label:"حدا B عند 80 وC عند 70",test:function(c){var s=low(c);return />=\s*80/.test(s)&&/>=\s*70/.test(s)&&/return\s*["']b["']/.test(s)&&/return\s*["']c["']/.test(s);}},
-   {label:"حد D عند 60 وF لما دون ذلك",test:function(c){var s=low(c);return />=\s*60/.test(s)&&/return\s*["']d["']/.test(s)&&/return\s*["']f["']/.test(s);}}
+   {label:"حدّا A وB عند التنفيذ: ‏grade(90)=A وgrade(89)=B وgrade(80)=B",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("grade(90)=='A' and grade(89)=='B' and grade(80)=='B' and grade(95)=='A'"); return p.ok && p.value === true; }},
+   {label:"حدود C وD وF عند التنفيذ: ‏grade(70)=C وgrade(69)=D وgrade(60)=D وgrade(59)=F",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("grade(70)=='C' and grade(69)=='D' and grade(60)=='D' and grade(59)=='F' and grade(0)=='F'"); return p.ok && p.value === true; }},
+   {label:"الدالة تعيد القيمة بـreturn (قابلة للاستدعاء والاستخدام)",run:async function(ctx){ var r=await ctx.run({}); if(r.err) return false; var p=await r.probe("grade(100)"); return p.ok && p.value === "A"; }}
   ]},
 ];
-
-function gradeExercise(ex,code){
-  var missing=[],passed=0;
-  ex.checks.forEach(function(ch){
-    var ok=false;
-    try{ok=!!ch.test(code||"");}catch(e){ok=false;}
-    if(ok){passed++;}else{missing.push(ch.label);}
-  });
-  var total=ex.checks.length;
-  var status = passed===total ? "ok" : (passed>=Math.ceil(total/2) && norm(code) ? "near" : "bad");
-  return {status:status,passed:passed,total:total,missing:missing};
-}
 /*__CHECKER_END__*/
 
-var solved={};
+/*__ENGINE_START__*/
+var HARNESS = [
+"import io, sys, json",
+"__atheer_runs = {}",
+"def __atheer_run(rid, code, prelude):",
+"    ns = {'__name__': '__main__'}",
+"    buf = io.StringIO()",
+"    old = sys.stdout",
+"    sys.stdout = buf",
+"    err = ''",
+"    try:",
+"        if prelude:",
+"            exec(prelude, ns)",
+"        exec(code, ns)",
+"    except BaseException as e:",
+"        err = type(e).__name__ + ': ' + str(e)",
+"    finally:",
+"        sys.stdout = old",
+"    __atheer_runs[rid] = ns",
+"    return json.dumps({'out': buf.getvalue(), 'err': err})",
+"def __atheer_probe(rid, expr):",
+"    ns = __atheer_runs.get(rid, {})",
+"    try:",
+"        v = eval(expr, ns)",
+"        return json.dumps({'ok': True, 'value': v}, default=lambda o: None)",
+"    except BaseException as e:",
+"        return json.dumps({'ok': False, 'error': type(e).__name__ + ': ' + str(e)})",
+""].join("\n");
+var __py = null, __pyPromise = null, __loadedPkgs = {};
+function ensureEngine(needs){
+  if(!__pyPromise){
+    __pyPromise = (async function(){
+      if(typeof loadPyodide === "undefined") throw new Error("no-engine");
+      __py = await loadPyodide({indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/"});
+      __py.runPython(HARNESS);
+      return __py;
+    })();
+  }
+  return __pyPromise.then(async function(py){
+    var want = (needs || []).filter(function(p){ return !__loadedPkgs[p]; });
+    if(want.length){
+      await py.loadPackage(want);
+      want.forEach(function(p){ __loadedPkgs[p] = 1; });
+    }
+    return py;
+  });
+}
+var __seq = 0;
+async function runCode(py, code, opts){
+  opts = opts || {};
+  var rid = "r" + (++__seq);
+  var raw = py.runPython("__atheer_run(" + JSON.stringify(rid) + ", " + JSON.stringify(code) + ", " + JSON.stringify(opts.prelude || "") + ")");
+  var res = JSON.parse(raw);
+  return {
+    out: res.out, err: res.err,
+    probe: function(expr){
+      return JSON.parse(py.runPython("__atheer_probe(" + JSON.stringify(rid) + ", " + JSON.stringify(expr) + ")"));
+    }
+  };
+}
+function makeCtx(py, code){
+  var cache = {};
+  return {run: function(opts){
+    opts = opts || {};
+    var key = JSON.stringify(opts);
+    if(!cache[key]) cache[key] = runCode(py, opts.codeOverride || code, opts);
+    return cache[key];
+  }};
+}
+async function gradeExercise(ex, code, py){
+  var ctx = makeCtx(py, code);
+  var missing = [], passed = 0;
+  for(var i = 0; i < ex.checks.length; i++){
+    var ok = false;
+    try{ ok = !!(await ex.checks[i].run(ctx, code)); }catch(e){ ok = false; }
+    if(ok) passed++; else missing.push(ex.checks[i].label);
+  }
+  var total = ex.checks.length;
+  var status = passed === total ? "ok" : (passed >= Math.ceil(total / 2) && (code || "").trim() ? "near" : "bad");
+  return {status: status, passed: passed, total: total, missing: missing};
+}
+/*__ENGINE_END__*/
+
+/*__STATE_START__*/
+var STATE_KEY = "atheer-python-feedback-v1";
+function loadState(){
+  try{
+    var raw = window.localStorage.getItem(STATE_KEY);
+    if(!raw) return {answers: {}, solved: {}};
+    var d = JSON.parse(raw);
+    if(!d || typeof d !== "object") return {answers: {}, solved: {}};
+    return {answers: d.answers || {}, solved: d.solved || {}};
+  }catch(e){ return {answers: {}, solved: {}}; }
+}
+function saveState(){
+  try{ window.localStorage.setItem(STATE_KEY, JSON.stringify({answers: state.answers, solved: state.solved})); }catch(e){}
+}
+var state = loadState();
+var solved = state.solved;
+/*__STATE_END__*/
+
 function updateProgress(){
-  var n=Object.keys(solved).filter(function(k){return solved[k];}).length;
-  document.getElementById("counter").textContent="أُنجز "+n+" من "+EXERCISES.length+" تمارين";
-  document.getElementById("barfill").style.width=(n/EXERCISES.length*100)+"%";
+  var n = Object.keys(solved).filter(function(k){ return solved[k]; }).length;
+  document.getElementById("counter").textContent = "أُنجز " + n + " من " + EXERCISES.length + " تمارين";
+  document.getElementById("barfill").style.width = (n / EXERCISES.length * 100) + "%";
 }
 function build(){
-  var app=document.getElementById("app"),lastSection="";
+  var app = document.getElementById("app"), lastSection = "";
   EXERCISES.forEach(function(ex){
-    if(ex.section!==lastSection){
-      lastSection=ex.section;
-      var h=document.createElement("h2");h.className="section";h.textContent=lastSection;app.appendChild(h);
+    if(ex.section !== lastSection){
+      lastSection = ex.section;
+      var h = document.createElement("h2"); h.className = "section"; h.textContent = lastSection; app.appendChild(h);
     }
-    var card=document.createElement("section");card.className="ex";card.id="card-"+ex.id;
-    card.innerHTML="<h3>"+ex.title+" <span class='tick'>✓</span></h3><p>"+ex.q+"</p>";
-    var ta=document.createElement("textarea");
-    ta.value=ex.starter;ta.spellcheck=false;
-    ta.setAttribute("aria-label","محرر حل "+ex.title);
+    var card = document.createElement("section"); card.className = "ex" + (solved[ex.id] ? " solved" : ""); card.id = "card-" + ex.id;
+    card.innerHTML = "<h3>" + ex.title + " <span class='tick'>✓</span></h3><p>" + ex.q + "</p>";
+    var ta = document.createElement("textarea");
+    ta.value = (state.answers[ex.id] !== undefined) ? state.answers[ex.id] : ex.starter;
+    ta.spellcheck = false;
+    ta.setAttribute("aria-label", "محرر حل " + ex.title);
+    ta.addEventListener("input", function(){ state.answers[ex.id] = ta.value; saveState(); });
     card.appendChild(ta);
-    var btns=document.createElement("div");btns.className="btns";
-    var checkBtn=document.createElement("button");checkBtn.className="check";checkBtn.textContent="تحقق";
-    var hintBtn=document.createElement("button");hintBtn.className="hintb";hintBtn.textContent="تلميح";
-    btns.appendChild(checkBtn);btns.appendChild(hintBtn);card.appendChild(btns);
-    var fb=document.createElement("div");fb.className="feedback";card.appendChild(fb);
-    var hint=document.createElement("div");hint.className="hint";hint.textContent="💡 "+ex.hint;card.appendChild(hint);
-    hintBtn.onclick=function(){hint.classList.toggle("show");};
-    checkBtn.onclick=function(){
-      var r=gradeExercise(ex,ta.value);
-      fb.className="feedback "+r.status;
-      if(r.status==="ok"){
-        fb.innerHTML="✅ <b>صح، أحسنت!</b> حلك مكتمل العناصر ("+r.passed+" من "+r.total+").";
-        solved[ex.id]=true;card.classList.add("solved");
-      }else{
-        var head=r.status==="near"
-          ? "🟡 <b>قريب!</b> أُنجز "+r.passed+" من "+r.total+" عناصر. باقي عليك:"
-          : "🔴 <b>لسا ما اكتمل الحل</b> ("+r.passed+" من "+r.total+"). ركّز على:";
-        fb.innerHTML=head+"<ul>"+r.missing.map(function(m){return "<li>"+m+"</li>";}).join("")+"</ul>";
-        solved[ex.id]=false;card.classList.remove("solved");
+    var btns = document.createElement("div"); btns.className = "btns";
+    var checkBtn = document.createElement("button"); checkBtn.className = "check"; checkBtn.textContent = "تحقق";
+    var hintBtn = document.createElement("button"); hintBtn.className = "hintb"; hintBtn.textContent = "تلميح";
+    btns.appendChild(checkBtn); btns.appendChild(hintBtn); card.appendChild(btns);
+    var fb = document.createElement("div"); fb.className = "feedback"; card.appendChild(fb);
+    var hint = document.createElement("div"); hint.className = "hint"; hint.textContent = "💡 " + ex.hint; card.appendChild(hint);
+    hintBtn.onclick = function(){ hint.classList.toggle("show"); };
+    checkBtn.onclick = async function(){
+      state.answers[ex.id] = ta.value; saveState();
+      checkBtn.disabled = true;
+      var oldLabel = checkBtn.textContent;
+      checkBtn.textContent = "⏳ يُنفَّذ…";
+      try{
+        var py = await ensureEngine(ex.needs);
+        var r = await gradeExercise(ex, ta.value, py);
+        fb.className = "feedback " + r.status;
+        if(r.status === "ok"){
+          fb.innerHTML = "✅ <b>صح، أحسنت!</b> نُفّذ كودك ونجح في كل الاختبارات (" + r.passed + " من " + r.total + "). تقدّمك محفوظ.";
+          solved[ex.id] = true; card.classList.add("solved");
+        } else {
+          var head = r.status === "near"
+            ? "🟡 <b>قريب!</b> أُنجز " + r.passed + " من " + r.total + " عناصر. باقي عليك:"
+            : "🔴 <b>لسا ما اكتمل الحل</b> (" + r.passed + " من " + r.total + "). ركّز على:";
+          fb.innerHTML = head + "<ul>" + r.missing.map(function(m){ return "<li>" + m + "</li>"; }).join("") + "</ul>";
+          solved[ex.id] = false; card.classList.remove("solved");
+        }
+        saveState();
+        updateProgress();
+      }catch(e){
+        fb.className = "feedback bad";
+        fb.innerHTML = "⚠️ تعذّر تحميل محرك التنفيذ الآن — تحقق من الاتصال بالإنترنت في أول استخدام ثم أعد المحاولة. إجابتك محفوظة.";
       }
-      updateProgress();
+      checkBtn.disabled = false;
+      checkBtn.textContent = oldLabel;
     };
     app.appendChild(card);
   });
   updateProgress();
 }
-if(typeof document!=="undefined"){build();}
+if(typeof document !== "undefined"){ build(); }
 </script>
 </body>
 </html>
