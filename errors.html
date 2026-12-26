@@ -167,7 +167,7 @@ var ERRORS = [
   { id:"sql-groupby", lang:"SQL", title:"GROUP BY / HAVING — خطأ التجميع",
     patterns:[/must appear in the GROUP BY clause/i, /aggregate functions are not allowed in WHERE/i, /column .* must appear in/i],
     meaning:"خلطت بين الأعمدة العادية ودوال التجميع مثل COUNT وAVG، أو وضعت شرط تجميع في WHERE بدل HAVING.",
-    cause:"كل عمود في SELECT ليس داخل دالة تجميع يجب أن يظهر في GROUP BY، وWHERE تُنفذ قبل التجميع فلا تقبل دواله.",
+    cause:"كل عمود في SELECT ليس داخل دالة تجميع يجب أن يظهر في GROUP BY (إلا ما يعتمد وظيفيًا على مفتاح أساسي مجمّع به)، وWHERE تُنفذ قبل التجميع فلا تقبل دواله.",
     fix:["أضف كل عمود عادي في SELECT إلى GROUP BY.","انقل شروط دوال التجميع من WHERE إلى HAVING بعد GROUP BY.","اترك في WHERE شروط الصفوف العادية فقط."],
     wrong:"SELECT city, COUNT(*) FROM students\nWHERE COUNT(*) > 5;",
     right:"SELECT city, COUNT(*) FROM students\nGROUP BY city\nHAVING COUNT(*) > 5;" },
