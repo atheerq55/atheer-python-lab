@@ -4,7 +4,7 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v18';
+var CACHE = 'atheer-labs-v19';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
 var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
@@ -64,7 +64,7 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () {
         return caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {
-          return hit || caches.match('./home.html');
+          return hit || caches.match('./home.html').then(function(h){return h||caches.match('./index.html');}).then(function(h){return h||caches.match('./');});
         });
       })
     );
