@@ -38,9 +38,10 @@ LINK_RE = re.compile(r'(?:href|src)="([^"]+)"|\]\(([^)\s]+)\)')
 
 # Values built at runtime are not literal links and cannot be resolved
 # statically: JS template interpolations (href="${esc(m.link)}", where the
-# URL comes from stored meeting/session data) and String.replace
-# substitution tokens (href="$2", filled from the matched content link).
-DYNAMIC_RE = re.compile(r"\$\{|\$\d+|\$&|\$`|\$'")
+# URL comes from stored meeting/session data), String.replace substitution
+# tokens (href="$2", filled from the matched content link), and JS string
+# concatenation (href="'+s.url+'", where the URL comes from profile data).
+DYNAMIC_RE = re.compile(r"\$\{|\$\d+|\$&|\$`|\$'|'\s*\+|\+\s*'")
 
 
 def is_dynamic(url: str) -> bool:
