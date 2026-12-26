@@ -546,7 +546,7 @@ function genShape(){
   svgH=svg('<line x1="20" y1="130" x2="240" y2="130" stroke="#66590C" stroke-width="3"/><line x1="130" y1="130" x2="190" y2="35" stroke="#66590C" stroke-width="3"/><text x="145" y="118" font-size="16">'+x+'°</text><text x="70" y="105" font-size="16">؟</text>');
   ds=[90-x>0?90-x:x+10,ans+10,ans-10];exp="ببساطة: الزاويتان على خط مستقيم مجموعهما 180°: 180 - "+x+" = "+ans+"°."}
  else{var p=[25,50,75][R(0,2)];ans=p;q="ما النسبة المئوية للجزء المظلل من الدائرة؟";
-  var end=p===25?'130,20':(p===50?'130,150':'65,85');var large=p>50?1:0;
+  var end=p===25?'195,85':(p===50?'130,150':'65,85');var large=p>50?1:0;
   svgH=svg('<circle cx="130" cy="85" r="65" fill="#fff" stroke="#7c3aed" stroke-width="3"/><path d="M130,85 L130,20 A65,65 0 '+large+' 1 '+end+' Z" fill="#c4b5fd"/>');
   ds=[100-p,p/2,p+25>100?p-25:p+25];exp="ببساطة: الجزء المظلل "+(p===25?"ربع":p===50?"نصف":"ثلاثة أرباع")+" الدائرة، أي "+p+"%."}
  return {q:q,svg:svgH,options:opts(ans,ds),answer:String(ans),exp:exp};
@@ -1475,7 +1475,7 @@ function(){const n=pick([5,6,7,8,9,10,12]),sum=(n-2)*180;
 function(){const m=pick([2,3,4,-2,-3]);const ans=m>0?"−1/"+m:"1/"+Math.abs(m);
  const pool=["1/"+Math.abs(m),"−1/"+Math.abs(m),String(m),String(-m)].filter(function(v){return v!==ans;});
  return makeQ("geometry","ميلان متعامدان","مستقيم ميله "+m+". ما ميل أي مستقيم عمودي عليه؟",ans,pool.slice(0,3),
- ["ميلا المتعامدين مقلوبان متعاكسان في الإشارة.","مقلوب "+m+" هو 1/"+Math.abs(m)+" وبعكس الإشارة: "+ans+"."],"متوسط");},
+ ["ميلا المتعامدين مقلوبان متعاكسان في الإشارة.","نأخذ مقلوب "+m+" ونعكس إشارته فيكون "+ans+"."],"متوسط");},
 function(){const h=randInt(-6,8),k=randInt(-6,8),r=randInt(3,10);
  return makeQ("geometry","معادلة دائرة","دائرة معادلتها (x "+signed(-h)+")² + (y "+signed(-k)+")² = "+(r*r)+". ما نصف قطرها؟",r,dNum(r,[r*r-r,1,-1]),
  ["الصورة القياسية: (x−h)²+(y−k)²=r²، فالطرف الأيمن مربع نصف القطر.","r² = "+(r*r)+" إذن r = "+r+"."],"متوسط");}
@@ -1561,7 +1561,7 @@ function(){const a=randInt(2,6),x1=randInt(0,4),x2=x1+pick([2,3,4]),rate=a*(x1+x
  ["المعدل المتوسط = (f("+x2+") − f("+x1+")) ÷ ("+x2+" − "+x1+").","= ("+(a*x2*x2)+" − "+(a*x1*x1)+") ÷ "+(x2-x1)+" = "+rate+"."],"متوسط");}
 ],
 stats:[
-function(){const m=randInt(3,15);let vals=[m,m,m,randInt(1,20),randInt(1,20)];vals=shuffle(vals);
+function(){const m=randInt(3,15);let vals=[m,m,m,m+randInt(1,5),m-randInt(1,2)];vals=shuffle(vals);
  return makeQ("stats","المنوال","ما منوال القيم: "+vals.join("، ")+"؟",m,dNum(m,[1,-1,2]),
  ["المنوال هو القيمة الأكثر تكرارًا.","القيمة "+m+" تكررت ثلاث مرات، فهي المنوال."],"سهل");},
 function(){const base=randInt(2,10),vals=[base,base+2,base+4,base+6,base+8];
@@ -1584,9 +1584,9 @@ function(){const win=pick([10,20,30]);
 function(){const mean=pick([50,60,70]),sd=pick([5,10]),z=pick([-2,-1,1,2]),x=mean+z*sd;
  return makeQ("stats","الدرجة المعيارية","متوسط درجات "+mean+" وانحرافها المعياري "+sd+". ما الدرجة المعيارية لدرجة "+x+"؟",z,dNum(z,[1,-1,-2*z]),
  ["الدرجة المعيارية = (القيمة − المتوسط) ÷ الانحراف المعياري.","= ("+x+" − "+mean+") ÷ "+sd+" = "+z+"."],"متوسط");},
-function(){const t=pick([["يقترب من 1","علاقة طردية قوية"],["يقترب من −1","علاقة عكسية قوية"],["يقترب من 0","علاقة ضعفة جدًا"]]);
- const pool=["علاقة طردية قوية","علاقة عكسية قوية","علاقة ضعفة جدًا","علاقة مستحيلة"].filter(function(v){return v!==t[1];});
- return makeQ("stats","معامل الارتباط","معامل ارتباط بين متغيرون "+t[0]+". ماذا يعني ذلك؟",t[1],pool.slice(0,3),
+function(){const t=pick([["يقترب من 1","علاقة طردية قوية"],["يقترب من −1","علاقة عكسية قوية"],["يقترب من 0","علاقة ضعيفة جدًا"]]);
+ const pool=["علاقة طردية قوية","علاقة عكسية قوية","علاقة ضعيفة جدًا","علاقة مستحيلة"].filter(function(v){return v!==t[1];});
+ return makeQ("stats","معامل الارتباط","معامل ارتباط بين متغيرين "+t[0]+". ماذا يعني ذلك؟",t[1],pool.slice(0,3),
  ["إشارة المعامل تدل على اتجاه العلاقة، وقربه من 1 أو −1 على قوتها.","إذن: "+t[1]+"."],"سهل");},
 function(){const a=randInt(3,8),b=randInt(2,7),c=randInt(2,6);
  return makeQ("stats","مبدأ العد","وجبة تختارها من "+a+" أطباق رئيسة و"+b+" مشروبات و"+c+" حلويات. كم وجبة مختلفة ممكنة؟",a*b*c,
@@ -1851,7 +1851,7 @@ const SIMPLE_LESSONS={
 algebra:{idea:"الجبر يعني أن المجهول x رقم مخفي، وكل خطوة صحيحة على الطرفين تقرّبنا منه حتى يبقى وحده.",easier:"اعزل x تدريجيًا: انقل الثوابت أولًا ثم اقسم على معامل x، وعوّض في النهاية للتأكد.",steps:["حدّد المطلوب: قيمة x أم قيمة دالة أم مجال؟","انقل الحدود بعيدًا عن x مع تغيير الإشارة عند النقل.","اقسم أو حلّل بحسب نوع المعادلة، خطوة واحدة في كل مرة.","عوّض بالناتج في السؤال الأصلي للتأكد."],example:"2x + 6 = 14 ← 2x = 8 ← x = 4، وبالتعويض: 2×4 + 6 = 14 ✓",mistake:"نقل العدد للطرف الآخر دون تغيير إشارته، أو القسمة على معامل x قبل نقل الثوابت."},
 geometry:{idea:"الهندسة صورة قبل أن تكون حسابًا: حدّد الشكل وعناصره، والقانون يأتي وحده بعدها.",easier:"ارسم رسمًا سريعًا واكتب المعطيات على الشكل، وفرّق دائمًا: محيط حول الشكل ومساحة داخله.",steps:["ارسم الشكل وعلّم الأطوال والزوايا المعطاة.","اسأل: المطلوب طول أم زاوية أم مساحة أم حجم؟","اختر قانونًا واحدًا يناسب المطلوب وعوّض فيه.","تأكد من الوحدة: طول بوحدة، ومساحة بمربعها، وحجم بمكعبها."],example:"مثلث قاعدته 10 وارتفاعه 6: المساحة = (1/2)×10×6 = 30.",mistake:"استخدام قطر الدائرة مكان نصف قطرها، أو الخلط بين المساحة والمحيط."},
 trig:{idea:"النسب المثلثية مقارنة أضلاع في مثلث قائم: sin مقابل/وتر، وcos مجاور/وتر، وtan مقابل/مجاور.",easier:"احفظها بجملة واحدة «مقابل، مجاور، وتر» وحدّد الضلعين من الزاوية المعطاة قبل أي قانون.",steps:["حدّد الزاوية والضلعين المرتبطين بها في المثلث.","اختر النسبة التي تجمع المعطى والمطلوب.","عوّض وحل للمجهول.","انتبه للربع وإشارة النسبة إن كانت الزاوية أكبر من 90°."],example:"إذا كان المقابل 3 والوتر 5 فإن sin = 3/5 = 0.6.",mistake:"تبديل المقابل والمجاور، أو نسيان إشارة النسبة في الأرباع المختلفة."},
-calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها: يجمع المساحة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
+calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها، والمحدد منه يجمع المساحة المؤشّرة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
 stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسأل أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية دائمًا.",steps:["رتّب البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عد الحالات المواتية ثم كل الحالات.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
 };
 function simpleLessonHtml(sectionId){
@@ -2164,7 +2164,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
 </script>
 
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
-<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
 <p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
 <button id="atheerInstallBtn" hidden style="background:#FEFAD6;color:#66590C;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #FEF9D2;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
@@ -2176,7 +2176,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
   var closeBtn=document.getElementById('atheerOfflineClose');
   var dismissed=false;
   try{dismissed=localStorage.getItem('atheer-offline-note-v1')==='1';}catch(e){}
-  function pad(){try{document.body.style.paddingBottom=(bar&&!bar.hidden)?(bar.offsetHeight+104)+'px':'';}catch(e){}}
+  function pad(){try{document.body.style.paddingBottom=(bar&&!bar.hidden)?(bar.offsetHeight+28)+'px':'';}catch(e){}}
   if(bar&&!dismissed){bar.hidden=false;pad();}
   window.addEventListener('resize',pad);
   if(closeBtn)closeBtn.addEventListener('click',function(){
@@ -2940,7 +2940,7 @@ function banner(s){
  if(document.getElementById('atheerResumeBar'))return;
  var answered=(s.answers||[]).filter(function(a){return a!==null&&a!==undefined}).length;
  var bar=document.createElement('div');bar.id='atheerResumeBar';bar.setAttribute('role','alert');
- bar.style.cssText='position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99999;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
+ bar.style.cssText='position:fixed;inset-inline:12px;bottom:12px;z-index:99999;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
  bar.innerHTML='💾 لديك جلسة اختبار/محاكاة محفوظة على هذا الجهاز ('+answered+' إجابة محفوظة).<br>'+
   '<button type="button" id="atheerResumeGo" style="background:#F0E08A;color:#66590C;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
   '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
