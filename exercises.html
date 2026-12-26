@@ -291,7 +291,22 @@ function render(md){var out=[],code=false,buf=[],lines=md.split(/\n/),i=0;
 document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('.openlab'); if(!b)return;
  var ex=b.getAttribute('data-ex');
- if(ex){openInLab(window.__LAB__==='SQL'?('-- تمرين: '+ex+'\n'):('# تمرين: '+ex+'\n'));return}
+ if(ex){
+  /* تعليمات التمرين من بياناته نفسها: نصوص القسم التالية لعنوانه حتى العنوان التالي،
+     وكود البداية إن وُجد، بدل إرسال العنوان وحده كتعليق واحد. */
+  var notes=[],starter='',node=b.closest('p');
+  node=node?node.nextElementSibling:null;
+  while(node&&!/^H[23]$/.test(node.tagName)&&node.tagName!=='HR'){
+   if(node.classList&&node.classList.contains('codebox')){var pre=node.querySelector('pre');if(pre&&!starter)starter=pre.textContent;}
+   else if(/^(P|LI)$/.test(node.tagName)){var tx=node.textContent.trim();if(tx)notes.push(tx);}
+   node=node.nextElementSibling;
+  }
+  var head=(window.__LAB__==='SQL'?'-- تمرين: ':'# تمرين: ')+ex+'\n';
+  var mark=window.__LAB__==='SQL'?'-- ':'# ';
+  notes.forEach(function(n){head+=mark+'التعليمات: '+n+'\n';});
+  openInLab(head+(starter?'\n'+starter+'\n':''));
+  return;
+ }
  var pre=b.parentElement.querySelector('pre'); if(pre)openInLab(pre.textContent);
 });
 function load(){document.getElementById('err').hidden=true;var d=document.getElementById('doc');

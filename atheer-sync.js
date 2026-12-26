@@ -137,9 +137,66 @@ if (!window.__atheerSyncOnly) {
     [/متغير|variable/i,'المتغير اسم نخزن فيه قيمة لنستخدمها لاحقًا، وعلامة يساوي تعني التخزين لا المقارنة.'],
     [/خطأ|error|exception/i,'اقرأ آخر سطر في رسالة الخطأ أولًا: فيه نوع الخطأ وسببه، ثم راجع رقم السطر المذكور.']
   ];
+  /* شرح الكود الحالي في المحرر من الكود نفسه: أسطره وبناه وأسماؤه كما هي،
+     مع جمل الشرح الموجودة أصلًا في topics للبنى الحاضرة فيه فقط. */
+  function analyzeCurrentCode(){
+    var el=document.getElementById('code');
+    if(!el||!String(el.value||'').trim()) return '';
+    var lines=String(el.value).split('\n');
+    var out=['شرح الكود الحالي في المحرر ('+lines.length+' سطر):'];
+    var seenTopic={};
+    function topicNote(key){
+      for(var i=0;i<topics.length;i++){
+        if(topics[i][0].test(key)&&!seenTopic[i]){seenTopic[i]=1;return ' '+topics[i][1];}
+      }
+      return '';
+    }
+    var shown=0;
+    for(var n=0;n<lines.length&&shown<40;n++){
+      var raw=lines[n], s=raw.trim();
+      if(!s) continue;
+      shown++;
+      var indent=raw.length-raw.replace(/^\s+/,'').length;
+      var where='السطر '+(n+1)+(indent?' (داخل كتلة بمسافة بادئة '+indent+')':'')+': ';
+      var m;
+      if(s.charAt(0)==='#') out.push(where+'تعليق في كودك: «'+s.replace(/^#+\s?/,'')+'»');
+      else if(m=s.match(/^from\s+([\w.]+)\s+import\s+(.+)$/)) out.push(where+'استيراد '+m[2]+' من '+m[1]+' لاستخدامه في الأسطر التالية.');
+      else if(m=s.match(/^import\s+(.+)$/)) out.push(where+'استيراد '+m[1]+' لاستخدامه في الأسطر التالية.');
+      else if(m=s.match(/^def\s+(\w+)\s*\(([^)]*)\)\s*:/)) out.push(where+'تعريف دالة اسمها '+m[1]+' ومدخلاتها ('+m[2]+').'+topicNote('def'));
+      else if(m=s.match(/^return\b\s*(.*)$/)) out.push(where+'إرجاع '+(m[1]||'لا شيء')+' من الدالة لمن استدعاها.');
+      else if(m=s.match(/^for\s+(\w+)\s+in\s+(.+):$/)) out.push(where+'حلقة تكرار: المتغير '+m[1]+' يأخذ قيمه من '+m[2]+' واحدًا بعد الآخر.'+topicNote('for'));
+      else if(m=s.match(/^while\s+(.+):$/)) out.push(where+'حلقة تكرار ما دام الشرط ('+m[1]+') صحيحًا.'+topicNote('while'));
+      else if(m=s.match(/^(if|elif)\s+(.+):$/)) out.push(where+'شرط: تُنفَّذ الأسطر التابعة إذا تحقق ('+m[2]+').'+topicNote('if'));
+      else if(/^else\s*:$/.test(s)) out.push(where+'الحالة الأخرى عندما لا يتحقق الشرط السابق.');
+      else if(m=s.match(/^print\s*\((.*)\)$/)) out.push(where+'طباعة '+m[1]+' في المخرجات.'+topicNote('print'));
+      else if(m=s.match(/^([\w.\[\]'"]+)\s*(\+|-|\*|\/)?=(?!=)\s*(.+)$/)){
+        var rhs=m[3];
+        out.push(where+(m[2]?'تحديث قيمة '+m[1]+' بعملية '+m[2]+'= مع '+rhs:'تخزين '+rhs+' في '+m[1])
+          +(/\binput\s*\(/.test(rhs)?'.'+topicNote('input'):'')
+          +(/^\[.*\]$/.test(rhs)?'.'+topicNote('list'):'')
+          +(/^\{.*\}$/.test(rhs)?'.'+topicNote('dict'):'')+'.');
+      }
+      else if(m=s.match(/^([\w.]+)\s*\((.*)\)$/)) out.push(where+'استدعاء '+m[1]+' بالوسائط ('+m[2]+').');
+      else out.push(where+'تنفيذ: «'+s+'»');
+    }
+    if(lines.length>shown) out.push('… وبقية الأسطر بنفس الطريقة: اقرأ كل سطر وحدّد ما يخزّنه أو يطبعه أو يكرره.');
+    return out.join('\n');
+  }
+  window.__atheerAnalyzeCurrentCode=analyzeCurrentCode;
   function explain(q){
     q=(q||'').trim();
-    for(var i=0;i<topics.length;i++) if(topics[i][0].test(q)) return 'طيب، خلّنا نفهمها معًا على مهل، خطوة خطوة. '+topics[i][1]+' الآن جرّب بنفسك مثالًا صغيرًا واحدًا، ولاحظ النتيجة قبل ما تنتقل للخطوة اللي بعدها. إذا ضبطت معك، فأنت فهمت الفكرة.';
+    var current=analyzeCurrentCode();
+    if(current&&(!q||/اشرح|كود|حالي|المحرر|code/i.test(q))) return current;
+    for(var i=0;i<topics.length;i++) if(topics[i][0].test(q)){
+      var ans='طيب، خلّنا نفهمها معًا على مهل، خطوة خطوة. '+topics[i][1];
+      if(current){
+        var el=document.getElementById('code');
+        var hits=String(el.value).split('\n').map(function(l,idx){return topics[i][0].test(l)?'السطر '+(idx+1)+': '+l.trim():null;}).filter(Boolean);
+        if(hits.length) ans+='\nفي كودك الحالي يظهر هذا في:\n'+hits.join('\n');
+      }
+      return ans+' الآن جرّب بنفسك مثالًا صغيرًا واحدًا، ولاحظ النتيجة قبل ما تنتقل للخطوة اللي بعدها. إذا ضبطت معك، فأنت فهمت الفكرة.';
+    }
+    if(current) return current;
     var sel=(window.getSelection&&String(window.getSelection()).trim())||'';
     if(sel) return 'طيب، خلّنا نمشي على النص المحدد على مهل: «'+sel.slice(0,180)+'». أول خطوة: حدّد وش المطلوب بالضبط. ثاني خطوة: نفّذ جزءًا واحدًا صغيرًا فقط. ثالث خطوة: جرّب وشوف النتيجة، وإذا كانت صحيحة كمّل للجزء اللي بعده بنفس الطريقة.';
     return isSql?'اسأل عن أمر مثل SELECT أو WHERE أو JOIN، أو حدّد نصًا من الصفحة ثم اضغط اشرح لي. تذكّر ترتيب الاستعلام: SELECT ثم FROM ثم WHERE ثم GROUP BY ثم ORDER BY.'
@@ -148,7 +205,7 @@ if (!window.__atheerSyncOnly) {
   function build(){
     if(!document.body||document.getElementById('atheer-explain-btn')) return;
     var style=document.createElement('style');
-    style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:var(--lab-primary);border:2px solid var(--lab-accent);border-radius:16px;padding:14px;font:17px/1.85 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:var(--lab-primary);color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:var(--lab-soft);border-radius:10px;padding:10px;min-height:52px}';
+    style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:var(--lab-primary);border:2px solid var(--lab-accent);border-radius:16px;padding:14px;font:17px/1.85 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:var(--lab-primary);color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:var(--lab-soft);border-radius:10px;padding:10px;min-height:52px;white-space:pre-line}';
     document.head.appendChild(style);
     var btn=document.createElement('button'); btn.id='atheer-explain-btn'; btn.textContent='💬 اسأل واشرح لي';
     var panel=document.createElement('div'); panel.id='atheer-explain-panel';
@@ -164,6 +221,11 @@ if (!window.__atheerSyncOnly) {
 /* ATHEER LABS: 💡 اشرح لي عند كل تمرين — شرح مكتوب مفصل */
 (function(){
   function detailed(text){
+    var codeEl=document.getElementById('code');
+    if(codeEl&&String(codeEl.value||'').trim()&&window.__atheerAnalyzeCurrentCode){
+      var current=window.__atheerAnalyzeCurrentCode();
+      if(current) return '💡 '+current;
+    }
     var q=(text||'').replace(/\s+/g,' ').trim().slice(0,600);
     return '💡 شرح مفصل خطوة بخطوة:\n١) وش المطلوب؟ اقرأ نص التمرين: «'+q.slice(0,220)+'» وحدّد الناتج المطلوب بالضبط.\n٢) الفكرة: حدّد الأمر أو المفهوم الأساسي في التمرين، وراجع صيغته الصحيحة قبل الكتابة.\n٣) التنفيذ: اكتب جزءًا واحدًا صغيرًا في كل مرة، وشغّل أو تحقق بعد كل جزء.\n٤) التحقق: قارن ناتجك بالمطلوب؛ إذا اختلف، راجع أول سطر يختلف فيه الناتج عن توقعك.\n٥) خطأ شائع: تغيير أكثر من شيء دفعة واحدة؛ غيّر شيئًا واحدًا ثم جرّب.';
   }

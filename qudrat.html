@@ -3585,6 +3585,9 @@ section.card.focus-mode{z-index:200}
 .focus-mode{scroll-padding-top:96px}
 .focus-mode h2,.focus-mode h3,.focus-mode h4{scroll-margin-top:96px}
 section.card.focus-mode>.focus-bar,#quiz>.focus-bar,#lessonView>.focus-bar,#result>.focus-bar{position:sticky;top:0;z-index:10;background:#F6FBF8;box-sizing:border-box}
+/* إغلاق الكتاب/اللفظي غير لاصق: لا يغطي أعلى البطاقات أثناء التمرير */
+#book>.focus-bar,#verbal>.focus-bar,#book.focus-mode>.focus-bar,#verbal.focus-mode>.focus-bar{position:static!important;top:auto!important;z-index:auto!important}
+#book .lesson-grid,#verbal .lesson-grid,#book [data-book-lesson],#verbal [data-book-lesson]{pointer-events:auto!important}
 #book [data-book-lesson],#verbal [data-book-lesson]{position:relative;z-index:1;pointer-events:auto;min-height:52px}
 #book .lesson-grid,#verbal .lesson-grid{position:relative}
 html[data-atheer-theme=dark] #quiz.focus-mode,html[data-atheer-theme=dark] #lessonView.focus-mode,html[data-atheer-theme=dark] #result.focus-mode{background:#06231B!important;color:#E6F7EF!important}
