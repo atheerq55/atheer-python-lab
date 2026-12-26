@@ -3336,5 +3336,44 @@ button:disabled,.btn:disabled{opacity:.75!important}
 }
 @media print{header img.brand-logo{box-shadow:none}}
 </style>
+
+<!-- ATHEER BUTTON ORDER v1: grouped, consistent, one nav row, docked floating buttons -->
+<style id="atheer-button-order">
+/* شريط تنقل واحد منظم: صف واحد قابل للتمرير، دون فيض أو قص على الجوال */
+.secnav,nav.top{flex-wrap:nowrap!important;overflow-x:auto!important;white-space:nowrap!important;justify-content:flex-start!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:14px;padding-inline:14px}
+.secnav::-webkit-scrollbar,nav.top::-webkit-scrollbar{display:none}
+.secnav a,nav.top a{flex:0 0 auto!important}
+/* مجموعات منطقية بمسافات موحدة: تدريب / تعلم / تقدم / إعدادات داخل أقسامها */
+.chips,.row,.gate-actions,.lc-actions,.ask-row,.fr-row,.live-actions,.controls,.atheer-tabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips button{flex:1 1 210px}
+.gate-actions button{flex:1 1 190px}
+.controls button{flex:1 1 150px}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#sectionGrid .card>button{display:block;width:100%;margin-top:10px;text-align:center}
+#verbal .row button{flex:1 1 240px}
+.lesson-grid,.skill-grid{gap:12px}
+/* أولوية بصرية: أزرار البدء/التدريب أكبر وأبرز، ثم الأساسي، ثم الثانوي */
+#startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan{font-size:1.14rem!important;padding:16px 30px!important;min-height:60px!important}
+.entries .entry{padding:20px 16px!important}
+button.ghost,.secnav a{font-weight:700}
+/* العائم مثبت أسفل الشاشة في ركن واحد، والمحتوى له مساحة سفلية فلا يُحجب */
+.atheer-tools-bar{bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px!important;gap:8px!important;max-width:calc(100vw - 24px)}
+.atheer-tools-bar button{min-height:52px!important}
+.atheer-panel{bottom:calc(78px + env(safe-area-inset-bottom))!important;left:12px!important}
+.atheer-resume{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:12px!important}
+#atheerResumeBar{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+body{padding-bottom:112px!important}
+/* شريط الخط/التقدم: مجموعة إعدادات ثابتة في موضعها، لا تزاحم شريط التنقل */
+#atheer-details-bar{position:static!important;margin:18px auto!important;gap:8px!important}
+@media(max-width:640px){
+ .entries{grid-template-columns:1fr 1fr}
+ .levels{grid-template-columns:1fr 1fr}
+ .chips button{flex:1 1 150px}
+ #startLevel,#startTrain,#startExam,#startHard,#startSim,#liveStart,#startDailyPlan{width:100%}
+ .gate-actions button{flex:1 1 100%}
+}
+@media print{body{padding-bottom:0!important}}
+</style>
 </body>
 </html>
