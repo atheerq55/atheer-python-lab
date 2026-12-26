@@ -134,7 +134,20 @@ html[data-atheer-theme=dark] footer{color:#cbd5e1!important}
 @media(max-width:640px){html{font-size:18.5px}.atheer-panel{left:3vw;width:94vw}}
 @media print{.atheer-tools-bar,.atheer-panel,.atheer-resume,#atheer-explain-btn,#atheer-explain-panel{display:none!important}body{background:#fff!important;color:#000!important;font-size:13pt}button{display:none!important}a{color:#000!important;text-decoration:none}}
 </style>
-</head>
+<style id="atheer-color-identity">
+:root{--lab-primary:#9a6206;--lab-accent:#d97706;--lab-soft:#fff3cf;--lab-bg:#fffaf0;--lab-text:#3d2c07;--lab-extra:#ffd34d}
+body{background:#fffaf0!important;color:#3d2c07;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.7}
+h1,h2,h3,.sec{color:#9a6206!important}
+a{color:#9a6206}
+button,.btn,.act{border-radius:12px}
+button:not(.opt):not(.choice),.btn-primary{background:#9a6206!important;color:#fff!important;border-color:#d97706!important}
+.card,section.card,.panel,.box{border-top:5px solid #d97706!important;background:#fff}
+.icon{background:#fff3cf!important;color:#9a6206!important;border:2px solid #ffd34d;border-radius:16px}
+header,nav{border-color:#ffd34d}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@media (prefers-color-scheme:dark){body{background:#10151c!important;color:#eef2f7}h1,h2,h3,.sec{color:#ffd34d!important}.card,section.card,.panel,.box{background:#18202b!important;color:#eef2f7}a{color:#ffd34d}}
+@media (max-width:640px){body{font-size:17px}.card{margin-inline:8px}}
+</style></head>
 <body>
 <header>
 <div class="logo" aria-label="شعار ATHEER LABS">ATHEER LABS</div>

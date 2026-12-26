@@ -639,3 +639,10 @@ var p=document.createElement('span');p.style.cssText='background:#fdfaf3;color:#
 var done=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/progress|attempt|score|completed|done/i.test(k))done++}}catch(e){}
 p.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين');bar.appendChild(p);
 document.body.appendChild(bar)})})();
+
+/* ATHEER color identity */
+(function(){var sql=/sql/i.test(location.pathname);var p=sql?{a:'#6d1220',b:'#9f2340',s:'#fbe9ec',bg:'#fffafa'}:{a:'#1d4ed8',b:'#2563eb',s:'#eff6ff',bg:'#ffffff'};
+var st=document.createElement('style');st.id='atheer-color-identity';
+st.textContent='body{background:'+p.bg+'!important}h1,h2,h3{color:'+p.a+'!important}button{background:'+p.a+'!important;color:#fff!important;border-color:'+p.b+'!important}.card,.panel{border-top:5px solid '+p.b+'!important}@media(prefers-color-scheme:dark){body{background:#10151c!important;color:#eef2f7}h1,h2,h3{color:'+p.s+'!important}}';
+document.head.appendChild(st);})();
+/* /ATHEER color identity */
