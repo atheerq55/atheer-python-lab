@@ -36,6 +36,9 @@
       for (var ci = 0; ci < cntEls.length; ci++) cntEls[ci].textContent = String(newCount);
       window.dispatchEvent(new CustomEvent('atheer-progress-updated', { detail: { lab: lab, count: newCount } }));
     } catch (e) {}
+    /* Python/SQL labs are independent and open: progress stays on this
+       device and is never sent to a classroom/cloud session. */
+    if (/^(python|sql)$/i.test(String(lab))) return;
     var session = null;
     try { session = JSON.parse(sessionStorage.getItem('atheer-cloud-session-v1')); } catch (e) {}
     if (!session || session.role !== 'student' || !session.token) return;

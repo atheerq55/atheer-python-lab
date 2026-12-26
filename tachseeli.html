@@ -3492,5 +3492,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(place,0);setTimeout(place,800);
 })();
 </script>
+<style id="atheer-blank-cards-fix-20261226e">
+/* نصوص بطاقات/شرح غير مرئية ليلًا: عنوان شرح أصفر على فاتح وبطاقات
+   تقدم فاتحة بنص فاتح. ألوان صريحة متباينة نهارًا وليلًا. */
+button:not(.opt) b,button:not(.opt) span{color:inherit!important}
+html[data-atheer-theme=dark] .simple-box h4{color:#66590C!important}
+html[data-atheer-theme=dark] .fr-skill{background:#3B360F!important;border-color:#B7A521!important;color:#FEF9D2!important}
+html[data-atheer-theme=dark] .fr-skill b{color:#FEF9D2!important}
+html[data-atheer-theme=dark] .fr-skill small{color:#F7EC9B!important}
+html[data-atheer-theme=dark] .fr-skill.weak{background:#3A1512!important}
+#atheerFeedbackBtns a{color:#2E2A06!important}
+</style>
 </body>
 </html>

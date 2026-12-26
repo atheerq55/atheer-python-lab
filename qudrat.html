@@ -74,9 +74,9 @@ body.focus-open{overflow:hidden}
 .lesson-card .lc-actions button{flex:1}
 .topic-head{margin:20px 0 4px;color:#046C4E;border-bottom:2px solid #10B981;padding-bottom:4px}
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
-.skill-grid button{text-align:right;padding:12px 14px;background:#fff}
-.skill-grid button b{display:block;color:#046C4E}
-.skill-grid button span{color:#046C4E;font-size:.88rem;font-weight:400}
+#skillGrid button{text-align:right;padding:12px 14px;background:#fff}
+#skillGrid button b{display:block;color:#046C4E}
+#skillGrid button span{color:#046C4E;font-size:.88rem;font-weight:400}
 .lesson-full{font-size:1.12rem;line-height:2}
 .lesson-full .lf-block{background:#fff;border:1px solid #E6F7EF;border-radius:14px;padding:16px 18px;margin:12px 0}
 .lesson-full .lf-block h3{margin:0 0 6px;color:#046C4E}
@@ -3453,7 +3453,7 @@ header .brand{font-size:1.18rem!important;letter-spacing:4px;margin-top:8px}
 .entries .entry b{font-size:1.28rem!important}
 .entries .entry span{font-size:1.02rem!important}
 .lesson-card h4{font-size:1.22rem!important}
-.skill-grid button b{font-size:1.12rem!important}
+#skillGrid button b{font-size:1.12rem!important}
 #sectionGrid .card>div[aria-hidden="true"]{font-size:46px!important;line-height:1.25;width:76px;height:76px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:var(--lab-soft);border:2px solid var(--lab-border);margin-bottom:8px}
 .live-banner h2{font-size:clamp(28px,5vw,38px)!important}
 h2 .lab3d,h3 .lab3d{width:64px!important;vertical-align:middle}
@@ -3611,5 +3611,27 @@ section.card.focus-mode{position:fixed!important;inset:0!important;width:100%!im
 #quiz.focus-mode,#lessonView.focus-mode,#result.focus-mode{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 #book.focus-mode,#verbal.focus-mode{scroll-padding-top:16px}
 html[data-atheer-theme=dark] #book.focus-mode,html[data-atheer-theme=dark] #verbal.focus-mode{background:#06231B!important;color:#E6F7EF!important}
+</style>
+<style id="atheer-blank-cards-fix-20261226e">
+/* بطاقات التدريب حسب المهارة: القاعدة العامة للأزرار جعلت الخلفية خضراء
+   بينما اسم المهارة ووصفها أخضران فاختفى النص. بطاقة فاتحة بنص أخضر
+   نهارًا وبطاقة داكنة بنص فاتح ليلًا، وكل نص داخل زر يرث لون الزر. */
+#skillGrid button{background:#FFFFFF!important;color:#046C4E!important;border:2px solid #046C4E!important}
+#skillGrid button b{color:#046C4E!important}
+#skillGrid button span{color:#12332A!important}
+button:not(.opt) b,button:not(.opt) span{color:inherit!important}
+#skillGrid button b{color:#046C4E!important}
+#skillGrid button span{color:#12332A!important}
+html[data-atheer-theme=dark] #skillGrid button{background:#0B3529!important;color:#E6F7EF!important;border-color:#2F8266!important}
+html[data-atheer-theme=dark] #skillGrid button b{color:#A7E8C8!important}
+html[data-atheer-theme=dark] #skillGrid button span{color:#E6F7EF!important}
+html[data-atheer-theme=dark] .steps{background:#0B3529!important;color:#E6F7EF!important}
+html[data-atheer-theme=dark] .steps b{color:#A7E8C8!important}
+html[data-atheer-theme=dark] .fr-skill{background:#0B3529!important;border-color:#2F8266!important;color:#E6F7EF!important}
+html[data-atheer-theme=dark] .fr-skill b{color:#E6F7EF!important}
+html[data-atheer-theme=dark] .fr-skill small{color:#A7E8C8!important}
+html[data-atheer-theme=dark] .fr-skill.weak{background:#3A1512!important}
+#atheerFeedbackBtns a{color:#06231B!important}
+html[data-atheer-theme=dark] .classroom-overlay .focus-bar b{color:#046C4E!important}
 </style>
 </body></html>
