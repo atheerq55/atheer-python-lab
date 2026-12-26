@@ -14,7 +14,7 @@ main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
 .card{background:#fff;border:1px solid #c9d6e8;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(30,58,95,.08)}
 .note{color:#5b6b82;font-size:.92rem}.warn{background:#fdf3e3;border:1px solid #b8862b;border-radius:12px;padding:12px 14px}
 button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid #1e3a5f;background:#fff;color:#1e3a5f;padding:9px 16px;font-weight:600}
-button:hover{background:#e8eff7}button.primary{background:#1e3a5f;color:#fff}button.gold{background:#b8862b;border-color:#b8862b;color:#fff}
+button:hover{background:#e8eff7}button.primary{background:#1e3a5f;color:#fff}button.gold{background:#96690f;border-color:#96690f;color:#fff}
 button.chip.on{background:#1e3a5f;color:#fff}
 input,select,textarea{font:inherit;width:100%;padding:9px 12px;border:1px solid #c9d6e8;border-radius:12px;background:#fff;margin:4px 0 10px}
 label{font-weight:600;font-size:.95rem}
@@ -31,7 +31,7 @@ th{color:#1e3a5f}.bar{height:10px;background:#e8eff7;border-radius:99px;overflow
 .announce{border:2px solid #b8862b;background:#fdf6e0;border-radius:14px;padding:14px 16px;margin:10px 0}
 .announce h3{margin:0 0 6px;color:#8a5a12}
 .announce .msg{background:#fff;border-color:#e3cf9a}
-.pin-badge{display:inline-block;background:#b8862b;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:700}
+.pin-badge{display:inline-block;background:#96690f;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;font-weight:700}
 </style><link rel="preconnect" href="https://pvzsaiqtrirbnmadazsq.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pvzsaiqtrirbnmadazsq.supabase.co"><!-- ATHEER TOOLS v1: font + dark + speed -->
 <script>try{var _t=localStorage.getItem('atheer-theme');if(_t==='dark'||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-atheer-theme','dark');}catch(e){}</script>
 <style id="atheer-readability">
@@ -97,25 +97,36 @@ html[data-lab="tachseeli"] .msg{background:#FDF6E0!important;border-color:#DEC96
 html[data-lab="tachseeli"] .ex{border-color:#DEC96A!important}
 html[data-lab="tachseeli"] .code{color:#8A5A00!important;background:#FBF3C4!important;border-color:#B8860B!important}
 html[data-lab="tachseeli"] a{color:#8A5A00!important}
+html[data-lab="tachseeli"] button.gold{background:#96690f!important;border-color:#96690f!important;color:#fff!important}
+</style><style id="atheer-fix-20261226">
+section[id],h2[id]{scroll-margin-top:96px}
+html[data-atheer-theme=dark] .card,html[data-atheer-theme=dark] section.card{background:#16233C!important;color:#E5EDF7!important;border-color:#334A6B!important}
+html[data-atheer-theme=dark] label,html[data-atheer-theme=dark] p,html[data-atheer-theme=dark] .note,html[data-atheer-theme=dark] li,html[data-atheer-theme=dark] td,html[data-atheer-theme=dark] small{color:#DBE7F5!important}
+html[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer-theme=dark] h3,html[data-atheer-theme=dark] h4{color:#F3D27A!important}
+html[data-atheer-theme=dark] .warn,html[data-atheer-theme=dark] .announce,html[data-atheer-theme=dark] .ok,html[data-atheer-theme=dark] .err{background:#FEF6E0!important;color:#3A2A00!important}
+html[data-atheer-theme=dark] .warn p,html[data-atheer-theme=dark] .announce p,html[data-atheer-theme=dark] .announce h3,html[data-atheer-theme=dark] .ok,html[data-atheer-theme=dark] .err{color:#3A2A00!important}
+html[data-atheer-theme=dark] .msg,html[data-atheer-theme=dark] .ex{background:#0F1C33!important;color:#E5EDF7!important}
+html[data-atheer-theme=dark] a{color:#93C5FD!important}
+html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFFFFF!important}
 </style></head><body>
 <header><img decoding="async" src="data:image/jpeg;base64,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" alt="شعار ATHEER LABS"><h1>فصلي</h1><p>متابعة تقدم الطلاب في معملي القدرات والتحصيلي — ATHEER LABS</p></header>
 <main>
 <section class="card"><h2>اختر مدخلك</h2><div class="grid">
-<div class="ex" style="border:2px solid #b8862b"><h3>فصلي — لطلاب أثير المسجلين</h3><p class="note">المعامل كلها عامة باسم أثير، ودخول فصلي ومتابعة الطلاب برمز الفصل فقط، ومتابعة التقدم والتمارين والرسائل.</p><a href="#register" style="display:inline-block;background:#b8862b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">دخول فصلي برمز الفصل</a></div>
+<div class="ex" style="border:2px solid #b8862b"><h3>فصلي — لطلاب أثير المسجلين</h3><p class="note">المعامل كلها عامة باسم أثير، ودخول فصلي برمز الفصل فقط؛ وتظهر للمعلم نتائج الأنشطة التي يتمّها الطالب المسجل أثناء جلسة فصلي، إضافة إلى التمارين والرسائل.</p><a href="#register" style="display:inline-block;background:#96690f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">دخول فصلي برمز الفصل</a></div>
 <div class="ex"><h3>تدريب عام — دون تسجيل</h3><p class="note">ما تبغى تسجل؟ تدرب عادي في أقسام معمل القدرات الكمي المفتوحة للجميع، دون حساب أو رمز فصل.</p><a href="qudrat.html" style="display:inline-block;background:#1e3a5f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">ابدأ التدريب العام</a>
 <p class="note" style="margin-top:10px">أقسام التدريب: <a href="qudrat.html#level">تحديد المستوى</a> · <a href="qudrat.html#lessons">الدروس</a> · <a href="qudrat.html#training">التدريب</a> · <a href="qudrat.html#exam">المحاكاة</a> · <a href="qudrat.html#plan">الخطة اليومية</a></p></div>
 </div></section>
-<section class="card"><strong>الاتصال السحابي:</strong> <span id="cloudStatus">جاهز للاتصال بـSupabase بالمفتاح العام؛ تُحفظ الجلسة في sessionStorage فقط.</span><br><span class="note">فصلي لطلاب أثير المسجلين برمز الفصل فقط. أدوات بنك الأسئلة والأنشطة المحلية تظهر للمعلم بعد تسجيل دخولها، وتحفظ على نفس الجهاز فقط.</span> <button type="button" id="toggleDemo" class="hidden">أدوات المعلم المحلية على هذا الجهاز (بنك الأسئلة والأنشطة)</button></section>
+<section class="card"><strong>الاتصال السحابي:</strong> <span id="cloudStatus">جاهز للاتصال السحابي؛ تُحفظ الجلسة في هذا المتصفح لهذه الجلسة فقط.</span><br><span class="note">فصلي لطلاب أثير المسجلين برمز الفصل فقط. أدوات بنك الأسئلة والأنشطة المحلية تظهر للمعلم بعد تسجيل دخولها، وتحفظ على نفس الجهاز فقط.</span> <button type="button" id="toggleDemo" class="hidden">أدوات المعلم المحلية على هذا الجهاز (بنك الأسئلة والأنشطة)</button></section>
 
 
 <section class="card" id="register"><h2>تسجيل الطلاب برمز فصل</h2>
-<p class="note">ينشئ المعلم فصلًا بكلمة مرور خاصة بها فيتولد رمز مثل <span dir="ltr">ATH-XXXXXX</span> تشاركه مع طلابه. ينضم الطالب بالرمز واسمه وكلمة مرور يختارها، ويبقى قيد موافقة المعلم قبل رؤية التمارين والرسائل.</p>
+<p class="note">ينشئ المعلم فصلًا بكلمة مرور خاصة فيتولد رمز مثل <span dir="ltr">ATH-XXXXXX</span> تشاركه مع طلابه. ينضم الطالب بالرمز واسمه وكلمة مرور يختارها، ويبقى قيد موافقة المعلم قبل رؤية التمارين والرسائل.</p>
 <div class="warn"><strong>تنبيه خصوصية:</strong> لا يُطلب بريد أو جوال أو صورة. كلمات المرور تُجزأ في قاعدة البيانات ولا تُحفظ صريحة. استخدم كلمة مرور للمعمل فقط لا تستخدمها في حسابات أخرى.</div>
 <div class="grid" style="margin-top:12px">
-<div><h3>للمعلم: إنشاء فصل</h3>
+<div><details><summary><strong>للمعلم فقط: إنشاء فصل جديد</strong></summary><p class="warn"><strong>قيد معروف لم يُحسم بعد:</strong> إنشاء فصل سحابي متاح حاليًا من هذه الواجهة لأي زائر يصل إليها، ولا يوجد تحقق خادمي أن المنشئ هو المعلم أثير. لا تنشئ فصلًا ولا تشارك رمزًا لم يصدر عن أثير، وسيُقيَّد الإنشاء بعد اعتماد آلية تحقق من المعلم.</p>
 <label>اسم الفصل</label><input id="className" placeholder="مثال: قدرات كمي — ثالث ثانوي">
 <label>كلمة مرور المعلم (8 أحرف على الأقل)</label><input id="teacherPass" type="password" autocomplete="new-password" placeholder="كلمة مرور خاصة بالمعلم">
-<button type="button" class="primary" id="createClass">أنشئ الفصل سحابيًا وولّد الرمز</button>
+<button type="button" class="primary" id="createClass">أنشئ الفصل سحابيًا وولّد الرمز</button></details>
 <h3>دخول المعلم لفصل موجود</h3>
 <label>رمز الفصل</label><input id="teacherCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
 <label>كلمة مرور المعلم</label><input id="teacherLoginPass" type="password" autocomplete="current-password">
@@ -135,9 +146,9 @@ html[data-lab="tachseeli"] a{color:#8A5A00!important}
 
 
 <section class="card" id="publicViewsCard"><h2>👀 مشاهدات المعمل العام</h2>
-<p class="note">التدريب العام مفتوح للجميع دون تسجيل. إن رغبت أن ترى معلمك أثير تقدمك، سجّل اسمك اختياريًا؛ ومن لا يسجل تُحسب مشاهدته مجهولة فقط، ولا يعرف أحد هويته.</p>
+<p class="note">التدريب العام مفتوح للجميع دون تسجيل. عند فتح فصلي تُحسب مشاهدة عامة مجهولة مرة واحدة في جلسة المتصفح. تسجيل اسمك هنا اختياري ويرسل الاسم والمشاهدة فقط إلى عدّاد المشاهدات، ولا يرسل تقدمك ولا يجعل المعلم يرى نتائجك؛ متابعة التقدم تكون فقط لطالب فصلي مسجل يتمّ نشاطًا أثناء جلسته.</p>
 <div class="grid"><div><label>اسمك (اختياري)</label><input id="publicName" placeholder="مثال: محمد أحمد" autocomplete="name"></div></div>
-<button type="button" class="gold" id="publicNameSave">سجّل اسمي لترى معلمي تقدمي</button>
+<button type="button" class="gold" id="publicNameSave">سجّل اسمي في عدّاد المشاهدات (اختياري)</button>
 <p class="note" id="publicViewsCount"></p></section>
 
 <section class="card hidden" id="cloudTeacher"><div class="row"><h2 style="margin:0">لوحة المعلم السحابية</h2><button type="button" id="cloudTeacherLogout">تسجيل الخروج</button></div>
@@ -203,7 +214,7 @@ html[data-lab="tachseeli"] a{color:#8A5A00!important}
 <div id="ixCertResult"></div>
 
 <h3>📋 سجل الدخول والمشاهدة والتقدم (لك وحدك)</h3>
-<p class="note">من دخل من طلاب فصلك، ومتى، وماذا شاهد أو أكمل، إضافة إلى مشاهدات الوضع العام: من سجل اسمه اختياريًا يظهر باسمه، والباقي عدّاد مشاهدات مجهولة فقط.</p>
+<p class="note">من دخل من طلاب فصلك، ومتى، وماذا أكمل أثناء جلسته، إضافة إلى مشاهدات الوضع العام: من سجل اسمه اختياريًا يظهر اسمه ومشاهدته فقط دون أي تقدم، والباقي عدّاد مشاهدات مجهولة.</p>
 <button type="button" id="activityRefresh">تحديث السجل</button>
 <div id="activityLogBox"><p class="note">يظهر السجل هنا بعد تسجيل دخولك كمعلم.</p></div>
 <h3>إعدادات الفصل</h3><div class="row" style="justify-content:flex-start"><button type="button" id="cloudRotate">تغيير رمز الفصل</button></div>
@@ -219,7 +230,7 @@ html[data-lab="tachseeli"] a{color:#8A5A00!important}
 <h3>📝 تماريني وواجباتي من أستاذي</h3><div id="cloudStudentAssignments"></div>
 <h3>تسجيل نتيجة محاكاة</h3><div class="grid"><div><label>نتيجتك (%)</label><input id="cloudSimScore" type="number" min="0" max="100"></div></div>
 <button type="button" class="primary" id="cloudSaveSim">سجّل النتيجة سحابيًا</button>
-<button type="button" id="cloudSaveSkills">حفظ ملخص مهاراتي من معمل القدرات</button>
+<button type="button" id="cloudSaveSkills">حفظ ملخص مهاراتي من هذا المعمل</button>
 <h3>رسائل التشجيع لي</h3><div id="cloudStudentMessages"></div>
 
 
@@ -497,7 +508,7 @@ function createSupabaseRpc(fetchFn,baseUrl,anonKey){
         body:JSON.stringify(args||{})
       });
     }catch(e){
-      const err=new Error('تعذر الاتصال بـSupabase؛ تحقق من الإنترنت أو استخدم الوضع التجريبي المحلي الاحتياطي.');
+      const err=new Error('تعذر الاتصال السحابي؛ تحقق من الإنترنت أو استخدم الوضع التجريبي المحلي الاحتياطي.');
       err.code='CONNECTION';throw err;
     }
     let data=null;const text=await response.text();
@@ -1092,7 +1103,7 @@ $('cloudSaveSim').onclick=()=>{const v=Number($('cloudSimScore').value);
  if($('cloudSimScore').value===''||v<0||v>100)return showBox('cloudStudentResult','أدخل نتيجة بين 0 و100',false);
  cloudAction(()=>cloudApi.recordSimulation(cloudSession.token,Math.round(v)),refreshStudentDashboard,'cloudStudentResult','سُجلت نتيجتك سحابيًا، أحسنت.')};
 $('cloudSaveSkills').onclick=()=>{
- let progress={};try{progress=JSON.parse(localStorage.getItem(window.__ATHEER_LAB__==='tachseeli'?'atheer-tachseeli-progress-v1':'atheer-qudrat-progress-v1'))||{}}catch(e){}
+ let progress={};try{progress=JSON.parse(localStorage.getItem(window.__ATHEER_LAB__==='tachseeli'?'atheer-tachseeli-progress-v1':'atheer-qudrat-progress-v2'))||(window.__ATHEER_LAB__==='tachseeli'?{}:JSON.parse(localStorage.getItem('atheer-qudrat-progress-v1')))||{}}catch(e){}
  cloudAction(()=>cloudApi.saveSkillSummary(cloudSession.token,skillSummaryFromProgress(progress)),refreshStudentDashboard,'cloudStudentResult','حُفظ ملخص مهاراتك سحابيًا.')};
 $('cloudChangeStudentPass').onclick=()=>cloudAction(()=>cloudApi.changeStudentPassword(cloudSession.token,$('cloudStudentCurrent').value,$('cloudStudentNew').value),refreshStudentDashboard,'cloudStudentResult','غُيرت كلمة مرورك.');
 async function cloudLogout(){try{if(cloudSession)await cloudApi.logout(cloudSession.token)}catch(e){}
@@ -1115,11 +1126,11 @@ function ixRpc(name,args){return createSupabaseRpc(fetch,SUPABASE_URL,SUPABASE_A
 async function ixCall(name,args,localFn){
  try{const d=requireOk(await ixRpc(name,args));ixLocal=false;return d}
  catch(e){ixLocal=true;return localFn?localFn():{ok:true,local:true}}}
-function ixBadge(){return ixLocal?' <span class="badge demo">وضع محلي على هذا الجهاز — فعّل السحابة بتشغيل interactive-classroom.sql في Supabase</span>':''}
+function ixBadge(){return ixLocal?' <span class="badge demo">وضع محلي على هذا الجهاز — المزامنة السحابية غير مفعّلة بعد</span>':''}
 const IX_TEAMS=['فريق النجوم ⭐','فريق القمر 🌙','فريق الشمس ☀️','فريق البرق ⚡'];
 function ixLiveHtml(list,teacher){
  if(!list||!list.length)return '<p class="note">لا حصة مباشرة مجدولة بعد.</p>';
- return list.map(l=>`<div class="ex"><div class="row"><span><strong>🎙️ ${esc(l.title)}</strong><br><span class="note">${l.starts_at?esc(String(l.starts_at).replace('T',' ').slice(0,16)):'الموعد يعلن قريبًا'}</span></span><span><a href="${esc(l.url)}" target="_blank" rel="noopener" style="display:inline-block;background:#b8862b;color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:700">انضم للحصة</a>${teacher?` <button type="button" data-ix="del-live" data-id="${l.id}">حذف</button>`:''}</span></div></div>`).join('')}
+ return list.map(l=>`<div class="ex"><div class="row"><span><strong>🎙️ ${esc(l.title)}</strong><br><span class="note">${l.starts_at?esc(String(l.starts_at).replace('T',' ').slice(0,16)):'الموعد يعلن قريبًا'}</span></span><span><a href="${esc(l.url)}" target="_blank" rel="noopener" style="display:inline-block;background:#96690f;color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:700">انضم للحصة</a>${teacher?` <button type="button" data-ix="del-live" data-id="${l.id}">حذف</button>`:''}</span></div></div>`).join('')}
 function ixQuestionsHtml(list,teacher){
  if(!list||!list.length)return '<p class="note">لا أسئلة بعد؛ كن أول من يسأل وتستفيد.</p>';
  return list.map(q=>`<div class="msg"><strong>❓ ${esc(q.body)}</strong>${teacher&&q.student_name?`<br><span class="note">من: ${esc(q.student_name)}</span>`:(!teacher&&q.mine?'<br><span class="note">سؤالك</span>':'')}<br>${q.teacher_reply?`<span>💬 <strong>رد أستاذك أثير:</strong> ${esc(q.teacher_reply)}</span>`:'<span class="note">بانتظار رد أستاذك…</span>'}${teacher?`<div style="margin-top:8px"><textarea rows="2" id="ixReply-${q.id}" placeholder="اكتب ردك لطلابك...">${esc(q.teacher_reply||'')}</textarea><button type="button" class="primary" data-ix="reply" data-id="${q.id}">انشر الرد</button> <button type="button" data-ix="del-q" data-id="${q.id}">حذف السؤال</button></div>`:''}</div>`).join('')}
@@ -1231,7 +1242,7 @@ $('ixNoteSave').onclick=()=>{const body=$('ixNoteBody').value.trim();if(!body)re
   ixSaveStore(st);return{ok:true}}),
   async()=>{$('ixNoteBody').value='';$('ixNoteTitle').value='';await ixLoadStudent()},'ixStudentResult','حُفظ في دفترك الخاص.')};
 $('ixMistakesImport').onclick=async()=>{
- let mistakes=[];try{mistakes=JSON.parse(localStorage.getItem('atheer-mistakes-v1'))||[]}catch(e){}
+ let mistakes=[];try{const _seen=new Set();['atheer-'+(window.__ATHEER_LAB__==='tachseeli'?'tachseeli':'qudrat')+'-mistakes-v1','atheer-mistakes-v1'].forEach(k=>{(JSON.parse(localStorage.getItem(k))||[]).forEach(m=>{if(m&&m.q&&!_seen.has(m.q)){_seen.add(m.q);mistakes.push(m)}})})}catch(e){}
  if(!mistakes.length)return showBox('ixStudentResult','لا أخطاء مسجلة من التدريب على هذا الجهاز بعد؛ تدرّب في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي':'معمل القدرات')+' وستُحفظ أخطاؤك بحلولها.',false);
  let added=0;
  for(const m of mistakes.slice(0,20)){
@@ -1660,7 +1671,7 @@ $('studentPick').onchange=render;render();restoreCloudSession();
   if(nameInput&&savedName)nameInput.value=savedName;
   function showCount(total,cloud){
     var el=document.getElementById('publicViewsCount');if(!el)return;
-    el.textContent='مشاهدات المعمل العام: '+total+(cloud?'':' (عدّاد محلي على هذا الجهاز؛ يصبح سحابيًا بعد تشغيل activity-tracking.sql في Supabase)');
+    el.textContent='مشاهدات المعمل العام: '+total+(cloud?'':' (عدّاد محلي على هذا الجهاز؛ المزامنة السحابية غير مفعّلة بعد)');
   }
   function registerView(name){
     return rpc('register_public_view',{p_name:name||null,p_page:'classroom'})
@@ -1675,8 +1686,8 @@ $('studentPick').onchange=render;render();restoreCloudSession();
   try{
     if(!sessionStorage.getItem('atheer-view-counted')){
       sessionStorage.setItem('atheer-view-counted','1');
-      registerView(savedName||null);
-      localLog(savedName||null,'مشاهدة عامة','فتحت صفحة فصلي/المعمل العام');
+      registerView(null); /* الاسم الاختياري لا يُعاد إرساله تلقائيًا */
+      localLog(null,'مشاهدة عامة','فُتحت صفحة فصلي/المعمل العام (مشاهدة مجهولة)');
     }else{
       var v0=load(VIEWS_KEY,{total:0});showCount(v0.total||0,false);
     }
@@ -1686,10 +1697,10 @@ $('studentPick').onchange=render;render();restoreCloudSession();
     var name=(nameInput&&nameInput.value||'').trim();
     if(name.length<2){alert('اكتب اسمك أولًا، أو اتركه فارغًا وتدرب دون تسجيل.');return}
     try{localStorage.setItem(NAME_KEY,name)}catch(e){}
-    localLog(name,'تسجيل اسم اختياري','سجلت اسمها في الوضع العام لترى معلمه تقدمه');
+    localLog(name,'تسجيل اسم اختياري','سجّل الاسم في عدّاد المشاهدات العامة فقط، دون إرسال تقدم');
     registerView(name).then(function(){
       var el=document.getElementById('publicViewsCount');
-      if(el)el.textContent='شكرًا '+name+'، سُجل اسمك وسترى معلمك أثير تقدمك. التدريب العام يبقى مفتوحًا لك دائمًا.';
+      if(el)el.textContent='شكرًا '+name+'، سُجل اسمك في عدّاد المشاهدات العامة فقط؛ لم يُرسل تقدمك. لمتابعة التقدم سجّل دخولك طالبًا في فصلي. التدريب العام يبقى مفتوحًا لك دائمًا.';
     });
   };
   /* تسجيل دخول/مشاهدة طالب فصلي وحفظ تقدمه */
@@ -1711,7 +1722,7 @@ $('studentPick').onchange=render;render();restoreCloudSession();
             sessionStorage.setItem('atheer-login-logged','1');
             logStudent('دخول','سجلت الدخول إلى فصلي وشاهدت لوحتها');
           }
-          var prog=null;try{prog=JSON.parse(localStorage.getItem('atheer-progress-v1'))}catch(e){}
+          var prog=null;try{prog=JSON.parse(localStorage.getItem(window.__ATHEER_LAB__==='tachseeli'?'atheer-tachseeli-progress-v1':'atheer-qudrat-progress-v2'))||(window.__ATHEER_LAB__==='tachseeli'?null:JSON.parse(localStorage.getItem('atheer-qudrat-progress-v1')))}catch(e){}
           var detail='شاهدت لوحتها في فصلي';
           if(prog&&(prog.best!=null||prog.level))detail+=' — تقدم محفوظ: أفضل نتيجة '+(prog.best!=null?prog.best+'%':'—')+(prog.level?'، المستوى: '+prog.level:'');
           logStudent('تقدم',detail);
@@ -1730,7 +1741,7 @@ $('studentPick').onchange=render;render();restoreCloudSession();
       var v=load(VIEWS_KEY,{total:0,named:[]});
       views={total:v.total||0,named:(v.named||[]).length,recent_named:(v.named||[]).slice(0,20)};
     }
-    var html='<p class="note">'+(cloud?'سجل سحابي من Supabase.':'وضع محلي على هذا الجهاز فقط؛ يصبح السجل سحابيًا كاملًا بعد تشغيل activity-tracking.sql مرة واحدة في Supabase.')+'</p>';
+    var html='<p class="note">'+(cloud?'سجل سحابي.':'وضع محلي على هذا الجهاز فقط؛ المزامنة السحابية للسجل غير مفعّلة بعد.')+'</p>';
     if(views)html+='<p><strong>مشاهدات الوضع العام:</strong> '+esc2(views.total)+' مشاهدة، منها '+esc2(views.named||0)+' باسم مسجل اختياريًا والباقي مجهولة.</p>';
     if(views&&views.recent_named&&views.recent_named.length)
       html+='<p><strong>من سجلت اسمها في العام:</strong> '+views.recent_named.map(function(x){return esc2(x.name)+' ('+esc2(x.atAr||x.at||'')+')'}).join('، ')+'</p>';
@@ -1841,7 +1852,7 @@ function build(){
  function go(el){panel.classList.remove('open');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
  function favs(){var f=read('atheer-favorites-v1',[]);return Array.isArray(f)?f:[]}
  function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-favorites-v1',f.slice(0,50))}
- function mistakes(){var m=read('atheer-mistakes-v1',[]);return Array.isArray(m)?m:[]}
+ function mistakes(){return (()=>{var seen={},out=[];['atheer-qudrat-mistakes-v1','atheer-tachseeli-mistakes-v1','atheer-mistakes-v1'].forEach(function(k){(read(k,[])||[]).forEach(function(m){var q=m&&m.q;if(q&&!seen[q]){seen[q]=1;out.push(m)}})});return out})()}
  function render(){
   var body=$('atheerTabBody');
   if(tab==='search'){
@@ -1875,7 +1886,7 @@ function build(){
      +'<button type="button" class="act" id="atheerMistPrint">🖨️ اطبع أخطائي</button><button type="button" class="act" id="atheerMistClear">🗑 امسح أخطائي</button>'
     :'<p>لا أخطاء محفوظة بعد على هذا الجهاز. ابدأ التدريب، وستظهر أخطاؤك هنا لمراجعتها.</p>');
    var mp=$('atheerMistPrint');if(mp)mp.onclick=function(){printSummary('mistakes')};
-   var mc=$('atheerMistClear');if(mc)mc.onclick=function(){if(confirm('مسح كل الأخطاء المحفوظة على هذا الجهاز؟')){write('atheer-mistakes-v1',[]);render()}};
+   var mc=$('atheerMistClear');if(mc)mc.onclick=function(){if(confirm('مسح كل الأخطاء المحفوظة على هذا الجهاز؟')){['atheer-qudrat-mistakes-v1','atheer-tachseeli-mistakes-v1','atheer-mistakes-v1'].forEach(function(k){write(k,[])});render()}};
   }
   else if(tab==='plan'){
    var m2=mistakes(),freq={};m2.forEach(function(x){if(x.skill)freq[x.skill]=(freq[x.skill]||0)+1});
@@ -1924,12 +1935,12 @@ function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function weakest(){
  var rows=[];
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ (window.__ATHEER_LAB__==='tachseeli'?['atheer-tachseeli-progress-v1']:[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1']).forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){var v=at[s]||{};if(v.total>=3)rows.push({skill:s,total:v.total,acc:v.correct/v.total})});
  });
  if(rows.length)return rows.sort(function(a,b){return a.acc-b.acc||b.total-a.total})[0];
- var m=read('atheer-mistakes-v1',[]),f={};
+ var m=(()=>{var seen={},out=[];['atheer-qudrat-mistakes-v1','atheer-tachseeli-mistakes-v1','atheer-mistakes-v1'].forEach(function(k){(read(k,[])||[]).forEach(function(m){var q=m&&m.q;if(q&&!seen[q]){seen[q]=1;out.push(m)}})});return out})(),f={};
  (Array.isArray(m)?m:[]).forEach(function(x){if(x.skill)f[x.skill]=(f[x.skill]||0)+1});
  var top=Object.keys(f).sort(function(a,b){return f[b]-f[a]})[0];
  return top?{skill:top,total:f[top],acc:null}:null;
@@ -2025,7 +2036,7 @@ setTimeout(add,1200);setTimeout(add,3500);
 if(window.__atheerPath)return;window.__atheerPath=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;(window.__ATHEER_LAB__==='tachseeli'?['atheer-tachseeli-progress-v1']:[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1']).forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function goTo(sel,texts){
  var el=sel&&document.querySelector(sel);
  if(!el)el=[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(b){return texts.test(b.textContent||'')})[0];
@@ -2033,7 +2044,7 @@ function goTo(sel,texts){
 }
 function build(){
  if(!document.body||document.getElementById('atheerPath'))return;
- var att=attempts(),mistakes=read('atheer-mistakes-v1',[]),state=read('atheer-path-v1',{});
+ var att=attempts(),mistakes=(()=>{var seen={},out=[];['atheer-qudrat-mistakes-v1','atheer-tachseeli-mistakes-v1','atheer-mistakes-v1'].forEach(function(k){(read(k,[])||[]).forEach(function(m){var q=m&&m.q;if(q&&!seen[q]){seen[q]=1;out.push(m)}})});return out})(),state=read('atheer-path-v1',{});
  var steps=[
   {n:'١) تحديد المستوى',d:'اعرف مستواك وابدأ صح.',done:att>0,btn:'ابدأ تحديد المستوى',fn:function(){goTo('#level',/تحديد المستوى/)}},
   {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
@@ -2073,12 +2084,12 @@ function formulas(){
 }
 function progress(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ (window.__ATHEER_LAB__==='tachseeli'?['atheer-tachseeli-progress-v1']:[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1']).forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log))total+=log.length;
- var m=read('atheer-mistakes-v1',[]),f=read('atheer-favorites-v1',[]);
+ 
+ var m=(()=>{var seen={},out=[];['atheer-qudrat-mistakes-v1','atheer-tachseeli-mistakes-v1','atheer-mistakes-v1'].forEach(function(k){(read(k,[])||[]).forEach(function(m){var q=m&&m.q;if(q&&!seen[q]){seen[q]=1;out.push(m)}})});return out})(),f=read('atheer-favorites-v1',[]);
  return{total:total,acc:total&&correct?Math.round(correct/total*100):null,mistakes:Array.isArray(m)?m.length:0,favs:Array.isArray(f)?f.length:0};
 }
 function build(){
@@ -2176,11 +2187,11 @@ if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function stats(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ (window.__ATHEER_LAB__==='tachseeli'?['atheer-tachseeli-progress-v1']:[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1']).forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log)){total+=log.length;correct+=log.length}
+ 
  return{total:total,correct:correct,acc:total?Math.round(correct/total*100):null};
 }
 var LEVELS=[[0,'🌱 بداية الطريق'],[40,'🌿 يتطور'],[60,'⭐ جيد جدًا'],[75,'🚀 متقدم'],[90,'🏆 متقن']];
@@ -2226,7 +2237,7 @@ setTimeout(build,1100);
 if(window.__atheerFoundation)return;window.__atheerFoundation=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;(window.__ATHEER_LAB__==='tachseeli'?['atheer-tachseeli-progress-v1']:[localStorage.getItem('atheer-qudrat-progress-v2')?'atheer-qudrat-progress-v2':'atheer-qudrat-progress-v1']).forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function build(){
  if(!document.body||document.getElementById('atheerFoundation'))return;
  var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);

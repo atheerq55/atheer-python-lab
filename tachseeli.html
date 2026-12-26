@@ -147,7 +147,7 @@ button:active,.btn:active{filter:brightness(.94)}
 button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.3)}
 .opt,.choice{background:var(--lab-soft)!important;color:var(--lab-text)!important;border:2px solid var(--lab-border)!important;border-radius:12px}
 .opt:hover,.choice:hover{border-color:var(--lab-accent)!important}
-.opt.correct,.choice.correct,.correct{background:#E6F5EC!important;border-color:var(--lab-success)!important;color:#14532D!important}
+.opt.correct,.choice.correct,.correct,.opt.right{background:#CDEEDD!important;border-color:#1E7D46!important;color:#0B3D22!important;box-shadow:inset 0 0 0 2px #1E7D46}
 .opt.wrong,.choice.wrong,.wrong{background:#FDECEC!important;border-color:var(--lab-error)!important;color:#7A1610!important}
 input,select,textarea{background:#fff;color:var(--lab-text);border:1.5px solid var(--lab-border)!important;border-radius:10px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--lab-accent);outline-offset:1px;border-color:var(--lab-primary)!important}
@@ -402,7 +402,23 @@ pre{overflow-x:auto!important}
  .q-text,.question,[class*=question]{font-size:1.16rem!important}
 }
 @media print{body{font-size:12pt!important}}
-</style><style id="atheer-tachfix-v2">/* header: light lemon gradient bg: all header text dark and readable, day and night */header .name{color:#4A3F0A!important}header h1{color:#4A3F0A!important}header p{color:#4A3F0A!important}header .logo{color:#66590C!important;border-color:#66590C!important;background:rgba(255,255,255,.35)!important}/* quick-training banner: light lemon section, dark text, horizontal full buttons */.live-banner{background:#FEF9D2!important;border:3px solid #DCC84E!important;color:#2E2A06!important}.live-banner h2{color:#66590C!important}.live-banner p,.live-banner .live-best{color:#2E2A06!important}.live-banner .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;justify-content:center!important}.live-banner .live-btn{width:auto!important;flex:1 1 230px!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;min-height:56px!important;background:#F7EC9B!important;color:#3F3607!important;border:2px solid #B7A521!important}.live-banner .live-btn.ghost{background:#FFFFFF!important;color:#66590C!important}/* dark mode: banner dark lemon-brown with light text; header stays light with dark text */html[data-atheer-theme=dark] .live-banner{background:#3B360F!important;color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}html[data-atheer-theme=dark] .live-banner p,html[data-atheer-theme=dark] .live-banner .live-best{color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner .live-btn{background:#F7EC9B!important;color:#3F3607!important}html[data-atheer-theme=dark] .live-banner .live-btn.ghost{background:transparent!important;color:#F7EC9B!important;border-color:#F7EC9B!important}</style></head>
+</style><style id="atheer-tachfix-v2">/* header: light lemon gradient bg: all header text dark and readable, day and night */header .name{color:#4A3F0A!important}header h1{color:#4A3F0A!important}header p{color:#4A3F0A!important}header .logo{color:#66590C!important;border-color:#66590C!important;background:rgba(255,255,255,.35)!important}/* quick-training banner: light lemon section, dark text, horizontal full buttons */.live-banner{background:#FEF9D2!important;border:3px solid #DCC84E!important;color:#2E2A06!important}.live-banner h2{color:#66590C!important}.live-banner p,.live-banner .live-best{color:#2E2A06!important}.live-banner .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;justify-content:center!important}.live-banner .live-btn{width:auto!important;flex:1 1 230px!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;min-height:56px!important;background:#F7EC9B!important;color:#3F3607!important;border:2px solid #B7A521!important}.live-banner .live-btn.ghost{background:#FFFFFF!important;color:#66590C!important}/* dark mode: banner dark lemon-brown with light text; header stays light with dark text */html[data-atheer-theme=dark] .live-banner{background:#3B360F!important;color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner h2{color:#F7EC9B!important}html[data-atheer-theme=dark] .live-banner p,html[data-atheer-theme=dark] .live-banner .live-best{color:#FEF9D2!important}html[data-atheer-theme=dark] .live-banner .live-btn{background:#F7EC9B!important;color:#3F3607!important}html[data-atheer-theme=dark] .live-banner .live-btn.ghost{background:transparent!important;color:#F7EC9B!important;border-color:#F7EC9B!important}</style><style id="atheer-fix-20261226">
+.secnav{flex-wrap:wrap!important;white-space:normal!important;overflow-x:visible!important}
+section[id],h2[id],div[id]{scroll-margin-top:96px}
+.opt.right{background:#CDEEDD!important;border-color:#1E7D46!important;color:#0B3D22!important;box-shadow:inset 0 0 0 2px #1E7D46}
+.opt.wrong{background:#FDECEC!important;border-color:#B3261E!important;color:#7A1610!important}
+html[data-atheer-theme=dark] header{background:#3B360F!important;color:#FEF9D2!important}
+html[data-atheer-theme=dark] header h1,html[data-atheer-theme=dark] header p{color:#FEF9D2!important}
+html[data-atheer-theme=dark] a{color:#F7EC9B!important}
+html[data-atheer-theme=dark] .card a,html[data-atheer-theme=dark] section a{color:#F7EC9B!important}
+html[data-atheer-theme=dark] #qText,html[data-atheer-theme=dark] .qtext{color:#FEF9D2!important}
+html[data-atheer-theme=dark] #feedback,html[data-atheer-theme=dark] .simple-box,html[data-atheer-theme=dark] .atheer-smart,html[data-atheer-theme=dark] .atheer-path,html[data-atheer-theme=dark] .atheer-lpc,html[data-atheer-theme=dark] .atheer-level,html[data-atheer-theme=dark] .atheer-found,html[data-atheer-theme=dark] .atheer-benefit,html[data-atheer-theme=dark] .gate{background:#FEF9D2!important;color:#2E2A06!important}
+html[data-atheer-theme=dark] #feedback p,html[data-atheer-theme=dark] #feedback li,html[data-atheer-theme=dark] .simple-box p,html[data-atheer-theme=dark] .simple-box li,html[data-atheer-theme=dark] .atheer-smart p,html[data-atheer-theme=dark] .atheer-smart h2,html[data-atheer-theme=dark] .atheer-path p,html[data-atheer-theme=dark] .atheer-path span,html[data-atheer-theme=dark] .atheer-path h2,html[data-atheer-theme=dark] .atheer-lpc p,html[data-atheer-theme=dark] .atheer-lpc h2,html[data-atheer-theme=dark] .atheer-level p,html[data-atheer-theme=dark] .atheer-level h2,html[data-atheer-theme=dark] .atheer-found p,html[data-atheer-theme=dark] .atheer-found h2,html[data-atheer-theme=dark] .gate label,html[data-atheer-theme=dark] .gate p,html[data-atheer-theme=dark] .gate h3{color:#2E2A06!important}
+html[data-atheer-theme=dark] .opt{background:#FEF9D2!important;color:#2E2A06!important}
+html[data-atheer-theme=dark] .opt.right{background:#CDEEDD!important;color:#0B3D22!important;border-color:#1E7D46!important}
+html[data-atheer-theme=dark] .opt.wrong{background:#FDECEC!important;color:#7A1610!important;border-color:#B3261E!important}
+html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:#F7EC9B!important}
+</style></head>
 <body>
 <header>
 <div class="logo" aria-label="شعار ATHEER LABS">ATHEER LABS</div>
@@ -431,7 +447,7 @@ pre{overflow-x:auto!important}
 <p class="level-note" id="levelNote"></p>
 <div class="grid" id="sectionGrid"></div>
 
-<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا (3 من كل قسم) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
+<h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا موزعة بالتناوب على أقسام مستواك الدراسي المختار (عند «كل المستويات»: 3 من كل قسم من الأقسام الخمسة) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
 <div class="card gold">
 <p>ابدأ دون مراجعة سريعة قبله حتى تعكس النتيجة مستواك الحقيقي، ثم راجع حلول الأسئلة بعد الانتهاء خطوة بخطوة.</p>
 <button type="button" class="gold" id="startLevel">🎯 ابدأ تحديد المستوى (15 سؤالًا)</button>
@@ -476,7 +492,7 @@ pre{overflow-x:auto!important}
 <input id="tGateCode" dir="ltr" placeholder="ATH-XXXXXX" autocomplete="off">
 <label for="tGateName">اسم الطالب (لدخول الطالب أو انضمامه)</label>
 <input id="tGateName" placeholder="مثال: محمد أحمد" autocomplete="name">
-<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول.</p>
+<p class="note">كلمة المرور تُدخلها داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ هنا ولا تمر بالرابط. انضمام الطالب الجديد يبقى بانتظار موافقة المعلم، ولا تظهر أي بيانات طلاب قبل تسجيل الدخول. إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي؛ ودون جلسة فصلي يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</p>
 <div class="gate-actions">
 <button class="gold" id="tGateStudentLogin" type="button">🎓 دخول الطالب</button>
 <button id="tGateStudentJoin" type="button">✍️ انضمام طالب جديد</button>
@@ -575,7 +591,15 @@ document.getElementById('printHw').onclick=function(){
  var body=items.map(function(it,i){return '<div style="page-break-inside:avoid;margin:18px 0"><p><b>'+(i+1)+'.</b> '+it.q+'</p>'+it.svg+'<p>'+it.options.map(function(o,j){return '○ '+o}).join('&nbsp;&nbsp;&nbsp;')+'</p><p>الحل: ______________________</p></div>'}).join('');
  var keyHtml=key?'<div style="page-break-before:always"><h2>مفتاح الإجابة — للمعلم فقط</h2>'+items.map(function(it,i){return '<p>'+(i+1)+'. '+it.answer+' — '+it.exp+'</p>'}).join('')+'</div>':'';
  var w=window.open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
- w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button></body></html>');
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>واجب ATHEER LABS</title><style>body{font-family:sans-serif;margin:30px}@media print{button{display:none}}</style></head><body><h1>ATHEER LABS — واجب/اختبار</h1><p>الاسم: ____________ الفصل: ____________ التاريخ: ____________</p>'+body+keyHtml+'<p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p><button onclick="window.print()">طباعة</button><script>window.__atheerSyncOnly=true;</script><script src="atheer-sync.js" data-lab="tachseeli"></script>
+<script>
+(function(){function go(id){if(!id)return;var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function fromHash(){try{go(decodeURIComponent((location.hash||'').slice(1)))}catch(e){}}
+window.addEventListener('load',function(){setTimeout(fromHash,60);setTimeout(fromHash,500);setTimeout(fromHash,1200)});
+window.addEventListener('hashchange',fromHash);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);setTimeout(function(){go(id)},80)});})();
+</script>
+</body></html>');
  w.document.close();w.focus();
 };
 window.__ideas2={genShape:genShape,topics:TOPICS};
@@ -2007,7 +2031,7 @@ $("nextBtn").addEventListener("click",function(){
 });
 
 $("simpleBtn").addEventListener("click",function(){
-  if(!S||S.mode!=="training")return;
+  if(!S)return;
   const q=S.questions[S.idx];
   const sx=$("simpleBox");
   sx.innerHTML=simpleQuestionHtml(q,!!S.revealed[S.idx]);
@@ -2015,7 +2039,7 @@ $("simpleBtn").addEventListener("click",function(){
   sx.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 $("prevBtn").addEventListener("click",function(){if(S&&S.idx>0){S.idx--;renderQ();}});
-$("quitBtn").addEventListener("click",function(){stopTimer();S=null;$("quizBox").style.display="none";});
+$("quitBtn").addEventListener("click",function(){try{if(S&&S.mode==="training"&&S.answered>0&&window.atheerSyncProgress)window.atheerSyncProgress("tachseeli","تدريب التحصيلي",Math.round(S.correct/S.answered*100))}catch(e){}stopTimer();S=null;$("quizBox").style.display="none";});
 $("finishBtn").addEventListener("click",function(){finish(false);});
 $("startLevel").addEventListener("click",function(){startSession("level",null,mixedQuestions(15,currentGrade),23);});
 $("startSim").addEventListener("click",function(){
@@ -2032,12 +2056,14 @@ function finish(timedOut){
     if(S.answers[i]===q.correctIndex){correct++;per[q.section].correct++;}
   });
   const pct=Math.round(correct/total*100);
+  try{var _res=JSON.parse(localStorage.getItem('atheer-tachseeli-results-v1')||'[]');_res.unshift({mode:S.mode,section:S.sectionId||null,grade:S.grade||0,correct:correct,total:total,pct:pct,at:new Date().toISOString()});localStorage.setItem('atheer-tachseeli-results-v1',JSON.stringify(_res.slice(0,50)));var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};var _mk=JSON.parse(localStorage.getItem('atheer-tachseeli-mistakes-v1')||'[]');S.questions.forEach(function(q,i){var _sec=(SECTIONS.find(function(s){return s.id===q.section})||{}).name||q.topic;var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(S.answers[i]===q.correctIndex)_a.correct++;else if(S.answers[i]!==null&&!_mk.some(function(m){return m.q===q.text}))_mk.unshift({q:q.text,skill:_sec,chosen:q.options[S.answers[i]],correct:q.answer,explain:(q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});});localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));localStorage.setItem('atheer-tachseeli-mistakes-v1',JSON.stringify(_mk.slice(0,100)));}catch(e){}
   const mins=fmtTime((Date.now()-S.startAt)/1000);
   const isSection=S.mode==="section-level"||S.mode==="section-exam";
   const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":
     S.mode==="section-level"?"🎯 نتيجة اختبار مستوى قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
     S.mode==="section-exam"?"⏱️ نتيجة محاكاة قسم "+sectionName(S.sectionId)+(S.grade?" — "+GRADE_NAMES[S.grade]:""):
     "⏱️ نتيجة المحاكاة";
+  try{if(window.atheerSyncProgress)window.atheerSyncProgress('tachseeli',title.replace(/^[^\u0600-\u06FF]+/,''),pct)}catch(e){}
   const est=estimatedScore(S.questions,S.answers);
   const verdict=pct>=85?"مستوى ممتاز — ركّز على السرعة والدقة.":pct>=70?"مستوى جيد جدًا — عالج الأقسام الأضعف بالتدريب.":pct>=50?"مستوى متوسط — ابدأ بدروس التأسيس ثم تدريب كل قسم.":"تحتاج تأسيسًا — ابدأ بدروس التأسيس قسمًا قسمًا ثم أعد القياس.";
   let html="<h3 style='margin:0;color:#66590C;font-size:26px'>"+title+"</h3>"+
@@ -2139,7 +2165,7 @@ if(location.hash==="#classroom"){var sec2=document.getElementById("classroom");i
 
 <!-- ATHEER LABS: وضع دون إنترنت © 2026 أثير محمد عبدالله قاسم -->
 <div id="atheerOfflineBar" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:520px;margin-inline:auto;box-sizing:border-box;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.25)">
-<p style="margin:0 0 8px">التدريب العام يعمل يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
+<p style="margin:0 0 8px">يعمل هذا المعمل كاملًا دون إنترنت بعد أول تحميل ناجح — كل المحتوى والتمارين مخزّنة على جهازك. فصلي والمزامنة والحصة المباشرة تحتاج إنترنت عند استخدامها.</p>
 <button id="atheerInstallBtn" hidden style="background:#FEFAD6;color:#66590C;border:0;border-radius:10px;padding:8px 16px;font-weight:800;font-family:inherit;cursor:pointer">ثبّت المنصة</button>
 <button id="atheerOfflineClose" style="background:transparent;color:#fff;border:1px solid #FEF9D2;border-radius:10px;padding:8px 14px;font-family:inherit;cursor:pointer">حسنًا</button>
 </div>
@@ -2566,7 +2592,7 @@ function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function weakest(){
  var rows=[];
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){var v=at[s]||{};if(v.total>=3)rows.push({skill:s,total:v.total,acc:v.correct/v.total})});
  });
@@ -2667,7 +2693,7 @@ setTimeout(add,1200);setTimeout(add,3500);
 if(window.__atheerPath)return;window.__atheerPath=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;['atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function goTo(sel,texts){
  var el=sel&&document.querySelector(sel);
  if(!el)el=[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(b){return texts.test(b.textContent||'')})[0];
@@ -2679,9 +2705,9 @@ function build(){
  var steps=[
   {n:'١) تحديد المستوى',d:'اعرف مستواك وابدأ صح.',done:att>0,btn:'ابدأ تحديد المستوى',fn:function(){goTo('#level',/تحديد المستوى/)}},
   {n:'٢) درس قصير',d:'فكرة بسيطة بمثال واحد.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-tachseeli-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
-  {n:'٣) تدريب',d:'أسئلة وتصحيح فوري.',done:att>=10,btn:'ابدأ التدريب',fn:function(){goTo('#training',/ابدأ التدريب|تدريب حسب|تدريب مفتوح|خطة اليوم/)}},
+  {n:'٣) تدريب',d:'أسئلة وتصحيح فوري.',done:att>=10,btn:'ابدأ التدريب',fn:function(){var b=document.querySelector('[data-train]');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});b.click()}else goTo('#lessons',/دروس التأسيس/)}},
   {n:'٤) مراجعة الأخطاء',d:'افهم سبب كل خطأ.',done:false,btn:'راجع أخطائي'+(Array.isArray(mistakes)&&mistakes.length?' ('+mistakes.length+')':''),fn:function(){var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="mistakes"]');if(tab)tab.click()}},
-  {n:'٥) إعادة التدريب',d:'قوِّ أضعف مهارة عندك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){goTo('#training',/خطة اليوم|ابدأ التدريب|تدريب حسب|تدريب مفتوح/)}},
+  {n:'٥) إعادة التدريب',d:'قوِّ أضعف مهارة عندك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){var b=document.querySelector('[data-train]');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});b.click()}else goTo('#lessons',/دروس التأسيس/)}},
   {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-tachseeli-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
  ];
  var sec=document.createElement('section');sec.className='atheer-path';sec.id='atheerPath';sec.setAttribute('aria-label','مسار المذاكرة');
@@ -2715,11 +2741,11 @@ function formulas(){
 }
 function progress(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log))total+=log.length;
+ 
  var m=read('atheer-tachseeli-mistakes-v1',[]),f=read('atheer-tachseeli-favorites-v1',[]);
  return{total:total,acc:total&&correct?Math.round(correct/total*100):null,mistakes:Array.isArray(m)?m.length:0,favs:Array.isArray(f)?f.length:0};
 }
@@ -2818,11 +2844,11 @@ if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function stats(){
  var total=0,correct=0;
- ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+ ['atheer-tachseeli-progress-v1'].forEach(function(k){
   var at=(read(k,{})||{}).attempts||{};
   Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
  });
- var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log)){total+=log.length;correct+=log.length}
+ 
  return{total:total,correct:correct,acc:total?Math.round(correct/total*100):null};
 }
 var LEVELS=[[0,'🌱 بداية الطريق'],[40,'🌿 يتطور'],[60,'⭐ جيد جدًا'],[75,'🚀 متقدم'],[90,'🏆 متقن']];
@@ -2868,7 +2894,7 @@ setTimeout(build,1100);
 if(window.__atheerFoundation)return;window.__atheerFoundation=true;
 if(/classroom|certificate/.test(location.pathname))return;
 function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function attempts(){var n=0;['atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});return n}
 function build(){
  if(!document.body||document.getElementById('atheerFoundation'))return;
  var att=attempts(),isCode=/python|sql/i.test(location.pathname+document.title);
@@ -2907,8 +2933,7 @@ setTimeout(build,1300);
 <div id="atheer-details-bar" dir="rtl" style="position:sticky;top:8px;z-index:999;margin:12px auto;max-width:980px;justify-content:center;display:flex;gap:6px;flex-wrap:wrap">
 <a href="https://atheer-labs.com/" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;text-decoration:none;font-size:14px">🏠 الرئيسية</a>
 <button onclick="alert('اختر درسًا أو تمرينًا، حلّ، اقرأ الشرح المكتوب، راجع أخطاءك، ثم أعد التدريب أو ادخل المحاكاة. تقدمك محفوظ على هذا الجهاز ويمكنك الاستكمال من حيث وقفت.')" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px">❓ كيف أستخدم المعمل؟</button>
-<button onclick="atheerFont(0.1)" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button>
-<button onclick="atheerFont(-0.1)" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button>
+<span dir="ltr" style="display:inline-flex;gap:6px"><button onclick="atheerFont(-0.1)" aria-label="تصغير الخط" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A-</button><button onclick="atheerFont(0.1)" aria-label="تكبير الخط" style="background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;cursor:pointer">A+</button></span>
 <span id="atheer-progress-chip" style="background:#FEFDE9;color:#66590C;border:2px solid #F0E08A;border-radius:999px;padding:8px 12px;font-size:14px">📈 تقدمي على هذا الجهاز</span></div>
 <script>(function(){var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';window.atheerFont=function(d){fs=Math.min(1.4,Math.max(0.85,fs+d));localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'};var done=0;try{for(var i=0;i<localStorage.length;i++){if(/progress|attempt|score|completed|done/i.test(localStorage.key(i)))done++}}catch(e){}var c=document.getElementById('atheer-progress-chip');if(c)c.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين')})();</script><section dir="rtl" style="max-width:900px;margin:24px auto;padding:18px;background:#FEFDE9;border:2px solid #F0E08A;border-radius:16px;color:#66590C;line-height:1.9"><h2>المصداقية العلمية</h2><p>محتوى الكتاب من تأليف أثير محمد عبدالله قاسم ومميز بعبارة «من كتاب أثير». بقية الأسئلة أصلية مولّدة برمجيًا بقوالب من إعداد المنصة، وليست من اختبارات رسمية أو تجميعات. محاكاة قياس تدريبية غير رسمية، ودرجتها تقديرية وليست درجة قياس الرسمية. © 2026 أثير محمد عبدالله قاسم — ATHEER LABS، جميع الحقوق محفوظة.</p></section>
 <!-- ATHEER SESSION RESUME v1 -->

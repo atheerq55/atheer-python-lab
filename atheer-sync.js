@@ -51,6 +51,7 @@
       })
     }).catch(function () {});
   };
+  if (window.__atheerSyncOnly) return; /* explicit calls only: no DOM observer auto-logging in قدرات/تحصيلي */
   var script = document.currentScript;
   var lab = (script && script.getAttribute('data-lab')) || (/sql/i.test(location.pathname) ? 'SQL' : 'Python');
   var armedUntil = 0, lastKey = '', lastAt = 0;
@@ -104,6 +105,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
+/* Pages that set __atheerSyncOnly (قدرات/تحصيلي) load only the sync function above:
+   the Python/SQL UI, visual-system and my-data modules below must not run there. */
+if (!window.__atheerSyncOnly) {
 /* ATHEER LABS offline: register same-scope service worker after first load. */
 (function(){try{if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}}catch(e){}})();
 
@@ -675,3 +679,4 @@ document.head.appendChild(st);})();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   setInterval(build, 4000);
 })();
+} /* end !__atheerSyncOnly */
