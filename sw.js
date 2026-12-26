@@ -4,7 +4,7 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v2';
+var CACHE = 'atheer-labs-v3';
 var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png']);
 var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
@@ -32,6 +32,7 @@ self.addEventListener('install', function (event) {
 });
 
 self.addEventListener('activate', function (event) {
+  if (self.registration.navigationPreload) { event.waitUntil(self.registration.navigationPreload.enable().catch(function () {})); }
   event.waitUntil(
     caches.keys().then(function (names) {
       return Promise.all(names.map(function (name) {
@@ -52,18 +53,18 @@ self.addEventListener('fetch', function (event) {
 
   if (req.mode === 'navigate' || PAGE_NAMES[name]) {
     if (!PAGE_NAMES[name] && !/\.(html)$/.test(name)) return; /* صفحات المعمل: شبكة أولًا ثم مخزّن */
-    /* الشبكة أولًا: نسخة جديدة تلقائيًا عند توفر الإنترنت، والمخزّنة عند انقطاعه */
+    /* المخزّنة فورًا لفتح سريع، مع تحديث في الخلفية للزيارة التالية؛
+       وإن لم توجد نسخة مخزّنة فالشبكة أولًا. */
     event.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(cleanKey(url), copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {
-          return hit || caches.match('./home.html');
-        });
+      caches.match(cleanKey(url), { ignoreSearch: true }).then(function (hit) {
+        var fresh = fetch(req).then(function (res) {
+          if (res && res.ok) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put(cleanKey(url), copy); });
+          }
+          return res;
+        }).catch(function () { return hit || caches.match('./home.html'); });
+        return hit || fresh;
       })
     );
     return;

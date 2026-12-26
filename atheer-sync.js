@@ -55,6 +55,7 @@
   function start() {
     if (!document.body || !window.MutationObserver) return;
     new MutationObserver(function (muts) {
+      if (Date.now() > armedUntil) return;
       muts.forEach(function (mu) {
         if (mu.type === 'characterData') check(mu.target.parentElement);
         mu.addedNodes && mu.addedNodes.forEach(function (n) { if (n.nodeType === 1) check(n); });
@@ -104,7 +105,7 @@
   function build(){
     if(!document.body||document.getElementById('atheer-explain-btn')) return;
     var style=document.createElement('style');
-    style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:#12355b;border:2px solid #d9a441;border-radius:16px;padding:14px;font:16px/1.7 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:#fdf6e3;border-radius:10px;padding:10px;min-height:52px}';
+    style.textContent='#atheer-explain-btn{position:fixed;bottom:18px;left:18px;z-index:99999;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 18px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}#atheer-explain-panel{position:fixed;bottom:76px;left:18px;z-index:99999;width:min(92vw,380px);background:#fff;color:#12355b;border:2px solid #d9a441;border-radius:16px;padding:14px;font:17px/1.85 system-ui;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none}#atheer-explain-panel textarea{width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:10px;padding:9px;font:inherit}#atheer-explain-panel button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:9px 14px;margin:6px 2px;font:700 15px system-ui;cursor:pointer}#atheer-explain-out{background:#fdf6e3;border-radius:10px;padding:10px;min-height:52px}';
     document.head.appendChild(style);
     var btn=document.createElement('button'); btn.id='atheer-explain-btn'; btn.textContent='💬 اسأل واشرح لي';
     var panel=document.createElement('div'); panel.id='atheer-explain-panel';
@@ -139,5 +140,384 @@
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
-  setInterval(scan,3000);
+  var _scanT=null;function queueScan(){clearTimeout(_scanT);_scanT=setTimeout(scan,700)}
+  if(window.MutationObserver&&document.body)new MutationObserver(queueScan).observe(document.body,{childList:true,subtree:true});
+  setInterval(function(){if(!document.hidden)scan()},15000);
 })();
+
+/* ATHEER TOOLS v1 for Python/SQL labs */
+(function(){var h=document.createElement('div');h.innerHTML="<!-- ATHEER TOOLS v1: font + dark + speed -->\n<script>try{var _t=localStorage.getItem('atheer-theme');if(_t==='dark'||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-atheer-theme','dark');}catch(e){}</script>\n<style id=\"atheer-readability\">\nhtml{font-size:18px;-webkit-text-size-adjust:100%}\nbody{font-size:1.05rem;line-height:1.9}\np,li,label,td,th{font-size:1.02rem}\nbutton,.btn,input,select,textarea{font-size:1.02rem}\nbutton,.btn{min-height:48px}\ninput,select,textarea{font-size:17px;min-height:48px}\nsmall,.note{font-size:.95rem}\nimg{max-width:100%}\n.atheer-tools-bar{position:fixed;top:10px;left:10px;z-index:99990;display:flex;gap:8px}\n.atheer-tools-bar button{background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:10px 16px;font:700 16px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);min-height:48px}\n.atheer-panel{position:fixed;top:66px;left:10px;z-index:99991;width:min(94vw,430px);max-height:82vh;overflow:auto;background:#fff;color:#12355b;border:2px solid #d9a441;border-radius:18px;padding:14px;font:17px/1.8 system-ui;box-shadow:0 10px 34px rgba(0,0,0,.32);display:none}\n.atheer-panel.open{display:block}\n.atheer-panel h3{margin:4px 0 8px;font-size:1.15rem}\n.atheer-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}\n.atheer-tabs button{background:#e8eff7;color:#12355b;border:1.5px solid #b9cbe2;border-radius:999px;padding:8px 12px;font:700 15px system-ui;cursor:pointer;min-height:44px}\n.atheer-tabs button.on{background:#12355b;color:#fff}\n.atheer-panel input[type=search],.atheer-panel input[type=text]{width:100%;box-sizing:border-box;border:1.5px solid #b9cbe2;border-radius:12px;padding:11px;font:inherit;background:#fff;color:#12355b}\n.atheer-item{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border:1px solid #d7e2f0;border-radius:12px;padding:10px 12px;margin:8px 0;background:#f8fbff}\n.atheer-item button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:7px 12px;font:700 14px system-ui;cursor:pointer;min-height:40px;flex:none}\n.atheer-item .star{background:#fff;color:#b8860b;border:1.5px solid #d9a441}\n.atheer-panel .act{background:#12355b;color:#fff;border:0;border-radius:999px;padding:10px 16px;margin:6px 2px;font:700 15px system-ui;cursor:pointer;min-height:46px}\n.atheer-panel details{border:1px dashed #b9cbe2;border-radius:12px;padding:9px 12px;margin:8px 0;background:#fffdf6}\n.atheer-panel summary{cursor:pointer;font-weight:700}\n.atheer-check{display:flex;gap:10px;align-items:flex-start;border:1px solid #d7e2f0;border-radius:12px;padding:10px 12px;margin:8px 0;background:#f8fbff}\n.atheer-check input{width:24px;height:24px;flex:none;margin-top:4px}\n.atheer-resume{position:fixed;bottom:18px;right:18px;z-index:99990;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:11px 16px;font:700 15px system-ui;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;min-height:48px}\n.atheer-flash{outline:4px solid #d9a441!important;outline-offset:3px;border-radius:12px}\nhtml[data-atheer-theme=dark] body{background:#0f172a!important;color:#e5edf7!important}\nhtml[data-atheer-theme=dark] .card,html[data-atheer-theme=dark] section,html[data-atheer-theme=dark] article,html[data-atheer-theme=dark] .ex,html[data-atheer-theme=dark] .fr-q,html[data-atheer-theme=dark] .simple-box{background:#16233c!important;color:#e5edf7!important;border-color:#334a6b!important}\nhtml[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer-theme=dark] h3,html[data-atheer-theme=dark] h4{color:#f3d27a!important}\nhtml[data-atheer-theme=dark] p,html[data-atheer-theme=dark] li,html[data-atheer-theme=dark] label,html[data-atheer-theme=dark] td,html[data-atheer-theme=dark] th,html[data-atheer-theme=dark] .note,html[data-atheer-theme=dark] small{color:#dbe7f5!important}\nhtml[data-atheer-theme=dark] a{color:#93c5fd!important}\nhtml[data-atheer-theme=dark] input,html[data-atheer-theme=dark] select,html[data-atheer-theme=dark] textarea{background:#0b1220!important;color:#e5edf7!important;border-color:#475f83!important}\nhtml[data-atheer-theme=dark] table{background:#16233c!important;color:#e5edf7!important}\nhtml[data-atheer-theme=dark] .atheer-panel{background:#16233c;color:#e5edf7}\nhtml[data-atheer-theme=dark] .atheer-item,html[data-atheer-theme=dark] .atheer-check{background:#0f1c33;border-color:#334a6b}\nhtml[data-atheer-theme=dark] .atheer-panel details{background:#0f1c33;border-color:#475f83}\nhtml[data-atheer-theme=dark] .atheer-tabs button{background:#0f1c33;color:#e5edf7;border-color:#475f83}\nhtml[data-atheer-theme=dark] .atheer-tabs button.on{background:#d9a441;color:#16233c}\nhtml[data-atheer-theme=dark] footer{color:#cbd5e1!important}\n@media(max-width:640px){html{font-size:18.5px}.atheer-panel{left:3vw;width:94vw}}\n@media print{.atheer-tools-bar,.atheer-panel,.atheer-resume,#atheer-explain-btn,#atheer-explain-panel{display:none!important}body{background:#fff!important;color:#000!important;font-size:13pt}button{display:none!important}a{color:#000!important;text-decoration:none}}\n</style>\n";[].slice.call(h.children).forEach(function(n){if(n.tagName==='SCRIPT'){try{eval(n.textContent)}catch(e){}}else document.head.appendChild(n)});})();
+
+
+(function(){
+if(window.__atheerTools)return;window.__atheerTools=true;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function norm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\s+/g,' ').trim()}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+/* ---- saved progress / resume (scroll only, no personal data) ---- */
+var PKEY='atheer-resume-v1:'+location.pathname, saveT=null;
+function saveProgress(){clearTimeout(saveT);saveT=setTimeout(function(){write(PKEY,{y:Math.round(scrollY),at:Date.now(),title:document.title})},400)}
+addEventListener('scroll',saveProgress,{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)write(PKEY,{y:Math.round(scrollY),at:Date.now(),title:document.title})});
+/* ---- build UI ---- */
+function build(){
+ if(!document.body||$('atheerToolsBar'))return;
+ var bar=document.createElement('div');bar.className='atheer-tools-bar';bar.id='atheerToolsBar';
+ bar.innerHTML='<button type="button" id="atheerToolsBtn" aria-label="بحث ومفضلة وأخطائي وخطتي وطباعة">🔍 أدواتي</button><button type="button" id="atheerThemeBtn" aria-label="الوضع الليلي"></button>';
+ var panel=document.createElement('div');panel.className='atheer-panel';panel.id='atheerToolsPanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','أدوات المعمل');
+ panel.innerHTML='<h3>🧰 أدواتي في المعمل</h3><div class="atheer-tabs" id="atheerTabs">'
+  +[['search','🔍 بحث'],['fav','⭐ مفضلة'],['mistakes','📒 أخطائي'],['plan','📅 خطتي اليوم'],['print','🖨️ طباعة']].map(function(t,i){return '<button type="button" data-tab="'+t[0]+'"'+(i?'':' class="on"')+'>'+t[1]+'</button>'}).join('')
+  +'</div><div id="atheerTabBody"></div><p style="font-size:.9rem;opacity:.8">تقدمك ومفضلتك وأخطاؤك محفوظة على هذا الجهاز فقط.</p>';
+ var resume=document.createElement('button');resume.type='button';resume.className='atheer-resume';resume.id='atheerResume';resume.textContent='↩ أكمل من حيث وقفت';
+ document.body.appendChild(bar);document.body.appendChild(panel);document.body.appendChild(resume);
+ var saved=read(PKEY,null);
+ if(saved&&saved.y>700&&Date.now()-(saved.at||0)<30*864e5&&scrollY<200){resume.style.display='block';resume.onclick=function(){scrollTo({top:saved.y,behavior:'smooth'});resume.style.display='none'};setTimeout(function(){resume.style.display='none'},15000)}
+ function themeBtn(){$('atheerThemeBtn').textContent=document.documentElement.getAttribute('data-atheer-theme')==='dark'?'☀️ نهاري':'🌙 ليلي'}
+ themeBtn();
+ $('atheerThemeBtn').onclick=function(){var dark=document.documentElement.getAttribute('data-atheer-theme')==='dark';if(dark){document.documentElement.removeAttribute('data-atheer-theme');try{localStorage.setItem('atheer-theme','light')}catch(e){}}else{document.documentElement.setAttribute('data-atheer-theme','dark');try{localStorage.setItem('atheer-theme','dark')}catch(e){}}themeBtn()};
+ var tab='search';
+ $('atheerToolsBtn').onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open'))render()};
+ $('atheerTabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;tab=b.getAttribute('data-tab');[].forEach.call($('atheerTabs').children,function(x){x.classList.toggle('on',x===b)});render()});
+ function go(el){panel.classList.remove('open');if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
+ function favs(){var f=read('atheer-favorites-v1',[]);return Array.isArray(f)?f:[]}
+ function addFav(title,url){var f=favs().filter(function(x){return x.url!==url});f.unshift({title:title.slice(0,120),url:url,at:today()});write('atheer-favorites-v1',f.slice(0,50))}
+ function mistakes(){var m=read('atheer-mistakes-v1',[]);return Array.isArray(m)?m:[]}
+ function render(){
+  var body=$('atheerTabBody');
+  if(tab==='search'){
+   body.innerHTML='<input type="search" id="atheerSearch" placeholder="ابحث داخل المعمل: درس، مهارة، زر…" aria-label="بحث داخل المعمل"><div id="atheerResults"><p>اكتب كلمة وسأبحث في عناوين وأقسام وأزرار هذا المعمل.</p></div>';
+   var inp=$('atheerSearch');inp.focus();
+   inp.oninput=function(){
+    var q=norm(inp.value),out=$('atheerResults');if(q.length<2){out.innerHTML='<p>اكتب حرفين فأكثر.</p>';return}
+    var seen={},hits=[];
+    document.querySelectorAll('h1,h2,h3,h4,.card h3,section[id],button,a').forEach(function(el){
+     if(el.closest('.atheer-panel,.atheer-tools-bar'))return;
+     var t=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();if(!t||t.length>160)return;
+     var key=norm(t);if(seen[key]||key.indexOf(q)<0)return;seen[key]=1;hits.push({el:el,t:t});
+    });
+    hits=hits.slice(0,20);
+    out.innerHTML=hits.length?hits.map(function(h,i){return '<div class="atheer-item"><span>'+esc(h.t)+'</span><span><button type="button" data-go="'+i+'">اذهب</button> <button type="button" class="star" data-fav="'+i+'" aria-label="أضف للمفضلة">☆</button></span></div>'}).join(''):'<p>لا نتائج مطابقة هنا. جرّب كلمة أقصر.</p>';
+    out.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(hits[+b.getAttribute('data-go')].el)}});
+    out.querySelectorAll('[data-fav]').forEach(function(b){b.onclick=function(){var h=hits[+b.getAttribute('data-fav')];var id=h.el.id||(h.el.closest('[id]')||{}).id;addFav(h.t,location.pathname+(id?'#'+id:''));b.textContent='⭐'}});
+   };
+  }
+  else if(tab==='fav'){
+   var f=favs();
+   body.innerHTML='<button type="button" class="act" id="atheerFavAdd">⭐ أضف هذا المكان للمفضلة</button>'
+    +(f.length?f.map(function(x,i){return '<div class="atheer-item"><span>⭐ '+esc(x.title)+'</span><span><button type="button" data-open="'+i+'">افتح</button> <button type="button" data-del="'+i+'" aria-label="حذف">🗑</button></span></div>'}).join(''):'<p>لا مفضلة بعد. أضف درسًا أو قسمًا ترجع له كثيرًا.</p>');
+   $('atheerFavAdd').onclick=function(){addFav(document.title,location.pathname+location.hash);render()};
+   body.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){location.href=f[+b.getAttribute('data-open')].url}});
+   body.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var g=favs();g.splice(+b.getAttribute('data-del'),1);write('atheer-favorites-v1',g);render()}});
+  }
+  else if(tab==='mistakes'){
+   var m=mistakes().slice(0,20);
+   body.innerHTML=(m.length?'<p>آخر '+m.length+' خطأ محفوظ على هذا الجهاز — راجعها بهدوء:</p>'+m.map(function(x){return '<details><summary>'+esc(String(x.q||'سؤال').slice(0,110))+(x.skill?' ('+esc(x.skill)+')':'')+'</summary><p>اختيارك: '+esc(x.chosen||'—')+'<br>الصحيحة: <b>'+esc(x.correct||'—')+'</b>'+(x.explain?'<br>الشرح: '+esc(x.explain):'')+'</p></details>'}).join('')
+     +'<button type="button" class="act" id="atheerMistPrint">🖨️ اطبع أخطائي</button><button type="button" class="act" id="atheerMistClear">🗑 امسح أخطائي</button>'
+    :'<p>لا أخطاء محفوظة بعد على هذا الجهاز. ابدأ التدريب، وستظهر أخطاؤك هنا لمراجعتها.</p>');
+   var mp=$('atheerMistPrint');if(mp)mp.onclick=function(){printSummary('mistakes')};
+   var mc=$('atheerMistClear');if(mc)mc.onclick=function(){if(confirm('مسح كل الأخطاء المحفوظة على هذا الجهاز؟')){write('atheer-mistakes-v1',[]);render()}};
+  }
+  else if(tab==='plan'){
+   var m2=mistakes(),freq={};m2.forEach(function(x){if(x.skill)freq[x.skill]=(freq[x.skill]||0)+1});
+   var weak=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]})[0];
+   var key='atheer-daily-check:'+today(),done=read(key,{});
+   var tasks=['سؤال اليوم أو تدريب سريع (10 أسئلة)','تدريب على '+(weak?'أضعف مهارة: '+weak:'مهارة من اختيارك')+' — 10 أسئلة','مراجعة آخر 5 أخطاء من «أخطائي»','درس تأسيس واحد أو شرح «💡 اشرح لي» لسؤال صعب','محاكاة قصيرة أو تحديد مستوى عند الحاجة'];
+   body.innerHTML='<p><b>خطة اليوم '+today()+'</b> — علّم على ما أنجزته، ويُحفظ تلقائيًا:</p>'
+    +tasks.map(function(t,i){return '<label class="atheer-check"><input type="checkbox" data-task="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(t)+'</span></label>'}).join('')
+    +'<div>'+(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan')?'<button type="button" class="act" id="atheerGoPlan">📅 افتح خطة المعمل</button>':'')
+    +(document.getElementById('atheerFriends')?'<button type="button" class="act" id="atheerGoFriends">👥 تحدي الأصدقاء</button>':'')
+    +(document.getElementById('sugCertDownload')||document.getElementById('atheerSuggest')?'<button type="button" class="act" id="atheerGoCert">🏆 شهادة مستواي</button>':'')+'</div>';
+   body.querySelectorAll('[data-task]').forEach(function(c){c.onchange=function(){var d=read(key,{});d[c.getAttribute('data-task')]=c.checked;write(key,d)}});
+   var gp=$('atheerGoPlan');if(gp)gp.onclick=function(){go(document.getElementById('dailyPlan')||document.getElementById('startDailyPlan'))};
+   var gf=$('atheerGoFriends');if(gf)gf.onclick=function(){go(document.getElementById('atheerFriends'))};
+   var gc=$('atheerGoCert');if(gc)gc.onclick=function(){go(document.getElementById('atheerSuggest'))};
+  }
+  else if(tab==='print'){
+   body.innerHTML='<p>اطبع الصفحة الحالية نظيفة، أو ملخصك (مفضلة + أخطاء + خطة اليوم):</p>'
+    +'<button type="button" class="act" id="atheerPrintPage">🖨️ طباعة الصفحة</button>'
+    +'<button type="button" class="act" id="atheerPrintSummary">🖨️ طباعة ملخصي</button>'
+    +'<p>لطباعة واجب/اختبار بمفتاح إجابة، استخدم قسم الطباعة داخل المعمل إن وجد.</p>';
+   $('atheerPrintPage').onclick=function(){panel.classList.remove('open');setTimeout(function(){print()},150)};
+   $('atheerPrintSummary').onclick=function(){printSummary('all')};
+  }
+ }
+ function printSummary(kind){
+  var m=mistakes().slice(0,30),f=favs();
+  var html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملخصي — ATHEER LABS</title><style>body{font-family:system-ui;line-height:1.9;font-size:15pt;color:#111}h1{color:#12355b}.box{border:1px solid #999;border-radius:12px;padding:12px;margin:10px 0}</style></head><body>'
+   +'<h1>📒 ملخصي — ATHEER LABS</h1><p>'+esc(document.title)+' • '+today()+'</p>';
+  if(kind!=='mistakes'&&f.length)html+='<h2>⭐ مفضلتي</h2>'+f.map(function(x){return '<div class="box">'+esc(x.title)+'</div>'}).join('');
+  html+='<h2>📒 أخطائي للمراجعة</h2>'+(m.length?m.map(function(x){return '<div class="box"><b>'+esc(x.q||'')+'</b>'+(x.skill?' ('+esc(x.skill)+')':'')+'<br>اختياري: '+esc(x.chosen||'—')+'<br>الصحيحة: <b>'+esc(x.correct||'—')+'</b>'+(x.explain?'<br>الشرح: '+esc(x.explain):'')+'</div>'}).join(''):'<p>لا أخطاء محفوظة.</p>');
+  html+='<footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>onload=function(){print()}<\/script></body></html>';
+  var w=open('','_blank');if(w){w.document.write(html);w.document.close()}else alert('اسمح بالنوافذ المنبثقة للطباعة، أو استخدم طباعة الصفحة.');
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+
+
+
+/* ATHEER BUTTON HINTS v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-btn-hint{display:block;font-size:.86rem;font-weight:400;opacity:.82;line-height:1.6;margin:3px 2px 8px;text-align:right}html[data-atheer-theme=dark] .atheer-btn-hint{color:#cbd5e1}@media print{.atheer-btn-hint{display:none!important}}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerHints)return;window.__atheerHints=true;
+var MAP=[
+ [/تحديد المستوى|اختبار مستوى|مستواي/, 'يعرف مستواك الحالي ويقترح من أين تبدأ'],
+ [/محاكاة/, 'اختبار تجريبي بمؤقت يشبه الاختبار الحقيقي، ونتيجته تقديرية'],
+ [/خطة اليوم|خطة مذاكرة|ابدأ خطة/, 'أسئلة اليوم مركزة على أضعف مهاراتك'],
+ [/سؤال اليوم/, 'سؤال واحد سريع يحافظ على استمرارك اليومي'],
+ [/تحدي اليوم|تدريب سريع/, '10 أسئلة بمؤقت لقياس سرعتك ودقتك'],
+ [/تحدي الأصدقاء|رمز تحدي|ابدأ التحدي/, 'نفس الأسئلة لصديقك بالرمز نفسه لمقارنة النقاط'],
+ [/شهادة/, 'صورة شهادة تحفيزية بنتيجتك المحلية للمشاركة'],
+ [/صوّر|تصوير|رفع صورة|اقرأ الصورة/, 'يقرأ نص السؤال من صورتك على جهازك ثم يشرحه'],
+ [/اسأل واشرح|اشرح لي مكتوبًا|🧩 اشرح لي/, 'شرح مكتوب مبسط خطوة بخطوة'],
+ [/الانضمام للفصل|دخول فصلي|فصلي/, 'لطلاب الفصل برمز من المعلمة فقط'],
+ [/تدرّب|تدريب حسب|ابدأ التدريب|تدريب مفتوح/, 'أسئلة بتصحيح فوري وشرح لكل إجابة'],
+ [/دروس|درس تأسيس|تأسيس/, 'شرح الفكرة قبل التدريب عليها'],
+ [/مراجعة أخطائي|مساعد أخطائي|حدّث مراجعة/, 'يراجع أخطاءك المحفوظة ويقترح أضعف مهارة'],
+ [/طباعة|اطبع/, 'نسخة نظيفة للطباعة أو الحفظ PDF'],
+ [/تذكير|إشعارات|تقويم/, 'ينبهك كل يوم لوقت المذاكرة'],
+ [/خريطة تقدم|حدّث الخريطة/, 'دقتك في كل مهارة من تدريبك على هذا الجهاز'],
+ [/تشغيل|Run/, 'ينفّذ الكود ويعرض النتيجة فورًا'],
+ [/تحقق|فحص|Check|Submit|إرسال الإجابة/, 'يصحّح إجابتك ويوضح الخطأ'],
+ [/تلميح/, 'مساعدة صغيرة دون كشف الإجابة'],
+ [/أدواتي/, 'بحث ومفضلة وأخطاء وخطة يوم وطباعة'],
+ [/ليلي|نهاري/, 'يبدّل ألوان الصفحة ويريح العين']
+];
+function add(){
+ var n=0;
+ document.querySelectorAll('button').forEach(function(b){
+  if(n>=45||b.dataset.atheerHint)return;
+  if(b.closest('.atheer-panel,.atheer-tools-bar,.fr-opts')||b.classList.contains('fr-opt')||b.hasAttribute('data-i'))return;
+  var t=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim();
+  if(!t||t.length>60||/إغلاق|رجوع|التالي|السابق|إنهاء|حذف|مسح|نسخ/.test(t))return;
+  for(var i=0;i<MAP.length;i++){
+   if(MAP[i][0].test(t)){
+    b.dataset.atheerHint='1';
+    if(b.nextElementSibling&&b.nextElementSibling.classList.contains('atheer-btn-hint'))return;
+    var s=document.createElement('span');s.className='atheer-btn-hint';s.textContent='💡 '+MAP[i][1];
+    b.insertAdjacentElement('afterend',s);
+    b.setAttribute('aria-label',t+' — '+MAP[i][1]);
+    n++;return;
+   }
+  }
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+setTimeout(add,1200);setTimeout(add,3500);
+})();
+
+
+
+/* ATHEER SMART v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-smart{max-width:980px;margin:16px auto;padding:18px;border:3px solid #d9a441;border-radius:20px;background:linear-gradient(180deg,#fffdf6,#fdf6e3);color:#12355b;line-height:1.9;font-size:1.05rem}.atheer-smart h2{margin:0 0 6px}.atheer-smart button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:11px 18px;margin:6px 2px;font:700 16px system-ui;cursor:pointer;min-height:48px}html[data-atheer-theme=dark] .atheer-smart{background:#16233c;color:#e5edf7}@media print{.atheer-smart{display:none!important}}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerSmart)return;window.__atheerSmart=true;
+if(/classroom|certificate/.test(location.pathname))return;
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function weakest(){
+ var rows=[];
+ ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+  var at=(read(k,{})||{}).attempts||{};
+  Object.keys(at).forEach(function(s){var v=at[s]||{};if(v.total>=3)rows.push({skill:s,total:v.total,acc:v.correct/v.total})});
+ });
+ if(rows.length)return rows.sort(function(a,b){return a.acc-b.acc||b.total-a.total})[0];
+ var m=read('atheer-mistakes-v1',[]),f={};
+ (Array.isArray(m)?m:[]).forEach(function(x){if(x.skill)f[x.skill]=(f[x.skill]||0)+1});
+ var top=Object.keys(f).sort(function(a,b){return f[b]-f[a]})[0];
+ return top?{skill:top,total:f[top],acc:null}:null;
+}
+function build(){
+ if(!document.body||document.getElementById('atheerSmart'))return;
+ var w=weakest();
+ var card=document.createElement('section');card.className='atheer-smart';card.id='atheerSmart';card.setAttribute('aria-label','خطوتك التالية الذكية');
+ var title,body,plan;
+ if(w){
+  title='🧭 خطوتك التالية الذكية: تقوية «'+esc(w.skill)+'»';
+  body=w.acc!=null?('دقتك فيها '+Math.round(w.acc*100)+'% من '+w.total+' محاولة على هذا الجهاز، وهي أضعف مهاراتك الآن.')
+                   :('تكررت أخطاؤك فيها '+w.total+' مرة على هذا الجهاز، وهي أولى بالتقوية الآن.');
+  plan='خطتك التلقائية اليوم: ١) درس تأسيس قصير في '+esc(w.skill)+' ٢) تدريب 10 أسئلة عليها ٣) مراجعة أخطائك فيها من «أدواتي ← أخطائي».';
+ }else{
+  title='🧭 خطوتك التالية الذكية: ابدأ بتحديد مستواك';
+  body='لا توجد بيانات تدريب كافية على هذا الجهاز بعد، فأفضل بداية هي تحديد المستوى أو تدريب قصير.';
+  plan='خطتك التلقائية اليوم: ١) تحديد مستوى أو 10 أسئلة تدريب ٢) راجع شرح كل خطأ ٣) عد هنا وستُبنى توصيتك على أضعف مهارة.';
+ }
+ card.innerHTML='<h2>'+title+'</h2><p>'+body+'</p><p>'+plan+'</p>'
+  +'<button type="button" id="atheerSmartGo">🚀 ابدأ الآن</button>'
+  +'<button type="button" id="atheerSmartPlan">📅 خطتي اليوم</button>';
+ var main=document.querySelector('main')||document.body;
+ main.insertBefore(card,main.firstChild);
+ document.getElementById('atheerSmartGo').onclick=function(){
+  var target=document.getElementById('startDailyPlan')||document.getElementById('dailyQBtn')
+   ||[].slice.call(document.querySelectorAll('button,a')).filter(function(b){return /تحديد المستوى|ابدأ التدريب|تدريب مفتوح|تدرّب/.test(b.textContent||'')})[0];
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('atheer-flash');setTimeout(function(){target.classList.remove('atheer-flash')},2200)}
+ };
+ document.getElementById('atheerSmartPlan').onclick=function(){
+  var b=document.getElementById('atheerToolsBtn');if(b)b.click();
+  var tab=document.querySelector('#atheerTabs [data-tab="plan"]');if(tab)tab.click();
+ };
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+
+/* ATHEER STUDY PATH v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-path{max-width:980px;margin:16px auto;padding:18px;border:2px solid #b9cbe2;border-radius:20px;background:#fff;color:#12355b;line-height:1.8}.atheer-path h2{margin:0 0 10px}.atheer-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.atheer-step{border:2px solid #d7e2f0;border-radius:16px;padding:14px;background:#f8fbff}.atheer-step.done{border-color:#1e7d46;background:#eefaf2}.atheer-step b{display:block;font-size:1.05rem}.atheer-step button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:10px 16px;margin-top:8px;font:700 15px system-ui;cursor:pointer;min-height:46px}html[data-atheer-theme=dark] .atheer-path,html[data-atheer-theme=dark] .atheer-step{background:#16233c;color:#e5edf7;border-color:#334a6b}@media print{.atheer-path{display:none!important}}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerPath)return;window.__atheerPath=true;
+if(/classroom|certificate/.test(location.pathname))return;
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function attempts(){var n=0;['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){var at=(read(k,{})||{}).attempts||{};Object.keys(at).forEach(function(s){n+=(at[s]||{}).total||0})});var log=read('atheer-lab-progress-v1',[]);return n+(Array.isArray(log)?log.length:0)}
+function goTo(sel,texts){
+ var el=sel&&document.querySelector(sel);
+ if(!el)el=[].slice.call(document.querySelectorAll('button,a,h2,h3')).filter(function(b){return texts.test(b.textContent||'')})[0];
+ if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('atheer-flash');setTimeout(function(){el.classList.remove('atheer-flash')},2200)}
+}
+function build(){
+ if(!document.body||document.getElementById('atheerPath'))return;
+ var att=attempts(),mistakes=read('atheer-mistakes-v1',[]),state=read('atheer-path-v1',{});
+ var steps=[
+  {n:'١) تحديد المستوى',d:'اختبار قصير يعرف مستواك ومن أين تبدأ.',done:att>0,btn:'ابدأ تحديد المستوى',fn:function(){goTo('#level',/تحديد المستوى/)}},
+  {n:'٢) درس قصير',d:'افهم الفكرة بمثال محلول قبل التدريب.',done:!!state.lesson,btn:'افتح درسًا قصيرًا',fn:function(){state.lesson=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#lessons',/دروس التأسيس|درس قصير|دروس/)}},
+  {n:'٣) تدريب',d:'أسئلة بتصحيح فوري وشرح «💡 اشرح لي».',done:att>=10,btn:'ابدأ التدريب',fn:function(){goTo('#training',/ابدأ التدريب|تدريب حسب|تدريب مفتوح|خطة اليوم/)}},
+  {n:'٤) مراجعة الأخطاء',d:'راجع أخطاءك المحفوظة وافهم سبب كل خطأ.',done:false,btn:'راجع أخطائي'+(Array.isArray(mistakes)&&mistakes.length?' ('+mistakes.length+')':''),fn:function(){var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="mistakes"]');if(tab)tab.click()}},
+  {n:'٥) إعادة التدريب',d:'تدرّب من جديد على أضعف مهارة حتى تتحسن دقتك.',done:att>=20,btn:'أعد التدريب على ضعفي',fn:function(){goTo('#training',/خطة اليوم|ابدأ التدريب|تدريب حسب|تدريب مفتوح/)}},
+  {n:'٦) المحاكاة',d:'اختبار تجريبي بمؤقت يقيس جاهزيتك، ونتيجته تقديرية.',done:!!state.sim,btn:'ابدأ المحاكاة',fn:function(){state.sim=true;try{localStorage.setItem('atheer-path-v1',JSON.stringify(state))}catch(e){}goTo('#exam',/محاكاة/)}}
+ ];
+ var sec=document.createElement('section');sec.className='atheer-path';sec.id='atheerPath';sec.setAttribute('aria-label','مسار المذاكرة');
+ sec.innerHTML='<h2>🗺️ مسار مذاكرتك الواضح</h2><div class="atheer-steps">'
+  +steps.map(function(s,i){return '<div class="atheer-step'+(s.done?' done':'')+'"><b>'+(s.done?'✅ ':'')+s.n+'</b><span>'+s.d+'</span><br><button type="button" data-step="'+i+'">'+s.btn+'</button></div>'}).join('')
+  +'</div>';
+ var smart=document.getElementById('atheerSmart');
+ if(smart&&smart.parentNode)smart.parentNode.insertBefore(sec,smart.nextSibling);
+ else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
+ sec.querySelectorAll('[data-step]').forEach(function(b){b.onclick=function(){steps[+b.getAttribute('data-step')].fn()}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,600);
+})();
+
+
+
+/* ATHEER LAWS PROGRESS CERT v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-lpc{max-width:980px;margin:16px auto;padding:18px;border:2px solid #d9a441;border-radius:20px;background:#fffdf6;color:#12355b;line-height:1.9}.atheer-lpc h2{margin:0 0 8px}.atheer-lpc button{background:#12355b;color:#fff;border:0;border-radius:999px;padding:11px 18px;margin:6px 2px;font:700 16px system-ui;cursor:pointer;min-height:48px}.atheer-lpc .formula,.atheer-lpc li{font-size:1.02rem}html[data-atheer-theme=dark] .atheer-lpc{background:#16233c;color:#e5edf7}@media print{.atheer-lpc button{display:none!important}}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerLpc)return;window.__atheerLpc=true;
+if(/classroom|certificate/.test(location.pathname))return;
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function formulas(){
+ var seen={},out=[];
+ document.querySelectorAll('.formula,.law-en li').forEach(function(el){
+  var t=(el.innerText||'').replace(/\s+/g,' ').trim();
+  if(t&&t.length<220&&!seen[t]){seen[t]=1;out.push(t)}
+ });
+ return out.slice(0,30);
+}
+function progress(){
+ var total=0,correct=0;
+ ['atheer-qudrat-progress-v2','atheer-qudrat-progress-v1','atheer-tachseeli-progress-v1'].forEach(function(k){
+  var at=(read(k,{})||{}).attempts||{};
+  Object.keys(at).forEach(function(s){total+=(at[s]||{}).total||0;correct+=(at[s]||{}).correct||0});
+ });
+ var log=read('atheer-lab-progress-v1',[]);if(Array.isArray(log))total+=log.length;
+ var m=read('atheer-mistakes-v1',[]),f=read('atheer-favorites-v1',[]);
+ return{total:total,acc:total&&correct?Math.round(correct/total*100):null,mistakes:Array.isArray(m)?m.length:0,favs:Array.isArray(f)?f.length:0};
+}
+function build(){
+ if(!document.body||document.getElementById('atheerLpc'))return;
+ var p=progress(),laws=formulas(),saved=read('atheer-laws-v1',[]);
+ var sec=document.createElement('section');sec.className='atheer-lpc';sec.id='atheerLpc';sec.setAttribute('aria-label','قوانيني وتقدمي وشهادتي');
+ sec.innerHTML='<h2>📐 قوانيني وتقدمي وشهادتي</h2>'
+  +'<p><b>متابعة تقدمي:</b> '+(p.total?('أنجزت '+p.total+' محاولة/تمرينًا على هذا الجهاز'+(p.acc!=null?' بدقة '+p.acc+'%':'')+'، وأخطاء محفوظة للمراجعة: '+p.mistakes+'، ومفضلة: '+p.favs+'.'):'ابدأ التدريب وستظهر متابعة تقدمك هنا تلقائيًا.')+'</p>'
+  +'<div><button type="button" id="atheerSaveLaws">💾 احفظ قوانين هذا المعمل</button>'
+  +'<button type="button" id="atheerPrintLaws">🖨️ اطبع قوانيني</button>'
+  +'<button type="button" id="atheerGoProgress">🗺️ خريطة تقدمي</button>'
+  +'<button type="button" id="atheerShareCert">🏆 شارك شهادة مستواي</button></div>'
+  +'<div id="atheerLawsList">'+(saved.length?'<p><b>قوانينك المحفوظة ('+saved.length+'):</b></p><ul>'+saved.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>اضغط «احفظ قوانين هذا المعمل» لحفظ قوانينه هنا على جهازك.</p>')+'</div>';
+ var path=document.getElementById('atheerPath');
+ if(path&&path.parentNode)path.parentNode.insertBefore(sec,path.nextSibling);
+ else{var main=document.querySelector('main')||document.body;main.insertBefore(sec,main.firstChild)}
+ document.getElementById('atheerSaveLaws').onclick=function(){
+  var all=read('atheer-laws-v1',[]);laws.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
+  if(!laws.length)all.push(document.title+' — راجع دروس التأسيس لقوانين هذا المعمل');
+  try{localStorage.setItem('atheer-laws-v1',JSON.stringify(all.slice(0,60)))}catch(e){}
+  document.getElementById('atheerLawsList').innerHTML='<p><b>تم الحفظ ✅ قوانينك المحفوظة ('+all.length+'):</b></p><ul>'+all.slice(0,15).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+ };
+ document.getElementById('atheerPrintLaws').onclick=function(){
+  var all=read('atheer-laws-v1',[]);if(!all.length)all=laws;
+  var w=open('','_blank');if(!w){alert('اسمح بالنوافذ المنبثقة للطباعة');return}
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قوانيني — ATHEER LABS</title><style>body{font-family:system-ui;line-height:2;font-size:15pt}</style></head><body><h1>📐 قوانيني — ATHEER LABS</h1><ul>'
+   +all.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')
+   +'</ul><footer>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</footer>onload=function(){print()}<\/script></body></html>');
+  w.document.close();
+ };
+ document.getElementById('atheerGoProgress').onclick=function(){
+  var el=document.getElementById('frMap')||document.getElementById('atheerFriends');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+  else{var b=document.getElementById('atheerToolsBtn');if(b)b.click();var tab=document.querySelector('#atheerTabs [data-tab="plan"]');if(tab)tab.click()}
+ };
+ document.getElementById('atheerShareCert').onclick=function(){
+  var share=document.getElementById('sugCertShare'),host=document.getElementById('atheerSuggest');
+  if(host)host.scrollIntoView({behavior:'smooth',block:'center'});
+  if(share)setTimeout(function(){share.click()},700);
+ };
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+setTimeout(build,900);
+})();
+
+
+
+/* ATHEER BENEFITS v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-benefit{border:2px dashed #d9a441;border-radius:14px;padding:12px 16px;margin:12px 0;background:#fffdf6;color:#12355b;line-height:1.9;font-size:1.02rem}html[data-atheer-theme=dark] .atheer-benefit{background:#16233c;color:#e5edf7}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerBenefits)return;window.__atheerBenefits=true;
+var ITEMS=[
+ ['askExplain','💬 فائدة «اسأل واشرح لي»: اكتب أي سؤال أو قانون لا تفهمه، وستحصل على شرح مكتوب مبسط خطوة بخطوة من دروس المعمل — مثال: «اشرح لي النسبة المئوية».'],
+ ['atheerSuggest','📷 فائدة تصوير السؤال: صوّر سؤالًا من كتابك أو واجبك، وسنقرأ نصه على جهازك (الصورة لا تُرفع لأي خادم) ثم نشرحه مكتوبًا. راجع النص المقروء وصحّحه قبل الشرح.'],
+ ['atheerFriends','👥 فائدة تحدي الأصدقاء: أنشئ رمزًا وشاركه، وسيحل صديقك الأسئلة نفسها تمامًا، ثم تقارنان النقاط والوقت — تدريب ممتع دون تسجيل.']
+];
+function add(){
+ ITEMS.forEach(function(it){
+  var host=document.getElementById(it[0]);if(!host||host.querySelector('.atheer-benefit'))return;
+  var d=document.createElement('div');d.className='atheer-benefit';d.textContent=it[1];
+  var h=host.querySelector('h2,h3');if(h&&h.nextSibling)host.insertBefore(d,h.nextSibling);else host.insertBefore(d,host.firstChild);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+setTimeout(add,1000);setTimeout(add,3000);
+})();
+
+
+
+/* ATHEER ENCOURAGE v1 */
+(function(){var st=document.createElement('style');st.textContent=".atheer-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:99995;background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:11px 20px;font:700 16px system-ui;box-shadow:0 6px 22px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}";document.head.appendChild(st)})();
+
+(function(){
+if(window.__atheerEncourage)return;window.__atheerEncourage=true;
+var MSGS=['🌟 أحسنت! خطوة صغيرة كل يوم تصنع فرقًا.','💪 رائع! أكمل، أنت تتقدم.','⭐ ممتاز! فهمك يتحسن مع كل محاولة.','🚀 جميل! الخطوة التالية أسهل الآن.','🏆 برافو! استمر، قربت من هدفك.'];
+var i=0,timer=null;
+function toast(){
+ var el=document.getElementById('atheerToast');
+ if(!el){el=document.createElement('div');el.className='atheer-toast';el.id='atheerToast';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.textContent=MSGS[i++%MSGS.length];el.style.display='block';
+ clearTimeout(timer);timer=setTimeout(function(){el.style.display='none'},2600);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('#atheerPath [data-step],#atheerSmartGo,#atheerSaveLaws,#atheerShareCert');
+ if(b)setTimeout(toast,350);
+},true);
+document.addEventListener('change',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('#atheerTabBody [data-task]')&&e.target.checked)toast();
+},true);
+})();
+
+
