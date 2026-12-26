@@ -161,7 +161,7 @@ function render(md){var out=[],code=false,buf=[],lines=md.split(/\n/),i=0;
      out.push('<div class="twrap"><table><thead><tr>'+rows[0].map(function(c){return '<th>'+inline(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
        rows.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>');}
    continue}
-  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');i++;continue}
+  var h=l.match(/^(#{1,4})\s+(.*)/); if(h){out.push('<h'+h[1].length+'>'+inline(h[2])+'</h'+h[1].length+'>');if(h[1].length===3&&/التمارين/.test(document.title)){out.push('<p><button type="button" class="btn openlab" data-ex="'+esc(h[2].replace(/"/g,''))+'">▶ افتح هذا التمرين في المعمل</button></p>')}i++;continue}
   if(/^\s*[-*]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*[-*]\s+/,''))+'</li>');i++;continue}
   if(/^\s*\d+[.)]\s+/.test(l)){out.push('<li>'+inline(l.replace(/^\s*\d+[.)]\s+/,''))+'</li>');i++;continue}
   if(l.trim())out.push('<p>'+inline(l)+'</p>');
@@ -170,7 +170,13 @@ function render(md){var out=[],code=false,buf=[],lines=md.split(/\n/),i=0;
  return out.join('')}
 document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('.openlab'); if(!b)return;
+ var ex=b.getAttribute('data-ex');
+ if(ex){openInLab(window.__LAB__==='SQL'?('-- تمرين: '+ex+'\n'):('# تمرين: '+ex+'\n'));return}
  var pre=b.parentElement.querySelector('pre'); if(pre)openInLab(pre.textContent);
 });
+function load(){document.getElementById('err').hidden=true;var d=document.getElementById('doc');d.textContent='جارٍ تحميل المحتوى…';
+ fetch('EXERCISES.md').then(function(r){if(!r.ok)throw 0;return r.text()})
+ .then(function(t){d.innerHTML=render(t)})
+ .catch(function(){d.textContent='';document.getElementById('err').hidden=false})}
 document.getElementById('retry').onclick=load;load();
 </script></body></html>
