@@ -3452,5 +3452,45 @@ html body .simple-box h4.simple-title,html body h4.simple-title,html body .live-
 html body #simpleBox{color:#2E2A06!important}
 html body .live-fb.no{color:#2E2A06!important}
 </style>
+<style id="atheer-tachseeli-no-float-over-explain">
+/* إصلاح 2026-12-26: شريط «أدواتي/ليلي» كان ثابتًا أسفل الشاشة (z-index:900)
+   فوق صندوق شرح «اشرح لي» وطبقة التدريب السريع (z-index:400)، فيغطي أسطر
+   الشرح أثناء التمرير رغم حشوة أسفل الصفحة. نُقل إلى التدفق الطبيعي بعد
+   الترويسة: الوظائف نفسها (أدواتي + الليلي + أكمل من حيث وقفت) دون تراكب. */
+.atheer-tools-bar{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;max-width:min(980px,calc(100vw - 24px))!important;margin:12px auto!important}
+.atheer-tools-bar button{flex:1 1 150px;max-width:320px;min-height:52px!important}
+.atheer-panel{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;width:min(94vw,760px)!important;max-width:calc(100vw - 24px)!important;max-height:none!important;margin:8px auto!important}
+.atheer-resume{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;margin:8px auto!important;min-height:52px!important;max-width:calc(100vw - 24px)!important}
+#atheer-explain-btn{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;display:block;margin:8px auto!important;min-height:52px!important;max-width:calc(100vw - 24px)!important}
+#atheer-explain-panel{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;width:min(94vw,760px)!important;max-width:calc(100vw - 24px)!important;max-height:none!important;margin:8px auto!important}
+#atheerOfflineBar{position:static!important;inset-inline:auto!important;bottom:auto!important;z-index:auto!important;margin:12px auto!important;max-width:min(760px,calc(100vw - 24px))!important}
+body{padding-bottom:24px!important}
+@media(max-width:640px){body{padding-bottom:24px!important}.atheer-tools-bar button{flex:1 1 130px}}
+@media print{body{padding-bottom:0!important}.atheer-tools-bar,.atheer-panel,.atheer-resume,#atheer-explain-btn,#atheer-explain-panel{display:none!important}}
+</style>
+<script>
+/* نقل شريط الأدوات ولوحته وزر الاستئناف من نهاية body إلى موضعها في التدفق
+   بعد الترويسة مباشرة، مع بقاء معالجات النقر والوضع الليلي كما هي. */
+(function(){
+if(window.__atheerTachseeliNoFloat)return;window.__atheerTachseeliNoFloat=true;
+function place(){
+ var bar=document.getElementById('atheerToolsBar');
+ var panel=document.getElementById('atheerToolsPanel');
+ var resume=document.getElementById('atheerResume');
+ var offline=document.getElementById('atheerOfflineBar');
+ var header=document.querySelector('header');
+ if(!bar||!header||bar.getAttribute('data-atheer-in-flow')==='1')return;
+ var anchor=header;
+ [bar,panel,resume,offline].forEach(function(el){
+  if(!el)return;
+  anchor.parentNode.insertBefore(el,anchor.nextSibling);
+  anchor=el;
+ });
+ bar.setAttribute('data-atheer-in-flow','1');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+setTimeout(place,0);setTimeout(place,800);
+})();
+</script>
 </body>
 </html>
