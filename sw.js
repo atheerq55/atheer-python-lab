@@ -125,6 +125,21 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
+  if (name === 'atheer-sync.js' || name === 'autocomplete.js') {
+    /* سكربتا الواجهة: شبكة أولًا حتى تصل إصلاحاتهما فورًا ولا يعلق كاش قديم،
+       والمخزّن احتياط عند انقطاع الاتصال. */
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(cleanKey(url), copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match(cleanKey(url), { ignoreSearch: true }); })
+    );
+    return;
+  }
+
   if (ASSET_NAMES[name] || /\.(png|jpe?g|webp|svg|gif|ico|css|js|json|md|woff2?|ttf)$/.test(name)) {
     /* المخزّن أولًا مع تحديث في الخلفية عند عودة الإنترنت */
     event.respondWith(
