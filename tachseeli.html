@@ -163,6 +163,16 @@ html[data-atheer-theme=dark] body{background:var(--lab-dark)!important;color:var
 html[data-atheer-theme=dark] .card,html[data-atheer-theme=dark] section,html[data-atheer-theme=dark] .panel,html[data-atheer-theme=dark] .box{background:var(--lab-dark2)!important;color:var(--lab-darktext)!important;border-color:var(--lab-primary)!important}
 html[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer-theme=dark] h3{color:var(--lab-accent)!important}
 @media print{body{background:#fff!important;color:#000!important}th{background:var(--lab-primary)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style id="atheer-overlap-fix">
+/* tools + theme docked bottom, never over nav/menu/editor bars */
+.atheer-tools-bar{top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px!important;z-index:900!important}
+.atheer-panel{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;left:12px!important;max-height:min(78vh,640px)!important;z-index:901!important}
+.atheer-resume{bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:900!important}
+/* progress/details bar flows in page, does not stick over the section menu */
+#atheer-details-bar{position:static!important;top:auto!important;z-index:auto!important}
+.secnav{top:0!important;z-index:60!important}
+body{padding-bottom:84px}
+@media print{body{padding-bottom:0}}
 </style></head>
 <body>
 <header>
