@@ -625,3 +625,17 @@ d.innerHTML='<a href="https://docs.google.com/forms/d/e/1FAIpQLSfmLWEpFYng74Pypr
 +'<a href="https://docs.google.com/forms/d/e/1FAIpQLSfWdUsWNTLD7cZsQrUNhcI9ItoeFKHpCIb0ivrY433_2s7qdA/viewform" target="_blank" rel="noopener" style="background:#12355b;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:12px 22px;font:700 17px system-ui;text-decoration:none;min-height:48px;display:inline-flex;align-items:center">🛠️ الإبلاغ عن مشكلة أو تقديم اقتراح</a>';
 document.body.appendChild(d);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();setTimeout(build,1200);})();
+/* ATHEER LABS details v1: home, how-to, font size, device progress */
+(function(){if(document.getElementById('atheer-details-bar'))return;function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
+ready(function(){var bar=document.createElement('div');bar.id='atheer-details-bar';bar.dir='rtl';
+bar.style.cssText='position:fixed;top:8px;inset-inline-start:8px;z-index:9998;display:flex;gap:6px;flex-wrap:wrap;font-family:inherit';
+var fs=parseFloat(localStorage.getItem('atheer-font-scale')||'1');document.documentElement.style.fontSize=(16*fs)+'px';
+function btn(t,fn){var b=document.createElement('button');b.textContent=t;b.style.cssText='background:#1e3a5f;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px';b.onclick=fn;bar.appendChild(b);return b}
+btn('🏠 الرئيسية',function(){location.href='https://atheer-labs.com/'});
+btn('❓ كيف أستخدم المعمل؟',function(){alert('اختر درسًا أو تمرينًا، اكتب الحل أو الكود، اضغط تشغيل/تحقق، اقرأ الشرح المكتوب، ثم راجع أخطاءك وكرر التدريب. تقدمك محفوظ على هذا الجهاز.')});
+btn('A+',function(){fs=Math.min(1.4,fs+0.1);localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'});
+btn('A-',function(){fs=Math.max(0.85,fs-0.1);localStorage.setItem('atheer-font-scale',fs);document.documentElement.style.fontSize=(16*fs)+'px'});
+var p=document.createElement('span');p.style.cssText='background:#fdfaf3;color:#1e3a5f;border:2px solid #c9a227;border-radius:999px;padding:8px 12px;font-size:14px';
+var done=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/progress|attempt|score|completed|done/i.test(k))done++}}catch(e){}
+p.textContent='📈 تقدمي على هذا الجهاز: '+(done?done+' سجل تقدم':'ابدأ أول تمرين');bar.appendChild(p);
+document.body.appendChild(bar)})})();
