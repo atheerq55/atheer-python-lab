@@ -13,7 +13,7 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:19px;line-height:1.75}
-  header{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;
+  header{background:var(--purple);color:#fff;
     padding:28px 20px 22px;text-align:center;border-bottom:4px solid var(--gold)}
   header .brand{letter-spacing:3px;color:var(--gold-soft);font-size:15px}
   header h1{margin:6px 0 4px;font-size:30px}
@@ -24,7 +24,7 @@
     box-shadow:0 4px 14px rgba(81,64,110,.08)}
   .progress .row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
   .bar{height:14px;background:var(--gold-soft);border-radius:99px;margin-top:10px;overflow:hidden}
-  .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--purple-2));
+  .bar>div{height:100%;width:0;background:var(--purple-2),var(--purple-2));
     border-radius:99px;transition:width .4s}
   h2.section{color:var(--purple);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:30px 0 16px}
   .ex{background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -439,5 +439,10 @@ document.addEventListener('keydown',function(e){
  if(closed){var b=document.getElementById('atheerToolsBtn');if(b)b.focus();}
 });
 </script>
-</body>
+<style id="atheer-matte-v1">/* Matte calm surfaces: no gloss, gradients or shiny shadows */
+header,.hero{background-image:none!important}
+.card,.panel,section.card,.ex,.number-card,.feature-card,button,.btn,.atheer-panel,#guideDialog{box-shadow:none!important}
+img,.lab3d{filter:none!important}
+.bar>div{background-image:none!important}
+</style></body>
 </html>
