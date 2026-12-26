@@ -433,6 +433,7 @@ html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:
 <a href="#exam">⏱️ المحاكاة</a>
 <a href="#classroom">🚪 الانضمام للفصل</a>
 </nav>
+<p style="margin:0;text-align:center"><button type="button" id="atheerGuideBtn">📖 دليل الاستخدام والمميزات</button></p>
 </header>
 
 <main>
@@ -3182,6 +3183,146 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
   setInterval(build, 4000);
 })();
 
+</script>
+
+<!-- ATHEER GUIDE v1: دليل الاستخدام والمميزات -->
+<style id="atheer-guide-vars">:root{--ag-btn-bg:#66590C;--ag-btn-fg:#FFFFFF;--ag-btn-border:#F0E08A;--ag-bg:#FEFDE9;--ag-text:#2E2A06;--ag-head:#66590C;--ag-border:#DCC84E;--ag-soft:#FEF9D2}html[data-atheer-theme=dark]{--ag-btn-bg:#F7EC9B;--ag-btn-fg:#3F3607;--ag-btn-border:#66590C;--ag-bg:#38330D;--ag-text:#FEF9D2;--ag-head:#F7EC9B;--ag-border:#66590C;--ag-soft:#3B360F}</style>
+
+<style id="atheer-guide-style">
+#atheerGuideBtn{display:inline-block;margin:12px auto 4px;background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border:2px solid var(--ag-btn-border)!important;border-radius:999px;padding:13px 28px!important;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer;min-height:54px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+#atheerGuideBtn:hover{filter:brightness(1.1)}
+#atheerGuideDialog{width:min(94vw,880px);max-height:88vh;padding:0;border:3px solid var(--ag-border);border-radius:20px;background:var(--ag-bg);color:var(--ag-text);line-height:1.95;font-size:1.05rem}
+#atheerGuideDialog::backdrop{background:rgba(0,0,0,.55)}
+#atheerGuideDialog .ag-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ag-bg);border-bottom:2px solid var(--ag-border);padding:14px 20px;z-index:2}
+#atheerGuideDialog .ag-head b{font-size:1.3rem;color:var(--ag-head)}
+#atheerGuideDialog .ag-close{background:var(--ag-btn-bg)!important;color:var(--ag-btn-fg)!important;border:2px solid var(--ag-btn-border)!important;border-radius:999px;padding:10px 20px!important;font:inherit;font-weight:800;cursor:pointer;min-height:48px;flex:none}
+#atheerGuideDialog .ag-body{padding:6px 22px 24px;overflow-y:auto;max-height:calc(88vh - 84px)}
+#atheerGuideDialog h3{color:var(--ag-head);margin:22px 0 6px;font-size:1.22rem;border-inline-start:6px solid var(--ag-border);padding-inline-start:10px}
+#atheerGuideDialog ul,#atheerGuideDialog ol{margin:6px 0;padding-inline-start:26px}
+#atheerGuideDialog li{margin:6px 0}
+#atheerGuideDialog .ag-links{display:flex;flex-wrap:wrap;gap:8px}
+#atheerGuideDialog .ag-links a{background:var(--ag-soft);color:var(--ag-head);border:2px solid var(--ag-border);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:800;min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:560px){#atheerGuideDialog{width:96vw;max-height:92vh}#atheerGuideDialog .ag-body{padding:6px 14px 20px;max-height:calc(92vh - 84px)}}
+@media print{#atheerGuideBtn,#atheerGuideDialog{display:none!important}}
+</style>
+
+<script>
+(function(){
+if(window.__atheerGuide)return;window.__atheerGuide=true;
+var TITLE='دليل استخدام معمل التحصيلي رياضيات ومميزاته';
+var CONTENT=`
+<h3>🚀 خطوات البدء</h3>
+<ol>
+<li>اختر مستواك الدراسي أعلى المعمل: «🌐 كل المستويات» أو «1️⃣ أول ثانوي» أو «2️⃣ ثاني ثانوي» أو «3️⃣ ثالث ثانوي»؛ يُحفظ اختيارك على جهازك وتتفلتر الأقسام والدروس والأسئلة عليه.</li>
+<li>ابدأ بـ«🎯 ابدأ تحديد المستوى (15 سؤالًا)»: 15 سؤالًا مختلطًا في 23 دقيقة، يعطيك نتيجتك ودرجتك التقديرية وتحليلك حسب القسم.</li>
+<li>راجع درس تأسيس القسم الأضعف في «أقسام المنهج ودروس التأسيس»، ثم اضغط «✏️ تدرّب على …» للتدريب المفتوح بتصحيح فوري.</li>
+<li>جرّب «🎯 اختبار مستوى قسم …» أو «⏱️ محاكاة قسم …» داخل بطاقة كل قسم، ثم «⏱️ ابدأ المحاكاة» العامة.</li>
+<li>راجع أخطاءك من «🔍 أدواتي ← 📒 أخطائي» أو «🤖 مساعد أخطائي». كل التدريب العام مفتوح دون تسجيل.</li>
+</ol>
+
+<h3>🧭 أقسام المعمل وأزراره الرئيسية</h3>
+<ul>
+<li><b>أقسام المنهج ودروس التأسيس:</b> خمسة أقسام — الجبر، الهندسة، حساب المثلثات، التفاضل والتكامل، الإحصاء والاحتمال. في بطاقة كل قسم: موضوعاته، وشارة بعدد قوالب أسئلته في مستواك المختار، و«درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)» يفتح نقاط الدرس والقوانين وشرحًا مبسطًا بالعربية (الفكرة ببساطة، طريقة أسهل، خطوات قصيرة، مثال محلول، خطأ شائع).</li>
+<li><b>✏️ تدرّب على (القسم):</b> تدريب مفتوح سؤالًا بسؤال بتصحيح فوري وحل خطوة بخطوة، وزر «سؤال جديد ↻» لمتابعة بلا عدد ثابت، و«خروج» للإنهاء. يظهر تقدمك و«✅ صح: … من …» وزمن السؤال وزمن الجلسة.</li>
+<li><b>🎯 اختبار مستوى قسم …:</b> 10 أسئلة من القسم وحده في 12 دقيقة. و<b>⏱️ محاكاة قسم …:</b> 15 سؤالًا من القسم وحده في 20 دقيقة. كلاهما بنتيجة ودرجة تقديرية وتحليل حسب موضوعات القسم وخطة لرفع درجتك ومراجعة حلول.</li>
+<li><b>تحديد المستوى:</b> «🎯 ابدأ تحديد المستوى (15 سؤالًا)» في 23 دقيقة، موزعة بالتناوب على أقسام مستواك المختار (عند «كل المستويات»: 3 أسئلة من كل قسم من الأقسام الخمسة)، وبصعوبة متدرجة داخل الجلسة. ابدأه دون مراجعة سريعة قبله لتعكس النتيجة مستواك الحقيقي.</li>
+<li><b>المحاكاة:</b> اختر «عدد الأسئلة» (10 أو 20 أو 30 أو 40) و«الوقت (دقيقة)» (15 أو 30 أو 45 أو 60؛ الافتراضي 20 سؤالًا في 30 دقيقة) ثم «⏱️ ابدأ المحاكاة». تجيب دون تغذية فورية كما في الاختبار، وتتنقل بـ«السابق / التالي»، و«إنهاء وعرض النتيجة» للتسليم، وعند انتهاء الوقت تُسلَّم إجاباتك تلقائيًا. النتيجة: درجتك ودرجة تقديرية تقريبية (ليست درجة رسمية) وتحليل حسب القسم ومراجعة الأسئلة والحلول، وزر «إعادة بنفس النوع».</li>
+<li><b>🎯 تدريب سريع بمؤقّت</b> (بانر أعلى المعمل): «🚀 ابدأ التدريب السريع» 10 أسئلة في 3 دقائق بنقاط سرعة وسلسلة إجابات، و«❓ سؤال اليوم» سؤال واحد في دقيقة، و«⏱️ تحدي 5 دقائق» 10 أسئلة في 5 دقائق.</li>
+<li><b>📅 خطتي اليومية الذكية</b> (في قسم الأشكال والطباعة): موعد الاختبار ودقائق المذاكرة يوميًا وأضعف قسم ثم «اصنع خطتي» لجدول يومي حتى 14 يومًا يركز على قسمك الأضعف.</li>
+
+<li><b>💬 اسأل واشرح لي:</b> اكتب سؤالك أو اضغط «🎙️ تكلّم» إن دعم متصفحك الميكروفون، ثم «🧩 اشرح لي». الشرح من دروس وقوانين مدمجة في المعمل، ويحل أنماطًا حسابية شائعة بأرقامك أنت؛ ليس ذكاءً اصطناعيًا عامًا، فقد لا يطابق سؤالًا خارج أنماطه — راجع الناتج دائمًا.</li>
+<li><b>📷 صوّر السؤال واشرحه:</b> اختر صورة سؤال، وستُقرأ على جهازك (أول مرة تحتاج إنترنت لتحميل أداة القراءة)، ثم راجع النص وصحّح أي كلمة قبل الضغط على «اشرح لي». الصورة الواضحة القريبة تعطي قراءة أدق.</li>
+<li><b>🤖 مساعد أخطائي:</b> ملخص محاولاتك ودقتك وأضعف مهارة/قسم وآخر أخطائك، مع زر للتدرب عليها مباشرة.</li>
+<li><b>🏆 شهادة مستواي:</b> اكتب اسمك ثم «⬇️ تنزيل الشهادة» أو «📤 مشاركة الشهادة». شهادة تحفيزية غير رسمية مبنية على نتيجتك المحلية على هذا الجهاز.</li>
+<li><b>👥 تحدي الأصدقاء:</b> «🎲 أنشئ رمز تحدي جديد» أو أدخل رمز صديقك واضغط «🚀 ابدأ التحدي بالرمز»؛ من يدخل بالرمز نفسه يحل الأسئلة العشرة نفسها، ثم قارنا النقاط والوقت برابط النتيجة. دون حسابات، وكل شيء على الجهاز.</li>
+<li><b>🗺️ خريطة تقدمي البصرية:</b> دقتك في كل مهارة/قسم من تدريبك على هذا الجهاز، والأضعف مظللة لتبدأ بها؛ «🔄 حدّث الخريطة» لتحديثها.</li>
+<li><b>🔔 تذكير مذاكرة يومي (اختياري):</b> اختر الوقت، فإما «🔔 فعّل إشعارات المتصفح» لتنبيه عند فتح المنصة بعد وقتك إن سمحت بالإشعارات، أو «📅 نزّل تذكير التقويم اليومي» لملف تقويم يذكّرك كل يوم حتى والمنصة مغلقة.</li>
+<li><b>🧰 أدواتي</b> (زر «🔍 أدواتي» أسفل الشاشة): تبويبات «🔍 بحث» داخل المعمل، «⭐ مفضلة»، «📒 أخطائي»، «📅 خطتي اليوم» بمهام تُعلَّم وتُحفظ، و«🖨️ طباعة» الصفحة أو ملخصك. وبجانبه زر «🌙 ليلي / ☀️ نهاري» لتبديل المظهر، وقد يظهر «↩ أكمل من حيث وقفت» للرجوع لموضعك في الصفحة.</li>
+<li><b>🗺️ مسار مذاكرتك الواضح:</b> ست خطوات مرتبة (تحديد المستوى ← درس قصير ← تدريب ← مراجعة الأخطاء ← إعادة التدريب ← المحاكاة) بأزرار تنقلك لكل خطوة وتُعلَّم ✅ مع تقدمك. وقسم «📐 قوانيني وتقدمي وشهادتي» لحفظ قوانين المعمل وطباعتها ومتابعة تقدمك، وبطاقة «🧭 خطوتك التالية الذكية» تقترح أضعف مهارة/قسم عندك من بيانات جهازك.</li>
+<li><b>🎨 أسئلة الأشكال والرسوم:</b> «🎨 تدريب أشكال ورسوم (10 أسئلة)» مرسومة داخل المعمل بتصحيح وشرح فوري. و«🖨️ طباعة واجب/اختبار» تطبع 10 أسئلة أشكال، ومع خيار «مفتاح الإجابة للمعلم في صفحة منفصلة» يخرج المفتاح منفصلًا.</li>
+<li><b>⭐ قيّم تجربتك / 🛠️ الإبلاغ عن مشكلة:</b> نموذجان خارجيان في أسفل المعمل، وزرا «A- / A+» لتكبير الخط وتصغيره.</li>
+
+</ul>
+
+<h3>✏️ طريقة الإجابة والتصحيح و«اشرح لي»</h3>
+<ul>
+<li>كل سؤال بأربعة خيارات: اضغط اختيارك. في <b>تدريب القسم</b> يُصحَّح فورًا: تتلون الإجابة الصحيحة ويظهر «الحل خطوة بخطوة»، ثم «سؤال جديد ↻».</li>
+<li>في <b>تحديد المستوى والمحاكاة واختبارات القسم</b> لا تصحيح فوريًا: اختيارك يُحفظ ويمكنك تغييره والتنقل بـ«السابق / التالي» قبل «إنهاء وعرض النتيجة»، ومراجعة الحلول كاملة في النتيجة.</li>
+<li>زر «💡 اشرح لي»: <b>قبل كشف الإجابة</b> يعطيك تلميحًا (وش المطلوب؟ الفكرة ببساطة، طريقة أسهل، خطأ شائع) دون الحل؛ و<b>بعد الإجابة في التدريب</b> — وفي مراجعة النتيجة — يضيف الحل مبسطًا خطوة بخطوة والإجابة.</li>
+<li>«خروج» ينهي الجلسة الحالية. وجلسة اختبار/محاكاة غير منتهية تُحفظ على جهازك ويظهر لك شريط «💾 لديك جلسة اختبار/محاكاة محفوظة» بزر «▶ استئناف الجلسة» أو «حذف الجلسة المحفوظة»؛ إن انتهت مهلتها أثناء غيابك تُسلَّم بإجاباتك المحفوظة.</li>
+</ul>
+
+<h3>💾 حفظ التقدم وتصديره — وحدوده</h3>
+<ul>
+<li>تقدمك يُحفظ تلقائيًا في <b>متصفح هذا الجهاز</b> (localStorage) بمفاتيح منفصلة لهذا المعمل وحده، منها <span dir="ltr">atheer-tachseeli-progress-v1</span> و<span dir="ltr">atheer-tachseeli-mistakes-v1</span> و<span dir="ltr">atheer-tachseeli-results-v1</span> (آخر 50 نتيجة) ومستواك الدراسي المختار، فلا يختلط تقدمه ببقية المعامل على الجهاز نفسه.</li>
+<li>قسم «💾 بياناتي وتقدّمي» في أسفل المعمل: «▶️ استكمال التدريب»، «📋 سجل المحاولات»، «⬇️ تنزيل نسخة احتياطية» (ملف JSON ببيانات هذا المعمل)، «⬆️ استعادة نسخة» لاسترجاعها على جهاز آخر، «🗂️ إدارة المساحة»، و«🗑️ مسح بيانات هذا المعمل» (يمسح هذا المعمل فقط بعد تأكيد).</li>
+<li>لأن الحفظ محلي: تغيير الجهاز أو المتصفح أو مسح بيانات المتصفح يفقد التقدم ما لم تنزّل نسخة احتياطية وتستعدها. أخطاؤك المحفوظة للمراجعة آخر 100 خطأ.</li>
+<li><b>دون اتصال:</b> بعد أول تحميل ناجح تُخزَّن صفحة المعمل على جهازك فيعمل التدريب المحمّل دون إنترنت. أما فصلي والمزامنة وقراءة صورة السؤال أول مرة فتحتاج اتصالًا.</li>
+</ul>
+
+<h3>🚪 فصلي: الاستثناء الوحيد من الدخول المفتوح</h3>
+<ul>
+<li>المعمل كله — الدروس والتدريب وتحديد المستوى والمحاكاة — <b>عام ومفتوح للجميع دون تسجيل</b> ودون رمز.</li>
+<li>«🚪 الانضمام للفصل» وحده لطلاب أثير المسجلين: أدخل <b>رمز الفصل</b> الذي تعطيك إياه معلمك واسم الطالب، ثم «🎓 دخول الطالب» أو «✍️ انضمام طالب جديد» (انضمام الجديد يبقى بانتظار موافقة المعلم) أو «👩‍🏫 دخول المعلم». كلمة المرور تُدخل داخل فصلي نفسه بعد فتحه بملء الشاشة، ولا تُحفظ في صفحة المعمل.</li>
+<li><b>المزامنة مشروطة:</b> إذا سجلت دخولك طالبًا في فصلي وبقيت جلستك في هذا المتصفح، تُرسل نتيجة إتمام التدريب أو المحاكاة أو تحديد المستوى إلى سجل فصلي عند المعلم. دون جلسة طالب مسجل يبقى تقدمك على جهازك فقط ولا يصل إلى المعلم.</li>
+</ul>
+
+<h3>⭐ المميزات — كما هي فعلًا في هذا المعمل</h3>
+<ul>
+<li>120 قالب سؤال أصليًا مولّدًا تتغير أرقامه كل مرة: الجبر 25، الهندسة 24، حساب المثلثات 22، التفاضل والتكامل 25، الإحصاء والاحتمال 24. وبحسب المستوى: أول ثانوي 40 قالبًا، ثاني ثانوي 46، ثالث ثانوي 34 (التفاضل والتكامل لثالث ثانوي). أسئلة أصلية من منهج رياضيات الثانوي، لا أسئلة منسوخة من تجميعات.</li>
+<li>درس تأسيس قصير لكل قسم من الأقسام الخمسة: قوانين بالإنجليزية كما ترد في الاختبار، وشرح مبسط بالعربية بمثال محلول وخطأ شائع.</li>
+<li>تدريب مفتوح لكل قسم بتصحيح فوري وحل خطوة بخطوة، واختبار مستوى قسم (10 أسئلة) ومحاكاة قسم (15 سؤالًا) بتحليل حسب الموضوع وخطة.</li>
+<li>تحديد مستوى عام 15 سؤالًا، ومحاكاة بعدد أسئلة ووقت تختارهما، ودرجة تقديرية تقريبية معلنة أنها ليست رسمية، وتحليل حسب القسم ومراجعة حلول كاملة.</li>
+<li>«💡 اشرح لي» تلميحًا قبل الإجابة وحلًا مبسطًا بعدها، واستئناف جلسة اختبار/محاكاة محفوظة على جهازك.</li>
+<li>سؤال يوم وتحديات مؤقتة وخطة مذاكرة بموعد اختبارك وأضعف قسم، ومراجعة أخطاء محفوظة ومساعد أخطاء وشهادة مستوى تحفيزية غير رسمية.</li>
+<li>دخول عام مفتوح دون تسجيل، وحفظ محلي منفصل لهذا المعمل مع نسخة احتياطية قابلة للتنزيل والاستعادة، وعمل دون اتصال بعد أول تحميل.</li>
+<li>وضع ليلي/نهاري، وتكبير خط، وبحث ومفضلة وطباعة داخل المعمل.</li>
+</ul>
+
+<h3>🔗 المنصة وبقية المعامل</h3>
+<p class="ag-links">
+<a href="https://atheer-labs.com/">🏠 منصة ATHEER LABS</a>
+<a href="https://atheerq55.github.io/atheer-python-lab/">🐍 معمل Python</a>
+<a href="https://atheerq55.github.io/atheer-sql-lab/">🗄️ معمل SQL</a>
+<a href="qudrat.html">🧮 معمل القدرات الكمي</a>
+</p>
+`;
+var dlg=null,opener=null;
+function build(){
+ if(dlg)return dlg;
+ dlg=document.createElement('dialog');dlg.id='atheerGuideDialog';
+ dlg.setAttribute('aria-label',TITLE);
+ dlg.innerHTML='<div class="ag-head"><b>📖 '+TITLE+'</b><button type="button" class="ag-close">✕ إغلاق</button></div><div class="ag-body">'+CONTENT+'</div>';
+ document.body.appendChild(dlg);
+ dlg.querySelector('.ag-close').addEventListener('click',close);
+ dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
+ dlg.addEventListener('close',function(){if(opener&&opener.focus)opener.focus();});
+ return dlg;
+}
+function open(from){
+ opener=from||document.getElementById('atheerGuideBtn');
+ var d=build();
+ if(typeof d.showModal==='function'){if(!d.open)d.showModal();}
+ else{d.setAttribute('open','');}
+ var c=d.querySelector('.ag-close');if(c)c.focus();
+}
+function close(){if(!dlg)return;if(typeof dlg.close==='function'&&dlg.open)dlg.close();else dlg.removeAttribute('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg&&dlg.open&&typeof dlg.showModal!=='function')close();});
+function wire(){
+ var btn=document.getElementById('atheerGuideBtn');
+ if(btn&&!btn.__agWired){btn.__agWired=true;btn.addEventListener('click',function(){open(btn);});}
+ /* زر المساعدة القائم «كيف أستخدم المعمل؟» يفتح الدليل الكامل بدل التنبيه القصير */
+ var all=document.querySelectorAll('button');
+ for(var i=0;i<all.length;i++){var b=all[i];
+  if(b.id!=='atheerGuideBtn'&&!b.__agWired&&(b.textContent||'').indexOf('كيف أستخدم المعمل')>-1){
+   b.__agWired=true;b.removeAttribute('onclick');
+   (function(bb){bb.addEventListener('click',function(){open(bb);});})(b);
+  }
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+setTimeout(wire,800);
+})();
 </script>
 </body>
 </html>
