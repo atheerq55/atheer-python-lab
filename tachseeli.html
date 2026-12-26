@@ -135,7 +135,7 @@ html[data-atheer-theme=dark] footer{color:#F0D98C!important}
 @media print{.atheer-tools-bar,.atheer-panel,.atheer-resume,#atheer-explain-btn,#atheer-explain-panel{display:none!important}body{background:#fff!important;color:#000!important;font-size:13pt}button{display:none!important}a{color:#000!important;text-decoration:none}}
 </style>
 <style id="atheer-3d-icons">.lab3d{width:132px;height:auto;max-width:62vw;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18))}.card .icon{background:transparent!important;border:none!important;text-align:center}.lab-hero-icon{text-align:center;margin:4px auto}.lab-hero-icon .lab3d{width:110px;height:auto}@media(max-width:640px){.lab3d{width:110px;height:auto}}</style><style id="atheer-visual-system">
-:root{--lab-primary:#8A5A00;--lab-btn:#B45309;--lab-accent:#F2B705;--lab-soft:#FFF3CF;--lab-bg:#FFFBEB;--lab-text:#3D2C07;--lab-border:#F0D98C;--lab-dark:#2A1E05;--lab-dark2:#3D2C07;--lab-darktext:#FFF3CF;--lab-success:#1E7D46;--lab-error:#B3261E;--lab-warning:#92400E;--lab-shadow:0 6px 22px rgba(180,83,9,.16)}
+:root{--lab-primary:#8A5A00;--lab-btn:#F2B705;--lab-accent:#F2B705;--lab-soft:#FFF3CF;--lab-bg:#FFFBEB;--lab-text:#3D2C07;--lab-border:#F0D98C;--lab-dark:#2A1E05;--lab-dark2:#3D2C07;--lab-darktext:#FFF3CF;--lab-success:#1E7D46;--lab-error:#B3261E;--lab-warning:#92400E;--lab-shadow:0 6px 22px rgba(180,83,9,.16)}
 body{background:var(--lab-bg)!important;color:var(--lab-text)}
 h1,h2,h3,h4,.sec,.title{color:var(--lab-primary)!important}
 a{color:var(--lab-primary)}a:hover{color:var(--lab-btn)}
@@ -335,6 +335,23 @@ body.theme-dark #output,body.theme-dark pre,body.theme-dark #dataPreview{backgro
 body.theme-dark{--syn-comment:#A9C6DE!important;--syn-str:#A7F3C9}
 body.theme-dark table th{background:#16324F!important;color:#FFFFFF!important}
 body.theme-dark table td{background:#0B2440!important}
+</style><style id="atheer-floatfix-v1">
+/* ATHEER floatfix v1: floating tools stay a slim bottom stack; content never hides under them */
+body{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
+.atheer-tools-bar{bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important}
+.atheer-tools-bar button{min-height:46px!important;padding:8px 14px!important;font-size:15px!important}
+#atheer-explain-btn{bottom:calc(66px + env(safe-area-inset-bottom))!important;min-height:46px!important;
+ padding:9px 14px!important;font-size:15px!important}
+.atheer-panel,#atheer-explain-panel{bottom:calc(126px + env(safe-area-inset-bottom))!important}
+.atheer-resume{bottom:calc(126px + env(safe-area-inset-bottom))!important}
+main,section,article,.qbox,.question{scroll-margin-bottom:210px}
+</style><style id="atheer-tachfix-v1">
+/* ATHEER tachfix v1: approved golden yellow #F2B705, dark readable text — no burnt orange */
+:root{--lab-btn:#F2B705!important}
+button,.btn,[role=button]{color:#3A2A00!important}
+.opt,.choice,.fr-opt{background:#F2B705!important;color:#3A2A00!important;border-color:#D9A404!important}
+.opt.selected,.choice.selected,.opt.active,.choice.active,
+[aria-pressed=true]{background:#8A5A00!important;color:#FFFFFF!important}
 </style></head>
 <body>
 <header>

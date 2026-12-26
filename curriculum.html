@@ -115,6 +115,16 @@ code{background:rgba(127,127,127,.16);padding:1px 7px;border-radius:6px}
 pre code{background:none;padding:0}
 
 th{background:#16324F}
+</style><style id="atheer-floatfix-v1">
+/* ATHEER floatfix v1: floating tools stay a slim bottom stack; content never hides under them */
+body{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
+.atheer-tools-bar{bottom:calc(10px + env(safe-area-inset-bottom))!important;gap:6px!important}
+.atheer-tools-bar button{min-height:46px!important;padding:8px 14px!important;font-size:15px!important}
+#atheer-explain-btn{bottom:calc(66px + env(safe-area-inset-bottom))!important;min-height:46px!important;
+ padding:9px 14px!important;font-size:15px!important}
+.atheer-panel,#atheer-explain-panel{bottom:calc(126px + env(safe-area-inset-bottom))!important}
+.atheer-resume{bottom:calc(126px + env(safe-area-inset-bottom))!important}
+main,section,article,.qbox,.question{scroll-margin-bottom:210px}
 </style></head>
 <body><main><p><a class="btn" href="./">← العودة إلى معمل Python</a></p>
 <div id="doc" role="status">جارٍ تحميل المحتوى…</div>

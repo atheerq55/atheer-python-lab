@@ -125,26 +125,26 @@
     var style = document.createElement("style");
     style.textContent =
       "#atheerLabToolbar{position:sticky;top:0;z-index:999;display:flex;gap:8px;flex-wrap:wrap;" +
-      "direction:rtl;padding:10px 12px;background:#ffffff !important;border-bottom:2px solid #51406e !important;" +
-      "box-shadow:0 2px 10px rgba(81,64,110,.16);" +
+      "direction:rtl;padding:10px 12px;background:#ffffff !important;border-bottom:2px solid #16324F !important;" +
+      "box-shadow:0 2px 10px rgba(22,50,79,.16);" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
       "#atheerLabToolbar a,#atheerLabToolbar button{flex:1 1 30%;min-width:100px;min-height:46px;display:inline-flex;" +
-      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #51406e !important;" +
-      "background:#efebf4 !important;color:#51406e !important;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
+      "align-items:center;justify-content:center;padding:8px 10px;border-radius:12px;border:2px solid #16324F !important;" +
+      "background:#EDF2F7 !important;color:#16324F !important;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;" +
       "font-family:inherit;text-align:center}" +
-      "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#62507f !important;color:#fff !important}" +
-      "#atheerLabToolbar .alt-feedback{background:#51406e !important;color:#fff !important;border-color:#51406e !important}" +
+      "#atheerLabToolbar a:active,#atheerLabToolbar button:active{background:#1D4568 !important;color:#fff !important}" +
+      "#atheerLabToolbar .alt-feedback{background:#16324F !important;color:#fff !important;border-color:#16324F !important}" +
       "#atheerLabToolbar .alt-brand{flex:1 1 100%;display:flex;align-items:center;gap:10px;direction:rtl}" +
       "#atheerLabToolbar .alt-brand img{height:46px;width:auto;border-radius:10px;display:block}" +
-      "#atheerLabToolbar .alt-brand .alt-name{font-size:19px;font-weight:800;letter-spacing:.04em;color:#2b2438;direction:ltr}" +
-      "#atheerLabToolbar .alt-brand .alt-sub{font-size:14px;font-weight:700;color:#6d1220}" +
-      "#atheerLabHelp{display:none;direction:rtl;text-align:right;background:#fcfbfc;border-bottom:2px solid #51406e;" +
-      "padding:14px 18px;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#2b2438;line-height:1.9}" +
+      "#atheerLabToolbar .alt-brand .alt-name{font-size:19px;font-weight:800;letter-spacing:.04em;color:#12263A;direction:ltr}" +
+      "#atheerLabToolbar .alt-brand .alt-sub{font-size:14px;font-weight:700;color:#16324F}" +
+      "#atheerLabHelp{display:none;direction:rtl;text-align:right;background:#fcfbfc;border-bottom:2px solid #16324F;" +
+      "padding:14px 18px;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#12263A;line-height:1.9}" +
       "#atheerLabHelp.open{display:block}" +
-      "#atheerLabHelp h2{margin:4px 0 8px;font-size:20px;color:#51406e}" +
-      "#atheerLabHelp h3{margin:12px 0 4px;font-size:17px;color:#6d1220}" +
+      "#atheerLabHelp h2{margin:4px 0 8px;font-size:20px;color:#16324F}" +
+      "#atheerLabHelp h3{margin:12px 0 4px;font-size:17px;color:#16324F}" +
       "#atheerLabHelp ol,#atheerLabHelp ul{margin:4px 0;padding-inline-start:22px}" +
-      "#atheerLabHelp .alt-close{margin-top:10px;min-height:42px;padding:8px 18px;border-radius:12px;border:2px solid #51406e;background:#51406e;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}";
+      "#atheerLabHelp .alt-close{margin-top:10px;min-height:42px;padding:8px 18px;border-radius:12px;border:2px solid #16324F;background:#16324F;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}";
     document.head.appendChild(style);
 
     var bar = document.createElement("nav");
@@ -199,7 +199,7 @@
     });
 
     var exercises = document.createElement("a");
-    exercises.href = "https://github.com/atheerq55/atheer-python-lab/blob/main/EXERCISES.md";
+    exercises.href = "exercises.html";
     exercises.target = "_blank";
     exercises.rel = "noopener";
     exercises.textContent = "التمارين";
@@ -220,7 +220,7 @@
       return a;
     }
     bar.appendChild(howto);
-    bar.appendChild(navLink("https://github.com/atheerq55/atheer-python-lab/blob/main/CURRICULUM.md", "المنهج الشامل"));
+    bar.appendChild(navLink("curriculum.html", "المنهج الشامل"));
     bar.appendChild(exercises);
     bar.appendChild(feedback);
     bar.appendChild(navLink("errors.html", "شرح الأخطاء"));
@@ -238,20 +238,20 @@
 
     var style = document.createElement("style");
     style.textContent =
-      "#atheerAutocomplete{display:none;margin:8px 0;background:#fff;border:2px solid #7a1f45;" +
+      "#atheerAutocomplete{display:none;margin:8px 0;background:#fff;border:2px solid #16324F;" +
       "border-radius:14px;box-shadow:0 10px 28px rgba(92,14,46,.22);overflow:hidden;" +
       "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}" +
       "#atheerAutocomplete.open{display:block}" +
       "#atheerAutocomplete .aac-sug{display:flex;align-items:baseline;gap:12px;padding:11px 16px;" +
-      "cursor:pointer;border-bottom:1px solid #f3e2d8;direction:rtl;text-align:right}" +
+      "cursor:pointer;border-bottom:1px solid #EDF2F7;direction:rtl;text-align:right}" +
       "#atheerAutocomplete .aac-sug:last-child{border-bottom:none}" +
-      "#atheerAutocomplete .aac-sug.active{background:#7a1f45}" +
+      "#atheerAutocomplete .aac-sug.active{background:#16324F}" +
       "#atheerAutocomplete .aac-sug.active .aac-name," +
       "#atheerAutocomplete .aac-sug.active .aac-desc," +
       "#atheerAutocomplete .aac-sug.active .aac-kind{color:#fff}" +
       "#atheerAutocomplete .aac-name{direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;" +
       "font-weight:700;color:#5c0e2e;font-size:18px;white-space:nowrap}" +
-      "#atheerAutocomplete .aac-desc{color:#6b5560;font-size:15px}" +
+      "#atheerAutocomplete .aac-desc{color:#486581;font-size:15px}" +
       "#atheerAutocomplete .aac-kind{margin-inline-start:auto;font-size:13px;color:#a07c2c;white-space:nowrap}";
     document.head.appendChild(style);
 
