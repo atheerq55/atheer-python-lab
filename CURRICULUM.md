@@ -423,6 +423,7 @@ print("\nملخص المنتجات:\n", by_product)
 <summary>الحل</summary>
 
 ```python
+# شغّل مثال الوحدة الرابعة أولًا في نفس الجلسة (يعرّف merged)، ثم هذا الحل
 high_revenue = (
     merged[merged["revenue"] >= 100]
     .sort_values("revenue", ascending=False)
@@ -441,6 +442,7 @@ print(high_revenue)
 <summary>الحل</summary>
 
 ```python
+# شغّل مثال الوحدة الرابعة أولًا في نفس الجلسة (يعرّف merged)، ثم هذا الحل
 by_city = (
     merged.groupby("city", as_index=False)
     .agg(
@@ -543,6 +545,7 @@ print("الانحراف المعياري:", round(revenue.std(), 2))
 <summary>الحل</summary>
 
 ```python
+# شغّل مثال الوحدة الخامسة أولًا في نفس الجلسة (يعرّف students)، ثم هذا الحل
 correlations = students.corr(numeric_only=True).round(3)
 print(correlations)
 print("الحضور والدرجة:", correlations.loc["attendance", "score"])

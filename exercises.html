@@ -299,7 +299,8 @@ function load(){document.getElementById('err').hidden=true;var d=document.getEle
  var emb=document.getElementById('atheer-embedded-md');
  if(emb&&emb.textContent&&emb.textContent.trim().length>50){try{d.innerHTML=render(emb.textContent);return}catch(e){}}
  d.textContent='جارٍ تحميل المحتوى…';
- fetch('EXERCISES.md').then(function(r){if(!r.ok)throw 0;return r.text()})
+ var ctl=('AbortController' in window)?new AbortController():null;var timer=ctl?setTimeout(function(){ctl.abort()},10000):null;
+ fetch('EXERCISES.md',ctl?{signal:ctl.signal}:undefined).then(function(r){if(timer)clearTimeout(timer);if(!r.ok)throw 0;return r.text()})
  .then(function(t){d.innerHTML=render(t)})
  .catch(function(){d.textContent='';document.getElementById('err').hidden=false})}
 document.getElementById('retry').onclick=load;load();
