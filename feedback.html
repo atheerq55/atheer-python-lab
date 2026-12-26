@@ -63,7 +63,7 @@
 </header>
 <main>
   <div class="progress">
-    <div class="row"><span>تقدمك</span><span id="counter">أنجزتِ 0 من 3 تمارين</span></div>
+    <div class="row"><span>تقدمك</span><span id="counter">أُنجز 0 من 3 تمارين</span></div>
     <div class="bar"><div id="barfill"></div></div>
   </div>
   <div id="app"></div>
@@ -81,17 +81,17 @@ var EXERCISES=[
   starter:"score = 75\n",
   hint:"استخدم if مع مقارنة الدرجة بالحد 60، وفرعًا آخر للحالة المقابلة، واطبع النتيجة في كل فرع.",
   checks:[
-   {label:"شرط if يقارن الدرجة بـ60 فأكثر",test:function(c){return /if\s+score\s*>=\s*60\s*:/.test(low(c));}},
-   {label:"طباعة «ناجح» داخل فرع الشرط",test:function(c){return /print\s*\(\s*["']ناجح["']\s*\)/.test(c);}},
-   {label:"فرع else للحالة المقابلة",test:function(c){return /(^|\n)\s*else\s*:/.test(c);}},
-   {label:"طباعة «راسب» في فرع else",test:function(c){return /print\s*\(\s*["']راسب["']\s*\)/.test(c);}}
+   {label:"شرط if يقارن الدرجة بـ60 فأكثر",test:function(c){return /if\s+score\s*>=\s*60/.test(low(c));}},
+   {label:"طباعة «ناجح» داخل فرع الشرط",test:function(c){return /print\s*\([^)]*["']ناجح["']/.test(c);}},
+   {label:"فرع else للحالة المقابلة",test:function(c){return /\belse\b/.test(c);}},
+   {label:"طباعة «راسب» في فرع else",test:function(c){return /print\s*\([^)]*["']راسب["']/.test(c);}}
   ]},
  {id:"py2",section:"تمارين Python",title:"2. القوائم",
   q:"لديك درجات <code>[80, 92, 67, 88, 95]</code>. احسب المتوسط وأعلى درجة وأقل درجة دون استخدام مكتبات، واطبع النتائج.",
   starter:"grades = [80, 92, 67, 88, 95]\n",
   hint:"المتوسط هو مجموع القائمة مقسومًا على عدد عناصرها، ولأعلى وأقل درجة توجد دالتان جاهزتان في Python.",
   checks:[
-   {label:"حساب المتوسط من مجموع الدرجات وعددها",test:function(c){var s=low(c);return /sum\s*\(\s*grades\s*\)\s*\/\s*len\s*\(\s*grades\s*\)/.test(s)||/sum\s*\(\s*grades\s*\)\s*\/\s*5/.test(s);}},
+   {label:"حساب المتوسط من مجموع الدرجات وعددها",test:function(c){var s=low(c);return /sum\s*\(\s*grades\s*\)\s*\/\s*len\s*\(\s*grades\s*\)/.test(s)||/sum\s*\(\s*grades\s*\)\s*\/\s*5/.test(s)||(/\+=/.test(s)&&/\/\s*(len\s*\(\s*grades\s*\)|5(?!\d))/.test(s));}},
    {label:"أعلى درجة بدالة max",test:function(c){return /max\s*\(\s*grades\s*\)/.test(low(c));}},
    {label:"أقل درجة بدالة min",test:function(c){return /min\s*\(\s*grades\s*\)/.test(low(c));}},
    {label:"طباعة النتائج بـprint",test:function(c){return /print\s*\(/.test(low(c));}}
@@ -124,7 +124,7 @@ function gradeExercise(ex,code){
 var solved={};
 function updateProgress(){
   var n=Object.keys(solved).filter(function(k){return solved[k];}).length;
-  document.getElementById("counter").textContent="أنجزتِ "+n+" من "+EXERCISES.length+" تمارين";
+  document.getElementById("counter").textContent="أُنجز "+n+" من "+EXERCISES.length+" تمارين";
   document.getElementById("barfill").style.width=(n/EXERCISES.length*100)+"%";
 }
 function build(){
@@ -151,11 +151,11 @@ function build(){
       var r=gradeExercise(ex,ta.value);
       fb.className="feedback "+r.status;
       if(r.status==="ok"){
-        fb.innerHTML="✅ <b>صح، أحسنتِ!</b> حلك مكتمل العناصر ("+r.passed+" من "+r.total+").";
+        fb.innerHTML="✅ <b>صح، أحسنت!</b> حلك مكتمل العناصر ("+r.passed+" من "+r.total+").";
         solved[ex.id]=true;card.classList.add("solved");
       }else{
         var head=r.status==="near"
-          ? "🟡 <b>قريب!</b> أنجزتِ "+r.passed+" من "+r.total+" عناصر. باقي عليك:"
+          ? "🟡 <b>قريب!</b> أُنجز "+r.passed+" من "+r.total+" عناصر. باقي عليك:"
           : "🔴 <b>لسا ما اكتمل الحل</b> ("+r.passed+" من "+r.total+"). ركّز على:";
         fb.innerHTML=head+"<ul>"+r.missing.map(function(m){return "<li>"+m+"</li>";}).join("")+"</ul>";
         solved[ex.id]=false;card.classList.remove("solved");

@@ -1122,11 +1122,11 @@ function frac(a,b){const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+"/"+b;}
 function signed(n){return n>=0?"+"+n:"−"+Math.abs(n);}
 function term(coef,variable){if(coef===0)return "0";const c=Math.abs(coef)===1&&variable?"":String(Math.abs(coef));return (coef<0?"−":"")+c+variable;}
 function poly(terms){let s="";terms.forEach(function(t){if(t[0]===0)return;const piece=term(t[0],t[1]);if(!s)s=piece;else s+=piece.startsWith("−")?" − "+piece.slice(1):" + "+piece;});return s||"0";}
-function makeQ(section,topic,text,answer,distractors,steps,difficulty){
+function varyAns(ans,k){var s=String(ans);var m=s.match(/^(-?\d+(?:\.\d+)?)([\s\S]*)$/);if(m){var base=parseFloat(m[1]);var f=[2,3,0.5,-1,4,1.5,5][(k-1)%7];var v=(f===-1)?-base:base*f;if(v===base||!isFinite(v))v=base+k;return fmt(v)+m[2];}var fr=s.match(/^(\d+)\/(\d+)([\s\S]*)$/);if(fr){return (parseInt(fr[1])+k)+"/"+fr[2]+fr[3];}var pool=["2"+s,"3"+s,s+"/2","4"+s,s+"/3","5"+s];return pool[(k-1)%pool.length];}function makeQ(section,topic,text,answer,distractors,steps,difficulty){
   const ans=String(answer);const seen=new Set([ans]);const ds=[];
   distractors.forEach(function(d){const s=String(d);if(!seen.has(s)){seen.add(s);ds.push(s);}});
   let k=1;const numeric=!isNaN(Number(ans));
-  while(ds.length<3){const cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):ans+" ("+k+")";if(!seen.has(cand)){seen.add(cand);ds.push(cand);}k++;}
+  while(ds.length<3){var cand=numeric?fmt(Number(ans)+k*(k%2?1:-1)*Math.max(1,Math.round(Math.abs(Number(ans))*0.1))):varyAns(ans,k);if(cand&&!seen.has(cand)){seen.add(cand);ds.push(cand);}k++;if(k>40)break;}
   const options=shuffle([ans].concat(ds.slice(0,3)));
   return {section:section,topic:topic,text:text,options:options,correctIndex:options.indexOf(ans),answer:ans,steps:steps,difficulty:difficulty||null};
 }
@@ -1206,7 +1206,7 @@ function(){const a=randInt(2,9),b=randInt(2,6),fn=pick(["sin","cos"]);
  return makeQ("trig","سعة الدالة الدورية","ما سعة الدالة y = "+a+" "+fn+"("+b+"x)؟",a,dNum(a,[b-a,1,-1]),
  ["السعة هي معامل الدالة المثلثية بالقيمة المطلقة.","السعة = "+a+"."]);},
 function(){const b=pick([2,3,4,6]),a=randInt(2,7),fn=pick(["sin","cos"]);
- const ans=b===2?"π":frac(2,b)+"π";
+ const ans=b===2?"π":(b===3?"2π/3":(b===4?"π/2":"π/3"));
  return makeQ("trig","دورة الدالة","ما دورة الدالة y = "+a+" "+fn+"("+b+"x)؟",ans,["2π","π/"+b,fmt(b)+"π"],
  ["الدورة = 2π ÷ معامل x.","= 2π ÷ "+b+" = "+ans+"."]);},
 function(){const t=pick([["sin θ = 1/2","30°"],["cos θ = 1/2","60°"],["tan θ = 1","45°"],["sin θ = √3/2","60°"],["cos θ = √3/2","30°"]]);
@@ -1495,7 +1495,7 @@ function(){const k=randInt(2,9),m=pick([2,3,5,6,7]);const v=k*k*m;
  return makeQ("algebra","تبسيط الجذور","بسّط: √"+v,k+"√"+m,
  [(k+1)+"√"+m,k+"√"+(m+1),String(k*m)],
  ["نفكك "+v+" = "+(k*k)+" × "+m+".","√"+v+" = "+k+"√"+m+"."],"متوسط");},
-function(){const a=randInt(2,9),b=a*randInt(2,6),c=randInt(3,12);const v=b*c/a;
+function(){const a=randInt(2,9),mm=randInt(2,6),b=a*mm,c=mm*randInt(2,9);const v=a*c/b;
  return makeQ("algebra","التناسب","إذا كانت "+a+" طلاب ينهون العمل في "+c+" ساعات بمعدل ثابت، فكم ساعة تحتاج "+b+" طالب بنفس المعدل الكلي؟ (تناسب عكسي)",fmt(v),
  dNum(v,[1,-1,2]),
  ["حاصل الضرب ثابت: "+a+"×"+c+" = "+(a*c)+".","الزمن = "+(a*c)+" ÷ "+b+" = "+fmt(v)+"."],"صعب");},
