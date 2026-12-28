@@ -215,10 +215,14 @@ if (!window.__atheerSyncOnly) {
     panel.innerHTML='<strong>اسأل واشرح لي</strong><textarea id="atheer-explain-q" rows="2" placeholder="اكتب سؤالك هنا"></textarea><div><button id="atheer-explain-go">✍️ اشرح لي مكتوبًا</button></div><div id="atheer-explain-out">اكتب سؤالك أو حدّد نصًا من الصفحة.</div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
     var out=panel.querySelector('#atheer-explain-out'), q=panel.querySelector('#atheer-explain-q');
-    btn.onclick=function(){panel.style.display=panel.style.display==='block'?'none':'block';};
-    panel.querySelector('#atheer-explain-go').onclick=function(){out.textContent=explain(q.value);};
+    var lastWasCode=false;
+    function refreshCodeExplain(){if(lastWasCode)out.textContent=explain('اشرح الكود الحالي');}
+    window.__atheerRefreshCodeExplain=refreshCodeExplain;
+    btn.onclick=function(){var opening=panel.style.display!=='block';panel.style.display=opening?'block':'none';if(opening)refreshCodeExplain();};
+    panel.querySelector('#atheer-explain-go').onclick=function(){var qq=(q.value||'').trim();lastWasCode=!!analyzeCurrentCode()&&(!qq||/اشرح|كود|حالي|المحرر|code/i.test(qq));out.textContent=explain(q.value);};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+  document.addEventListener('click',function(e){var t=e.target;if(!t||!t.textContent)return;if(/تشغيل|تنفيذ|Run|Execute/i.test(t.textContent)){setTimeout(function(){var p=document.getElementById('atheer-explain-panel');if(p&&p.style.display==='block'&&window.__atheerRefreshCodeExplain)window.__atheerRefreshCodeExplain();},900);}},true);
 })();
 
 /* ATHEER LABS: 💡 اشرح لي عند كل تمرين — شرح مكتوب مفصل */
@@ -243,10 +247,22 @@ if (!window.__atheerSyncOnly) {
       b.style.cssText='background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:999px;padding:9px 16px;margin:8px 4px;font:700 15px system-ui;cursor:pointer';
       var out=document.createElement('div');
       out.style.cssText='display:none;white-space:pre-line;background:var(--lab-soft);color:var(--lab-primary);border-radius:12px;padding:12px;margin:8px 0;line-height:1.9;font:16px system-ui';
-      b.onclick=function(){out.textContent=detailed(el.innerText);out.style.display=out.style.display==='block'?'none':'block';};
+      var txt=document.createElement('div');
+      var closeB=document.createElement('button'); closeB.type='button'; closeB.textContent='✖ إغلاق الشرح';
+      closeB.style.cssText='background:var(--lab-primary);color:#fff;border:2px solid var(--lab-accent);border-radius:999px;padding:7px 14px;margin-top:10px;font:700 14px system-ui;cursor:pointer';
+      closeB.onclick=function(){out.style.display='none';};
+      out.appendChild(txt); out.appendChild(closeB);
+      function cleanText(){var t=String(el.innerText||'');var o=String(out.innerText||'');if(o&&t.indexOf(o)>-1)t=t.replace(o,'');return t.replace(/💡 اشرح لي/g,'');}
+      function showFresh(){txt.textContent=detailed(cleanText());out.style.display='block';}
+      b.onclick=function(){showFresh();};
+      (window.__atheerOpenExplains=window.__atheerOpenExplains||[]).push({isOpen:function(){return out.style.display==='block';},refresh:showFresh});
       el.appendChild(b); el.appendChild(out);
     });
   }
+  function refreshOpenExplains(){(window.__atheerOpenExplains||[]).forEach(function(x){if(x.isOpen())x.refresh();});}
+  document.addEventListener('click',function(e){var t=e.target;if(!t||!t.textContent)return;if(/تشغيل|تحقق|فحص|إرسال|Run|Check|Submit/i.test(t.textContent)){setTimeout(refreshOpenExplains,900);}},true);
+  var _codeT=null;
+  document.addEventListener('input',function(e){if(e.target&&e.target.id==='code'){clearTimeout(_codeT);_codeT=setTimeout(refreshOpenExplains,1200);}});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
   var _scanT=null;function queueScan(){clearTimeout(_scanT);_scanT=setTimeout(scan,700)}
   if(window.MutationObserver&&document.body)new MutationObserver(queueScan).observe(document.body,{childList:true,subtree:true});

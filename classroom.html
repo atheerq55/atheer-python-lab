@@ -113,7 +113,7 @@ html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFF
 <main>
 <section class="card"><h2>اختر مدخلك</h2><div class="grid">
 <div class="ex" style="border:2px solid #b8862b"><h3>فصلي — لطلاب أثير المسجلين</h3><p class="note">المعامل كلها عامة باسم أثير، ودخول فصلي برمز الفصل فقط؛ وتظهر للمعلم نتائج الأنشطة التي يتمّها الطالب المسجل أثناء جلسة فصلي، إضافة إلى التمارين والرسائل.</p><a href="#register" style="display:inline-block;background:#96690f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">دخول فصلي برمز الفصل</a></div>
-<div class="ex"><h3>تدريب عام — دون تسجيل</h3><p class="note">ما تبغى تسجل؟ تدرب عادي في أقسام معمل القدرات الكمي المفتوحة للجميع، دون حساب أو رمز فصل.</p><a href="qudrat.html" style="display:inline-block;background:#1e3a5f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">ابدأ التدريب العام</a>
+<div class="ex"><h3>تدريب عام — دون تسجيل</h3><p class="note">ما تبغى تسجل؟ تدرب عادي في أقسام معمل القدرات — الكمي واللفظي المفتوحة للجميع، دون حساب أو رمز فصل.</p><a href="qudrat.html" style="display:inline-block;background:#1e3a5f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:700">ابدأ التدريب العام</a>
 <p class="note" style="margin-top:10px">أقسام التدريب: <a href="qudrat.html#level">تحديد المستوى</a> · <a href="qudrat.html#lessons">الدروس</a> · <a href="qudrat.html#training">التدريب</a> · <a href="qudrat.html#exam">المحاكاة</a> · <a href="qudrat.html#plan">الخطة اليومية</a></p></div>
 </div></section>
 <section class="card"><strong>الاتصال السحابي:</strong> <span id="cloudStatus">جاهز للاتصال السحابي؛ تُحفظ الجلسة في هذا المتصفح لهذه الجلسة فقط.</span><br><span class="note">فصلي لطلاب أثير المسجلين برمز الفصل فقط. أدوات بنك الأسئلة والأنشطة المحلية تظهر للمعلم بعد تسجيل دخولها، وتحفظ على نفس الجهاز فقط.</span> <button type="button" id="toggleDemo" class="hidden">أدوات المعلم المحلية على هذا الجهاز (بنك الأسئلة والأنشطة)</button></section>
@@ -387,7 +387,7 @@ html[data-atheer-theme=dark] button.gold{background:#96690F!important;color:#FFF
 <section class="card"><h2>تسجيل نتيجة محاكاة</h2>
 <div class="grid"><div><label>نتيجتك في اختبار المحاكاة (%)</label><input id="simScore" type="number" min="0" max="100" placeholder="مثال: 85"></div></div>
 <button type="button" class="primary" id="saveSim">سجّل النتيجة</button>
-<p class="note">تدرّب أولًا في <a href="qudrat.html">معمل القدرات الكمي</a> · <a href="home.html">الصفحة الرئيسية ATHEER LABS</a> ثم سجّل نتيجتك هنا.</p></section>
+<p class="note">تدرّب أولًا في <a href="qudrat.html">معمل القدرات — الكمي واللفظي</a> · <a href="home.html">الصفحة الرئيسية ATHEER LABS</a> ثم سجّل نتيجتك هنا.</p></section>
 <section class="card"><h2>رسائل التشجيع لي</h2><div id="studentMsgs"></div></section>
 </div>
 
@@ -572,7 +572,7 @@ function buildCloudParentReport(student,classInfo,assignments,message,date){
   }).filter(s=>s.name&&s.accuracy!=null)
     .sort((a,b)=>b.accuracy-a.accuracy||a.name.localeCompare(b.name,'ar'));
   const lines=[
-    'تقرير ولي الأمر — متابعة الطالب في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات الكمي'),
+    'تقرير ولي الأمر — متابعة الطالب في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات — الكمي واللفظي'),
     'ATHEER LABS',
     'الطالب: '+String(student.display_name).trim(),
     'الفصل: '+((classInfo&&String(classInfo.name||'').trim())||NO),
@@ -1194,7 +1194,7 @@ function ixCertificate(name,stars){
  const w=window.open('','_blank');if(!w)return alert('تعذرت نافذة الشهادة');
  w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>شهادة أسبوعية</title><style>body{font-family:sans-serif;padding:40px;text-align:center}.cert{border:4px double #b8862b;border-radius:20px;padding:40px;background:#fdfaf2}h1{color:#1e3a5f}.name{font-size:2rem;font-weight:800;color:#b8862b}</style></head><body><div class="cert"><p>ATHEER LABS — فصلي</p><h1>🎓 شهادة إنجاز أسبوعية</h1><p>تشهد الأستاذة أثير محمد عبدالله قاسم بأن الطالب</p><p class="name"></p><p class="stars"></p><p>واصلت التدريب وحققت تقدمًا يستحق الفخر. أحسنت وإلى الأمام دائمًا ⭐</p><p>© 2026 أثير محمد عبدالله قاسم — ATHEER LABS</p></div></body></html>');
  w.document.querySelector('.name').textContent=name;
- w.document.querySelector('.stars').textContent='جمعت '+stars+' نجمة في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات الكمي');
+ w.document.querySelector('.stars').textContent='جمعت '+stars+' نجمة في '+(window.__ATHEER_LAB__==='tachseeli'?'معمل التحصيلي رياضيات':'معمل القدرات — الكمي واللفظي');
  w.document.close();w.focus();w.print();
 }
 async function ixAction(fn,refresh,resultId,msg){
@@ -2291,10 +2291,10 @@ function apply(){try{
  document.querySelectorAll('a[href^="qudrat.html"]').forEach(function(a){
    var h=a.getAttribute('href').replace('qudrat.html','tachseeli.html').replace('#training','#lessons').replace('#plan','#ideas2');
    a.setAttribute('href',h);
-   if(a.textContent.indexOf('القدرات')>-1)a.textContent=a.textContent.replace(/معمل القدرات الكمي/g,'معمل التحصيلي رياضيات');
+   if(a.textContent.indexOf('القدرات')>-1)a.textContent=a.textContent.replace(/معمل القدرات — الكمي واللفظي/g,'معمل التحصيلي رياضيات');
  });
  document.querySelectorAll('p.note').forEach(function(p){
-   if(p.textContent.indexOf('معمل القدرات الكمي')>-1)p.innerHTML=p.innerHTML.replace(/معمل القدرات الكمي/g,'معمل التحصيلي رياضيات');
+   if(p.textContent.indexOf('معمل القدرات — الكمي واللفظي')>-1)p.innerHTML=p.innerHTML.replace(/معمل القدرات — الكمي واللفظي/g,'معمل التحصيلي رياضيات');
  });
  var cn=document.getElementById('className');if(cn)cn.placeholder='مثال: تحصيلي رياضيات \u2014 ثالث ثانوي';
  var cs=document.getElementById('cloudSaveSkills');if(cs)cs.textContent='حفظ ملخص مهاراتي من معمل التحصيلي';
