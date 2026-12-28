@@ -1427,4 +1427,26 @@ html body :is(button,.btn,a.btn,input[type="submit"],input[type="button"]){font-
 @media (max-width:640px){html body h1,html body .hero h1,html body header h1,html body .signature-header h1{font-size:30px!important}html body h2,html body h2#labs{font-size:24px!important}}
 /* ===== /ATH-IDENTITY-V6 ===== */
 </style>
+
+<style id="ath-identity-v7">
+/* ===== ATH-IDENTITY-V7 (2026-12-28, Atheer directive 15:54) — official unified palette =====
+   Royal navy #16324F headers/headings, quiet gold #C4A35A logo/frames/details, warm ivory
+   #F8F5EC backgrounds, white cards/questions, emerald #14765B success, burgundy #91213E
+   errors, dark gray #263746 explanation text. Python lab accent = royal blue #2456A6,
+   applied to buttons/cards/details only (unified logo/header unchanged). White on
+   #2456A6 is 5.9:1 (AA); hover #1D4485 is ~7.5:1. The Run button keeps its gold frame
+   (identity detail). Explanation gray is applied only inside the light guide dialog;
+   dark-mode dialog rules are untouched. */
+:root{--ath7-navy:#16324F;--ath7-gold:#C4A35A;--ath7-ivory:#F8F5EC;--ath7-ok:#14765B;--ath7-err:#91213E;--ath7-ink:#263746;--ath7-py:#2456A6}
+html body main button:not(.wrong):not(.incorrect):not(.danger):not(.correct),html body main .primary,html body #guideBtn{background-color:#2456A6!important;color:#FFFFFF!important;border-color:#2456A6!important}
+html body.theme-dark main button:not(.wrong):not(.incorrect):not(.danger):not(.correct),html[data-atheer-theme="dark"] body main button:not(.wrong):not(.incorrect):not(.danger):not(.correct){background-color:#2456A6!important;color:#FFFFFF!important;border-color:#2456A6!important}
+html body main button:not(.wrong):not(.incorrect):not(.danger):not(.correct):hover:not(:disabled){background-color:#1D4485!important}
+html body main .layout .bar #run:not(:disabled),html body main .layout .bar #runAgain:not(:disabled),html body main .bar #run:not(:disabled),html body main .bar #runAgain:not(:disabled){background-color:#2456A6!important;color:#FFFFFF!important}
+html body.theme-dark main .layout .bar #run:not(:disabled),html[data-atheer-theme="dark"] body main .layout .bar #run:not(:disabled),html body.theme-dark main .layout .bar #runAgain:not(:disabled),html[data-atheer-theme="dark"] body main .layout .bar #runAgain:not(:disabled){background-color:#2456A6!important;color:#FFFFFF!important}
+html body main .layout .bar #run:hover:not(:disabled),html body main .layout .bar #runAgain:hover:not(:disabled){background-color:#1D4485!important}
+html body main .bar .primary{background-color:#2456A6!important;color:#FFFFFF!important;border-color:#2456A6!important}
+html body main :is(.editor,.panel){border-color:#2456A6!important}
+html:not([data-atheer-theme="dark"]) body:not(.theme-dark) #guideDialog .guide-body{color:#263746!important}
+/* ===== /ATH-IDENTITY-V7 ===== */
+</style>
 </html>

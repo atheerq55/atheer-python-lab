@@ -1195,4 +1195,42 @@ html body :is(button,.btn,a.btn,input[type="submit"],input[type="button"]){font-
 @media (max-width:640px){html body h1,html body .hero h1,html body header h1,html body .signature-header h1{font-size:30px!important}html body h2,html body h2#labs{font-size:24px!important}}
 /* ===== /ATH-IDENTITY-V6 ===== */
 </style>
+
+<style id="ath-identity-v7">
+/* ===== ATH-IDENTITY-V7 (2026-12-28, Atheer directive 15:54) — official unified palette =====
+   Supersedes the 26-Dec redesign hues. Official palette: royal navy #16324F (headers/main
+   headings — already applied by V5/V6), quiet gold #C4A35A (logo/frames/details), warm ivory
+   #F8F5EC (backgrounds), white #FFFFFF (cards/questions), emerald #14765B (correct/success —
+   already V5), burgundy #91213E (error/alert — already V5), dark gray #263746 (body/explanation
+   text). Per-lab accents — buttons, cards and details ONLY, one unified logo/header for all:
+   Python royal blue #2456A6, SQL luxury burgundy #701D38, Qudrat emerald #116B58,
+   Tachseeli royal purple #59367D, Certificates navy+gold on ivory (certificate pages are
+   outside this batch's files). Contrast: white text on each accent is AA or better
+   (#2456A6 5.9:1, #701D38 10.4:1, #116B58 6.4:1, #59367D 9.5:1); #263746 on ivory/white
+   is ~11:1. The gray-text rule is light-mode guarded so dark mode is untouched. */
+:root{--ath7-navy:#16324F;--ath7-gold:#C4A35A;--ath7-ivory:#F8F5EC;--ath7-ok:#14765B;--ath7-err:#91213E;--ath7-ink:#263746;--ath7-py:#2456A6;--ath7-sql:#701D38;--ath7-qud:#116B58;--ath7-tach:#59367D}
+html body{background-color:#F8F5EC!important}
+html body .card.py{border-color:#2456A6!important;border-top-color:#2456A6!important}
+html body .card.sql{border-color:#701D38!important;border-top-color:#701D38!important}
+html body .card.qudrat{border-color:#116B58!important;border-top-color:#116B58!important}
+html body .card.tach{border-color:#59367D!important;border-top-color:#59367D!important}
+html body .card.py :is(.btn,button,.links a){background-color:#2456A6!important;color:#FFFFFF!important;border-color:#2456A6!important}
+html body .card.sql :is(.btn,button,.links a){background-color:#701D38!important;color:#FFFFFF!important;border-color:#701D38!important}
+html body .card.qudrat :is(.btn,button,.links a){background-color:#116B58!important;color:#FFFFFF!important;border-color:#116B58!important}
+html body .card.tach :is(.btn,button,.links a){background-color:#59367D!important;color:#FFFFFF!important;border-color:#59367D!important}
+html body .card.py h3{color:#2456A6!important}
+html body .card.sql h3{color:#701D38!important}
+html body .card.qudrat h3{color:#116B58!important}
+html body .card.tach h3{color:#59367D!important}
+html body .grid.atheer-branch>.card.py,html[data-atheer-theme="dark"] body .grid.atheer-branch>.card.py,html body.theme-dark .grid.atheer-branch>.card.py{background:#2456A6!important;border-color:#2456A6!important}
+html body .grid.atheer-branch>.card.sql,html[data-atheer-theme="dark"] body .grid.atheer-branch>.card.sql,html body.theme-dark .grid.atheer-branch>.card.sql{background:#701D38!important;border-color:#701D38!important}
+html body .grid.atheer-branch>.card.qudrat,html[data-atheer-theme="dark"] body .grid.atheer-branch>.card.qudrat,html body.theme-dark .grid.atheer-branch>.card.qudrat{background:#116B58!important;border-color:#116B58!important}
+html body .grid.atheer-branch>.card.tach,html[data-atheer-theme="dark"] body .grid.atheer-branch>.card.tach,html body.theme-dark .grid.atheer-branch>.card.tach{background:#59367D!important;border-color:#59367D!important}
+html body .grid.atheer-branch>.card.py .links a:first-child{background:#FFFFFF!important;color:#2456A6!important;border-color:#FFFFFF!important}
+html body .grid.atheer-branch>.card.sql .links a:first-child{background:#FFFFFF!important;color:#701D38!important;border-color:#FFFFFF!important}
+html body .grid.atheer-branch>.card.qudrat .links a:first-child{background:#FFFFFF!important;color:#116B58!important;border-color:#FFFFFF!important}
+html body .grid.atheer-branch>.card.tach .links a:first-child{background:#FFFFFF!important;color:#59367D!important;border-color:#FFFFFF!important}
+html:not([data-atheer-theme="dark"]):not(.theme-dark) body:not(.theme-dark) main :is(p,li){color:#263746!important}
+/* ===== /ATH-IDENTITY-V7 ===== */
+</style>
 </body></html>
