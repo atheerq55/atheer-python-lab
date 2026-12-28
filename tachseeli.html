@@ -890,7 +890,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </section>
 <script>
 (function(){
-var KB=[["Slope of a line", "ميل خط مستقيم slope انحدار", "Formulas in English: Slope m = (y2 - y1) / (x2 - x1). Example: through (1,2) and (3,6), m = (6-2)/(3-1) = 2.", "رتب النقاط: فرق الصادات على فرق السينات بنفس الترتيب."], ["Quadratic formula", "معادله تربيعيه قانون عام جذور quadratic مميز", "Formulas in English: x = (-b ± √(b² - 4ac)) / (2a), and the discriminant is b² - 4ac.", "حدّد a وb وc بإشاراتها قبل التعويض."], ["Pythagorean theorem", "فيثاغورس وتر مثلث قائم hypotenuse", "Formulas in English: c² = a² + b², where c is the hypotenuse. Example: legs 3 and 4 give hypotenuse 5.", "الوتر هو أطول ضلع ومقابل للزاوية القائمة."], ["Trigonometry ratios", "مثلثات جا جتا ظا sin cos tan زاويه", "Formulas in English: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.", "ارسم المثلث وسمِّ المقابل والمجاور بالنسبة للزاوية."], ["Derivative rules", "مشتقه تفاضل اشتقاق derivative", "Formulas in English: d/dx (xⁿ) = n·xⁿ⁻¹. Example: derivative of x³ is 3x², and derivative of a constant is 0.", "أنزل الأس واضرب، ثم نقص الأس واحدًا."], ["Integral rules", "تكامل integral مساحه تحت منحنى", "Formulas in English: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C. Example: ∫x² dx = x³/3 + C.", "زد الأس واحدًا واقسم عليه، ولا تنسَ +C."], ["Mean and median", "متوسط وسيط منوال احصاء mean median mode", "Formulas in English: Mean = sum of values / number of values. Median is the middle value after ordering.", "رتّب القيم أولًا قبل إيجاد الوسيط."], ["Probability", "احتمال probability فرصه حدث", "Formulas in English: P(event) = favorable outcomes / total outcomes. Example: even number on a die = 3/6 = 1/2.", "عدّ كل الحالات الممكنة أولًا."], ["Circle formulas", "دائره محيط مساحه نصف قطر circle radius", "Formulas in English: Area = πr², Circumference = 2πr, where r is the radius.", "انتبه: القطر = ضعف نصف القطر."], ["Sequences", "متتابعه حسابيه هندسيه sequence حد عام", "Formulas in English: Arithmetic nth term aₙ = a₁ + (n-1)d. Geometric aₙ = a₁·rⁿ⁻¹.", "فرق ثابت = حسابية، ونسبة ثابتة = هندسية."], ["Logarithms", "لوغاريتم log اسس", "Formulas in English: logₐ(x) = y means aʸ = x. Example: log₂(8) = 3 because 2³ = 8.", "حوّل اللوغاريتم لصورة أسية لتفهمه."], ["Functions and domain", "داله مجال مدى function domain range", "المجال هو قيم x المسموحة: لا قسمة على صفر، ولا جذر تربيعي لعدد سالب في الأعداد الحقيقية.", "ابحث عن القيم الممنوعة أولًا."], ["Matrices", "مصفوفه مصفوفات محدد matrix determinant معكوس", "Formulas in English: det [[a,b],[c,d]] = ad - bc. ضرب المصفوفات: صف في عمود.", "تأكد من توافق الأبعاد قبل الضرب."], ["Vectors", "متجه متجهات vector مقدار اتجاه", "Formulas in English: |v| = √(x² + y²) for v = (x, y). جمع المتجهات بجمع المركبات المتناظرة.", "المركبة الأفقية مع الأفقية، والرأسية مع الرأسية."], ["Percentages", "نسبه مئويه خصم زياده percent", "Formulas in English: Percentage = (part / whole) × 100. Example: 30% of 200 = 60.", "حدّد الجزء والكل قبل الحساب."]];
+var KB=[["Slope of a line", "ميل خط مستقيم slope انحدار", "Formulas in English: Slope m = (y2 - y1) / (x2 - x1), provided x2 ≠ x1. If x2 = x1 the line is vertical and its slope is undefined. Example: through (1,2) and (3,6), m = (6-2)/(3-1) = 2.", "رتب النقاط: فرق الصادات على فرق السينات بنفس الترتيب."], ["Quadratic formula", "معادله تربيعيه قانون عام جذور quadratic مميز", "Formulas in English: x = (-b ± √(b² - 4ac)) / (2a), and the discriminant is b² - 4ac.", "حدّد a وb وc بإشاراتها قبل التعويض."], ["Pythagorean theorem", "فيثاغورس وتر مثلث قائم hypotenuse", "Formulas in English: c² = a² + b², where c is the hypotenuse. Example: legs 3 and 4 give hypotenuse 5.", "الوتر هو أطول ضلع ومقابل للزاوية القائمة."], ["Trigonometry ratios", "مثلثات جا جتا ظا sin cos tan زاويه", "Formulas in English: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.", "ارسم المثلث وسمِّ المقابل والمجاور بالنسبة للزاوية."], ["Derivative rules", "مشتقه تفاضل اشتقاق derivative", "Formulas in English: d/dx (xⁿ) = n·xⁿ⁻¹. Example: derivative of x³ is 3x², and derivative of a constant is 0.", "أنزل الأس واضرب، ثم نقص الأس واحدًا."], ["Integral rules", "تكامل integral مساحه تحت منحنى", "Formulas in English: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C. Example: ∫x² dx = x³/3 + C.", "زد الأس واحدًا واقسم عليه، ولا تنسَ +C."], ["Mean and median", "متوسط وسيط منوال احصاء mean median mode", "Formulas in English: Mean = sum of values / number of values. Median is the middle value after ordering; with an even count of values, the median is the average of the two middle values.", "رتّب القيم أولًا قبل إيجاد الوسيط."], ["Probability", "احتمال probability فرصه حدث", "Formulas in English: P(event) = favorable outcomes / total outcomes, provided all outcomes are equally likely. Example: even number on a die = 3/6 = 1/2.", "عدّ كل الحالات الممكنة أولًا."], ["Circle formulas", "دائره محيط مساحه نصف قطر circle radius", "Formulas in English: Area = πr², Circumference = 2πr, where r is the radius.", "انتبه: القطر = ضعف نصف القطر."], ["Sequences", "متتابعه حسابيه هندسيه sequence حد عام", "Formulas in English: Arithmetic nth term aₙ = a₁ + (n-1)d. Geometric aₙ = a₁·rⁿ⁻¹.", "فرق ثابت = حسابية، ونسبة ثابتة = هندسية."], ["Logarithms", "لوغاريتم log اسس", "Formulas in English: logₐ(x) = y means aʸ = x. Example: log₂(8) = 3 because 2³ = 8.", "حوّل اللوغاريتم لصورة أسية لتفهمه."], ["Functions and domain", "داله مجال مدى function domain range", "المجال هو قيم x المسموحة: لا قسمة على صفر، ولا جذر تربيعي لعدد سالب في الأعداد الحقيقية.", "ابحث عن القيم الممنوعة أولًا."], ["Matrices", "مصفوفه مصفوفات محدد matrix determinant معكوس", "Formulas in English: det [[a,b],[c,d]] = ad - bc. ضرب المصفوفات: صف في عمود.", "تأكد من توافق الأبعاد قبل الضرب."], ["Vectors", "متجه متجهات vector مقدار اتجاه", "Formulas in English: |v| = √(x² + y²) for v = (x, y). جمع المتجهات بجمع المركبات المتناظرة.", "المركبة الأفقية مع الأفقية، والرأسية مع الرأسية."], ["Percentages", "نسبه مئويه خصم زياده percent", "Formulas in English: Percentage = (part / whole) × 100. Example: 30% of 200 = 60.", "حدّد الجزء والكل قبل الحساب."]];
 function norm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[^a-z0-9\u0600-\u06FF ]/g,' ');}
 var STOP={'اشرح':1,'لي':1,'كيف':1,'ما':1,'هو':1,'هي':1,'في':1,'من':1,'على':1,'ان':1,'احل':1,'حل':1,'سوال':1,'عندي':1,'ابغى':1,'ابي':1,'وش':1,'قانون':1,'قوانين':1,'يعني':1,'the':1,'what':1,'how':1,'is':1,'a':1,'of':1};
 function tokens(s){return norm(s).split(/\s+/).map(function(w){return w.length>4&&w.indexOf('ال')===0?w.slice(2):w;}).filter(function(w){return w.length>2&&!STOP[w];});}
@@ -1162,7 +1162,7 @@ function drawCert(){
   x.fillText(CFG.labName,600,410);
   var score=s.total?(s.code?('أكمل '+dig(s.total)+' تمرينًا'):('الدقة '+dig(s.accuracy)+'% من '+dig(s.total)+' محاولة')):'بداية الطريق في التدريب';
   x.fillText(score,600,480);
-  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#F0E08A';
+  x.font='bold 42px system-ui, sans-serif'; x.fillStyle='#66590C';
   x.fillText('المستوى: '+(s.code?(s.total>=10?'متقدم 🚀':s.total>=5?'جيد جدًا ⭐':'يتطور 🌱'):levelName(s.accuracy)),600,560);
   if(s.weak){x.font='30px system-ui, sans-serif';x.fillStyle='#555';
     x.fillText('خطوتك التالية: '+(s.weak.codeNext?'':'تقوية مهارة ')+s.weak.skill,600,625);}
@@ -1283,7 +1283,7 @@ function(){const a=randInt(2,6),b=randInt(-9,9),x=randInt(-6,8),y=a*x*x+b;
  ["نعوّض x = "+x+": f("+x+") = "+a+"×("+x+")² "+signed(b)+".","("+x+")² = "+(x*x)+"، فيكون الناتج "+(a*x*x)+" "+signed(b)+" = "+y+"."]);},
 function(){const x1=randInt(-6,4),y1=randInt(-6,9),dx=pick([1,2,3,4]),m=randInt(-5,6)||3,x2=x1+dx,y2=y1+m*dx;
  return makeQ("algebra","ميل مستقيم","ما ميل المستقيم المار بالنقطتين ("+x1+"، "+y1+") و("+x2+"، "+y2+")؟",m,dNum(m,[1,-1,2]),
- ["الميل = فرق الصادات ÷ فرق السينات.","= ("+y2+" − "+y1+") ÷ ("+x2+" − "+x1+") = "+(y2-y1)+" ÷ "+dx+" = "+m+"."]);},
+ ["الميل = فرق الصادات ÷ فرق السينات، بشرط ألا يكون فرق السينات صفرًا (هنا فرق السينات = "+dx+" ≠ 0؛ ولو كان صفرًا لكان المستقيم رأسيًا وميله غير معرّف).","= ("+y2+" − "+y1+") ÷ ("+x2+" − "+x1+") = "+(y2-y1)+" ÷ "+dx+" = "+m+"."]);},
 function(){const a1=randInt(2,20),d=randInt(2,9),n=randInt(6,15),an=a1+(n-1)*d;
  return makeQ("algebra","متتابعة حسابية","متتابعة حسابية حدها الأول "+a1+" وأساسها "+d+". ما حدها رقم "+n+"؟",an,dNum(an,[d,-d,1]),
  ["الحد النوني: a_n = a_1 + (n−1)d.","a_"+n+" = "+a1+" + "+(n-1)+"×"+d+" = "+an+"."]);},
@@ -1334,13 +1334,13 @@ function(){const t=pick([[30,"π/6"],[45,"π/4"],[60,"π/3"],[90,"π/2"],[180,"�
  const pool=["π/6","π/4","π/3","π/2","π","3π/2","2π"].filter(function(v){return v!==t[1];});
  return makeQ("trig","الزوايا بالراديان","ما قياس الزاوية "+t[0]+"° بالراديان؟",t[1],shuffle(pool).slice(0,3),
  ["نضرب في π/180: "+t[0]+" × π/180.","بعد التبسيط = "+t[1]+"."]);},
-function(){const a=randInt(2,9),b=randInt(2,6),fn=pick(["sin","cos"]);
- return makeQ("trig","سعة الدالة الدورية","ما سعة الدالة y = "+a+" "+fn+"("+b+"x)؟",a,dNum(a,[b-a,1,-1]),
- ["السعة هي معامل الدالة المثلثية بالقيمة المطلقة.","السعة = "+a+"."]);},
-function(){const b=pick([2,3,4,6]),a=randInt(2,7),fn=pick(["sin","cos"]);
- const ans=b===2?"π":(b===3?"2π/3":(b===4?"π/2":"π/3"));
- return makeQ("trig","دورة الدالة","ما دورة الدالة y = "+a+" "+fn+"("+b+"x)؟",ans,["2π","π/"+b,fmt(b)+"π"],
- ["الدورة = 2π ÷ معامل x.","= 2π ÷ "+b+" = "+ans+"."]);},
+function(){const a=pick([1,-1])*randInt(2,9),b=randInt(2,6),fn=pick(["sin","cos"]),amp=Math.abs(a);
+ return makeQ("trig","سعة الدالة الدورية","ما سعة الدالة y = "+a+" "+fn+"("+b+"x)؟",amp,dNum(amp,[1,-1,2]),
+ ["السعة هي القيمة المطلقة لمعامل الدالة المثلثية.","السعة = |"+a+"| = "+amp+"."]);},
+function(){const b=pick([-6,-4,-3,-2,2,3,4,6]),ab=Math.abs(b),a=randInt(2,7),fn=pick(["sin","cos"]);
+ const ans=ab===2?"π":(ab===3?"2π/3":(ab===4?"π/2":"π/3"));
+ return makeQ("trig","دورة الدالة","ما دورة الدالة y = "+a+" "+fn+"("+b+"x)؟",ans,["2π","π/"+ab,fmt(ab)+"π"],
+ ["الدورة = 2π ÷ |معامل x| لأي معامل غير صفري.","= 2π ÷ "+ab+" = "+ans+"."]);},
 function(){const t=pick([["sin θ = 1/2","30°"],["cos θ = 1/2","60°"],["tan θ = 1","45°"],["sin θ = √3/2","60°"],["cos θ = √3/2","30°"]]);
  const pool=["0°","30°","45°","60°","90°"].filter(function(v){return v!==t[1];});
  return makeQ("trig","إيجاد الزاوية","إذا كانت θ زاوية حادة و"+t[0]+"، فما قياس θ؟",t[1],shuffle(pool).slice(0,3),
@@ -1364,7 +1364,7 @@ function(){const a=randInt(2,6),b=randInt(-9,9),c=randInt(-9,9),x=randInt(-5,6),
  ["كثيرة الحدود متصلة، فنعوّض مباشرة x = "+x+".","الناتج = "+a+"×"+(x*x)+" "+signed(b*x)+" "+signed(c)+" = "+y+"."]);},
 function(){const r=randInt(2,9),s=randInt(-6,8);
  return makeQ("calculus","نهاية بالتحليل","ما قيمة نهاية ("+poly([[1,"x²"],[-(r+s),"x"],[r*s,""]])+") ÷ (x − "+r+") عندما x → "+r+"؟",r-s,dNum(r-s,[1,-1,2]),
- ["نحلّل البسط: (x − "+r+")(x "+signed(-s)+").","نختصر (x − "+r+") فيبقى (x "+signed(-s)+").","نعوّض x = "+r+": الناتج = "+(r-s)+"."]);},
+ ["بالتعويض المباشر نحصل على الصورة غير المعيّنة 0/0 (تظهر في الدوال الكسرية وغيرها، لا في كثيرات الحدود فقط)، فنحلّل البسط: (x − "+r+")(x "+signed(-s)+").","نختصر (x − "+r+") فيبقى (x "+signed(-s)+").","نعوّض x = "+r+": الناتج = "+(r-s)+"."]);},
 function(){const n=randInt(2,7);
  const ans="x^"+(n+1)+"/"+(n+1)+" + C";
  return makeQ("calculus","تكامل قوة","ما تكامل x^"+n+" بالنسبة إلى x؟",ans,
@@ -1375,7 +1375,7 @@ function(){const a=randInt(2,6),b=randInt(2,8),v=a*b;
  ["الدالة الأصلية: "+fmt(a/2)+"x².","نعوّض الحدين: "+fmt(a/2)+"×"+b+"² − 0 = "+v+"."]);},
 function(){const r=randInt(-6,8),a=randInt(1,5);
  return makeQ("calculus","نقطة حرجة","إذا كانت f′(x) = "+a+"(x "+signed(-r)+")، فما قيمة x عند النقطة الحرجة؟",r,dNum(r,[1,-1,-2*r||2]),
- ["النقطة الحرجة حيث f′(x) = 0.","إذن x "+signed(-r)+" = 0، فيكون x = "+r+"."]);},
+ ["النقطة الحرجة هي نقطة في المجال حيث f′(x) = 0 أو حيث المشتقة غير موجودة؛ وهنا المشتقة موجودة في كل مكان، فنحل f′(x) = 0.","إذن x "+signed(-r)+" = 0، فيكون x = "+r+"."]);},
 function(){const a=randInt(2,7),b=randInt(-9,9),x=randInt(-4,5),y=2*a*x;
  return makeQ("calculus","ميل المماس","ما ميل مماس منحنى f(x) = "+a+"x² "+signed(b)+" عند x = "+x+"؟",y,dNum(y,[2*a,-2*a,a*x*x+b-y||3]),
  ["ميل المماس هو قيمة المشتقة عند النقطة.","f′(x) = "+(2*a)+"x، إذن f′("+x+") = "+y+"."]);}
@@ -1398,7 +1398,7 @@ function(){const lo=randInt(2,15),hi=lo+randInt(8,30),mid=randInt(lo+1,hi-1);
 function(){const red=randInt(2,8),blue=randInt(2,9),tot=red+blue;
  return makeQ("stats","احتمال بسيط","كيس فيه "+red+" كرات حمراء و"+blue+" كرات زرقاء. ما احتمال سحب كرة حمراء عشوائيًا؟",frac(red,tot),
  [frac(blue,tot),frac(red,blue),frac(1,tot)],
- ["الاحتمال = عدد الحالات المواتية ÷ العدد الكلي.","= "+red+" ÷ "+tot+" = "+frac(red,tot)+"."]);},
+ ["الاحتمال = عدد الحالات المواتية ÷ العدد الكلي، بشرط تساوي احتمالات النواتج (السحب عشوائي والكرات متماثلة).","= "+red+" ÷ "+tot+" = "+frac(red,tot)+"."]);},
 function(){const n=randInt(5,9),r=pick([2,3]);let c=1;for(let i=0;i<r;i++)c=c*(n-i)/(i+1);
  return makeQ("stats","التوافيق","كم طريقة لاختيار "+r+" طلاب من "+n+" طلاب دون اعتبار الترتيب؟",c,
  dNum(c,[r,-r,n]),
@@ -1410,7 +1410,7 @@ function(){const n=randInt(4,8),r=pick([2,3]);let p=1;for(let i=0;i<r;i++)p*=n-i
 function(){const m=randInt(4,12),d=pick([1,2,3]);const vals=[m-d,m,m+d];
  return makeQ("stats","التباين","ما تباين القيم: "+vals.join("، ")+"؟",fmt(2*d*d/3),
  [fmt(d*d),fmt(2*d*d),fmt(d)],
- ["المتوسط = "+m+"، والانحرافات: −"+d+"، 0، "+d+".","التباين = ("+d+"² + 0 + "+d+"²) ÷ 3 = "+fmt(2*d*d/3)+"."]);},
+ ["المتوسط = "+m+"، والانحرافات: −"+d+"، 0، "+d+".","هذه كل قيم المجتمع، فالتباين (تباين مجتمع) = مجموع مربعات الانحرافات ÷ عددها N = ("+d+"² + 0 + "+d+"²) ÷ 3 = "+fmt(2*d*d/3)+"؛ أما تباين العينة فيُقسم على (n − 1)."]);},
 function(){const p=pick([[1,2],[1,3],[1,4],[2,3],[3,4]]);
  return makeQ("stats","احتمال المتممة","إذا كان احتمال نجاح تجربة "+frac(p[0],p[1])+"، فما احتمال عدم نجاحها؟",frac(p[1]-p[0],p[1]),
  [frac(p[0],p[1]),"1",frac(1,p[1])],
@@ -1425,7 +1425,7 @@ function(){const x=randInt(3,20),y=randInt(2,15),s=x+y,d=x-y;
  ["نجمع المعادلتين: 2x = "+(s+d)+".","إذن x = "+(s+d)+" ÷ 2 = "+x+"."],"سهل");},
 function(){const a=randInt(2,9),b=randInt(3,12);
  return makeQ("algebra","قيمة مطلقة","ما أكبر حل للمعادلة |x − "+a+"| = "+b+"؟",a+b,dNum(a+b,[-2*b,1,-1]),
- ["إما x − "+a+" = "+b+" أو x − "+a+" = −"+b+".","الحلان: "+(a+b)+" و"+(a-b)+"، والأكبر "+(a+b)+"."],"سهل");},
+ ["عدد حلول معادلة القيمة المطلقة يعتمد على الطرف الأيمن: هنا "+b+" موجب، فللمعادلة حلان.","إما x − "+a+" = "+b+" أو x − "+a+" = −"+b+".","الحلان: "+(a+b)+" و"+(a-b)+"، والأكبر "+(a+b)+"."],"سهل");},
 function(){const a=randInt(2,9),x=a+randInt(2,9);
  return makeQ("algebra","تبسيط كسر جبري","ما قيمة (x² − "+(a*a)+") ÷ (x − "+a+") عند x = "+x+"؟",x+a,dNum(x+a,[1,-1,-2*a]),
  ["نحلّل البسط فرقًا بين مربعين: (x − "+a+")(x + "+a+").","نختصر فيبقى x + "+a+"، وبالتعويض = "+(x+a)+"."],"متوسط");},
@@ -1525,10 +1525,10 @@ function(){const d=randInt(10,60);
  return makeQ("trig","زاوية ارتفاع","برج يُرى من نقطة على بعد "+d+" مترًا من قاعدته بزاوية ارتفاع 45°. ما ارتفاع البرج بالمتر؟",d,
  dNum(d,[d/2,-d/2,10]),
  ["tan(45°) = الارتفاع ÷ المسافة، وtan45 = 1.","إذن الارتفاع = المسافة = "+d+" مترًا."],"سهل");},
-function(){const a=randInt(2,8),b=pick([2,3,4]);
- return makeQ("trig","قيمة عظمى لدالة","ما القيمة العظمى للدالة y = "+a+" sin("+b+"x) + "+b+"؟",a+b,
- dNum(a+b,[-2*a,1,-1]),
- ["أكبر قيمة لـ sin هي 1.","القيمة العظمى = "+a+"×1 + "+b+" = "+(a+b)+"."],"متوسط");}
+function(){const a=pick([1,-1])*randInt(2,8),b=pick([2,3,4]),c=randInt(1,6),fn=pick(["sin","cos"]),mx=Math.abs(a)+c;
+ return makeQ("trig","قيمة عظمى لدالة","ما القيمة العظمى للدالة y = "+a+" "+fn+"("+b+"x) + "+c+"؟",mx,
+ dNum(mx,[-2*Math.abs(a),1,-1]),
+ ["مدى "+fn+" بين −1 و1، والقيمة العظمى للدالة الجيبية = |المعامل| + الثابت عندما يكون معامل x غير صفري.","القيمة العظمى = |"+a+"| + "+c+" = "+mx+"."],"متوسط");}
 ],
 calculus:[
 function(){const a=randInt(2,6),b=randInt(-6,6),x=randInt(-3,4),y=2*a*x+b;
@@ -1735,7 +1735,7 @@ function(){const n=randInt(5,9),r=2;const v=n*(n-1)/2;
 function(){const m=randInt(4,10);const d=[m-2,m,m+2];const v=8/3;
  return makeQ("stats","تباين بيانات","تباين البيانات: "+d.join("، ")+" يساوي تقريبًا:",fmt(v),
  ["2","4",fmt(v+1)],
- ["المتوسط = "+m+"، ومربعات الانحرافات: 4، 0، 4.","التباين = 8÷3 ≈ "+fmt(v)+"."],"صعب");}
+ ["المتوسط = "+m+"، ومربعات الانحرافات: 4، 0، 4.","هذه كل القيم (مجتمع) فنقسم على عددها N: التباين = 8÷3 ≈ "+fmt(v)+"؛ وتباين العينة يُقسم على (n − 1) بدلًا من n."],"صعب");}
 ]
 };
 Object.keys(MORE_GENERATORS).forEach(function(k){GENERATORS[k]=GENERATORS[k].concat(MORE_GENERATORS[k]);});
@@ -1839,11 +1839,11 @@ if(typeof module!=="undefined"&&module.exports){module.exports={SECTIONS:SECTION
 // === GENERATORS END ===
 
 const LESSONS={
-algebra:{points:["System of Equations: add or subtract the equations to eliminate one variable. Absolute Value: |x - a| = b has solutions x = a + b and x = a - b.","Domain of a Square Root: the expression under the root must be at least 0. Function Composition: apply the inner function first; an inverse function returns the output to its input.","Linear Equation: isolate x by moving constants first, then divide by its coefficient.","Quadratic Factoring: for x² + bx + c, find two numbers whose product is c and whose sum is b.","Product of Powers: add exponents when multiplying powers with the same base. Logarithm: log_a(v) is the exponent to which a is raised to get v.","Slope Formula: m = (y2 - y1) / (x2 - x1). Arithmetic Sequence: a_n = a_1 + (n - 1)d. Geometric Sequence: a_n = a_1 · r^(n - 1)."],formula:"Slope Formula: m = (y2 - y1) / (x2 - x1)<br>Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)"},
+algebra:{points:["System of Equations: add or subtract the equations to eliminate one variable. Absolute Value: the number of solutions of |x - a| = b depends on b: if b > 0 there are two solutions, x = a + b and x = a - b; if b = 0 there is one solution, x = a; if b < 0 there is no solution.","Domain of a Square Root: the expression under the root must be at least 0. Function Composition: apply the inner function first; an inverse function returns the output to its input.","Linear Equation: isolate x by moving constants first, then divide by its coefficient.","Quadratic Factoring: for x² + bx + c, find two numbers whose product is c and whose sum is b.","Product of Powers: add exponents when multiplying powers with the same base. Logarithm: log_a(v) is the exponent to which a is raised to get v.","Slope Formula: m = (y2 - y1) / (x2 - x1), valid only when x2 ≠ x1; a vertical line (x2 = x1) has an undefined slope. Arithmetic Sequence: a_n = a_1 + (n - 1)d. Geometric Sequence: a_n = a_1 · r^(n - 1)."],formula:"Slope Formula: m = (y2 - y1) / (x2 - x1), for x2 ≠ x1 (vertical line: slope undefined)<br>Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)"},
 geometry:{points:["Area of a Triangle: A = (1/2)bh. Area of a Trapezoid: A = (1/2)(b1 + b2)h.","Inscribed Angle Theorem: an inscribed angle is half the central angle on the same arc. Perpendicular Lines: their slopes are negative reciprocals.","Triangle Angle Sum: the angles add to 180°. Pythagorean Theorem: c² = a² + b².","Circle: Circumference C = 2πr and Area A = πr². Cylinder Volume: V = πr²h.","Polygon Interior Angles: the sum for an n-sided polygon is (n - 2) × 180°.","Midpoint Formula: average the coordinates. Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)."],formula:"Pythagorean Theorem: c² = a² + b²<br>Distance Formula: d = √((x2 - x1)² + (y2 - y1)²)"},
-trig:{points:["Tangent Identity: tan θ = sin θ / cos θ. In Quadrant II, sine is positive while cosine and tangent are negative.","Even and Odd Functions: cosine is even; sine and tangent are odd. Maximum Value: the maximum of a·sin(bx) + c is a + c.","Right-Triangle Ratios: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.","Special Angles: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cosine values reverse this order.","Pythagorean Identity: sin²θ + cos²θ = 1.","Radians: multiply degrees by π/180 to convert to radians. Amplitude and Period: for a·sin(bx), amplitude = |a| and period = 2π/b."],formula:"Pythagorean Identity: sin²θ + cos²θ = 1<br>Law of Sines: a / sin A = b / sin B = c / sin C<br>Law of Cosines: c² = a² + b² - 2ab·cos C"},
-calculus:{points:["Chain Rule: differentiate the outer function, then multiply by the derivative of the inner function.","Limits at Infinity: compare the leading coefficients when the degrees are equal. Increasing Function: a function increases where its derivative is positive.","Power Rule for Derivatives: d/dx (x^n) = n·x^(n - 1).","Limits of Polynomials: substitute directly; if the result is 0/0, factor and simplify first.","Power Rule for Integrals: ∫x^n dx = x^(n + 1)/(n + 1) + C, for n ≠ -1.","Critical Points: set the derivative equal to 0. Tangent Slope: the derivative value at the point."],formula:"Power Rule: d/dx (x^n) = n·x^(n - 1)<br>Integral Power Rule: ∫x^n dx = x^(n + 1)/(n +  1) + C"},
-stats:{points:["Mode: the most frequent value. Standard Deviation: the square root of the variance.","Independent Events: multiply the probabilities. Mutually Exclusive Events: add the probabilities. Without Replacement: the total count decreases after each draw.","Mean: sum of values divided by their count. Median: the middle value after ordering. Range: maximum - minimum.","Probability: P(A) = n(A) / n(S). Complement Rule: P(A') = 1 - P(A).","Permutations: use P when order matters. Combinations: use C when order does not matter.","Variance: the mean of the squared deviations from the mean."],formula:"Probability: P(A) = n(A) / n(S)<br>Complement Rule: P(A') = 1 - P(A)"}
+trig:{points:["Tangent Identity: tan θ = sin θ / cos θ. In Quadrant II, sine is positive while cosine and tangent are negative.","Even and Odd Functions: cosine is even; sine and tangent are odd. Maximum Value: the maximum of a·sin(bx) + c (for b ≠ 0) is |a| + c. Example: the maximum of -3sin(x) + 2 is |-3| + 2 = 5.","Right-Triangle Ratios: sin θ = opposite / hypotenuse, cos θ = adjacent / hypotenuse, tan θ = opposite / adjacent.","Special Angles: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cosine values reverse this order.","Pythagorean Identity: sin²θ + cos²θ = 1.","Radians: multiply degrees by π/180 to convert to radians. Amplitude and Period: for a·sin(bx), amplitude = |a| and period = 2π/|b| (for b ≠ 0)."],formula:"Pythagorean Identity: sin²θ + cos²θ = 1<br>Law of Sines: a / sin A = b / sin B = c / sin C<br>Law of Cosines: c² = a² + b² - 2ab·cos C"},
+calculus:{points:["Chain Rule: differentiate the outer function, then multiply by the derivative of the inner function.","Limits at Infinity: compare the leading coefficients when the degrees are equal. Increasing Function: a function increases where its derivative is positive.","Power Rule for Derivatives: d/dx (x^n) = n·x^(n - 1).","Limits: substitute directly first. If the result is the indeterminate form 0/0 — which can arise in rational functions and other forms, not only polynomials — factor, simplify or rationalize, then substitute again.","Power Rule for Integrals: ∫x^n dx = x^(n + 1)/(n + 1) + C, for n ≠ -1.","Critical Points: a critical point is a point of the domain where the derivative is 0 or where the derivative does not exist. Tangent Slope: the derivative value at the point."],formula:"Power Rule: d/dx (x^n) = n·x^(n - 1)<br>Integral Power Rule: ∫x^n dx = x^(n + 1)/(n +  1) + C"},
+stats:{points:["Mode: the most frequent value. Standard Deviation: the square root of the variance.","Independent Events: multiply the probabilities. Mutually Exclusive Events: add the probabilities. Without Replacement: the total count decreases after each draw.","Mean: sum of values divided by their count. Median: the middle value after ordering; with an even number of values, take the average of the two middle values. Range: maximum - minimum.","Probability: P(A) = n(A) / n(S), provided all outcomes in S are equally likely. Complement Rule: P(A') = 1 - P(A).","Permutations: use P when order matters. Combinations: use C when order does not matter.","Variance: for a population, σ² is the mean of the squared deviations from the mean (divide by N). For a sample, s² divides the sum of squared deviations by (n - 1) instead of n."],formula:"Probability: P(A) = n(A) / n(S) for equally likely outcomes<br>Complement Rule: P(A') = 1 - P(A)"}
 };
 
 const LESSON_POINT_GRADES={
@@ -1858,8 +1858,8 @@ const SIMPLE_LESSONS={
 algebra:{idea:"الجبر يعني أن المجهول x رقم مخفي، وكل خطوة صحيحة على الطرفين تقرّبنا منه حتى يبقى وحده.",easier:"اعزل x تدريجيًا: انقل الثوابت أولًا ثم اقسم على معامل x، وعوّض في النهاية للتأكد.",steps:["حدّد المطلوب: قيمة x أم قيمة دالة أم مجال؟","انقل الحدود بعيدًا عن x مع تغيير الإشارة عند النقل.","اقسم أو حلّل بحسب نوع المعادلة، خطوة واحدة في كل مرة.","عوّض بالناتج في السؤال الأصلي للتأكد."],example:"2x + 6 = 14 ← 2x = 8 ← x = 4، وبالتعويض: 2×4 + 6 = 14 ✓",mistake:"نقل العدد للطرف الآخر دون تغيير إشارته، أو القسمة على معامل x قبل نقل الثوابت."},
 geometry:{idea:"الهندسة صورة قبل أن تكون حسابًا: حدّد الشكل وعناصره، والقانون يأتي وحده بعدها.",easier:"ارسم رسمًا سريعًا واكتب المعطيات على الشكل، وفرّق دائمًا: محيط حول الشكل ومساحة داخله.",steps:["ارسم الشكل وعلّم الأطوال والزوايا المعطاة.","اسأل: المطلوب طول أم زاوية أم مساحة أم حجم؟","اختر قانونًا واحدًا يناسب المطلوب وعوّض فيه.","تأكد من الوحدة: طول بوحدة، ومساحة بمربعها، وحجم بمكعبها."],example:"مثلث قاعدته 10 وارتفاعه 6: المساحة = (1/2)×10×6 = 30.",mistake:"استخدام قطر الدائرة مكان نصف قطرها، أو الخلط بين المساحة والمحيط."},
 trig:{idea:"النسب المثلثية مقارنة أضلاع في مثلث قائم: sin مقابل/وتر، وcos مجاور/وتر، وtan مقابل/مجاور.",easier:"احفظها بجملة واحدة «مقابل، مجاور، وتر» وحدّد الضلعين من الزاوية المعطاة قبل أي قانون.",steps:["حدّد الزاوية والضلعين المرتبطين بها في المثلث.","اختر النسبة التي تجمع المعطى والمطلوب.","عوّض وحل للمجهول.","انتبه للربع وإشارة النسبة إن كانت الزاوية أكبر من 90°."],example:"إذا كان المقابل 3 والوتر 5 فإن sin = 3/5 = 0.6.",mistake:"تبديل المقابل والمجاور، أو نسيان إشارة النسبة في الأرباع المختلفة."},
-calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها، والمحدد منه يجمع المساحة المؤشّرة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وساوِ المشتقة بصفر.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
-stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسأل أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية دائمًا.",steps:["رتّب البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عد الحالات المواتية ثم كل الحالات.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
+calculus:{idea:"المشتقة سرعة التغير وميل المماس، والتكامل عكسها، والمحدد منه يجمع المساحة المؤشّرة تحت المنحنى.",easier:"للقوة x^n: في الاشتقاق اضرب في الأس وأنقصه 1، وفي التكامل زد الأس 1 واقسم عليه.",steps:["حدّد: نهاية أم مشتقة أم تكامل أم نقطة حرجة؟","طبّق قاعدة واحدة في كل خطوة وبسّط قبل التعويض.","للنقطة الحرجة: اشتق وابحث عن النقاط داخل المجال حيث المشتقة تساوي صفرًا أو غير موجودة.","تأكد بإشارة المشتقة: موجبة تزايد وسالبة تناقص."],example:"مشتقة x^3 هي 3x^2، وتكامل x^2 هو x^3/3 + C.",mistake:"نسيان قاعدة السلسلة عند وجود دالة داخل دالة، أو نسيان +C في التكامل غير المحدد."},
+stats:{idea:"الإحصاء يلخّص البيانات برقم واحد، والاحتمال يقيس فرصة حدوث شيء من كل الحالات الممكنة.",easier:"اسأل أولًا: هل الترتيب يهم؟ نعم تباديل، لا توافيق. وللاحتمال: مواتية ÷ كلية، بشرط تساوي احتمالات كل النواتج.",steps:["رتّب البيانات قبل الوسيط والمنوال.","المتوسط = المجموع ÷ العدد، والمدى = الأكبر − الأصغر.","للاحتمال عد الحالات المواتية ثم كل الحالات، بشرط تساوي احتمالات النواتج.","دون إرجاع ينقص العدد الكلي بعد كل سحب."],example:"متوسط 4 و6 و8 هو (4+6+8)÷3 = 6.",mistake:"حساب الوسيط قبل الترتيب، أو نسيان نقصان العدد الكلي عند السحب دون إرجاع."}
 };
 function simpleLessonHtml(sectionId){
  const s=SIMPLE_LESSONS[sectionId];if(!s)return "";
@@ -1913,7 +1913,7 @@ function masteryHtml(name){
 function renderSections(){
   grid.innerHTML="";
   const counts=gradeCounts();
-  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+counts[currentGrade]+" قالب سؤال في هذا المستوى)":" ("+SECTIONS.reduce(function(a,s){return a+templatesFor(s.id,0).length;},0)+" قالب سؤال)");
+  $("levelNote").textContent=GRADE_NOTES[currentGrade]+(currentGrade?" ("+(function(n){return n===1?'قالب سؤال واحد':n===2?'قالبا سؤال':(n>=3&&n<=10)?n+' قوالب أسئلة':n+' قالب سؤال';})(counts[currentGrade])+" في هذا المستوى)":" ("+(function(n){return n===1?'قالب سؤال واحد':n===2?'قالبا سؤال':(n>=3&&n<=10)?n+' قوالب أسئلة':n+' قالب سؤال';})(SECTIONS.reduce(function(a,s){return a+templatesFor(s.id,0).length;},0))+")");
   document.querySelectorAll("#levelPicker button").forEach(function(b){
     b.classList.toggle("on",Number(b.getAttribute("data-grade"))===currentGrade);
   });
@@ -1930,7 +1930,7 @@ function renderSections(){
     card.innerHTML="<div aria-hidden='true' style='font-size:30px;font-weight:900;color:#EBD67F'>"+sec.icon+"</div>"+
      "<h3 id='h-"+sec.id+"'>"+sec.name+"</h3><p>"+sec.topics+"</p>"+
      "<span class='badge'>"+(currentGrade?GRADE_NAMES[currentGrade]:"كل المستويات")+"</span>"+
-     "<span class='badge'>"+n+" قالب سؤال</span>"+masteryHtml(sec.name)+
+     "<span class='badge'>"+(function(n){return n===1?'قالب سؤال واحد':n===2?'قالبا سؤال':(n>=3&&n<=10)?n+' قوالب أسئلة':n+' قالب سؤال';})(n)+"</span>"+masteryHtml(sec.name)+
      "<details><summary>درس تأسيس قصير — القوانين بالإنجليزية (Formulas in English)</summary><ul class='law-en' lang='en' dir='ltr'>"+
      pts.map(function(pt){return "<li>"+pt+"</li>";}).join("")+
      "</ul><div class='formula' lang='en' dir='ltr'>"+lesson.formula+"</div>"+simpleLessonHtml(sec.id)+"</details>"+
@@ -2083,7 +2083,7 @@ function finish(timedOut){
     if(S.answers[i]===q.correctIndex){correct++;per[q.section].correct++;}
   });
   const pct=Math.round(correct/total*100);
-  try{var _res=JSON.parse(localStorage.getItem('atheer-tachseeli-results-v1')||'[]');_res.unshift({mode:S.mode,section:S.sectionId||null,grade:S.grade||0,correct:correct,total:total,pct:pct,at:new Date().toISOString()});localStorage.setItem('atheer-tachseeli-results-v1',JSON.stringify(_res.slice(0,50)));var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};var _mk=JSON.parse(localStorage.getItem('atheer-tachseeli-mistakes-v1')||'[]');S.questions.forEach(function(q,i){var _sec=(SECTIONS.find(function(s){return s.id===q.section})||{}).name||q.topic;var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(S.answers[i]===q.correctIndex)_a.correct++;else if(S.answers[i]!==null&&!_mk.some(function(m){return m.q===q.text}))_mk.unshift({q:q.text,skill:_sec,chosen:q.options[S.answers[i]],correct:q.answer,explain:(q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});});localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));localStorage.setItem('atheer-tachseeli-mistakes-v1',JSON.stringify(_mk.slice(0,100)));}catch(e){}
+  try{var _res=JSON.parse(localStorage.getItem('atheer-tachseeli-results-v1')||'[]');_res.unshift({mode:S.mode,section:S.sectionId||null,grade:S.grade||0,correct:correct,total:total,pct:pct,at:new Date().toISOString()});localStorage.setItem('atheer-tachseeli-results-v1',JSON.stringify(_res.slice(0,50)));try{if(window.ATHCERT&&S.mode!=='training')window.ATHCERT.recordResult('tachseeli',{correct:correct,total:total,type:S.mode==='exam'?'محاكاة':(S.mode==='level'?'اختبار تحديد مستوى':'تقييم شامل')});}catch(e){}var _p=JSON.parse(localStorage.getItem('atheer-tachseeli-progress-v1')||'{}');_p.attempts=_p.attempts||{};var _mk=JSON.parse(localStorage.getItem('atheer-tachseeli-mistakes-v1')||'[]');S.questions.forEach(function(q,i){var _sec=(SECTIONS.find(function(s){return s.id===q.section})||{}).name||q.topic;var _a=_p.attempts[_sec]=_p.attempts[_sec]||{total:0,correct:0};_a.total++;if(S.answers[i]===q.correctIndex)_a.correct++;else if(S.answers[i]!==null&&!_mk.some(function(m){return m.q===q.text}))_mk.unshift({q:q.text,skill:_sec,chosen:q.options[S.answers[i]],correct:q.answer,explain:(q.steps||[]).join(' '),date:new Date().toISOString().slice(0,10)});});localStorage.setItem('atheer-tachseeli-progress-v1',JSON.stringify(_p));localStorage.setItem('atheer-tachseeli-mistakes-v1',JSON.stringify(_mk.slice(0,100)));}catch(e){}
   const mins=fmtTime((Date.now()-S.startAt)/1000);
   const isSection=S.mode==="section-level"||S.mode==="section-exam";
   const title=S.mode==="level"?"🎯 نتيجة تحديد المستوى":
@@ -2878,7 +2878,12 @@ document.addEventListener('click',function(e){
 },true);
 })();
 </script>
-</body></body></html>');
+</body>
+<script>
+/* qrcode-generator 1.4.4 (minified) — Copyright (c) 2009 Kazuhiko Arase — MIT License — embedded locally, no external QR service */
+var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+</body></html>');
   w.document.close();
  };
 }
@@ -3229,7 +3234,7 @@ html[data-atheer-theme=dark] button,html[data-atheer-theme=dark] .btn{color:#2E2
       var st = logAttempts();
       if (!st.log.length) { box.innerHTML = 'لا توجد محاولات مسجلة بعد في هذا المعمل.'; return; }
       box.innerHTML = '<b>آخر المحاولات في ' + LABNAME + ':</b>' + st.log.slice(0, 30).map(function (e) {
-        return '<div>• ' + fmtDate(e.t) + ' — أجبت عن ' + e.n + ' سؤالًا (' + e.c + ' صحيحة)</div>';
+        return '<div>• ' + fmtDate(e.t) + ' — أجبت عن ' + (function(n){return n===1?'سؤال واحد':n===2?'سؤالين':(n>=3&&n<=10)?n+' أسئلة':n+' سؤالًا';})(e.n) + ' (' + e.c + ' صحيحة)</div>';
       }).join('');
     };
     sec.querySelector('#amdExport').onclick = function () {
@@ -4050,36 +4055,100 @@ html[data-atheer-theme=dark] body header a,html[data-atheer-theme=dark] body nav
 @media(max-width:640px){body header svg.brand-logo,body .hero svg.brand-logo{width:84px!important;height:80px!important}}
 </style>
 
+
+<style id="atheer-contrast-fix-v3">
+/* إصلاح تباين شامل (فحص حي 27 ديسمبر): أزرار المعمل زيتونية على كحلي، وشارة النسخة، ومحتوى الدروس ليلًا */
+html body button:not(.opt):not(.choice):not(.correct):not(.wrong):not(.live-btn):not(#atheerGuideBtn){color:#F5EFE0!important}
+html body .atheer-btn-hint{color:#F0E2A4!important}
+html body header div[style*="background:#F0E08A"]{color:#66590C!important}
+html[data-atheer-theme=dark] body main .formula,html[data-atheer-theme=dark] body main .formula *,html[data-atheer-theme=dark] body main .mistake,html[data-atheer-theme=dark] body main .mistake *,html[data-atheer-theme=dark] body main details summary{color:#3F3607!important}
+html[data-atheer-theme=dark] body main h4{color:#F0E2A4!important}
+</style>
+
+<style id="atheer-contrast-fix-v4">
+/* إصلاح تباين v4 (فحص رندرة 28 ديسمبر 2026):
+   (4) زرا التقييم/الإبلاغ المحقونان في الوضعين — نفس معالجة Python المعتمدة في v3:
+       حبة ذهبية فاتحة #E8D9A8 بنص داكن (كان الإبلاغ 2.07:1). */
+html body #atheerFeedbackBtns a{background:#E8D9A8!important;color:#3F3607!important}
+/* (5أ) ليلي: عناوين «الفكرة ببساطة» وأخواتها داخل .simple-box (قاعدة قديمة !important أعلى خصوصية هزمت v3) */
+html[data-atheer-theme=dark] body main .simple-box h4{color:#F0E2A4!important}
+/* (5ب) ليلي: وسميات بوابة «فصلي» (رمز الفصل/اسم الطالب) داكنة على كحلي (1.11:1) */
+html[data-atheer-theme=dark] body #tClassGate label{color:#F5EFE0!important}
+/* (5ج) ليلي: أيقونات أقسام البطاقات (رموز رياضية بلون مضمّن فاتح) على شريط البطاقة الفاتح (1.03:1) */
+html[data-atheer-theme=dark] body #sectionGrid .card>div[style*="EBD67F"]{color:#66590C!important}
+/* (6أ) نهاري: زرا البانر «سؤال اليوم/تحدي 5 دقائق» الشفافان على البانر الكحلي (1.09:1) */
+html:not([data-atheer-theme=dark]) body .live-banner .live-btn.ghost{color:#F5EFE0!important}
+/* (6ب) نهاري: تلميحات الأزرار ذهبية فاتحة على كريمي (1.28:1) — قاعدة v3 عمّمت لون الوضع الليلي.
+   استثناء: تلميحات شريط التبويبات الكحلي تبقى فاتحة كما كانت سليمة. */
+html:not([data-atheer-theme=dark]) body .atheer-btn-hint{color:#66590C!important}
+html:not([data-atheer-theme=dark]) body nav.p23-tabs .atheer-btn-hint{color:#F0E2A4!important}
+/* (6ج) نهاري: وسمية «تصوير / رفع صورة» داكنة على زيتوني (2.08:1) */
+html:not([data-atheer-theme=dark]) body .sug-row label.sug-file{color:#FFFFFF!important}
+</style>
 <script>
-/* ===== ATHEER CERT v5 core: eligibility from real saved results + registry + verification ===== */
+/* ===== ATHEER CERT v6 core: strict eligibility + cross-domain results + cloud registry =====
+   قاعدة الاستحقاق الصارمة (مراجعة 28 ديسمبر 2026):
+   - لا شهادة إلا من تقييم شامل واحد (محاكاة / اختبار تحديد مستوى / تقييم معمل كامل)
+     عدد أسئلته 20 سؤالًا على الأقل وبنسبة 80% على الأقل.
+   - «سؤال اليوم» والتدريب السريع بمؤقّت وتدريب المهارات المتفرقة وتجميعات محاولات
+     التدريب ليست مصادر استحقاق إطلاقًا — مستبعدة صراحة من الكود أدناه.
+   - أي نتيجة محفوظة قديمة عدد أسئلتها أقل من 20 لا تُصدر شهادة مهما كانت نسبتها.
+   - المستوى تلقائي: 80–89% «المتقدم»، 90% فأكثر «المتقن».
+   توحيد النتائج: عند إكمال تقييم شامل في القدرات/التحصيلي يُحفظ ملخصه أيضًا في
+   كوكيز مشتركة Domain=.atheer-labs.com (تعمل داخل عائلة نطاق atheer-labs.com فقط)،
+   وتُقرأ الكوكيز أولًا ثم مفاتيح localStorage القائمة — دون حذف أي مفتاح قائم. */
 window.ATHCERT=(function(){
 "use strict";
 var REGKEY='atheer-certificates-v1';
+var COOKIE='atheer-cert-best-v1';
+var MINQ=20,PASS=80;
+var SB_URL='https://pvzsaiqtrirbnmadazsq.supabase.co';
+var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2enNhaXF0cmlyYm5tYWRhenNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzEwNjcsImV4cCI6MjExMzcwNzA2N30.KLyDZkIZsL_6BmesMxdGqprZGJ5lPWJQbpXMBk2OgOk';
 function R(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
-function cand(L,source,c,t){c=+c||0;t=+t||0;if(t>0)L.push({source:source,correct:c,total:t,pct:Math.round(c/t*100)});}
+function cand(L,source,c,t,type){c=+c||0;t=+t||0;if(t>=MINQ&&c>=0&&c<=t)L.push({source:source,correct:c,total:t,pct:Math.round(c/t*100),type:type||'تقييم شامل'});}
 function agg(at){var c=0,t=0;if(at&&typeof at==='object'){Object.keys(at).forEach(function(k){var v=at[k]||{};t+=(+v.total||0);c+=(+v.correct||0);});}return[c,t];}
 function logCand(L,key,labName){
   var log=R(key,[]);if(!Array.isArray(log))return;
   var att={},ok={};
   log.forEach(function(r){if(!r||!r.exercise)return;if(labName&&r.lab&&String(r.lab).toLowerCase()!==labName.toLowerCase())return;var ex=String(r.exercise);att[ex]=1;if((+r.score)>=80)ok[ex]=1;});
-  cand(L,'تمارين مصحّحة بالتنفيذ داخل المعمل',Object.keys(ok).length,Object.keys(att).length);
+  cand(L,'تقييم معمل كامل: تمارين مصحّحة بالتنفيذ داخل المعمل',Object.keys(ok).length,Object.keys(att).length,'تقييم معمل كامل');
 }
 function leveled(L,key,total){
   var p=R(key,{});if(!p||typeof p!=='object')return;
   var done=Object.keys(p).filter(function(k){return p[k];}).length;
-  if(done>0)cand(L,'التمارين المتدرجة المنفذة والمصحّحة',done,total);
+  if(done>0)cand(L,'التمارين المتدرجة المنفذة والمصحّحة',done,total,'تقييم معمل كامل');
+}
+function cookieBest(){try{var m=document.cookie.match(new RegExp('(?:^|; )'+COOKIE+'=([^;]*)'));if(!m)return null;var v=JSON.parse(decodeURIComponent(m[1]));return (v&&typeof v==='object')?v:null;}catch(e){return null;}}
+function recordResult(lab,rec){
+  if(!rec)return null;
+  var c=+rec.correct||0,t=+rec.total||0;
+  if(t<MINQ||c<0||c>t)return null; /* أقل من 20 سؤالًا لا يُسجَّل مصدرَ استحقاق أبدًا */
+  var entry={lab:lab,pct:Math.round(c/t*100),correct:c,total:t,date:new Date().toISOString().slice(0,10),type:rec.type||'تقييم شامل'};
+  try{
+    var all=cookieBest()||{};var old=all[lab];
+    if(!old||entry.pct>old.pct||(entry.pct===old.pct&&entry.total>old.total)){
+      all[lab]=entry;
+      var dom=/atheer-labs\.com$/.test(location.hostname)?'; Domain=.atheer-labs.com':'';
+      document.cookie=COOKIE+'='+encodeURIComponent(JSON.stringify(all))+dom+'; Path=/; Max-Age=31536000; SameSite=Lax';
+    }
+    return all[lab]||entry;
+  }catch(e){return entry;}
 }
 function bestFor(lab){
   var L=[];
+  var cb=cookieBest();
+  if(cb&&cb[lab])cand(L,'تقييم شامل محفوظ — ملخص موحّد بين نطاقات atheer-labs.com ('+(cb[lab].type||'تقييم شامل')+')',cb[lab].correct,cb[lab].total,cb[lab].type);
   if(lab==='qudrat'){
-    var p=R('atheer-qudrat-progress-v2',null)||R('atheer-qudrat-progress-v1',{});
-    var a=agg(p&&p.attempts);cand(L,'نتائج التدريب المحفوظة في معمل القدرات',a[0],a[1]);
-    var lb=R('atheer-live-best-qudrat',null);if(lb)cand(L,'سؤال اليوم / التدريب السريع بمؤقّت',lb.correct,lb.total);
+    /* لا مصدر محلي آخر: تجميع محاولات التدريب (attempts) ليس تقييمًا شاملًا واحدًا،
+       و«سؤال اليوم / التدريب السريع» (atheer-live-best-qudrat) مستبعدان صراحة.
+       المصدر المحلي الوحيد هو ملخص الكوكيز الذي يكتبه finishExam عند إكمال محاكاة/تقييم شامل. */
   }else if(lab==='tachseeli'){
     var res=R('atheer-tachseeli-results-v1',[]);
-    if(Array.isArray(res))res.forEach(function(r){if(r)cand(L,'اختبار قسم / محاكاة / تحديد مستوى في معمل التحصيلي',r.correct,r.total);});
-    var a2=agg((R('atheer-tachseeli-progress-v1',{})||{}).attempts);cand(L,'نتائج التدريب المحفوظة في معمل التحصيلي',a2[0],a2[1]);
-    var lb2=R('atheer-live-best-tachseeli',null);if(lb2)cand(L,'سؤال اليوم / التدريب السريع بمؤقّت',lb2.correct,lb2.total);
+    if(Array.isArray(res))res.forEach(function(r){
+      if(!r||r.mode==='training'||r.mode==='daily')return; /* التدريب المفتوح وسؤال اليوم مستبعدان صراحة */
+      cand(L,'تقييم شامل في معمل التحصيلي (محاكاة / تحديد مستوى / اختبار قسم)',r.correct,r.total,r.mode);
+    });
+    /* تجميع محاولات التدريب و«سؤال اليوم / التدريب السريع» (atheer-live-best-tachseeli) مستبعدان صراحة. */
   }else if(lab==='python'){
     leveled(L,'atheer-leveled-progress-v1',12);
     logCand(L,'atheer-python-progress-log-v1',null);
@@ -4095,7 +4164,7 @@ function bestFor(lab){
 function levelFor(p){return p>=90?'المتقن':(p>=80?'المتقدم':null);}
 function eligibility(lab){
   var b=bestFor(lab);
-  return {best:b,ok:!!(b&&b.pct>=80),level:b?levelFor(b.pct):null,passMark:80};
+  return {best:b,ok:!!(b&&b.total>=MINQ&&b.pct>=PASS),level:b?levelFor(b.pct):null,passMark:PASS,minQuestions:MINQ};
 }
 function genId(){
   var s=(Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -4103,12 +4172,14 @@ function genId(){
   return 'ATH-'+new Date().getFullYear()+'-'+s.slice(-8);
 }
 function registry(){var r=R(REGKEY,[]);return Array.isArray(r)?r:[];}
+function saveRegistry(r){try{localStorage.setItem(REGKEY,JSON.stringify(r.slice(0,100)));}catch(e){}}
 function issue(rec){
   rec.id=genId();
   rec.dateISO=new Date().toISOString();
   rec.dateText=new Date().toLocaleDateString('ar-SA');
-  var r=registry();r.unshift(rec);
-  try{localStorage.setItem(REGKEY,JSON.stringify(r.slice(0,100)));}catch(e){}
+  rec.cloud='pending';
+  var r=registry();r.unshift(rec);saveRegistry(r);
+  registerCloud(rec); /* محاولة تسجيل سحابي غير حاجبة: الإصدار المحلي يكتمل فورًا */
   return rec;
 }
 function verify(id){
@@ -4118,9 +4189,82 @@ function verify(id){
   for(var i=0;i<r.length;i++){if(r[i]&&String(r[i].id).toUpperCase()===id)return r[i];}
   return null;
 }
-return {REGKEY:REGKEY,bestFor:bestFor,eligibility:eligibility,levelFor:levelFor,issue:issue,verify:verify,registry:registry};
+/* ===== التسجيل والتحقق السحابي عبر Supabase RPC بالمفتاح العام anon فقط =====
+   يعمل فقط بعد تفعيل جدول التحقق بلصق ملف certificates-verify-schema.sql مرة واحدة
+   في Supabase SQL Editor. قبل التفعيل يرجع الخادم خطأ، فيكتمل الإصدار محليًا مع تنبيه صادق. */
+var _sbPromise=null;
+function sbClient(){
+  if(window.supabase&&window.supabase.createClient){try{return Promise.resolve(window.supabase.createClient(SB_URL,SB_ANON));}catch(e){return Promise.reject(e);}}
+  if(_sbPromise)return _sbPromise;
+  _sbPromise=new Promise(function(resolve,reject){
+    var sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    sc.onload=function(){try{resolve(window.supabase.createClient(SB_URL,SB_ANON));}catch(e){reject(e);}};
+    sc.onerror=function(){reject(new Error('تعذر تحميل مكتبة Supabase'));};
+    document.head.appendChild(sc);
+  });
+  return _sbPromise;
+}
+function markCloud(id,state){
+  var r=registry();
+  for(var i=0;i<r.length;i++){if(r[i]&&r[i].id===id){r[i].cloud=state;saveRegistry(r);return r[i];}}
+  return null;
+}
+function registerCloud(rec){
+  return sbClient().then(function(sb){
+    return sb.rpc('register_certificate',{p_cert_no:rec.id,p_student_name:rec.name,p_lab:rec.lab,p_level:rec.level,p_pct:rec.pct,p_correct:rec.correct,p_total:rec.total});
+  }).then(function(res){
+    if(res&&res.error)throw res.error;
+    var saved=markCloud(rec.id,'registered');
+    if(window.__athCertCloudStatus)window.__athCertCloudStatus(true,saved||rec);
+    return true;
+  }).catch(function(err){
+    var saved=markCloud(rec.id,'local-only');
+    if(window.__athCertCloudStatus)window.__athCertCloudStatus(false,saved||rec);
+    return false;
+  });
+}
+function verifyCloud(id){
+  id=String(id||'').trim().toUpperCase();
+  return sbClient().then(function(sb){return sb.rpc('verify_certificate',{p_cert_no:id});})
+  .then(function(res){
+    if(res&&res.error)throw res.error;
+    var d=res?res.data:null;
+    if(!d)return null;
+    if(typeof d==='string'){try{d=JSON.parse(d);}catch(e){return null;}}
+    if(!d||d.found===false||!d.cert_no)return null;
+    return {id:d.cert_no,name:d.student_name,lab:d.lab,labName:d.lab_name||d.lab,level:d.level,pct:d.pct,correct:d.correct,total:d.total,dateText:d.issue_date||'',cloud:'registered'};
+  });
+}
+function verifyUrl(id){return 'https://atheer-labs.com/verify.html?id='+encodeURIComponent(id);}
+function qrSvg(url){
+  try{
+    if(typeof qrcode==='undefined')return '';
+    var qr=qrcode(0,'M');qr.addData(url);qr.make();
+    return qr.createSvgTag({cellSize:3,margin:6,alt:{text:'رمز QR للتحقق من الشهادة'}});
+  }catch(e){return '';}
+}
+function qrDraw(x,url,px,py,size){
+  try{
+    if(typeof qrcode==='undefined')return false;
+    var qr=qrcode(0,'M');qr.addData(url);qr.make();
+    var n=qr.getModuleCount(),cell=size/n;
+    x.fillStyle='#FFFFFF';x.fillRect(px-6,py-6,size+12,size+12);
+    x.fillStyle='#16324F';
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))x.fillRect(px+c*cell,py+r*cell,Math.ceil(cell),Math.ceil(cell));
+    return true;
+  }catch(e){return false;}
+}
+function countAr(n,forms){
+  n=+n||0;
+  if(n===1)return forms.one;
+  if(n===2)return forms.dual;
+  if(n>=3&&n<=10)return n+' '+forms.few;
+  return n+' '+forms.many;
+}
+return {REGKEY:REGKEY,MINQ:MINQ,PASS:PASS,bestFor:bestFor,eligibility:eligibility,levelFor:levelFor,issue:issue,verify:verify,registry:registry,recordResult:recordResult,cookieBest:cookieBest,registerCloud:registerCloud,verifyCloud:verifyCloud,verifyUrl:verifyUrl,qrSvg:qrSvg,qrDraw:qrDraw,countAr:countAr,SB_URL:SB_URL};
 })();
-/* ===== /ATHEER CERT v5 core ===== */
+/* ===== /ATHEER CERT v6 core ===== */
 
 </script>
 <!-- ATHEER CERT v5: gated unified certificate + verification (appended; overrides the Canvas certificate buttons) -->
@@ -4145,10 +4289,15 @@ function dig(n){var s=String(n);return ARD?s.replace(/[0-9]/g,function(d){return
 function $(id){return document.getElementById(id);}
 function statusText(){
   var e=window.ATHCERT.eligibility(LAB);
-  if(!e.best)return 'شروط الاستحقاق: اجتياز تقييم فعلي داخل هذا المعمل بنسبة 80% على الأقل (تحديد مستوى، اختبار قسم، محاكاة، أو تدريب سريع/سؤال اليوم). حالتك الحالية: لا توجد نتيجة محفوظة بعد على هذا الجهاز — أكمل تقييمًا أولًا ثم عد هنا.';
-  var base='شروط الاستحقاق: نسبة 80% على الأقل في تقييم فعلي داخل هذا المعمل. أفضل نتيجتك المحفوظة: '+dig(e.best.pct)+'% ('+dig(e.best.correct)+' من '+dig(e.best.total)+') — '+e.best.source+'. ';
-  return base+(e.ok?('أنت مستحق الشهادة الآن، ومستواك التلقائي: '+e.level+'.'):'لم تصل إلى 80% بعد؛ أكمل تقييمًا آخر وحاول رفع نتيجتك.');
+  var rule='شروط الاستحقاق (صارمة): شهادة فقط بعد تقييم شامل واحد داخل هذا المعمل — محاكاة أو اختبار تحديد مستوى أو تقييم معمل كامل — من 20 سؤالًا على الأقل وبنسبة 80% على الأقل، ويُحدد المستوى تلقائيًا (80–89%: المتقدم، 90% فأكثر: المتقن). سؤال اليوم والتدريب السريع بمؤقّت لا يمنحان شهادة أبدًا. ';
+  if(!e.best)return rule+'حالتك الحالية: لا توجد نتيجة تقييم شامل مستوفية محفوظة بعد — أكمل محاكاة أو تقييمًا شاملًا من 20 سؤالًا على الأقل ثم عد هنا.';
+  var base=rule+'أفضل نتيجة تقييم شامل محفوظة: '+dig(e.best.pct)+'% ('+dig(e.best.correct)+' من '+dig(e.best.total)+') — '+e.best.source+'. ';
+  return base+(e.ok?('أنت مستحق الشهادة الآن، ومستواك التلقائي: '+e.level+'.'):'لم تستوفِ الشرط بعد (يلزم 20 سؤالًا على الأقل ونسبة 80% على الأقل في تقييم شامل واحد).');
 }
+window.__athCertCloudStatus=function(ok,rec){
+  var info=$('sugCertInfo');if(!info||!rec)return;
+  info.textContent+=' '+(ok?('وسُجلت في سجل التحقق السحابي — يمكن التحقق منها من أي جهاز: '+window.ATHCERT.verifyUrl(rec.id)):('تنبيه صادق: صدرت الشهادة وسُجلت على هذا الجهاز فقط؛ تعذّر التسجيل في سجل التحقق السحابي (جدول التحقق غير مفعّل بعد أو لا اتصال)، فالتحقق من جهاز آخر لن يجدها حتى يُفعَّل الجدول.'));
+};
 function drawCert(rec){
   var c=document.createElement('canvas');c.width=1200;c.height=850;var x=c.getContext('2d');
   x.fillStyle='#FFFEF9';x.fillRect(0,0,1200,850);
@@ -4172,6 +4321,7 @@ function drawCert(rec){
   x.fillText('مصدر النتيجة: '+rec.source,600,600);
   x.fillText('التاريخ: '+dig(rec.dateText)+' — رقم الشهادة: '+rec.id,600,655);
   x.font='bold 28px system-ui, sans-serif';x.fillStyle='#16324F';
+  if(window.ATHCERT.qrDraw(x,window.ATHCERT.verifyUrl(rec.id),76,588,124)){x.font='20px system-ui, sans-serif';x.fillStyle='#555';x.fillText('امسح للتحقق',138,748);}
   x.fillText('© 2026 أثير محمد عبدالله قاسم — ATHEER LABS',600,740);
   return c;
 }
@@ -4181,7 +4331,7 @@ function makeCert(share){
   if(!e.ok){if(info)info.textContent=statusText();alert('لا يمكن إصدار الشهادة بعد: '+statusText());return;}
   var name=(($('sugCertName')&&$('sugCertName').value)||'').trim()||'طالب مجتهد';
   var rec=window.ATHCERT.issue({name:name,lab:LAB,labName:LABNAME,level:e.level,pct:e.best.pct,correct:e.best.correct,total:e.best.total,source:e.best.source});
-  if(info)info.textContent='صدرت شهادتك برقم '+rec.id+' — المستوى '+rec.level+'، الدرجة '+dig(rec.pct)+'% ('+dig(rec.correct)+' من '+dig(rec.total)+'). يمكن التحقق منها برقمها في قسم التحقق أسفل الشهادة.';
+  if(info)info.textContent='صدرت شهادتك برقم '+rec.id+' — المستوى '+rec.level+'، الدرجة '+dig(rec.pct)+'% ('+dig(rec.correct)+' من '+dig(rec.total)+'). يمكن التحقق منها من أي جهاز عبر صفحة التحقق: '+window.ATHCERT.verifyUrl(rec.id)+'';
   drawCert(rec).toBlob(function(b){
     if(!b)return;
     if(share&&navigator.canShare){
