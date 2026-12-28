@@ -1068,4 +1068,57 @@ html body #atheerLabHelp h3{font-size:1.1875rem!important}
 }
 @media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
 </style>
+<style id="atheer-dark-contrast-fix-v2">
+/* إصلاح تباين الوضع الليلي — بموافقة أثير 27 ديسمبر 2026.
+   السبب: قواعد قديمة (atheer-home-dark-contrast-fix) فرضت بنفسجيًا داكنًا #59367D/#3D245C
+   على نصوص بطاقات وأقسام صارت كحلية في الوضع الليلي، وقاعدتا الإصلاح داخل
+   atheer-identity-v2 باطلتان صياغيًا بأقواس مزدوجة {{ }} فلم تُطبَّقا أصلًا.
+   الإصلاح بألوان الهوية المعتمدة نفسها: نص كريمي #F5EFE0 (تباينه على الكحلي #16324F نحو 11.6:1)
+   وأرقام وعناوين فرعية ذهبية فاتحة #E8D9A8 (نحو 9.5:1) — كلاهما فوق WCAG AA.
+   الوضع النهاري وألوان الهوية السليمة لم تُمسّ. */
+html[data-atheer-theme=dark] body .number-card b,html[data-atheer-theme=dark] body .feature-card b{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body .home-sec p,html[data-atheer-theme=dark] body .home-sec li,html[data-atheer-theme=dark] body .home-sec span{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body .home-sec b,html[data-atheer-theme=dark] body .about b{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body .about p,html[data-atheer-theme=dark] body .about li,html[data-atheer-theme=dark] body .about span{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) p,html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) li,html[data-atheer-theme=dark] body .card:not(.py):not(.sql):not(.qudrat):not(.tach) small{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body #book p,html[data-atheer-theme=dark] body #book li,html[data-atheer-theme=dark] body #book span{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body #book b{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body details p,html[data-atheer-theme=dark] body details li{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body #faq summary{color:#E8D9A8!important}
+html[data-atheer-theme=dark] body #labs small{color:#E8D9A8!important}
+</style>
+
+<style id="atheer-contrast-fix-v3">
+/* إصلاح تباين شامل (فحص حي 27 ديسمبر): بطاقة الكتاب الفاتحة وروابط فهرسها في الوضع الليلي */
+html[data-atheer-theme=dark] body section.card#book p,html[data-atheer-theme=dark] body section.card#book li{color:#3D245C!important}
+html[data-atheer-theme=dark] body section.card#book span{color:#3D245C!important}
+html[data-atheer-theme=dark] body section.card#book b{color:#59367D!important}
+html[data-atheer-theme=dark] body section.card#book h2,html[data-atheer-theme=dark] body section.card#book h3{color:#3D245C!important}
+html[data-atheer-theme=dark] body section.card#book .links a{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body section.card#book details a{color:#A8D8D2!important}
+/* زر دخول معمل القدرات: تفتيح التباين بتغميق الخلفية لدرجة الزمردي الداكن من هوية المعمل */
+html body .grid.atheer-branch>.card.qudrat .links a:first-child{background:#046C4E!important}
+/* الوضع النهاري: عنوان «اختر مسارك» وروابط التذييل ورابط الملف التعريفي كانت فاتحة على فاتح */
+html:not([data-atheer-theme=dark]) body #labs h2{color:#16324F!important}
+html:not([data-atheer-theme=dark]) body #labs .branch-gold{color:#7A5A14!important}
+html:not([data-atheer-theme=dark]) body #labs h2 small{color:#1B2A3A!important}
+html:not([data-atheer-theme=dark]) body footer a{color:#7A5A14!important}
+html:not([data-atheer-theme=dark]) body .about a{color:#A8D8D2!important}
+html:not([data-atheer-theme=dark]) body #atheerFeedbackBtns a{background:#E8D9A8!important;color:#3D245C!important}
+</style>
+
+<style id="atheer-contrast-fix-v4">
+/* إصلاح تباين v4 (فحص رندرة 28 ديسمبر 2026):
+   (1) ليلي: محتوى «عن الكتاب» وفهرسه داخل لوحة .about الكحلية داخل بطاقة الكتاب —
+       قواعد v3 فرضت عليها بنفسجيًا داكنًا (1.0–1.4:1) فتُعاد للألوان الفاتحة المعتمدة. */
+html[data-atheer-theme=dark] body section.card#book .about p,html[data-atheer-theme=dark] body section.card#book .about li,html[data-atheer-theme=dark] body section.card#book .about span{color:#F5EFE0!important}
+html[data-atheer-theme=dark] body section.card#book .about b,html[data-atheer-theme=dark] body section.card#book .about summary{color:#E8D9A8!important}
+/* (2) نهاري: عنوان «اختر مسارك» هو h2#labs نفسه (قاعدة v3 استهدفت سليلًا غير موجود) */
+html:not([data-atheer-theme=dark]) body h2#labs{color:#16324F!important}
+html:not([data-atheer-theme=dark]) body h2#labs small{color:#1B2A3A!important}
+/* (3) نهاري: روابط داخل التفاصيل المفتوحة (الخصوصية) كانت تركوازية فاتحة على أبيض (1.57:1) */
+html:not([data-atheer-theme=dark]) body .about details a{color:#16324F!important}
+/* (3ب) نهاري: زر «قيّم تجربتك» الأول بين أزرار الدعم — بنفسجي داكن على حبة كحلية (1.0:1) */
+html:not([data-atheer-theme=dark]) body .support-actions a:first-child{color:#FFFFFF!important}
+</style>
 </body></html>
