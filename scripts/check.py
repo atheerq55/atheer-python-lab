@@ -41,8 +41,11 @@ LINK_RE = re.compile(r'(?:href|src)="([^"]+)"|\]\(([^)\s]+)\)')
 # statically: JS template interpolations (href="${esc(m.link)}", where the
 # URL comes from stored meeting/session data), String.replace substitution
 # tokens (href="$2", filled from the matched content link), and JS string
-# concatenation (href="'+s.url+'", where the URL comes from profile data).
-DYNAMIC_RE = re.compile(r"\$\{|\$\d+|\$&|\$`|\$'|'\s*\+|\+\s*'")
+# concatenation (href="'+s.url+'", where the URL comes from profile data),
+# and comma / += fragments of minified library code captured mid-string by
+# LINK_RE (the QR library inside certificate.html and tachseeli.html, whose
+# createDataURL code contains '",x+="'-style chunks that are not links).
+DYNAMIC_RE = re.compile(r"\$\{|\$\d+|\$&|\$`|\$'|'\s*\+|\+\s*'|\s*,|\+=\s*")
 
 
 def is_dynamic(url: str) -> bool:
