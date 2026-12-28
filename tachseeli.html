@@ -445,6 +445,7 @@ html[data-atheer-theme=dark] .sec,html[data-atheer-theme=dark] .sec small{color:
 <button type="button" data-grade="3">3️⃣ ثالث ثانوي — المستوى الثالث</button>
 </div>
 <p class="level-note" id="levelNote"></p>
+<div id="training" style="scroll-margin-top:100px"></div>
 <div class="grid" id="sectionGrid"></div>
 
 <h2 class="sec" id="level">تحديد المستوى<small>15 سؤالًا مختلطًا موزعة بالتناوب على أقسام مستواك الدراسي المختار (عند «كل المستويات»: 3 من كل قسم من الأقسام الخمسة) بمؤقّت جلسة، ثم نتيجة وتحليل حسب القسم يبيّن أين تركّز.</small></h2>
@@ -2861,7 +2862,23 @@ html body #atheerLabHelp h3{font-size:1.1875rem!important}
 }
 @media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
 </style>
-</body></html>');
+
+<!-- ATHEER NEW-SESSION v1 (موجة الروابط والجلسات): بدء تدريب جديد نظيف — يصفّر جلسة التدريب الحالية فقط، والتقدم والنتائج المحفوظة لا تُمس -->
+<script id="atheer-new-session-v1">
+(function(){
+if(window.__atheerNewSessionV1)return;window.__atheerNewSessionV1=true;
+var KEY='atheer-tachseeli-active-session-v1';
+function clean(){try{localStorage.removeItem(KEY)}catch(e){}var b=document.getElementById('atheerResumeBar');if(b)b.remove();}
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!t)return;
+ if(t.closest&&t.closest('#atheerResumeBar'))return;
+ var txt=(t.textContent||'').trim();
+ if(/استئناف|أكمل من حيث/.test(txt))return;
+ if(/(ابدأ|بدء|تدريب|تحديد المستوى|محاكاة|اختبار)/.test(txt))clean();
+},true);
+})();
+</script>
+</body></body></html>');
   w.document.close();
  };
 }
@@ -3037,9 +3054,11 @@ function banner(s){
  bar.style.cssText='position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99999;background:#66590C;color:#fff;border:2px solid #F0E08A;border-radius:16px;padding:14px 16px;font:700 16px system-ui;line-height:1.8;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center';
  bar.innerHTML='💾 لديك جلسة اختبار/محاكاة محفوظة على هذا الجهاز ('+answered+' إجابة محفوظة).<br>'+
   '<button type="button" id="atheerResumeGo" style="background:#F0E08A;color:#66590C;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">▶ استئناف الجلسة</button>'+
-  '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>';
+  '<button type="button" id="atheerResumeDrop" style="background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 22px;font:700 16px system-ui;cursor:pointer;min-height:48px;margin:6px">حذف الجلسة المحفوظة</button>'+
+  '<button type="button" id="atheerResumeNew" style="background:#fff;color:#66590C;border:0;border-radius:999px;padding:10px 22px;font:800 16px system-ui;cursor:pointer;min-height:48px;margin:6px">🔄 بدء تدريب جديد</button>';
  document.body.appendChild(bar);
  document.getElementById('atheerResumeDrop').onclick=function(){if(confirm('حذف الجلسة المحفوظة وإجاباتها نهائيًا من هذا الجهاز؟')){clear();bar.remove()}};
+ document.getElementById('atheerResumeNew').onclick=function(){clear();bar.remove();window.scrollTo({top:0,behavior:'smooth'})};
  document.getElementById('atheerResumeGo').onclick=function(){bar.remove();resume(s)};
 }
 function resume(s){
