@@ -4165,4 +4165,173 @@ html body #atheerLabHelp h3{font-size:1.1875rem!important}
 }
 @media print{html body{font-size:12pt!important}html body h1{font-size:20pt!important}html body h2{font-size:16pt!important}}
 </style>
+<script>
+/* ===== ATHEER CERT v5 core: eligibility from real saved results + registry + verification ===== */
+window.ATHCERT=(function(){
+"use strict";
+var REGKEY='atheer-certificates-v1';
+function R(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function cand(L,source,c,t){c=+c||0;t=+t||0;if(t>0)L.push({source:source,correct:c,total:t,pct:Math.round(c/t*100)});}
+function agg(at){var c=0,t=0;if(at&&typeof at==='object'){Object.keys(at).forEach(function(k){var v=at[k]||{};t+=(+v.total||0);c+=(+v.correct||0);});}return[c,t];}
+function logCand(L,key,labName){
+  var log=R(key,[]);if(!Array.isArray(log))return;
+  var att={},ok={};
+  log.forEach(function(r){if(!r||!r.exercise)return;if(labName&&r.lab&&String(r.lab).toLowerCase()!==labName.toLowerCase())return;var ex=String(r.exercise);att[ex]=1;if((+r.score)>=80)ok[ex]=1;});
+  cand(L,'تمارين مصحّحة بالتنفيذ داخل المعمل',Object.keys(ok).length,Object.keys(att).length);
+}
+function leveled(L,key,total){
+  var p=R(key,{});if(!p||typeof p!=='object')return;
+  var done=Object.keys(p).filter(function(k){return p[k];}).length;
+  if(done>0)cand(L,'التمارين المتدرجة المنفذة والمصحّحة',done,total);
+}
+function bestFor(lab){
+  var L=[];
+  if(lab==='qudrat'){
+    var p=R('atheer-qudrat-progress-v2',null)||R('atheer-qudrat-progress-v1',{});
+    var a=agg(p&&p.attempts);cand(L,'نتائج التدريب المحفوظة في معمل القدرات',a[0],a[1]);
+    var lb=R('atheer-live-best-qudrat',null);if(lb)cand(L,'سؤال اليوم / التدريب السريع بمؤقّت',lb.correct,lb.total);
+  }else if(lab==='tachseeli'){
+    var res=R('atheer-tachseeli-results-v1',[]);
+    if(Array.isArray(res))res.forEach(function(r){if(r)cand(L,'اختبار قسم / محاكاة / تحديد مستوى في معمل التحصيلي',r.correct,r.total);});
+    var a2=agg((R('atheer-tachseeli-progress-v1',{})||{}).attempts);cand(L,'نتائج التدريب المحفوظة في معمل التحصيلي',a2[0],a2[1]);
+    var lb2=R('atheer-live-best-tachseeli',null);if(lb2)cand(L,'سؤال اليوم / التدريب السريع بمؤقّت',lb2.correct,lb2.total);
+  }else if(lab==='python'){
+    leveled(L,'atheer-leveled-progress-v1',12);
+    logCand(L,'atheer-python-progress-log-v1',null);
+    logCand(L,'atheer-lab-progress-v1','Python');
+  }else if(lab==='sql'){
+    leveled(L,'atheer-sql-leveled-progress-v1',12);
+    logCand(L,'atheer-sql-progress-log-v1',null);
+    logCand(L,'atheer-lab-progress-v1','SQL');
+  }
+  L.sort(function(x,y){return (y.pct-x.pct)||(y.total-x.total);});
+  return L[0]||null;
+}
+function levelFor(p){return p>=90?'المتقن':(p>=80?'المتقدم':null);}
+function eligibility(lab){
+  var b=bestFor(lab);
+  return {best:b,ok:!!(b&&b.pct>=80),level:b?levelFor(b.pct):null,passMark:80};
+}
+function genId(){
+  var s=(Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  while(s.length<8)s+='0';
+  return 'ATH-'+new Date().getFullYear()+'-'+s.slice(-8);
+}
+function registry(){var r=R(REGKEY,[]);return Array.isArray(r)?r:[];}
+function issue(rec){
+  rec.id=genId();
+  rec.dateISO=new Date().toISOString();
+  rec.dateText=new Date().toLocaleDateString('ar-SA');
+  var r=registry();r.unshift(rec);
+  try{localStorage.setItem(REGKEY,JSON.stringify(r.slice(0,100)));}catch(e){}
+  return rec;
+}
+function verify(id){
+  id=String(id||'').trim().toUpperCase();
+  if(!id)return null;
+  var r=registry();
+  for(var i=0;i<r.length;i++){if(r[i]&&String(r[i].id).toUpperCase()===id)return r[i];}
+  return null;
+}
+return {REGKEY:REGKEY,bestFor:bestFor,eligibility:eligibility,levelFor:levelFor,issue:issue,verify:verify,registry:registry};
+})();
+/* ===== /ATHEER CERT v5 core ===== */
+
+</script>
+<!-- ATHEER CERT v5: gated unified certificate + verification (appended; overrides the Canvas certificate buttons) -->
+<style id="atheer-cert-v5-style">
+.athcert-status{border:2px solid #C4A35A;background:#FFFEF9;color:#16324F;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.9}
+.athcert-status b{color:#16324F}
+.athcert-verify{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.athcert-verify input{flex:1;min-width:200px;padding:11px;border:2px solid #C4A35A;border-radius:12px;font:inherit}
+.athcert-verify button{background:#16324F;color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+.athcert-result{margin-top:8px;font-weight:700}
+button.athcert-off{opacity:.55;cursor:not-allowed}
+@media print{.athcert-status,.athcert-verify{display:none!important}}
+</style>
+<script id="atheer-cert-v5">
+(function(){
+"use strict";
+if(window.__athCertV5)return;window.__athCertV5=true;
+var LAB=location.pathname.indexOf('tachseeli')>=0?'tachseeli':'qudrat';
+var LABNAME=LAB==='tachseeli'?'معمل التحصيلي — الرياضيات':'معمل القدرات';
+var ARD=LAB==='tachseeli'?false:true;
+function dig(n){var s=String(n);return ARD?s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}):s;}
+function $(id){return document.getElementById(id);}
+function statusText(){
+  var e=window.ATHCERT.eligibility(LAB);
+  if(!e.best)return 'شروط الاستحقاق: اجتياز تقييم فعلي داخل هذا المعمل بنسبة 80% على الأقل (تحديد مستوى، اختبار قسم، محاكاة، أو تدريب سريع/سؤال اليوم). حالتك الحالية: لا توجد نتيجة محفوظة بعد على هذا الجهاز — أكمل تقييمًا أولًا ثم عد هنا.';
+  var base='شروط الاستحقاق: نسبة 80% على الأقل في تقييم فعلي داخل هذا المعمل. أفضل نتيجتك المحفوظة: '+dig(e.best.pct)+'% ('+dig(e.best.correct)+' من '+dig(e.best.total)+') — '+e.best.source+'. ';
+  return base+(e.ok?('أنت مستحق الشهادة الآن، ومستواك التلقائي: '+e.level+'.'):'لم تصل إلى 80% بعد؛ أكمل تقييمًا آخر وحاول رفع نتيجتك.');
+}
+function drawCert(rec){
+  var c=document.createElement('canvas');c.width=1200;c.height=850;var x=c.getContext('2d');
+  x.fillStyle='#FFFEF9';x.fillRect(0,0,1200,850);
+  x.strokeStyle='#C4A35A';x.lineWidth=12;x.strokeRect(30,30,1140,790);
+  x.strokeStyle='#16324F';x.lineWidth=3;x.strokeRect(58,58,1084,734);
+  x.textAlign='center';x.direction='rtl';
+  x.fillStyle='#16324F';x.font='bold 40px system-ui, sans-serif';
+  x.fillText('ATHEER LABS',600,140);
+  x.font='bold 56px system-ui, sans-serif';
+  x.fillText('شهادة إنجاز',600,215);
+  x.font='30px system-ui, sans-serif';x.fillStyle='#8a6d2f';
+  x.fillText('شهادة تحفيزية غير رسمية',600,268);
+  x.font='28px system-ui, sans-serif';x.fillStyle='#333';
+  x.fillText('تشهد ATHEER LABS بأن الطالب/ة',600,330);
+  x.fillStyle='#16324F';x.font='bold 62px system-ui, sans-serif';
+  x.fillText(rec.name,600,415);
+  x.font='34px system-ui, sans-serif';x.fillStyle='#333';
+  x.fillText('قد اجتاز بنجاح تقييم '+rec.labName,600,480);
+  x.fillText('المستوى: '+rec.level+' — الدرجة: '+dig(rec.pct)+'% ('+dig(rec.correct)+' من '+dig(rec.total)+' سؤالًا)',600,540);
+  x.font='28px system-ui, sans-serif';x.fillStyle='#555';
+  x.fillText('مصدر النتيجة: '+rec.source,600,600);
+  x.fillText('التاريخ: '+dig(rec.dateText)+' — رقم الشهادة: '+rec.id,600,655);
+  x.font='bold 28px system-ui, sans-serif';x.fillStyle='#16324F';
+  x.fillText('© 2026 أثير محمد عبدالله قاسم — ATHEER LABS',600,740);
+  return c;
+}
+function makeCert(share){
+  var e=window.ATHCERT.eligibility(LAB);
+  var info=$('sugCertInfo');
+  if(!e.ok){if(info)info.textContent=statusText();alert('لا يمكن إصدار الشهادة بعد: '+statusText());return;}
+  var name=(($('sugCertName')&&$('sugCertName').value)||'').trim()||'طالب مجتهد';
+  var rec=window.ATHCERT.issue({name:name,lab:LAB,labName:LABNAME,level:e.level,pct:e.best.pct,correct:e.best.correct,total:e.best.total,source:e.best.source});
+  if(info)info.textContent='صدرت شهادتك برقم '+rec.id+' — المستوى '+rec.level+'، الدرجة '+dig(rec.pct)+'% ('+dig(rec.correct)+' من '+dig(rec.total)+'). يمكن التحقق منها برقمها في قسم التحقق أسفل الشهادة.';
+  drawCert(rec).toBlob(function(b){
+    if(!b)return;
+    if(share&&navigator.canShare){
+      var f=new File([b],'atheer-labs-certificate.png',{type:'image/png'});
+      if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:'شهادة إنجاز — ATHEER LABS',text:'شهادتي من ATHEER LABS — رقم التحقق: '+rec.id}).catch(function(){});return;}
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='atheer-labs-certificate-'+rec.id+'.png';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  },'image/png');
+}
+function wire(){
+  var dl=$('sugCertDownload'),sh=$('sugCertShare'),info=$('sugCertInfo');
+  if(!dl||dl.dataset.athcert)return false;
+  dl.dataset.athcert='1';
+  var ndl=dl.cloneNode(true);dl.parentNode.replaceChild(ndl,dl);
+  ndl.addEventListener('click',function(){makeCert(false);});
+  if(sh){var nsh=sh.cloneNode(true);sh.parentNode.replaceChild(nsh,sh);nsh.addEventListener('click',function(){makeCert(true);});}
+  if(info){info.textContent=statusText();info.classList.add('athcert-status');}
+  var host=info?info.parentNode:null;
+  if(host&&!$('athCertVerifyBox')){
+    var box=document.createElement('div');box.id='athCertVerifyBox';
+    box.innerHTML='<div class="athcert-verify"><input id="athCertVerifyId" type="text" dir="ltr" placeholder="رقم الشهادة للتحقق، مثال: ATH-2026-XXXXXXXX" aria-label="رقم الشهادة للتحقق"><button type="button" id="athCertVerifyBtn">تحقق من شهادة</button></div><div class="athcert-result" id="athCertVerifyResult" role="status"></div>';
+    host.appendChild(box);
+    $('athCertVerifyBtn').addEventListener('click',function(){
+      var r=window.ATHCERT.verify($('athCertVerifyId').value),out=$('athCertVerifyResult');
+      out.textContent=r?('شهادة موجودة ومسجلة: '+r.name+' — '+r.labName+' — المستوى '+r.level+' — الدرجة '+dig(r.pct)+'% ('+dig(r.correct)+' من '+dig(r.total)+') — التاريخ '+dig(r.dateText)+'.'):'غير موجودة: لا توجد شهادة مسجلة بهذا الرقم على هذا الجهاز.';
+    });
+    var q=new URLSearchParams(location.search).get('verify');
+    if(q){$('athCertVerifyId').value=q;$('athCertVerifyBtn').click();}
+  }
+  return true;
+}
+function boot(){if(wire())return;var t=setInterval(function(){if(wire())clearInterval(t);},600);setTimeout(function(){clearInterval(t);},20000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<!-- /ATHEER CERT v5 -->
 </body></html>
