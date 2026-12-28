@@ -573,4 +573,26 @@ header,.hero{background-image:none!important}
 .card,.panel,section.card,.ex,.number-card,.feature-card,button,.btn,.atheer-panel,#guideDialog{box-shadow:none!important}
 img,.lab3d{filter:none!important}
 .bar>div{background-image:none!important}
-</style></body></html>
+</style>
+<style id="atheer-contrast-fix-v4">
+/* إصلاح تباين شهادة Python v4 (فحص 28 ديسمبر 2026): في الوضع الليلي كانت القواعد العامة
+   تقلب خلفية الشهادة كحلية فيضيع اسم الطالب (#6D1220 على كحلي 1.31:1) والتوقيع (1.72:1).
+   الشهادة تبقى «ورقة فاتحة» بألوانها الأصلية في الوضعين وفي الطباعة. */
+html[data-atheer-theme=dark] body section#cert{background:#fffdf7!important;color:#241733!important;border-color:#b8862b!important}
+html[data-atheer-theme=dark] body section#cert h2{color:#51406e!important}
+html[data-atheer-theme=dark] body section#cert p{color:#241733!important}
+html[data-atheer-theme=dark] body section#cert p[style*="6d1220"]{color:#6d1220!important}
+html[data-atheer-theme=dark] body section#cert #cname{color:#6d1220!important}
+html[data-atheer-theme=dark] body section#cert .sig{color:#241733!important}
+html[data-atheer-theme=dark] body section#cert .sig span{color:#51406e!important}
+@media print{
+html body section#cert{background:#fff!important;color:#000!important;border-color:#b8862b!important}
+html body section#cert h2{color:#51406e!important}
+html body section#cert p{color:#000!important}
+html body section#cert p[style*="6d1220"]{color:#6d1220!important}
+html body section#cert #cname{color:#6d1220!important}
+html body section#cert .sig{color:#000!important}
+html body section#cert .sig span{color:#51406e!important}
+}
+</style>
+</body></html>
