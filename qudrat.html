@@ -93,7 +93,7 @@ body.focus-open{overflow:hidden}
 .simple-box{margin-top:12px;border:2px dashed #10B981;background:#F6FBF8;border-radius:14px;padding:14px 16px;line-height:2;text-align:right}
 .simple-box h4{margin:0 0 6px;color:#046C4E}.simple-box ol{margin:6px 0;padding-right:24px}.simple-box .mistake{background:#CDEEDD;border-radius:10px;padding:8px 12px;margin-top:8px}
 </style><link rel="preconnect" href="https://pvzsaiqtrirbnmadazsq.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pvzsaiqtrirbnmadazsq.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><!-- ATHEER TOOLS v1: font + dark + speed -->
-<script>try{var _t=localStorage.getItem('atheer-theme');if(_t==='dark'||(!_t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-atheer-theme','dark');}catch(e){}</script>
+
 <style id="atheer-readability">
 html{font-size:19px;-webkit-text-size-adjust:100%}
 body{font-size:1.05rem;line-height:1.9}
@@ -162,7 +162,7 @@ dialog,[class*=modal],[class*=popup],[class*=dialog]{background:var(--lab-bg)!im
 footer{color:var(--lab-primary);border-color:var(--lab-border)!important}
 :focus-visible{outline:3px solid var(--lab-accent);outline-offset:2px}
 ::selection{background:var(--lab-accent);color:var(--lab-text)}
-@media (prefers-color-scheme:dark){body{background:var(--lab-dark)!important;color:var(--lab-darktext)}h1,h2,h3,h4,.sec{color:var(--lab-accent)!important}.card,section.card,.panel,.box,.ex,.simple-box,dialog,[class*=modal]{background:var(--lab-dark2)!important;color:var(--lab-darktext)!important;border-color:var(--lab-primary)!important}a{color:var(--lab-accent)}input,select,textarea{background:var(--lab-dark)!important;color:var(--lab-darktext)!important}td{background:transparent}tr:nth-child(even) td{background:var(--lab-dark)}.opt,.choice{background:var(--lab-dark2)!important;color:var(--lab-darktext)!important}}
+
 html[data-atheer-theme=dark] body{background:var(--lab-dark)!important;color:var(--lab-darktext)!important}
 html[data-atheer-theme=dark] .card,html[data-atheer-theme=dark] section,html[data-atheer-theme=dark] .panel,html[data-atheer-theme=dark] .box{background:var(--lab-dark2)!important;color:var(--lab-darktext)!important;border-color:var(--lab-primary)!important}
 html[data-atheer-theme=dark] h1,html[data-atheer-theme=dark] h2,html[data-atheer-theme=dark] h3{color:var(--lab-accent)!important}
@@ -240,10 +240,7 @@ img,video,iframe{max-width:100%;height:auto}
  .CodeMirror{min-height:190px}
  pre,.output,#output,.result,#result{padding:14px!important}
 }
-@media(prefers-color-scheme:dark){
- details{background:var(--lab-dark2)}
- input,select,textarea{background:var(--lab-dark2);color:#fff}
-}
+
 @media print{.atheer-tools-bar,#atheer-explain-btn,.atheer-panel{display:none!important}}
 </style><style id="atheer-touch-v1">
 /* ATHEER touch buttons: iPhone/mobile/iPad widths, first tap, no overlap */
@@ -370,9 +367,7 @@ th,td{font-size:1.05rem!important}
 body.theme-dark [class*=muted],body.theme-dark [class*=hint],body.theme-dark .note,body.theme-dark .small,
 [data-theme=dark] [class*=muted],[data-theme=dark] [class*=hint],[data-theme=dark] .note,[data-theme=dark] .small,
 body.dark [class*=muted],body.dark [class*=hint],body.dark .note,body.dark .small{color:#EFE9DA!important}
-@media(prefers-color-scheme:dark){
- [class*=muted],[class*=hint],.note,.small{color:#EFE9DA}
-}
+
 /* widen: use the full screen, no narrow margins */
 main,.container,.wrap,.wrapper,.inner,.content,.page,[class*=container],[class*=inner]{
  max-width:min(1440px,100%)!important}
@@ -1346,7 +1341,7 @@ add('حساب ونسب',15000,i=>{let unit=2+0.5*(i%25),n1=2+(Math.floor(i/25)%3
 add('حساب ونسب',15000,i=>{let d=11+(i%30),q=15+(Math.floor(i/30)%50),r=Math.floor(i/1500)%10,n=d*q+r;return mk('حساب ونسب','باقي القسمة',LEVELS[i%3],`باقي قسمة ${n} على ${d} هو:`,r,[(r+1)%d,(r+2)%d,(r+3)%d],`${d}×${q}=${d*q}، والباقي ${n}−${d*q}=${r}.`,`ابحث عن أكبر مضاعف للعدد ${d} لا يتجاوز ${n}.`)});
 add('حساب ونسب',15000,i=>{let price=200+100*(i%50),d1=6+(Math.floor(i/50)%30),d2=4+(Math.floor(i/1500)%10);let a=price*(100-d1)/100*(100-d2)/100;return mk('حساب ونسب','الخصم المتتابع',LEVELS[2],`خُصم ${d1}% من سعر ${price} ريال ثم خُصم ${d2}% إضافية على السعر الجديد. كم السعر النهائي؟`,fmt(a),[fmt(price*(100-d1-d2)/100),fmt(a*1.1),fmt(a*0.9)],`بعد الأول: ${price}×${100-d1}/100=${fmt(price*(100-d1)/100)}. بعد الثاني ×${100-d2}/100 = ${fmt(a)} ريالًا.`,`الخصمان لا يُجمعان؛ طبّقهما بالترتيب.`,' ريالًا')});
 add('حساب ونسب',15000,i=>{let a=2+(i%20),b=3+(Math.floor(i/20)%30),t=2+(Math.floor(i/600)%25),c=b*t,x=a*t;return mk('حساب ونسب','النسبة والتناسب',LEVELS[i%3],`إذا كانت س/${a} = ${c}/${b}، فما قيمة س؟`,x,[x+3,x-3,x+10],`بالضرب التبادلي: س×${b}=${a}×${c}=${a*c}، فتكون س=${a*c}÷${b}=${x}.`,`استخدم الضرب التبادلي.`)});
-add('حساب ونسب',15000,i=>{let principal=500+100*(i%100),rate=3+(Math.floor(i/100)%15),years=1+(Math.floor(i/1500)%10);let a=principal*rate*years/100;return mk('حساب ونسب','النسب المئوية',LEVELS[i%3],`ربح بسيط نسبته ${rate}% سنويًا على مبلغ ${principal} ريال لمدة ${years} ${years===1?'سنة':'سنوات'}. كم الربح؟`,a,[a*0.5,a*1.5,a*2],`الربح=المبلغ×النسبة×السنوات÷100=${principal}×${rate}×${years}÷100=${a} ريالًا.`,`اضرب المبلغ في النسبة في عدد السنوات.`,' ريالًا')});
+add('حساب ونسب',15000,i=>{let principal=500+100*(i%100),rate=3+(Math.floor(i/100)%15),years=1+(Math.floor(i/1500)%10);let a=principal*rate*years/100;return mk('حساب ونسب','النسب المئوية',LEVELS[i%3],`ربح بسيط نسبته ${rate}% سنويًا على مبلغ ${principal} ريال لمدة ${years} ${years===1?'سنة':years===2?'سنتين':'سنوات'}. كم الربح؟`,a,[a*0.5,a*1.5,a*2],`الربح=المبلغ×النسبة×السنوات÷100=${principal}×${rate}×${years}÷100=${a} ريالًا.`,`اضرب المبلغ في النسبة في عدد السنوات.`,' ريالًا')});
 add('جبر ومعادلات',15000,i=>{let a=2+(i%10),x=3+(Math.floor(i/10)%50),b=4+(Math.floor(i/500)%30);return mk('جبر ومعادلات','المعادلات الخطية',LEVELS[i%3],`إذا كان ${a}س + ${b} = ${a*x+b}، فما قيمة س؟`,x,[x-1,x+1,x+2],`نطرح ${b}: ${a}س=${a*x}. نقسم على ${a}: س=${x}.`,`اعزل حد س أولًا.`)});
 add('جبر ومعادلات',15930,i=>{let A=2+(i%9),R=Array.from({length:60},(_,k)=>k<30?k-30:k-29),p=Math.floor(i/9)%1770,ai=0;while(p>=59-ai){p-=59-ai;ai++}let r1=R[ai],r2=R[ai+1+p];let sg=z=>(z<0?'− '+(-z):'+ '+z),f=r=>r<0?`(س + ${-r})`:`(س − ${r})`,B=-A*(r1+r2),C=A*r1*r2;return mk('جبر ومعادلات','المعادلات التربيعية',LEVELS[i%3],`حلّا المعادلة ${A}س²${B===0?'':' '+sg(B)+'س'} ${sg(C)} = 0 هما:`,`${r1} و${r2}`,[`${r1+1} و${r2}`,`${r1} و${r2+1}`,`${-r1} و${r2}`],`نقسم على ${A}: س²${r1+r2===0?'':' '+sg(-(r1+r2))+'س'} ${sg(r1*r2)} = 0، ونحلل: ${f(r1)}${f(r2)}=0، فالحلان ${r1} و${r2}.`,`اقسم على ${A} أولًا ثم حلّل.`)});
 add('جبر ومعادلات',15300,i=>{let m=3+(i%15),x=12+(Math.floor(i/15)%30),y=2+(Math.floor(i/450)%34);return mk('جبر ومعادلات','أنظمة المعادلات',LEVELS[i%3],`إذا كان ${m}س + ص = ${m*x+y} و ${m}س − ص = ${m*x-y}، فما قيمة س؟`,x,[x+1,x-1,2*x],`بجمع المعادلتين: ${2*m}س=${2*m*x}، إذن س=${x}.`,`اجمع المعادلتين لحذف ص.`)});
@@ -4575,7 +4570,7 @@ html[data-atheer-theme="dark"] body{background:#F8F5EC!important;color:#263746!i
 html[data-atheer-theme="dark"] body main .card,html[data-atheer-theme="dark"] body .simple-box,html[data-atheer-theme="dark"] body .atheer-found,html[data-atheer-theme="dark"] body .atheer-level{background:#FFFFFF!important;color:#263746!important}
 html[data-atheer-theme="dark"] body .atheer-found .stage{background:#F8F5EC!important;color:#263746!important}
 html[data-atheer-theme="dark"] body .simple-box p,html[data-atheer-theme="dark"] body .simple-box li,html[data-atheer-theme="dark"] body .simple-box b{color:#263746!important}
-@media (prefers-color-scheme: dark){html body{background:#F8F5EC!important;color:#263746!important}}
+
 </style>
 
 <script id="ath-final-round-js">
