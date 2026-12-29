@@ -612,5 +612,27 @@ document.getElementById("btnAr").addEventListener("click", function(){ render("a
 document.getElementById("btnEn").addEventListener("click", function(){ render("en"); });
 render("ar");
 </script>
+
+<style id="ath-audit29-fix">
+/* ATH-AUDIT29: تباين شارة DOI وزر اللغة النشط (كان أبيض على ذهبي 3.5:1) */
+.doi-tag{background:#16324F!important;color:#fff!important}
+.lang-toggle button[aria-pressed="true"]{background:#F8F5EC!important;color:#16324F!important}
+body :focus-visible{outline:3px solid #C4A35A!important;outline-offset:2px}
+</style>
+
+<style id="ath-daylight-lock">
+#atheerThemeBtn{display:none!important}
+@media (prefers-color-scheme: dark){
+html body{background:#EEF1F3!important;color:#263746!important}
+}
+</style>
+
+<script id="ath-daylight-lock-js">
+/* ATH-AUDIT29: قفل المظهر النهاري — إزالة زر الوضع الليلي نهائيًا وتثبيت الثيم الفاتح */
+(function(){try{localStorage.setItem('atheer-theme','light')}catch(e){}
+function lock(){var de=document.documentElement;if(de.getAttribute('data-atheer-theme')!=='light')de.setAttribute('data-atheer-theme','light');var b=document.getElementById('atheerThemeBtn');if(b)b.remove();}
+lock();document.addEventListener('DOMContentLoaded',lock);
+try{new MutationObserver(lock).observe(document.documentElement,{attributes:true,attributeFilter:['data-atheer-theme']})}catch(e){}})();
+</script>
 </body>
 </html>

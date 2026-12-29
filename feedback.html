@@ -460,5 +460,21 @@ header,.hero{background-image:none!important}
 .card,.panel,section.card,.ex,.number-card,.feature-card,button,.btn,.atheer-panel,#guideDialog{box-shadow:none!important}
 img,.lab3d{filter:none!important}
 .bar>div{background-image:none!important}
-</style></body>
+</style>
+<style id="ath-daylight-lock">
+#atheerThemeBtn{display:none!important}
+@media (prefers-color-scheme: dark){
+html body{background:#F8FBFF!important;color:#263746!important}
+html body .card,html body section,html body .panel,html body main{background-color:#FFFFFF!important;color:#263746!important}
+}
+</style>
+
+<script id="ath-daylight-lock-js">
+/* ATH-AUDIT29: قفل المظهر النهاري — إزالة زر الوضع الليلي نهائيًا وتثبيت الثيم الفاتح */
+(function(){try{localStorage.setItem('atheer-theme','light')}catch(e){}
+function lock(){var de=document.documentElement;if(de.getAttribute('data-atheer-theme')!=='light')de.setAttribute('data-atheer-theme','light');var b=document.getElementById('atheerThemeBtn');if(b)b.remove();}
+lock();document.addEventListener('DOMContentLoaded',lock);
+try{new MutationObserver(lock).observe(document.documentElement,{attributes:true,attributeFilter:['data-atheer-theme']})}catch(e){}})();
+</script>
+</body>
 </html>

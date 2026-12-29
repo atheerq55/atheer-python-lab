@@ -4,8 +4,8 @@
    لا يخزّن أبدًا بيانات فصلي السحابية أو رموز الفصل أو أي طلب خارجي. */
 'use strict';
 
-var CACHE = 'atheer-labs-v52';
-var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html'];
+var CACHE = 'atheer-labs-v53';
+var PAGES = ['./', './index.html', './home.html', './qudrat.html', './tachseeli.html', './classroom.html', './curriculum.html', './exercises.html', './python.html', './sql.html', './profile.html', './verify.html', './certificate.html', './citation.html'];
 var ASSETS = PAGES.concat(['./manifest.json', './icon-192.png', './icon-512.png', './CURRICULUM.md', './EXERCISES.md', './autocomplete.js', './levels.html', './feedback.html']);
 var ENGINE_CACHE = 'atheer-engine-v1';
 var ENGINE_CORE = [
@@ -56,7 +56,7 @@ function cacheEngine(event) {
     })
   );
 }
-var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1 };
+var PAGE_NAMES = { '': 1, 'index.html': 1, 'home.html': 1, 'qudrat.html': 1, 'tachseeli.html': 1, 'classroom.html': 1, 'python.html': 1, 'sql.html': 1, 'profile.html': 1, 'verify.html': 1, 'certificate.html': 1, 'citation.html': 1 };
 var ASSET_NAMES = { 'manifest.json': 1, 'icon-192.png': 1, 'icon-512.png': 1, 'atheer-sync.js': 1, 'CURRICULUM.md': 1, 'EXERCISES.md': 1, 'autocomplete.js': 1 };
 
 function fileName(url) {
