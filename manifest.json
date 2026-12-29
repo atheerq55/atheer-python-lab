@@ -7,19 +7,19 @@
   {
    "purpose": "any",
    "sizes": "192x192",
-   "src": "https://atheerq55.github.io/atheer-python-lab/icon-192.png",
+   "src": "https://python.atheer-labs.com/icon-192.png",
    "type": "image/png"
   },
   {
    "purpose": "any",
    "sizes": "512x512",
-   "src": "https://atheerq55.github.io/atheer-python-lab/icon-512.png",
+   "src": "https://python.atheer-labs.com/icon-512.png",
    "type": "image/png"
   },
   {
    "purpose": "maskable",
    "sizes": "512x512",
-   "src": "https://atheerq55.github.io/atheer-python-lab/icon-512.png",
+   "src": "https://python.atheer-labs.com/icon-512.png",
    "type": "image/png"
   }
  ],
