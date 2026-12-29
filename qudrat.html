@@ -3386,8 +3386,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:' + ACCENT_TX + ';font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
       '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
-      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تنزيل نسخة احتياطية</button>' +
-      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استعادة نسخة<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تصدير تقدّمي (نسخة احتياطية)</button>' +
+      '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استيراد تقدّمي<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
       '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
       '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
       '</div><div id="amdBox" style="margin-top:12px"></div>';
@@ -3534,7 +3534,7 @@ var CONTENT=`
 <h3>💾 حفظ التقدم وتصديره — وحدوده</h3>
 <ul>
 <li>تقدمك يُحفظ تلقائيًا في <b>متصفح هذا الجهاز</b> (localStorage) بمفاتيح منفصلة لهذا المعمل وحده، منها <span dir="ltr">atheer-qudrat-progress-v2</span> و<span dir="ltr">atheer-qudrat-mistakes-v1</span> و<span dir="ltr">atheer-qudrat-favorites-v1</span>، فلا يختلط تقدمه ببقية المعامل على الجهاز نفسه.</li>
-<li>قسم «💾 بياناتي وتقدّمي» في أسفل المعمل: «▶️ استكمال التدريب»، «📋 سجل المحاولات»، «⬇️ تنزيل نسخة احتياطية» (ملف JSON ببيانات هذا المعمل)، «⬆️ استعادة نسخة» لاسترجاعها على جهاز آخر، «🗂️ إدارة المساحة»، و«🗑️ مسح بيانات هذا المعمل» (يمسح هذا المعمل فقط بعد تأكيد).</li>
+<li>قسم «💾 بياناتي وتقدّمي» في أسفل المعمل: «▶️ استكمال التدريب»، «📋 سجل المحاولات»، «⬇️ تصدير تقدّمي (نسخة احتياطية)» (ملف JSON ببيانات هذا المعمل)، «⬆️ استيراد تقدّمي» لاسترجاعها على جهاز آخر، «🗂️ إدارة المساحة»، و«🗑️ مسح بيانات هذا المعمل» (يمسح هذا المعمل فقط بعد تأكيد).</li>
 <li>لأن الحفظ محلي: تغيير الجهاز أو المتصفح أو مسح بيانات المتصفح يفقد التقدم ما لم تنزّل نسخة احتياطية وتستعدها. أخطاؤك المحفوظة للمراجعة آخر 100 خطأ.</li>
 <li><b>دون اتصال:</b> بعد أول تحميل ناجح تُخزَّن صفحة المعمل على جهازك فيعمل التدريب المحمّل دون إنترنت. أما فصلي والمزامنة وقراءة صورة السؤال أول مرة فتحتاج اتصالًا.</li>
 </ul>
