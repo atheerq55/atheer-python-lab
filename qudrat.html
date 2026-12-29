@@ -563,7 +563,7 @@ body :focus-visible{outline:3px solid #C4A35A!important;outline-offset:2px}
 </div></div>
 <h3 style="margin-top:22px">📚 دروس الكتاب الكمية — من كتاب أثير</h3>
 <div id="bookLessonGridQ"></div>
-<div class="about"><p><b>الفرق بين أسئلة الكتاب والأسئلة المولدة:</b> أسئلة الكتاب 67 سؤالًا (37 كميًا و30 لفظيًا) و25 درسًا من كتاب أثير ومنسوبة له. الأسئلة المولدة قوالب أصلية برمجية (121 قالبًا، سعة توليد 1,123,896 نص سؤال في 46 مهارة و6 موضوعات) تتغير أرقامها كل مرة، وليست من الكتاب ولا من اختبار رسمي.</p><p>© جميع حقوق الكتاب ومحتواه محفوظة لأثير محمد عبدالله قاسم. لا يجوز نسخ الكتاب أو إعادة نشر محتواه دون إذن كتابي منها.</p></div></section>
+<div class="about"><p><b>الفرق بين أسئلة الكتاب والأسئلة المولدة:</b> أسئلة الكتاب 67 سؤالًا (37 كميًا و30 لفظيًا) و25 درسًا من كتاب أثير ومنسوبة له. الأسئلة المولدة قوالب أصلية برمجية (١٢٢ قالبًا، سعة توليد ١,١٢٥,٢٤٦ نص سؤال في 46 مهارة و6 موضوعات) تتغير أرقامها كل مرة، وليست من الكتاب ولا من اختبار رسمي.</p><p>© جميع حقوق الكتاب ومحتواه محفوظة لأثير محمد عبدالله قاسم. لا يجوز نسخ الكتاب أو إعادة نشر محتواه دون إذن كتابي منها.</p></div></section>
 <div id="bookCoverZoom" hidden role="dialog" aria-modal="true" aria-label="غلاف الكتاب بحجم أكبر" style="position:fixed;inset:0;z-index:10000;background:rgba(4,108,78,.88);display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box"><button type="button" id="bookCoverZoomClose" aria-label="إغلاق الغلاف المكبّر" style="position:absolute;top:16px;inset-inline-start:16px;background:#fff;color:#046C4E;border:0;border-radius:999px;padding:10px 20px;font:800 16px system-ui;cursor:pointer;min-height:48px">✕ إغلاق</button><img id="bookCoverZoomImg" alt="غلاف كتاب أساسيات الرياضيات ومهارات اختبار القدرات بحجم أكبر" style="max-width:min(92vw,560px);max-height:92vh;border-radius:14px;border:3px solid #10B981"></div>
 <script>(function(){var z=document.getElementById('bookCoverZoom');if(!z)return;function close(){z.hidden=true;z.style.display='none';}z.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!z.hidden)close();});document.querySelectorAll('.book-cover-btn').forEach(function(b){b.addEventListener('click',function(){var img=b.querySelector('img');if(img)document.getElementById('bookCoverZoomImg').src=img.src;z.hidden=false;z.style.display='flex';});});close();})();</script>
 <section class="card" id="verbal">
@@ -3548,7 +3548,7 @@ var CONTENT=`
 
 <h3>⭐ المميزات — كما هي فعلًا في هذا المعمل</h3>
 <ul>
-<li>121 قالب سؤال أصليًا بسعة توليد 1,123,896 نص سؤال في 46 مهارة و6 موضوعات، تتغير أرقامها كل مرة؛ ليست من اختبار رسمي ولا تجميعات.</li>
+<li>١٢٢ قالب سؤال أصليًا بسعة توليد ١,١٢٥,٢٤٦ نص سؤال في 46 مهارة و6 موضوعات، تتغير أرقامها كل مرة؛ ليست من اختبار رسمي ولا تجميعات.</li>
 <li>46 درس تأسيس (درس لكل مهارة) بفكرة ومثال محلول وحيلة سريعة وخطأ شائع، وتدريب فوري بعد كل درس.</li>
 <li>محتوى كتاب أثير المنشور مدمجًا ومنسوبًا له: 67 سؤالًا و25 درسًا كميًا ولفظيًا، منفصلًا بوضوح عن الأسئلة المولّدة.</li>
 <li>تحديد مستوى من 15 سؤالًا، ومحاكاة قياس 3 أقسام × 10 أسئلة بمؤقّت وتنقّل وعلم مراجعة وتسليم نهائي لكل قسم، ودرجة تقديرية تقريبية معلنة أنها ليست رسمية.</li>
@@ -3900,7 +3900,7 @@ function buildProgress(){
  +'<div class="p2-num"><b id="p2ReviewCount">0</b>تحتاج مراجعة</div></div>'
  +'<div class="bar" role="progressbar" id="p2Bar" aria-label="نسبة المهارات المتقنة" aria-valuemin="0" aria-valuemax="46" aria-valuenow="0"><i id="p2BarFill" style="width:0%"></i></div>'
  +'<p class="note" id="p2ReviewList"></p>'
- +'<p class="note">معيار الإتقان هنا تدريبي داخلي: 5 محاولات على الأقل بدقة 80% فأكثر في المهارة. سعة بنك الأسئلة 1,123,896 نص سؤال مواصفة للبنك، وليست هدفًا عليك إكماله؛ هدفك إتقان المهارات الـ46.</p>';
+ +'<p class="note">معيار الإتقان هنا تدريبي داخلي: 5 محاولات على الأقل بدقة 80% فأكثر في المهارة. سعة بنك الأسئلة ١,١٢٥,٢٤٦ نص سؤال مواصفة للبنك، وليست هدفًا عليك إكماله؛ هدفك إتقان المهارات الـ46.</p>';
  var entries=document.querySelector('main .entries');
  if(entries&&entries.parentNode)entries.parentNode.insertBefore(sec,entries.nextSibling);
  else{var main=document.querySelector('main');if(main)main.appendChild(sec)}
