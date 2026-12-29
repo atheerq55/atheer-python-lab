@@ -638,7 +638,7 @@ document.head.appendChild(st);})();
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" id="amdResume" style="min-height:52px;padding:10px 18px;border-radius:14px;border:0;background:' + ACCENT + ';color:#fff;font:inherit;cursor:pointer">▶️ استكمال التدريب</button>' +
       '<button type="button" id="amdLog" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">📋 سجل المحاولات</button>' +
-      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تصدير تقدّمي (لنقله بين النطاق وGitHub)</button>' +
+      '<button type="button" id="amdExport" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">⬇️ تصدير تقدّمي (لنقله بين أجهزتك)</button>' +
       '<label style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';cursor:pointer;display:inline-flex;align-items:center">⬆️ استيراد تقدّمي<input type="file" id="amdImport" accept="application/json,.json" style="display:none"></label>' +
       '<button type="button" id="amdSpace" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid ' + ACCENT + ';background:transparent;color:inherit;font:inherit;cursor:pointer">🗂️ إدارة المساحة</button>' +
       '<button type="button" id="amdClear" style="min-height:52px;padding:10px 18px;border-radius:14px;border:2px solid #B3261E;background:transparent;color:inherit;font:inherit;cursor:pointer">🗑️ مسح بيانات هذا المعمل</button>' +
@@ -676,7 +676,7 @@ document.head.appendChild(st);})();
       var data = {};
       labKeys().forEach(function (k) { data[k] = lsGet(k); });
       var done = function (extra) {
-        var payload = { app: 'ATHEER LABS', kind: 'lab-backup', version: 2, lab: LAB, exportedAt: new Date().toISOString(), sourceOrigin: location.origin, note: 'نسخة تقدم هذا المعمل فقط لنقلها بين atheer-labs.com وروابط GitHub القديمة؛ لا تحتوي كلمة مرور ولا جلسة فصلي.', data: data, idb: extra || {} };
+        var payload = { app: 'ATHEER LABS', kind: 'lab-backup', version: 2, lab: LAB, exportedAt: new Date().toISOString(), sourceOrigin: location.origin, note: 'نسخة تقدم هذا المعمل فقط لنقلها بين النطاق الحالي والرابط السابق؛ لا تحتوي كلمة مرور ولا جلسة فصلي.', data: data, idb: extra || {} };
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
         a.download = 'atheer-' + LAB + '-backup.json'; a.click();
